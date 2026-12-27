@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import torch
+import torch.nn.functional as F
 from torch import Tensor, nn
 
 from alife.core import Layout, select
@@ -54,6 +55,66 @@ class Episodes(nn.Module):
         # A constant empty memory competes with poor matches.
         evidence = (weight @ state["effects"]) / (0.1 + total)
         return torch.cat([evidence, total / (0.1 + total)], -1)
+
+
+class Associations(Episodes):
+    """A bounded private dictionary addressed by normalized sensory embeddings.
+
+    Merge a similar key or insert a new association. Entries are ordered by
+    last write. Reads never refresh the order. Routing is discrete, while
+    gradients can pass through retained keys, values and soft reads.
+    """
+
+    def __init__(
+        self, keys, values, count, *, match=0.9, rate=1.0, scale=32.0, recency=0.0
+    ):
+        super().__init__(keys, values, count, scale=scale, recency=recency)
+        if not 0 < match <= 1 or not 0 < rate <= 1:
+            raise ValueError("Match threshold and update rate must lie in (0, 1]")
+        self.match = match
+        self.rate = rate
+        self.register_buffer("ranks", torch.arange(count - 1), persistent=False)
+
+    def write(self, state, key, effect, valid):
+        # Unit keys and occupied rows are the only inputs to write routing.
+        similarity = (state["keys"] * key.unsqueeze(-2)).sum(-1)
+        score, best = similarity.masked_fill(~state["occupied"], -2).max(-1)
+        matched = score >= self.match
+        drop = torch.where(matched, best, self.count - 1)
+        # The new first entry displaces the matched key, or the oldest row.
+        keep = self.ranks + (self.ranks >= drop.unsqueeze(-1))
+        if self.rate < 1:
+
+            def blend(name, x):
+                old = (
+                    state[name]
+                    .gather(
+                        -2, best[..., None, None].expand(*best.shape, 1, x.shape[-1])
+                    )
+                    .squeeze(-2)
+                )
+                update = torch.lerp(old, x, self.rate)
+                if name == "keys":
+                    update = F.normalize(update, dim=-1, eps=1e-6)
+                return select(matched, update, x)
+
+            key = blend("keys", key)
+            effect = blend("effects", effect)
+
+        def insert(name, x):
+            old = state[name]
+            order = keep
+            if x.ndim > valid.ndim:
+                order = keep.unsqueeze(-1).expand(*keep.shape, x.shape[-1])
+            tail = old.gather(valid.ndim, order)
+            updated = torch.cat([x.unsqueeze(valid.ndim), tail], valid.ndim)
+            return select(valid, updated, old)
+
+        return {
+            "keys": insert("keys", key),
+            "effects": insert("effects", effect),
+            "occupied": insert("occupied", valid),
+        }
 
 
 class PlasticMap(nn.Module):

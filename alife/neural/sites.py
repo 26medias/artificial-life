@@ -11,7 +11,7 @@ from torch import Tensor, nn
 from alife.core import Channels, Controller, Decision, Layout
 
 from .encoding import AttentionPool
-from .memory import Episodes, PlasticMap
+from .memory import Associations, Episodes, PlasticMap
 from .regulation import Regulator, reservoirs
 
 INTERVENTIONS = frozenset(
@@ -42,6 +42,10 @@ class SiteSpec:
     frames: int = 3
     period: int = 2
     modular: bool = True
+    recall_scale: float = 8.0
+    recall_recency: float = 0.65
+    merge_threshold: float | None = None
+    merge_rate: float = 1.0
 
     def __post_init__(self):
         if (
@@ -90,7 +94,18 @@ class SiteBrain(Controller):
                 frames=spec.frames,
                 period=spec.period,
             )
-            self.episodes = Episodes(d, f, spec.episodes)
+            options = {"scale": spec.recall_scale, "recency": spec.recall_recency}
+            if spec.merge_threshold is None:
+                self.episodes = Episodes(d, f, spec.episodes, **options)
+            else:
+                self.episodes = Associations(
+                    d,
+                    f,
+                    spec.episodes,
+                    match=spec.merge_threshold,
+                    rate=spec.merge_rate,
+                    **options,
+                )
             self.plastic = PlasticMap(d, f, h + c)
         extra = (2 * f + 1 + c) if spec.modular else 0
         self.integrate = nn.Sequential(
