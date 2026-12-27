@@ -46,6 +46,7 @@ class SiteSpec:
     recall_recency: float = 0.65
     merge_threshold: float | None = None
     merge_rate: float = 1.0
+    weighted: bool = False
 
     def __post_init__(self):
         if (
@@ -53,6 +54,8 @@ class SiteSpec:
             < 1
         ):
             raise ValueError("Neural widths must be positive")
+        if self.weighted and (not self.modular or self.merge_threshold is None):
+            raise ValueError("Strengths require an associative store")
 
 
 def at_site(field: Tensor, index: Tensor) -> Tensor:
@@ -104,6 +107,7 @@ class SiteBrain(Controller):
                     spec.episodes,
                     match=spec.merge_threshold,
                     rate=spec.merge_rate,
+                    weighted=spec.weighted,
                     **options,
                 )
             self.plastic = PlasticMap(d, f, h + c)

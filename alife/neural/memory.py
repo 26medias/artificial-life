@@ -51,6 +51,8 @@ class Episodes(nn.Module):
         cosine = queries @ state["keys"].transpose(-1, -2)
         scores = (cosine.clamp_max(1) - 1) * self.scale - self.penalty
         weight = scores.exp() * state["occupied"].unsqueeze(-2)
+        if "strength" in state:
+            weight = weight * state["strength"].unsqueeze(-2)
         total = weight.sum(-1, keepdim=True)
         # A constant empty memory competes with poor matches.
         evidence = (weight @ state["effects"]) / (0.1 + total)
@@ -66,14 +68,30 @@ class Associations(Episodes):
     """
 
     def __init__(
-        self, keys, values, count, *, match=0.9, rate=1.0, scale=32.0, recency=0.0
+        self,
+        keys,
+        values,
+        count,
+        *,
+        match=0.9,
+        rate=1.0,
+        scale=32.0,
+        recency=0.0,
+        weighted=False,
     ):
         super().__init__(keys, values, count, scale=scale, recency=recency)
         if not 0 < match <= 1 or not 0 < rate <= 1:
             raise ValueError("Match threshold and update rate must lie in (0, 1]")
+        self.weighted = weighted
         self.match = match
         self.rate = rate
         self.register_buffer("ranks", torch.arange(count - 1), persistent=False)
+
+    def initial(self, layout: Layout):
+        state = super().initial(layout)
+        if self.weighted:
+            state["strength"] = layout.zeros(self.count)
+        return state
 
     def write(self, state, key, effect, valid):
         # Unit keys and occupied rows are the only inputs to write routing.
@@ -110,11 +128,14 @@ class Associations(Episodes):
             updated = torch.cat([x.unsqueeze(valid.ndim), tail], valid.ndim)
             return select(valid, updated, old)
 
-        return {
+        out = {
             "keys": insert("keys", key),
             "effects": insert("effects", effect),
             "occupied": insert("occupied", valid),
         }
+        if self.weighted:
+            out["strength"] = insert("strength", torch.ones_like(key[..., 0]))
+        return out
 
 
 class PlasticMap(nn.Module):

@@ -1,0 +1,19 @@
+# Can private physiology regulate the persistence of an association?
+
+[Retention experiments](retention.md) found that durable memory can improve benefit while prolonging mistakes in a changing world. In the original [learning study](adaptation.md) suppressing the endogenous regulation pathway barely changed the score. We now give a small, separately trained network a specific opportunity to affect behavior through a private store. We ask whether temporal accumulation adds anything over direct neural signaling.
+
+## Design before training
+
+Freeze the five original hybrid policies and replace the short queue by the 80-entry association store under the previous conditions. Each entry has an additional private strength. At each tick all older strengths are multiplied by one scalar in [0,1] before incorporating the latest contact with strength one. Matching for writes and the order of eviction are unchanged. Retrieval weights multiply by strength. The other memory systems remain intact.
+
+The added controller sees three frames comprising the previous sensory embedding, predicted outcome, actual sensed outcome and their difference. Two neural outputs control two concentrations. One network uses leaky saturating reservoirs with the same two-channel kinetics used in the framework. The other sets concentrations directly to the current neural outputs. Both see previous concentrations and use the same number of parameters. A learned affine projection and sigmoid produce the multiplier. This is a new path deliberately connected to memory. It is distinct from the pre-existing four-channel regulator in the frozen brain. Performance cannot demonstrate the spontaneous emergence of a hormone or an emotion.
+
+Use five paired training seeds with 500 updates of 384 lives of 48 decisions. Each world has 16 materials and three sites. Effects reverse together at an unannounced random time from decision index 9 through 39 with probability 0.75. Otherwise they remain fixed. The only optimized parameters belong to the new network and its readout. Use the prior actor-critic and sampled forecast losses. There is no supervision of the multiplier, change time, unchosen outcomes or correct actions. Keep all final fits.
+
+## Predefined checks
+
+- On an independent calibration batch select the best **constant** retention per base policy from 0.50, 0.80, 0.90, 0.94, 0.97, 0.98, 0.99, 0.995 and 1. Measure this baseline and the fixed 1 baseline against each learned regulator on unseen worlds. Also compare a controller with fewer stored entries.
+- First test fresh lives from the fitting distribution. Include longer stable conditions, simultaneous reversals, independent reassignment, high observation noise, scrambled cues and changes in the number of available materials. Measure whole-life scores, loss just after a change and recovery.
+- Record the private multipliers and replay them through a fresh copy of each life. A self replay should reproduce the behavior. Replay another world's contemporaneous sequence in the recipient to preserve the distribution and timing of the multipliers but break their link to personal experience. Keep the learner outside the intervention.
+- Measure what happens to the multiplier before and after unsignaled changes. In a paired intervention, hold history and the scene fixed and vary only the last received outcome. Compare surprising benefit to surprising harm. Time this change to the receipt of feedback, one decision after the action.
+- Distinguish better performance than fixed decay, an effect of individual feedback and a specific benefit of reservoir kinetics. None implies the others. A specialized global reset can be counterproductive after a change that affects only a few materials.

@@ -45,7 +45,7 @@ STORES = {
 }
 
 
-def transplant(brain, store):
+def transplant(brain, store, *, weighted=False):
     """Change the recall mechanism without changing any trainable parameter."""
     if not brain.spec.modular:
         raise ValueError("Need a modular controller")
@@ -56,6 +56,7 @@ def transplant(brain, store):
         recall_recency=store.recency,
         merge_threshold=store.match,
         merge_rate=store.rate,
+        weighted=weighted,
     )
     with torch.random.fork_rng(devices=[]):
         new = SiteBrain(spec, greedy=brain.greedy, intervention=brain.intervention)

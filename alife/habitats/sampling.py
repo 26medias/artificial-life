@@ -44,7 +44,7 @@ class Trial:
             raise ValueError("Balanced effects require an even material count")
         if self.noise < 0 or not 0 <= self.probability <= 1 or self.jitter < 0:
             raise ValueError("Invalid trial parameters")
-        if self.change not in {"reverse", "redraw", "fixed"}:
+        if self.change not in {"reverse", "redraw", "fixed", "pair"}:
             raise ValueError("Unknown contingency change")
 
 
@@ -81,9 +81,13 @@ def offered(trial: Trial, layout: Layout, rng: RandomStream) -> Schedule:
         return rng.fork(name).uniform(*shape, dtype=layout.dtype)
 
     signature = 2 * uniform("material", *dims, m, f) - 1
-    assignment = uniform("assignment", *dims, m).argsort(-1) < m // 2
+    ranks = uniform("assignment", *dims, m).argsort(-1)
+    assignment = ranks < m // 2
     if trial.change == "redraw":
         second = uniform("next", *dims, m).argsort(-1) < m // 2
+    elif trial.change == "pair":
+        # Exchange one randomly selected positive and negative assignment.
+        second = assignment ^ ((ranks == 0) | (ranks == m - 1))
     else:
         second = ~assignment
     changes = uniform("changes", *dims) < (
