@@ -145,3 +145,20 @@ To adapt the instrument, use `alife.analysis.recording.observe` on a pre-decisio
 The versioned format is `alife.xy.v1`. Its top-level fields are a name, a note, a two-element extent, a periodic flag, metric and property names and two panels. Each panel contains a title and frames. Each frame is an array of the tick, scalar metrics, bodies and markers. A body row holds UID, x, y, radius, heading in radians and the optional properties in order. A marker holds x, y, radius and heading. Coordinates increase rightward and downward. Historical tracks use the shortest wrapped displacement in periodic worlds. Capture frequently enough to avoid ambiguity after half-box crossings. Floating values round to five decimal places.
 
 The viewer starts paused three quarters of the way through a recording. Drag to the beginning to compare initial conditions. Playback advances at twelve recorded frames per second at normal speed. `python tools/check_inspector.py` runs browser checks against a locally served catalog when Playwright and Chrome are installed.
+
+### Compare private memory mechanisms
+
+A site controller can retain separate events or update a bounded dictionary of normalized sensory keys. Widths, similarity, discount and write threshold are part of its specification. Keys, experienced effects, occupancy and private fast weights belong to each life. Saving a trained policy and starting it again gives a fresh state. To preserve a specific life, save the engine checkpoint instead.
+
+```python
+from alife.experiments.adaptation import restore
+from alife.experiments.retention import STORES, transplant
+from alife.habitats.sampling import Trial, assay
+
+original, _ = restore("results/adaptation/policies/hybrid-401.json.gz")
+updated = transplant(original, STORES["merge16"])
+engine = assay(updated, Trial(materials=24))
+state = engine.start(worlds=8, seed=207071)
+```
+
+The [retention study](research/retention.md) shows why the number of entries and their replacement rules should be varied independently. A fresh transplant copies learned parameters and changes only the configured store.

@@ -37,6 +37,8 @@ python -m alife.experiments.evaluate_adaptation --root results/adaptation/polici
 
 [Methods and limitations](research/adaptation.md) · [Sensory transfer](research/perception.md) · [Replay one life](FRAMEWORK.md#inspect-replay-and-intervene)
 
+[How long should a memory last?](research/retention.md) Updating similar cues in the same five entries preserved a strong response through 64 contacts with three recurring materials. With 64 distinct materials it failed. Larger stores helped in stable environments but could keep an organism acting on obsolete information.
+
 ## From personal memory to inheritance
 
 The same frozen controller can operate in a spatial habitat with limited local stores, births and deaths. [Changing the body](research/mosaic.md) reveals a failure mode. Momentum can carry an organism past the material it sensed. Moving its receptor tips to the possible landing points more than doubled mean net benefit in the tested body.

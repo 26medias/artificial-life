@@ -56,3 +56,9 @@ An inherited scalar controls the position of an organism's sensor array. Purely 
 Groups selected for time alive under direct attack reached mean polarization of 0.942 without an attacker, while spacing increased. Disrupting observed motion largely eliminated the coordination. An independent controller optimized with transparent peers survived 3.3 fewer ticks out of 192. When strikes could miss in a crowd, selection favored tight clusters with little agreement in direction. Those groups survived seven fewer ticks than the transparent-peer control. In 8,192 new worlds per fit, a lone peer-aware individual lost 8.9 ticks against transparent peers under direct attack. The difference fell near zero when neighbors continued to block sight for the controls.
 
 [Findings and follow-ups](coordination.md) · [Design](collective.md) · [Replay the recorded worlds](https://26medias.github.io/artificial-life/inspect.html) · [Search histories](../results/collective/search/)
+
+## 07 · How much experience can a private memory preserve?
+
+The same learned weights and 870 bytes of private state retained a strong preference after 64 contacts with three recurring distractors when writes updated matching cues. With 64 distinct distractors, the five-entry memory forgot. Keeping 80 records without discounting resolved much of that problem but also prolonged dangerous preferences after a reversal. A 16-entry store that updates close matches had the highest mean score of the ten tested configurations in the changing 24-material world.
+
+[Results and caveats](retention.md) · [Design](retention-design.md) · [Paired measurements](../results/retention/summary.json)
