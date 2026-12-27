@@ -18,3 +18,5 @@ results/collective/**/*.json.gz linguist-generated=true
 results/collective/*.json linguist-generated=true
 results/collective/*.json.gz linguist-generated=true
 results/retention/*.json linguist-generated=true
+results/modulation/**/*.json linguist-generated=true
+results/modulation/**/*.json.gz linguist-generated=true

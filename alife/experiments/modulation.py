@@ -116,7 +116,7 @@ if __name__ == "__main__":
     p.add_argument("--device", default="cpu")
     p.add_argument("--graph", action="store_true")
     p.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
-    p.add_argument("--kinds", nargs="+", choices=KINDS, default=KINDS)
+    p.add_argument("--kinds", nargs="+", choices=(*KINDS, "fitted"), default=KINDS)
     p.add_argument("--batches", type=int, default=CONFIG.batches)
     p.add_argument("--worlds", type=int, default=CONFIG.worlds)
     args = p.parse_args()

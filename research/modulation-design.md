@@ -17,3 +17,13 @@ Use five paired training seeds with 500 updates of 384 lives of 48 decisions. Ea
 - Record the private multipliers and replay them through a fresh copy of each life. A self replay should reproduce the behavior. Replay another world's contemporaneous sequence in the recipient to preserve the distribution and timing of the multipliers but break their link to personal experience. Keep the learner outside the intervention.
 - Measure what happens to the multiplier before and after unsignaled changes. In a paired intervention, hold history and the scene fixed and vary only the last received outcome. Compare surprising benefit to surprising harm. Time this change to the receipt of feedback, one decision after the action.
 - Distinguish better performance than fixed decay, an effect of individual feedback and a specific benefit of reservoir kinetics. None implies the others. A specialized global reset can be counterproductive after a change that affects only a few materials.
+
+## Follow-up after the 500-update results
+
+Across five fits the instantaneous output outperformed the specified leaky kinetics on the training distribution. One hypothesis is that fixed coefficients require more optimization to deliver sharp responses. Another is that the timing of rapid change makes a slow signal genuinely less effective.
+
+1. Repeat both designs from their original initializations for 2,000 updates. Retain the first 500 updates for comparison. Add a third condition with four trainable outer parameters, the two uptake rates and two retention factors. Bound each by a sigmoid and initialize at the original values. Keep cross-inhibition fixed. Evaluate every final network using the same cases and fresh test and calibration seeds.
+2. For each fitted network repeat the probe of forced feedback after eight contacts. Separately intervene on the controller's internal forecast channel to test whether harm alone is sufficient to lower retention, or whether its expected probability matters.
+3. Measure whether replaying another individual's modulation timing changes the score more when changes are asynchronous than when every life reverses at exactly the same tick. Use the same life lengths, probability of a reversal and number of materials for both tests. A shared switch could make another world's timing informative.
+
+These exploratory tests follow the first measurements. They cannot establish a universally optimal timescale or interpret the learned concentrations as subjective experience.

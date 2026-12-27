@@ -12,6 +12,7 @@ from alife.experiments.modulation import CONFIG, POLICIES, TRIAL, build, export,
 from alife.experiments.retention import STORES, transplant
 from alife.habitats.sampling import Trial, assay, offered
 from alife.neural.memory import Associations
+from alife.neural.regulation import FittedKinetics, Kinetics, reservoirs
 from alife.neural.sites import SiteSpec
 
 
@@ -19,6 +20,22 @@ class ModulationTests(unittest.TestCase):
     def setUp(self):
         self.layout = Layout(4, 2, torch.device("cpu"))
         self.model = build(POLICIES, 401, "leaky")
+
+    def test_fitted_kinetics_start_at_original_and_stay_bounded(self):
+        initial = reservoirs(2)
+        fit = FittedKinetics(initial)
+        pool = torch.rand(4, 3, 2)
+        drive = torch.rand(4, 3, 2)
+        torch.testing.assert_close(fit(pool, drive), initial(pool, drive))
+        fit(pool, drive).sum().backward()
+        for p in fit.parameters():
+            self.assertTrue((p.grad > 0).all())
+        with torch.no_grad():
+            fit.keep.fill_(1000)
+            fit.fill.fill_(-1000)
+        torch.testing.assert_close(fit(pool, drive), pool)
+        with self.assertRaises(ValueError):
+            FittedKinetics(Kinetics(torch.zeros(2), torch.ones(2)))
 
     def test_weight_tracks_record_after_merge(self):
         mem = Associations(3, 2, 2, weighted=True)

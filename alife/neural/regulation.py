@@ -8,6 +8,12 @@ from torch import Tensor, nn
 from alife.core import Layout, select
 
 
+def accumulate(pool, drive, retention, uptake, inhibition):
+    residual = pool * retention
+    effective = drive.clamp(0, 1) / (1 + pool @ inhibition)
+    return residual + (1 - residual) * uptake * effective
+
+
 class Kinetics(nn.Module):
     """A leaky reservoir with saturating input and cross-inhibition.
 
@@ -38,9 +44,32 @@ class Kinetics(nn.Module):
         self.register_buffer("inhibition", inhibition.detach().clone().to(retention))
 
     def forward(self, pool: Tensor, drive: Tensor) -> Tensor:
-        residual = pool * self.retention
-        effective = drive.clamp(0, 1) / (1 + pool @ self.inhibition)
-        return residual + (1 - residual) * self.uptake * effective
+        return accumulate(pool, drive, self.retention, self.uptake, self.inhibition)
+
+
+class FittedKinetics(nn.Module):
+    """Learn bounded rates across lives while retaining the physical update law."""
+
+    def __init__(self, initial: Kinetics):
+        super().__init__()
+        for name in ("retention", "uptake"):
+            x = getattr(initial, name)
+            if ((x <= 0) | (x >= 1)).any():
+                raise ValueError("Initial rates must lie strictly inside (0,1)")
+        self.keep = nn.Parameter(initial.retention.logit())
+        self.fill = nn.Parameter(initial.uptake.logit())
+        self.register_buffer("inhibition", initial.inhibition.detach().clone())
+
+    @property
+    def retention(self):
+        return self.keep.sigmoid()
+
+    @property
+    def uptake(self):
+        return self.fill.sigmoid()
+
+    def forward(self, pool: Tensor, drive: Tensor) -> Tensor:
+        return accumulate(pool, drive, self.retention, self.uptake, self.inhibition)
 
 
 class Regulator(nn.Module):
@@ -54,7 +83,7 @@ class Regulator(nn.Module):
         self,
         features: int,
         hidden: int,
-        kinetics: Kinetics,
+        kinetics: Kinetics | FittedKinetics,
         *,
         frames: int = 3,
         period: int = 2,

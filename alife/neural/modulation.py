@@ -7,7 +7,7 @@ from torch import nn
 
 from alife.core import Controller, Decision, Layout
 
-from .regulation import Kinetics, Regulator, reservoirs
+from .regulation import FittedKinetics, Kinetics, Regulator, reservoirs
 from .sites import SiteBrain
 
 
@@ -22,10 +22,12 @@ class Modulator(nn.Module):
         super().__init__()
         if kind == "leaky":
             kinetics = reservoirs(2)
+        elif kind == "fitted":
+            kinetics = FittedKinetics(reservoirs(2))
         elif kind == "direct":
             kinetics = Kinetics(torch.zeros(2), torch.ones(2))
         else:
-            raise ValueError("Choose leaky or direct dynamics")
+            raise ValueError("Choose leaky, direct or fitted dynamics")
         self.kind = kind
         self.regulator = Regulator(width, hidden, kinetics, frames=3, period=1)
         self.readout = nn.Linear(2, 1)
