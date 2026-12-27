@@ -90,6 +90,10 @@ class Panorama(Sensor):
         self.box = box
         self.chunk = chunk
 
+    def surfaces(self, state, group, rng):
+        """Override in a receptor to change optical properties before casting."""
+        return survey(state, group)
+
     def forward(self, state, group, rng):
         b = state.groups[group].body
         reach = (
@@ -97,7 +101,7 @@ class Panorama(Sensor):
             if isinstance(self.reach, str)
             else torch.full_like(b["radius"], self.reach)
         )
-        objects, exclude = survey(state, group)
+        objects, exclude = self.surfaces(state, group, rng)
         orientation = basis(b)
         image = cast(
             self.box,
