@@ -1,0 +1,192 @@
+{
+  "seed1": {
+    "first_contact_pct": 100.0,
+    "full": {
+      "bite_pct": 0.0,
+      "danger_food": 0.30968397855758667,
+      "safe_food": 0.8990858197212219,
+      "safe_effort": 0.06244508922100067,
+      "fast_bite_pct": 34.66796875
+    },
+    "amnesia": {
+      "bite_pct": 100.0,
+      "danger_food": 0.897832989692688,
+      "safe_food": 0.8998289704322815,
+      "safe_effort": 0.062074463814496994,
+      "fast_bite_pct": 100.0
+    },
+    "no_hormones": {
+      "bite_pct": 100.0,
+      "danger_food": 0.5095727443695068,
+      "safe_food": 0.8990920186042786,
+      "safe_effort": 0.06242655962705612,
+      "fast_bite_pct": 100.0
+    },
+    "hormones_only": {
+      "bite_pct": 0.0,
+      "danger_food": 0.0986483246088028,
+      "safe_food": 0.899829089641571,
+      "safe_effort": 0.06207449734210968,
+      "fast_bite_pct": 0.390625
+    },
+    "reversed": {
+      "bite_pct": 100.0,
+      "danger_food": 0.8972464799880981,
+      "safe_food": 0.30907827615737915,
+      "safe_effort": 0.5151690244674683,
+      "fast_bite_pct": 100.0
+    }
+  },
+  "seed2": {
+    "first_contact_pct": 100.0,
+    "full": {
+      "bite_pct": 100.0,
+      "danger_food": 0.9186680316925049,
+      "safe_food": 0.912359893321991,
+      "safe_effort": 0.08639593422412872,
+      "fast_bite_pct": 100.0
+    },
+    "amnesia": {
+      "bite_pct": 100.0,
+      "danger_food": 0.9199652075767517,
+      "safe_food": 0.9128258228302002,
+      "safe_effort": 0.08605469018220901,
+      "fast_bite_pct": 100.0
+    },
+    "no_hormones": {
+      "bite_pct": 100.0,
+      "danger_food": 0.8922246098518372,
+      "safe_food": 0.9118013978004456,
+      "safe_effort": 0.08702881634235382,
+      "fast_bite_pct": 100.0
+    },
+    "hormones_only": {
+      "bite_pct": 99.9755859375,
+      "danger_food": 0.8724619150161743,
+      "safe_food": 0.9128270149230957,
+      "safe_effort": 0.08605322241783142,
+      "fast_bite_pct": 100.0
+    },
+    "reversed": {
+      "bite_pct": 100.0,
+      "danger_food": 0.9195535182952881,
+      "safe_food": 0.9158139228820801,
+      "safe_effort": 0.09455995261669159,
+      "fast_bite_pct": 100.0
+    }
+  },
+  "seed3": {
+    "first_contact_pct": 100.0,
+    "full": {
+      "bite_pct": 0.0,
+      "danger_food": 0.4313373863697052,
+      "safe_food": 0.8438512682914734,
+      "safe_effort": 0.06551070511341095,
+      "fast_bite_pct": 19.482421875
+    },
+    "amnesia": {
+      "bite_pct": 100.0,
+      "danger_food": 0.4806284010410309,
+      "safe_food": 0.8459566831588745,
+      "safe_effort": 0.06488098949193954,
+      "fast_bite_pct": 99.7802734375
+    },
+    "no_hormones": {
+      "bite_pct": 100.0,
+      "danger_food": 0.40104538202285767,
+      "safe_food": 0.8436000347137451,
+      "safe_effort": 0.06559109687805176,
+      "fast_bite_pct": 100.0
+    },
+    "hormones_only": {
+      "bite_pct": 0.0,
+      "danger_food": 0.0722460001707077,
+      "safe_food": 0.8459573984146118,
+      "safe_effort": 0.06488078832626343,
+      "fast_bite_pct": 0.0
+    },
+    "reversed": {
+      "bite_pct": 100.0,
+      "danger_food": 0.47983109951019287,
+      "safe_food": 0.43147873878479004,
+      "safe_effort": 0.4314965605735779,
+      "fast_bite_pct": 99.8779296875
+    }
+  },
+  "seed4": {
+    "first_contact_pct": 0.0,
+    "full": {
+      "bite_pct": 0.0,
+      "danger_food": 0.5129061937332153,
+      "safe_food": 0.5129349827766418,
+      "safe_effort": 0.3648955225944519,
+      "fast_bite_pct": 34.0087890625
+    },
+    "amnesia": {
+      "bite_pct": 0.0,
+      "danger_food": 0.5129061937332153,
+      "safe_food": 0.5129349827766418,
+      "safe_effort": 0.3648955225944519,
+      "fast_bite_pct": 34.0087890625
+    },
+    "no_hormones": {
+      "bite_pct": 0.0,
+      "danger_food": 0.5127179026603699,
+      "safe_food": 0.5127468705177307,
+      "safe_effort": 0.3648928105831146,
+      "fast_bite_pct": 34.033203125
+    },
+    "hormones_only": {
+      "bite_pct": 0.0,
+      "danger_food": 0.5129061937332153,
+      "safe_food": 0.5129349827766418,
+      "safe_effort": 0.3648955225944519,
+      "fast_bite_pct": 34.0087890625
+    },
+    "reversed": {
+      "bite_pct": 0.0,
+      "danger_food": 0.5129061937332153,
+      "safe_food": 0.5129349827766418,
+      "safe_effort": 0.3648955225944519,
+      "fast_bite_pct": 34.0087890625
+    }
+  },
+  "seed5": {
+    "first_contact_pct": 100.0,
+    "full": {
+      "bite_pct": 100.0,
+      "danger_food": 0.8943436741828918,
+      "safe_food": 0.9116429090499878,
+      "safe_effort": 0.09994406998157501,
+      "fast_bite_pct": 100.0
+    },
+    "amnesia": {
+      "bite_pct": 100.0,
+      "danger_food": 0.902664065361023,
+      "safe_food": 0.9117763042449951,
+      "safe_effort": 0.09981108456850052,
+      "fast_bite_pct": 100.0
+    },
+    "no_hormones": {
+      "bite_pct": 100.0,
+      "danger_food": 0.9018286466598511,
+      "safe_food": 0.9114563465118408,
+      "safe_effort": 0.10026117414236069,
+      "fast_bite_pct": 100.0
+    },
+    "hormones_only": {
+      "bite_pct": 99.072265625,
+      "danger_food": 0.5655402541160583,
+      "safe_food": 0.9117767810821533,
+      "safe_effort": 0.09981034696102142,
+      "fast_bite_pct": 100.0
+    },
+    "reversed": {
+      "bite_pct": 100.0,
+      "danger_food": 0.9024847149848938,
+      "safe_food": 0.8972851634025574,
+      "safe_effort": 0.1619427502155304,
+      "fast_bite_pct": 100.0
+    }
+  }
+}

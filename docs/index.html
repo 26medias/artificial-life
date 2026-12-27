@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Artificial Life · Conditioning lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="32" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3">
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="18"
+                ry="9"
+                transform="rotate(-45 20 20)"
+              />
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="18"
+                ry="9"
+                transform="rotate(45 20 20)"
+              />
+            </g>
+            <circle cx="20" cy="20" r="4" fill="currentColor" /></svg
+          >Artificial Life
+        </div>
+        <a href="https://github.com/26medias/artificial-life">Source code ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="eyebrow">
+        Experiment 01 &nbsp; / &nbsp; Associative memory
+      </div>
+      <h1>One bite later</h1>
+      <p>
+        Can a forager learn which visitor to avoid after a single encounter?
+      </p>
+      <div class="grid">
+        <section class="viewer">
+          <div class="tabs" aria-label="Encounter">
+            <button data-trial="0" class="active">
+              1 &nbsp; First contact
+            </button>
+            <button data-trial="1">2 &nbsp; Same visitor</button>
+            <button data-trial="2">3 &nbsp; Other visitor</button>
+          </div>
+          <div class="field">
+            <canvas
+              id="pond"
+              aria-label="Top-down foraging simulation"
+            ></canvas>
+            <span id="tick"></span><span id="event"></span>
+            <div class="legend">
+              <span>Forager</span><span id="visitor">Visitor</span
+              ><span>Food</span>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" aria-label="Pause">Ⅱ</button
+            ><button id="reset" aria-label="Restart encounter">↺</button>
+            <input
+              type="range"
+              id="scrub"
+              value="0"
+              min="0"
+              max="32"
+              step=".01"
+              aria-label="Simulation time"
+            />
+            <button id="speed" aria-label="Playback speed">1×</button>
+          </div>
+        </section>
+        <aside>
+          <div class="row">
+            <h2>Brain inspector</h2>
+            <span class="mono" id="id">A–02</span>
+          </div>
+          <div class="row">
+            <span>Injury memory</span><strong id="memory"></strong>
+          </div>
+          <div class="row">
+            <span>Recall strength</span><strong id="recall"></strong>
+          </div>
+          <div class="row">
+            <span>Energy</span><strong id="energy"></strong>
+          </div>
+          <div class="line"></div>
+          <div class="row">
+            <span class="alarm">Alarm</span><strong id="alarm"></strong>
+          </div>
+          <div class="row">
+            <span class="stress">Stress</span><strong id="stress"></strong>
+          </div>
+          <canvas id="plot" aria-label="Alarm and stress over time"></canvas>
+          <label for="mode">Test intervention</label>
+          <select id="mode">
+            <option value="full">Intact brain</option>
+            <option value="amnesia">Block recall</option>
+            <option value="no_hormones">Block both hormones</option>
+            <option value="hormones_only">Recall via hormones only</option>
+            <option value="reversed">Swap memory cues</option>
+          </select>
+          <label for="pace">Test speed</label>
+          <select id="pace">
+            <option value="1">Normal</option>
+            <option value="1.5">Fast · 1.5×</option>
+          </select>
+        </aside>
+      </div>
+      <div class="explain">
+        <div>
+          <h2 id="title"></h2>
+          <p id="desc"></p>
+        </div>
+        <button id="new">New world ↗</button>
+      </div>
+      <section class="collection">
+        <h2>Compare trained policies</h2>
+        <p>
+          Pick a training run to replay this world with a different brain. Each
+          row uses the same five random seeds. The default example is seed 2
+          with an injury cost of 4.
+        </p>
+        <div id="runs"></div>
+        <p id="stats"></p>
+      </section>
+      <footer>
+        Local inference · PPO policy <span>32 steps per encounter</span>
+      </footer>
+    </main>
+    <script src="scores.js"></script>
+    <script src="weights.js"></script>
+    <script src="sim.js"></script>
+    <script src="lab.js"></script>
+  </body>
+</html>
