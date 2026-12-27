@@ -27,3 +27,7 @@ Across five fits the instantaneous output outperformed the specified leaky kinet
 3. Measure whether replaying another individual's modulation timing changes the score more when changes are asynchronous than when every life reverses at exactly the same tick. Use the same life lengths, probability of a reversal and number of materials for both tests. A shared switch could make another world's timing informative.
 
 These exploratory tests follow the first measurements. They cannot establish a universally optimal timescale or interpret the learned concentrations as subjective experience.
+
+## Channel intervention
+
+The extended training runs settled on strongly different retention factors in the two pools. A trained time constant alone says little about how much a signal matters. On a new set of 2,048 worlds at seed 450743, record both levels of every individual. Substitute the corresponding trajectory from a different world for either pool separately, or both, **after** each kinetic update and **before** the multiplier is computed. Feed the imposed levels into the next step. Replacing both should give the same actions as receiving the donor's recorded multiplier. A replay of both of the subject's own levels should preserve all actions. Include transfer to stable lives, asynchronous reversals and changes of one pair of materials. This is a closed-loop intervention for the recipient. The donor remains a fixed recording. Neither single-channel intervention isolates a unique additive contribution because the two levels interact.

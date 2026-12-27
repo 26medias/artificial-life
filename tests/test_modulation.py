@@ -8,6 +8,7 @@ import torch
 from alife.core import Layout, RandomStream
 from alife.experiments.adaptation import Trainer, batch, restore
 from alife.experiments.evaluate_modulation import simulate, violations
+from alife.experiments.level_control import intervene, paired
 from alife.experiments.modulation import CONFIG, POLICIES, TRIAL, build, export, read
 from alife.experiments.retention import STORES, transplant
 from alife.habitats.sampling import Trial, assay, offered
@@ -137,6 +138,24 @@ class ModulationTests(unittest.TestCase):
             self.assertAlmostEqual(
                 branch["reverse"] - branch["repeat"], branch["difference"], places=6
             )
+
+    def test_single_channel_intervention_preserves_donor_and_removes_hook(self):
+        rng = RandomStream(6539, "cpu")
+        data = offered(Trial(steps=10), self.layout, rng)
+        trial = data, rng.uniform(10, *self.layout.shape)
+        baseline = simulate(self.model, *trial)
+        donor = baseline["pool"].roll(1, 1)
+        original = donor.clone()
+        x = intervene(self.model, trial, donor, (0,))
+        torch.testing.assert_close(x["pool"][..., 0], donor[..., 0])
+        torch.testing.assert_close(donor, original)
+        torch.testing.assert_close(simulate(self.model, *trial), baseline)
+        with self.assertRaises(ValueError):
+            intervene(self.model, trial, donor, (5,))
+        scores = paired(self.model, trial)["scores"]
+        self.assertAlmostEqual(
+            scores["intact"] - scores["first"], scores["loss_first"], places=6
+        )
 
     def test_partial_exchange_keeps_offered_sites_and_balance(self):
         t = Trial(steps=12, materials=10, sites=10, probability=1.0, jitter=0)

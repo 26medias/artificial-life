@@ -67,4 +67,6 @@ The same learned weights and 870 bytes of private state retained a strong prefer
 
 An added network learned to discount older evidence after a surprising injury. The reverse surprise had little effect. On unseen 48-step lives with possible changes at different times, an immediate signal reached .505 net benefit per decision, a leaky signal .462 and calibrated constant decay .452. Replaying another individual's response at the same time erased the immediate controller's advantage. The rule was costly if only two materials changed.
 
+With four times as much training and four learned rate parameters, the regulator recovered the primary gap. A separate intervention verified contributions from both rapid and slowly decaying levels. These gains depended on how often many cues changed together.
+
 [Study](modulation.md) · [Design and follow-up](modulation-design.md) · [All fitted networks](../results/modulation/policies/)

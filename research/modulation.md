@@ -67,3 +67,59 @@ python -m alife.experiments.evaluate_modulation --device cuda
 python -m pip install -r requirements-figures.txt
 MPLBACKEND=Agg python tools/plot_modulation.py
 ```
+
+## Longer training and learned kinetics
+
+[Extended fits](../results/modulation/extended/policies/) · [Evaluation with fresh seeds](../results/modulation/extended/summary.json) · [Follow-up design](modulation-design.md#follow-up-after-the-500-update-results)
+
+We repeated the direct and leaky fits for 2,000 updates each. Their net benefit matched every logged point of the original first 500 updates exactly. A third condition used 953 trainable parameters. The four additions are two learned retention rates and two learned uptake rates, each bounded by a sigmoid and initialized at the original kinetics. The saturation law and inhibition are held fixed. The 6,725 shared base weights remain frozen. Calibration seed 405081 and evaluation seed 409177 give 2,048 fresh worlds per case. All five fits selected constant decay 0.90.
+
+| Test | Full strength | Calibrated fixed | Immediate | Fixed kinetics | Learned kinetics |
+|---|---:|---:|---:|---:|---:|
+| Training distribution | .4156 | .4510 | .5039 | .4889 | .5076 |
+| Stable | .7098 | .6587 | .7032 | .7053 | .7024 |
+| Synchronized reversal | .4835 | .5488 | .6051 | .5901 | .6057 |
+| Asynchronous reversal | .4980 | .5505 | .6088 | .5950 | .6097 |
+| One pair swaps | .6778 | .6424 | .6441 | .6649 | .6424 |
+| New assignments | .5887 | .5996 | .6166 | .6134 | .6176 |
+| Six materials, reversal | .7284 | .7891 | .8094 | .7960 | .8098 |
+| 32 materials, reversal | .3059 | .3787 | .4409 | .4305 | .4372 |
+| High noise | .3571 | .2502 | .3040 | .2986 | .2902 |
+| Scrambled | −.0017 | −.0012 | −.0006 | −.0007 | −.0013 |
+
+After longer training the fixed-kinetics gap against immediate signaling was .0150 on the training distribution, down from .0431 in the first study on different test worlds. Learned kinetics gained .0037 on average over immediate signaling, ranging from .0012 to .0071 over the five paired fits. This small advantage did not extend consistently to the other tasks. The ability to keep all old associations was useful when the materials stayed stable.
+
+![The learned controller weakens older associations when an injury violates a strong forecast, and personal timing matters most with asynchronous changes](../results/modulation/extended/timing.png)
+
+### Separate the injury from the forecast
+
+Keep the seven-benefit history and eighth injury, then replace the **internal forecast** just before the injury signal is processed. Set the two forecast channels to *p* and 1 − *p*. Prediction error is recomputed from the replacement. With learned kinetics, the mean memory multiplier is .9992 at *p* = .5, .8521 at *p* = .8, and .0006 at *p* = 1. The injury is physically identical throughout. Repeating with a beneficial outcome leaves the multiplier near .9992. The response therefore depends on both forecast and feedback. The manipulation does not separate direct use of the forecast from use of its prediction error.
+
+### Isolate synchronization
+
+In both 96-step cases every world reverses exactly once. The change occurs at index 48 in one case and is sampled uniformly from indices 16 through 80 in the other. The immediate and learned-kinetics controllers lose .0007 and .0003 respectively when given another world's multiplier at a synchronized reversal. With asynchronous reversals those losses rise to **.1014 and .1010**. Fixed kinetics shows losses of −.0004 and .0745. Timing can make signals interchangeable across individuals in a synchronized experiment, even when private feedback is useful elsewhere.
+
+### Which level matters?
+
+Mean fitted retention was .0175 for level one and .8805 for level two. Mean uptake was .9786 and .9496 respectively. The original readout weights start at +4 and −4 and the pools start with different rates. These labels and initial asymmetries may bias which level becomes fast. A learned time constant tells us how a signal could behave. Its actual use also depends on the incoming drive and on the readout.
+
+On [another set of worlds](../results/modulation/extended/channels.json), we copied one pool's trajectory from a different individual after the kinetic update but before reading out retention. The imposed concentration also entered the recipient's next recurrent update. Replaying both personal levels reproduced each decision. Replaying both donor levels reproduced all actions of the donor-multiplier intervention. The table gives **loss in net benefit per decision** against unaltered behavior. A negative number indicates an improvement from substitution.
+
+| Controller | Test | Substitute first | Substitute second | Substitute both |
+|---|---|---:|---:|---:|
+| Learned kinetics | Training distribution | .0708 | .0328 | .0921 |
+| Learned kinetics | Asynchronous reversal | .0794 | .0256 | .1027 |
+| Learned kinetics | Stable | −.0076 | −.0073 | −.0001 |
+| Learned kinetics | One pair swaps | −.0270 | −.0331 | −.0005 |
+| Fixed kinetics | Training distribution | .0557 | .0075 | .0675 |
+| Immediate | Training distribution | .0567 | .0450 | .0902 |
+
+Both fitted channels contribute when the whole environment may change, with a larger loss from interrupting the fast channel. In the sparse change case, interrupting one channel improved performance while replacing both had little effect. The two levels interact. A substitution can create combinations of concentrations that the original regulator would rarely produce. The individual losses cannot be added or treated as independent percentages of responsibility.
+
+```bash
+python -m alife.experiments.modulation --device cuda --graph --batches 2000 --kinds direct leaky fitted --out runs/modulation-long
+python -m alife.experiments.evaluate_modulation --extended --device cuda --root runs/modulation-long --out runs/modulation-long.json
+python -m alife.experiments.level_control --device cuda
+python -m tools.audit_modulation results/modulation/extended --earlier results/modulation/policies
+MPLBACKEND=Agg python tools/plot_levels.py
+```

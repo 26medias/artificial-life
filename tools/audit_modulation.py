@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
+from alife.experiments.evaluate_adaptation import describe
 from alife.experiments.evaluate_modulation import summarize
 
 
@@ -60,6 +61,20 @@ def audit(path, policies, earlier=None):
                     report["curve"][: len(previous)], previous, strict=True
                 ):
                     largest = max(largest, abs(cur["net"] - old["net"]))
+    channels = path.parent / "channels.json"
+    if channels.exists():
+        evidence = json.loads(channels.read_text())
+        for kind, values in evidence["summary"].items():
+            runs = [r["cases"] for r in evidence["records"] if r["kind"] == kind]
+            for name, stats in values.items():
+                scores = [v[name]["scores"] for v in runs]
+                for row in scores:
+                    for key in ("first", "second", "both"):
+                        if abs(row["intact"] - row[key] - row["loss_" + key]) > 1e-6:
+                            raise ValueError("Substitution effect mismatch")
+                if {k: describe([x[k] for x in scores]) for k in scores[0]} != stats:
+                    raise ValueError("Level comparison summary mismatch")
+        print(f"Verified {len(evidence['records'])} channel interventions.")
     print(f"Verified {len(rows)} paired fits and {len(data['tests'])} cases.")
     if earlier is not None:
         print("Largest absolute difference in early training net benefit", largest)
