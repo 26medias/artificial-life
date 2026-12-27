@@ -118,3 +118,13 @@ python -m examples.experience --seed 7787 --tick 6
 ```
 
 The example saves a checkpoint, continues, restores, and verifies every JSON line of the replay. It branches again with just the **perceived** result of the last action reversed at tick 6. See `prior.jsonl`, `actual.jsonl`, `replay.jsonl` and `counterfactual.jsonl` in `runs/experience/`. The two branches have the same action sampling quantiles and future offers. Different actions can subsequently cause different outcomes. A single trace is an illustration. Use paired populations to measure the average response to an intervention.
+
+## Separate what a body takes in from what it gains
+
+In a `ResourceWorld`, every group submits demands simultaneously. The default `assimilate` hook treats the entire receipt as usable energy. To model an unusable or harmful material, return an `Assimilation` with the assimilated fraction, total cost, optional body channels and diagnostic events. The `received` event always records physical withdrawal. The energy ledger counts unassimilated stock, actual expenditure, overflow and unrecovered stores at death as losses. Birth transfers stay within the population.
+
+The [Mosaic adapter](alife/habitats/mosaic.py) demonstrates this separation. Every tip in a radial receptor array measures the local substrate. The body can stay rooted, move to a tip or drift under momentum. The effects of the same intake depend on the contacted material. The sensor can move with current body velocity. Receptor placement can be programmed or inherited as a scalar, while the motor remains independent. The [transfer study](research/mosaic.md) uses exactly the same site policy in all these cases.
+
+```bash
+python -m alife.experiments.mosaic --seeds 401 --worlds 8 --kinds stride inertia
+```

@@ -4,9 +4,21 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import lru_cache
 
 import torch
 from torch import Tensor
+
+
+@lru_cache(maxsize=128)
+@torch.inference_mode(False)
+def _constant(values: tuple, device: torch.device, dtype: torch.dtype) -> Tensor:
+    """Cache immutable geometry constants without a host transfer each tick.
+
+    Never store a caller's tensor in this cache. Internal constants are kept
+    out of inference mode so a later differentiable run can use them too.
+    """
+    return torch.tensor(values, device=device, dtype=dtype)
 
 
 @dataclass(frozen=True)
@@ -17,6 +29,7 @@ class Box:
     periodic: bool = False
 
     def __post_init__(self):
+        object.__setattr__(self, "lengths", tuple(self.lengths))
         if not self.lengths or any(
             not math.isfinite(n) or n <= 0 for n in self.lengths
         ):
@@ -27,18 +40,21 @@ class Box:
         return len(self.lengths)
 
     def size(self, reference: Tensor) -> Tensor:
-        return reference.new_tensor(self.lengths)
+        return self._extent(reference).clone()
+
+    def _extent(self, reference: Tensor) -> Tensor:
+        return _constant(self.lengths, reference.device, reference.dtype)
 
     def displacement(self, diff: Tensor) -> Tensor:
         if self.periodic:
-            size = self.size(diff)
+            size = self._extent(diff)
             return diff - size * (diff / size).round()
         return diff
 
     def move(self, position: Tensor, velocity: Tensor, dt=1.0) -> tuple[Tensor, Tensor]:
         """Periodic wrapping or elastic reflection, including multiple crossings."""
         target = position + dt * velocity
-        size = self.size(target)
+        size = self._extent(target)
         if self.periodic:
             return torch.remainder(target, size), velocity
         phase = torch.remainder(target, 2 * size)
@@ -181,7 +197,7 @@ def cast(
         wall = torch.full_like(limit, torch.inf)
     else:
         offset = torch.where(
-            rays > 0, box.size(origin) - origin.unsqueeze(-2), -origin.unsqueeze(-2)
+            rays > 0, box._extent(origin) - origin.unsqueeze(-2), -origin.unsqueeze(-2)
         )
         nonparallel = rays.abs() > 1e-7
         t = offset / torch.where(nonparallel, rays, 1.0)

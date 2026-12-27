@@ -9,7 +9,7 @@ from itertools import product
 import torch
 from torch import Tensor
 
-from .geometry import Box
+from .geometry import Box, _constant
 
 
 @dataclass(frozen=True)
@@ -20,28 +20,28 @@ class Grid:
     shape: tuple[int, ...]
 
     def __post_init__(self):
+        object.__setattr__(self, "shape", tuple(self.shape))
         if len(self.shape) != self.box.dim or any(n < 1 for n in self.shape):
             raise ValueError("Each spatial axis needs at least one cell")
 
     def _addresses(self, points: Tensor, linear: bool) -> tuple[Tensor, Tensor]:
         b = points.shape[0]
-        scaled = points.reshape(b, -1, self.box.dim) * points.new_tensor(
-            [
-                cells / size
-                for cells, size in zip(self.shape, self.box.lengths, strict=True)
-            ]
+        scale = tuple(
+            cells / size
+            for cells, size in zip(self.shape, self.box.lengths, strict=True)
         )
-        shape = points.new_tensor(self.shape, dtype=torch.long)
-        strides = points.new_tensor(
-            [math.prod(self.shape[i + 1 :]) for i in range(self.box.dim)],
-            dtype=torch.long,
+        flat_stride = tuple(math.prod(self.shape[i + 1 :]) for i in range(self.box.dim))
+        scaled = points.reshape(b, -1, self.box.dim) * _constant(
+            scale, points.device, points.dtype
         )
+        shape = _constant(self.shape, points.device, torch.long)
+        strides = _constant(flat_stride, points.device, torch.long)
         if linear:
             scaled = scaled - 0.5
             base = scaled.floor()
             fraction = (scaled - base).unsqueeze(-2)
-            neighbors = points.new_tensor(
-                tuple(product([0, 1], repeat=self.box.dim)), dtype=torch.long
+            neighbors = _constant(
+                tuple(product([0, 1], repeat=self.box.dim)), points.device, torch.long
             )
             coords = base.long().unsqueeze(-2) + neighbors
             weights = torch.where(neighbors.bool(), fraction, 1 - fraction).prod(-1)
@@ -71,7 +71,9 @@ class Grid:
         """Sample any layout of points [world, ..., dimension] at once."""
         addresses, weights = self._addresses(points, linear)
         values = self._take(self._flat(field), addresses)
-        combined = (values * weights[..., None]).sum(-2)
+        combined = (
+            (values * weights[..., None]).sum(-2) if linear else values.squeeze(-2)
+        )
         return combined.reshape(*points.shape[:-1], field.shape[-1])
 
     def deposit(

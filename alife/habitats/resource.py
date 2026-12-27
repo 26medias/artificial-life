@@ -7,11 +7,11 @@ or precomputed behavioral rewards are supplied to the controller.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import torch
 
-from alife.core import Births, Habitat, Initial, Outcome, Resolution, select
+from alife.core import Births, Channels, Habitat, Initial, Outcome, Resolution, select
 
 
 @dataclass(frozen=True)
@@ -32,6 +32,20 @@ class Budget:
             raise ValueError("Invalid energy budget")
         if self.mature < 0 or self.lifespan < 1:
             raise ValueError("Invalid life history")
+
+
+@dataclass(frozen=True)
+class Assimilation:
+    """Energy retained from the received mass, costs and additional local signals.
+
+    Energy must be between zero and the amount received. Cost includes work
+    and any internal damage. Report extra channels under fresh names.
+    """
+
+    gain: torch.Tensor
+    cost: torch.Tensor
+    body: Channels = field(default_factory=dict)
+    events: Channels = field(default_factory=dict)
 
 
 class ResourceWorld(Habitat):
@@ -61,6 +75,9 @@ class ResourceWorld(Habitat):
         stock = fields["stock"]
         return stock + self.regrowth * (fields["ceiling"] - stock).clamp_min(0.0)
 
+    def assimilate(self, state, key, moved, amount, intent):
+        return Assimilation(amount, intent["cost"])
+
     def forward(self, state, intents, rng):
         cfg = self.budget
         stock = self.replenish(state.fields)
@@ -73,12 +90,20 @@ class ResourceWorld(Habitat):
         results = {}
         for key in keys:
             pop = state.groups[key]
-            gain = receipts[key]
-            expenditure = intents[key]["cost"].clamp_min(0.0)
+            amount = receipts[key]
+            digestion = self.assimilate(state, key, moved[key], amount, intents[key])
+            gain = digestion.gain
+            expenditure = digestion.cost.clamp_min(0.0)
             available = pop.body["energy"] + gain
             energy = (available - expenditure).clamp(0.0, cfg.capacity)
             survives = (pop.age + 1 < cfg.lifespan) & (energy > 0) & pop.alive
-            body = {**pop.body, **moved[key], "energy": energy, "intake": gain}
+            body = {
+                **pop.body,
+                **moved[key],
+                **digestion.body,
+                "energy": energy,
+                "intake": gain,
+            }
             births = None
             if cfg.reproduce:
                 bid = survives & (pop.age + 1 >= cfg.mature) & (energy >= cfg.birth_at)
@@ -89,9 +114,10 @@ class ResourceWorld(Habitat):
                 births = Births(bid, placement, {"energy": energy - cfg.transfer})
             # Includes actual costs, overflow and the body stores lost on death.
             # The debit for an accepted birth is a transfer within this sum.
-            loss = available - select(survives, energy)
+            loss = available - select(survives, energy) + (amount - gain)
             events = {
-                "received": gain,
+                **digestion.events,
+                "received": amount,
                 "spent": torch.minimum(expenditure, available),
                 "lost": loss,
             }

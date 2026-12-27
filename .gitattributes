@@ -10,3 +10,5 @@ results/adaptation/policies/*.json.gz linguist-generated=true
 results/perception.json linguist-generated=true
 results/calibration.json linguist-generated=true
 results/adaptation/limits/*.json.gz linguist-generated=true
+results/mosaic/*.json linguist-generated=true
+results/inheritance/*.json linguist-generated=true

@@ -38,3 +38,15 @@ An encoder compresses each ray from 12 measurements to eight values. The mean sq
 In a contextual sampling task, the same material can have opposite effects across worlds and within a life. Five matched training seeds favor the modular policy over a recurrent baseline with the same experience and nearly identical trainable parameter count. The modular model has substantially more private memory. Blocking episodic recall drops its score from 0.591 to 0.401. Suppressing endocrine drive has very little effect in this task. Neither design preserves a strong preference through 64 unrelated contacts.
 
 [Study and limitations](adaptation.md) · [Evaluation results](../results/adaptation/learning.json) · [Branch a life at a single contact](../examples/experience.py)
+
+## 04 · How far do the controllers transfer?
+
+The same trained parameters operate on a fixed array of probes, mobile 2D and 3D bodies and a body with inertia. Frozen policies retain private learning on persistent materials. Changing receptor placement alone more than doubled net benefit for the inertial body. The same controller can support a persistent population or go extinct depending on access to replenishing stores.
+
+[Spatial transfer, controls and survival](mosaic.md) · [Physical environment](../alife/habitats/mosaic.py) · [Population outcomes](../results/mosaic/lives.json)
+
+## 05 · Can selection tune a receptor to its body?
+
+An inherited scalar controls the position of an organism's sensor array. Purely ecological competition changes the distribution of this trait over roughly 19 generations. When final genomes start with fresh memories and new environments, they improve at home but lose that advantage when transferred to the other motor. Most controls go extinct at the lower resource level. The repeat with more resources allows a paired comparison in almost every world.
+
+[Experiment, redraw control and common gardens](inheritance.md) · [Population records](../results/inheritance/) · [Recompute paired effects](../tools/inheritance_report.py)

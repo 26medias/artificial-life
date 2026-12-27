@@ -29,6 +29,12 @@ python -m alife.experiments.evaluate_adaptation --root results/adaptation/polici
 
 [Methods and limitations](research/adaptation.md) · [Sensory transfer](research/perception.md) · [Replay one life](FRAMEWORK.md#inspect-replay-and-intervene)
 
+## From personal memory to inheritance
+
+The same frozen controller can operate in a spatial habitat with limited local stores, births and deaths. [Changing the body](research/mosaic.md) reveals a failure mode. Momentum can carry an organism past the material it sensed. Moving its receptor tips to the possible landing points more than doubled mean net benefit in the tested body.
+
+[Can selection find a useful placement?](research/inheritance.md) After roughly 19 generations, descendants with inherited receptor traits outperformed founders in fresh worlds with empty memories. The advantage depended on the motor they evolved with. A control that redraws each newborn's traits and a neutral genetic marker help isolate what inheritance contributed.
+
 ## Browser experiments
 
 [Living colony](https://26medias.github.io/artificial-life/) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)
