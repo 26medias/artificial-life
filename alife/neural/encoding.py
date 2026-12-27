@@ -42,8 +42,15 @@ class AttentionPool(nn.Module):
         self.value = nn.Linear(features, width)
         self.scale = width**-0.5
 
-    def forward(self, local: Tensor, context: Tensor) -> tuple[Tensor, Tensor]:
+    def forward(
+        self, local: Tensor, context: Tensor, *, present: Tensor | None = None
+    ) -> tuple[Tensor, Tensor]:
         query = self.query(context).unsqueeze(-2)
         score = (query * self.keys(local)).sum(-1) * self.scale
-        weight = score.softmax(-1)
+        if present is None:
+            weight = score.softmax(-1)
+        else:
+            # A blank image yields an empty summary, including the value bias.
+            masked = score.masked_fill(~present, torch.finfo(score.dtype).min)
+            weight = masked.softmax(-1) * present
         return (self.value(local) * weight[..., None]).sum(-2), weight
