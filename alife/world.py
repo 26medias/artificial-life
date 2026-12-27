@@ -92,8 +92,8 @@ class Arena:
         self.velocity = 0.35 * self.velocity + 0.65 * self.genes.speed * move
         self.pos = self.pos + self.velocity
         self.other = self.other - self.axis * self.speed
-        contact = length(self.other - self.pos) < 0.115
-        injury = contact & (self.hue == self.danger) & ~self.hit
+        self.contact = length(self.other - self.pos) < 0.115
+        injury = self.contact & (self.hue == self.danger) & ~self.hit
         self.hit = self.hit | injury
         body.remember(injury)
         body.pain = torch.maximum(0.7 * body.pain, injury.float())

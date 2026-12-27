@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Artificial Life · Reversal learning</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="colony.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="32" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3">
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="18"
+                ry="9"
+                transform="rotate(-45 20 20)"
+              />
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="18"
+                ry="9"
+                transform="rotate(45 20 20)"
+              />
+            </g>
+            <circle cx="20" cy="20" r="4" fill="currentColor" /></svg
+          >Artificial Life
+        </div>
+        <nav>
+          <a href="conditioning.html">Conditioning</a
+          ><a href="index.html">Living colony</a
+          ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap study">
+      <div class="eyebrow">Experiment 02 &nbsp; / &nbsp; Reversal learning</div>
+      <h1>When danger changes color</h1>
+      <p>
+        After eight encounters, the familiar threat becomes harmless. How
+        quickly can a forager change what it avoids?
+      </p>
+      <div class="studygrid">
+        <section class="box">
+          <div class="row">
+            <h2 id="metricName">Bite rate</h2>
+            <select id="metric" aria-label="Outcome">
+              <option value="bites">Bite rate</option>
+              <option value="safe_food">Food with safe visitor</option>
+              <option value="risk_contact">Risky contact</option>
+              <option value="safe_contact">Safe contact</option>
+            </select>
+          </div>
+          <svg
+            id="curve"
+            viewBox="0 0 680 350"
+            role="img"
+            aria-label="Outcome by pair and memory type"
+          ></svg>
+          <div id="keys"></div>
+          <label for="pair" id="selected"></label>
+          <input type="range" id="pair" min="1" max="8" value="8" />
+        </section>
+        <section class="box">
+          <h2>Matched trials</h2>
+          <label for="model">Movement policy</label
+          ><select id="model">
+            <option value="mean">All 15 policies · mean</option>
+          </select>
+          <label for="regime">Visitor behavior</label
+          ><select id="regime">
+            <option value="flip">Reverse after pair 4</option>
+            <option value="stable">Keep danger fixed</option>
+          </select>
+          <h3 id="phase"></h3>
+          <div id="numbers"></div>
+          <div class="tip">
+            Each pair includes one visitor of each color, in random order. The
+            risky one bites on 80% of encounters with contact. Each policy uses
+            2,048 simulated lives per setting.
+          </div>
+        </section>
+      </div>
+      <div class="studygrid">
+        <section class="box">
+          <h2>Try the memory network</h2>
+          <p>
+            Send a sequence of contacts. The GRU estimates which color is
+            dangerous from the color and outcome alone. You can give it
+            contradictory evidence.
+          </p>
+          <div id="examples" class="tools">
+            <button data-h="1" data-hurt="1">Coral bite</button
+            ><button data-h="1">Coral safe</button
+            ><button data-h="-1" data-hurt="1">Blue bite</button
+            ><button data-h="-1">Blue safe</button
+            ><button id="clear">Reset</button>
+          </div>
+          <div class="riskbars">
+            <div id="coral"></div>
+            <div id="blue"></div>
+          </div>
+          <div id="sequence" class="tip"></div>
+        </section>
+        <section class="box">
+          <h2>Why threshold the output?</h2>
+          <p>
+            The policy trained on mostly empty or highly confident memories.
+            Feeding it a probability also changes its uncertainty signal. A 50%
+            threshold tests the same network with a binary output.
+          </p>
+        </section>
+      </div>
+      <section class="notes">
+        <h2>What changed?</h2>
+        <p>
+          At the end of reversal, the last-bite rule and thresholded GRU both
+          reached roughly 22% bites. The continuous GRU reached 33%. The
+          difference appeared even with the same learned memory weights. The
+          threshold was tested after seeing the continuous result.
+        </p>
+        <p>
+          The GRU replaces only the memory rule. The shared controller, its
+          hormone signals and the environment stay in place. These comparisons
+          cannot establish whether a fully recurrent controller would do better.
+        </p>
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/REVERSAL.md"
+          >Read the protocol and limitations ↗</a
+        >
+      </section>
+      <footer>
+        Experiment 02 <a href="index.html">Return to the colony →</a>
+      </footer>
+    </main>
+    <script src="reversal-data.js"></script>
+    <script src="contact.js"></script>
+    <script src="sim.js"></script>
+    <script src="reversal.js"></script>
+  </body>
+</html>

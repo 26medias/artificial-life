@@ -14,12 +14,7 @@ function createTrial(weights, options) {
   const length = (x) => Math.max(1e-6, Math.hypot(...x));
   const mul = (x, a) => x.map((v) => v * a);
   const add = (x, y, a = 1) => x.map((v, i) => v + a * y[i]);
-  const layer = (name, x) =>
-    weights[name + ".weight"].map(
-      (row, i) => weights[name + ".bias"][i] + dot(x, row),
-    );
-  const hidden = (name, x) => layer(name + ".0", x).map(Math.tanh);
-  const net = (name, x) => layer(name + ".2", hidden(name, x));
+
   let memory = key,
     pos = [0, 0],
     vel = [0, 0],
@@ -31,8 +26,7 @@ function createTrial(weights, options) {
     energy = 1,
     hit = false,
     harvest = 0;
-  let history,
-    latent = [0, 0, 0, 0];
+  const brain = {};
   const states = [];
   const save = (recall, affect, injury) =>
     states.push({
@@ -62,47 +56,15 @@ function createTrial(weights, options) {
       c = (speed + vx) * 8;
     const x = Math.tanh(dot(gradient, axis)),
       y = Math.tanh(dot(gradient, side));
-    const z = net("encoder", [
-      d,
-      c,
-      hue,
-      x,
-      y,
-      vx * 12,
-      dot(vel, side) * 12,
-      d * d,
-      Math.exp(-4 * (x * x + y * y)),
-      c * d,
-    ]);
-    history = history ? [...history.slice(1), z] : [z, z, z];
-    const v = net("decoder", z);
-    const match = memory - (mode === "reversed" ? -v[2] : v[2]);
-    const recall =
-      memory === null || mode === "amnesia" ? 0 : Math.exp(-2 * match * match);
-    const gland = (r) => hidden("gland", [...history.flat(), r, pain]);
-    const h = gland(recall);
-    const [a, b] = layer("gland.2", h).map((q) =>
-      mode === "no_hormones" ? 0 : 1 / (1 + Math.exp(-q)),
+    const { u, w, affect, recall, decodedHue } = infer(
+      weights,
+      brain,
+      { d, c, hue, x, y, vx, vy: dot(vel, side), food, energy, pain },
+      (h) => (memory === null ? 0 : Math.exp(-2 * (memory - h) ** 2)),
+      mode,
     );
-    alarm = 1 - (1 - alarm * 0.8) * (1 - a);
-    stress = 1 - (1 - stress * 0.95) * (1 - 0.2 * b);
-    latent = add(
-      mul(latent, 0.65),
-      mode === "hormones_only" ? gland(0) : h,
-      0.35,
-    );
-    const affect = [
-      food - stress - pain,
-      alarm,
-      (1 - stress) * energy,
-      mode === "hormones_only" ? 0 : 4 * recall * (1 - recall),
-    ];
-    const raw = net("actor", [
-      ...[0, 1, 3, 4, 5, 6].map((i) => v[i]),
-      ...affect,
-      ...latent,
-    ]);
-    const [u, w] = mul(raw, 1 / Math.max(1, length(raw)));
+    alarm = brain.alarm;
+    stress = brain.stress;
     vel = add(mul(vel, 0.35), add(mul(axis, u), side, w), 0.65 * 0.078);
     pos = add(pos, vel);
     other = add(other, axis, -speed);
@@ -110,7 +72,7 @@ function createTrial(weights, options) {
       !hit && hue === danger && length(add(pos, other, -1)) < 0.115;
     if (injury) {
       hit = true;
-      memory = v[2];
+      memory = decodedHue;
     }
     pain = injury ? 1 : pain * 0.7;
     food = Math.exp(-24 * length(add(pos, target, -1)) ** 2);
@@ -126,4 +88,108 @@ function createTrial(weights, options) {
   }
   return states;
 }
-if (typeof module !== "undefined") module.exports = createTrial;
+if (typeof module !== "undefined") {
+  module.exports = createTrial;
+  module.exports.infer = infer;
+  module.exports.contactUpdate = contactUpdate;
+}
+
+// Stateless weights, private state. The host supplies egocentric observations,
+// a color-to-risk function and the current bodily state. No access to the world.
+function linear(W, b, x) {
+  const y = new Array(b.length);
+  for (let j = 0; j < b.length; j++) {
+    const row = W[j];
+    let sum = 0;
+    for (let i = 0; i < x.length; i++) sum += row[i] * x[i];
+    y[j] = b[j] + sum;
+  }
+  return y;
+}
+const sigmoid = (x) => 1 / (1 + Math.exp(-x));
+function infer(weights, state, obs, lookup, mode = "full", retention = 0.8) {
+  const layer = (name, x) =>
+    linear(weights[name + ".weight"], weights[name + ".bias"], x);
+  const hidden = (name, x) => layer(name + ".0", x).map(Math.tanh);
+  const net = (name, x) => layer(name + ".2", hidden(name, x));
+  const { d, c, hue, x, y, vx, vy, food, energy, pain } = obs;
+  const z = net("encoder", [
+    d,
+    c,
+    hue,
+    x,
+    y,
+    vx * 12,
+    vy * 12,
+    d * d,
+    Math.exp(-4 * (x * x + y * y)),
+    c * d,
+  ]);
+  const history = state.history
+    ? [state.history[1], state.history[2], z]
+    : [z, z, z];
+  state.history = history;
+  const v = net("decoder", z);
+  const recall =
+    mode === "amnesia" ? 0 : lookup(mode === "reversed" ? -v[2] : v[2]);
+  const gland = (r) =>
+    hidden("gland", [...history[0], ...history[1], ...history[2], r, pain]);
+  const h = gland(recall);
+  const [a, b] = layer("gland.2", h).map((q) =>
+    mode === "no_hormones" ? 0 : sigmoid(q),
+  );
+  state.alarm = 1 - (1 - (state.alarm ?? 0) * retention) * (1 - a);
+  state.stress = 1 - (1 - (state.stress ?? 0) * 0.95) * (1 - 0.2 * b);
+  const latent = mode === "hormones_only" ? gland(0) : h;
+  state.latent = (state.latent ?? [0, 0, 0, 0]).map(
+    (v, i) => 0.65 * v + 0.35 * latent[i],
+  );
+  const affect = [
+    food - state.stress - pain,
+    state.alarm,
+    (1 - state.stress) * energy,
+    mode === "hormones_only" ? 0 : 4 * recall * (1 - recall),
+  ];
+  const raw = net("actor", [
+    v[0],
+    v[1],
+    v[3],
+    v[4],
+    v[5],
+    v[6],
+    ...affect,
+    ...state.latent,
+  ]);
+  const scale = Math.max(1, Math.hypot(...raw));
+  return {
+    u: raw[0] / scale,
+    w: raw[1] / scale,
+    affect,
+    recall,
+    decodedHue: v[2],
+  };
+}
+
+// PyTorch GRU gates are packed in reset/update/new order.
+function contactUpdate(weights, previous, cue, injury) {
+  const h = previous ?? new Array(8).fill(0);
+  const gates = (k, x) =>
+    linear(
+      weights["cell.weight_" + k + "_l0"],
+      weights["cell.bias_" + k + "_l0"],
+      x,
+    );
+  const input = gates("ih", [cue, Number(injury)]),
+    recurrent = gates("hh", h);
+  const hidden = h.map((old, i) => {
+    const r = sigmoid(input[i] + recurrent[i]);
+    const z = sigmoid(input[i + 8] + recurrent[i + 8]);
+    return z * old + (1 - z) * Math.tanh(input[i + 16] + r * recurrent[i + 16]);
+  });
+  return {
+    hidden,
+    risk: linear(weights["head.weight"], weights["head.bias"], hidden).map(
+      sigmoid,
+    ),
+  };
+}
