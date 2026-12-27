@@ -1,0 +1,64 @@
+"""Optional browser check for playback, controls and safe local file import."""
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8703/inspect.html"
+out = Path("runs/inspector")
+out.mkdir(exist_ok=True, parents=True)
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=shutil.which("google-chrome"))
+    page = b.new_page(viewport={"width": 1370, "height": 950})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_default_timeout(12000)
+    page.goto(url, wait_until="networkidle")
+    expect(page.locator("#tick")).to_have_text("Tick 144")
+    expect(page.locator("#recording option")).to_have_count(16)
+    expect(page.locator(".world")).to_have_count(2)
+    print(page.locator(".measures").all_text_contents())
+    page.screenshot(path=out / "desktop.png", full_page=True)
+    page.locator(".world").first.click(position={"x": 140, "y": 190})
+    expect(page.locator(".body").first).to_contain_text("Motor request")
+    page.locator("#trails").uncheck()
+    page.locator("#previous").click()
+    expect(page.locator("#tick")).to_have_text("Tick 143")
+    page.locator("#next").click()
+    page.locator("#play").click()
+    page.wait_for_function("Number(document.querySelector('#cursor').value) > 145")
+    page.locator("#play").click()
+    page.locator("#cursor").evaluate(
+        "(el)=>{el.value=0;el.dispatchEvent(new Event('input'))}"
+    )
+    expect(page.locator("#tick")).to_have_text("Tick 0")
+    assert len(set(page.locator(".measures").all_text_contents())) == 1
+    page.select_option("#recording", "pursued-3011.json")
+    expect(page.locator("#tick")).to_have_text("Tick 144")
+    with page.expect_download() as dl:
+        page.locator("#save").click()
+    dl.value.save_as(out / "pair.json")
+    pair = json.loads((out / "pair.json").read_text())
+    assert pair["name"].endswith("3011")
+    assert pair["panels"][0]["frames"][112][3]
+    page.set_input_files(
+        "#import", {"name": "bad.json", "mimeType": "application/json", "buffer": b"{}"}
+    )
+    expect(page.locator("#error")).to_be_visible()
+    page.set_input_files("#import", out / "pair.json")
+    expect(page.locator("#error")).to_be_hidden()
+    expect(page.locator("#recording")).to_have_value("local")
+    page.select_option("#recording", "scrambled-3037.json")
+    expect(page.locator("#definitions")).to_be_visible()
+    page.locator("#trails").check()
+    page.select_option("#focus", "9")
+    for width in (360, 420, 760, 1080):
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        if width == 420:
+            page.screenshot(path=out / "phone.png", full_page=True)
+    assert not errors, errors
+    b.close()

@@ -50,3 +50,9 @@ The same trained parameters operate on a fixed array of probes, mobile 2D and 3D
 An inherited scalar controls the position of an organism's sensor array. Purely ecological competition changes the distribution of this trait over roughly 19 generations. When final genomes start with fresh memories and new environments, they improve at home but lose that advantage when transferred to the other motor. Most controls go extinct at the lower resource level. The repeat with more resources allows a paired comparison in almost every world.
 
 [Experiment, redraw control and common gardens](inheritance.md) · [Population records](../results/inheritance/) · [Recompute paired effects](../tools/inheritance_report.py)
+
+## 06 · Is coordinated movement a survival strategy?
+
+Groups selected for time alive under direct attack reached mean polarization of 0.942 without an attacker, while spacing increased. Disrupting observed motion largely eliminated the coordination. An independent controller optimized with transparent peers survived 3.3 fewer ticks out of 192. When strikes could miss in a crowd, selection favored tight clusters with little agreement in direction. Those groups survived seven fewer ticks than the transparent-peer control. Mixed populations expose a further distinction between success in groups of identical controllers and the advantage of a single individual.
+
+[Findings and follow-ups](coordination.md) · [Design](collective.md) · [Replay the recorded worlds](https://26medias.github.io/artificial-life/inspect.html) · [Search histories](../results/collective/search/)

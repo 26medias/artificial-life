@@ -12,3 +12,7 @@ results/calibration.json linguist-generated=true
 results/adaptation/limits/*.json.gz linguist-generated=true
 results/mosaic/*.json linguist-generated=true
 results/inheritance/*.json linguist-generated=true
+docs/records/*.json linguist-generated=true
+results/collective/**/*.json linguist-generated=true
+results/collective/**/*.json.gz linguist-generated=true
+results/collective/*.json linguist-generated=true

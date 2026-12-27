@@ -1,5 +1,7 @@
 # Can coordinated movement be discovered under survival pressure?
 
+[Inspect paired trajectories](https://26medias.github.io/artificial-life/inspect.html) · [Movement results](coordination.md) · [Reproduction commands](#reproduce-the-searches-and-evaluations)
+
 ## Questions and scope
 
 Would local sensors and selection for survival suffice to produce coordinated motion? Does such motion help groups survive, or could both survival and apparent coordination follow from another mechanism? We distinguish spatial aggregation (individuals are close) from alignment (they travel in similar directions). A pattern of alignment by itself is insufficient to demonstrate a survival strategy.
@@ -63,6 +65,21 @@ python -m alife.experiments.group_tests --device cuda --occlusion
 python -m alife.experiments.group_robustness prior --device cuda
 python -m alife.experiments.group_robustness scale --device cuda
 python -m alife.experiments.group_mixture --device cuda --occlusion
+python -m alife.experiments.frequency --device cuda
+python -m examples.record_movement --root runs/collective
+python -m alife.experiments.group_tests --device cpu --worlds 64 --test-seed 130711 --occlusion --out runs/group-cpu
 ```
 
 The search saves controller parameters and training curves in `runs/collective/`. The evaluation writes a summary and compressed JSON world records to `runs/group-tests/`. The sensitivity outputs are `runs/group-prior.json`, `runs/group-scale.json` and `runs/group-mixture.json`. See the [pursuit environment](../alife/habitats/pursuit.py), [local neural mapping](../alife/neural/steering.py), [population search](../alife/experiments/collective.py) and [movement measures](../alife/analysis/movement.py).
+
+## Follow-up on rare phenotypes
+
+The three initial mixture ratios compare two phenotypes inside the **same** mixed group. That asks about relative survival in that group. A rare phenotype's prospects in a large population also depend on residents in all the other groups. To test this distinction, enumerate all 15 possible group compositions on a new batch seed, including the two pure endpoints, for both independently optimized peer-blind controls. Compare one focal type with the alternative faced with the same number of peer-visible group mates.
+
+Consider a deliberately simple hypothetical inheritance law. Let a phenotype's expected number of descendants be proportional to its mean fraction of time alive. Groups form by random mixing, or an explicit fraction of groups are clonal. Estimate the expected difference in reproductive weight over population frequencies from the measured composition table. This is a projection of fixed phenotypes under a stipulated mixing and reproductive process. We do not evolve new neural weights in this calculation. The result can distinguish a rare phenotype's expected direction of change from clonal group performance. It cannot establish invasion under arbitrary ecological reproduction.
+
+In 384 worlds, the single-focal-subject contrast for direct strikes had simulation standard errors around 0.02, close to the observed effects themselves. Repeat the direct-strike endpoints in eight additional batches of 1,024 worlds. Compare exactly the same focal slot with either phenotype in each pair of worlds. Use seeds 167347 through 167354 for both rare and common peer vision. Average paired differences across training seeds **within each world** before estimating the standard error across worlds. This error describes the sampling of worlds for the fixed set of fitted policies. Also show variation across the five training seeds.
+
+```bash
+python -m alife.experiments.rare --device cuda
+```

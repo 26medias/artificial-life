@@ -2,7 +2,7 @@
 
 A [general-purpose artificial life research framework](MISSION.md) for studying how bodies, experience, internal signals and evolution shape behavior.
 
-[**Headless framework**](FRAMEWORK.md) · [Research log](research/README.md) · [Experiments](#browser-experiments)
+[**Headless framework**](FRAMEWORK.md) · [Research log](research/README.md) · [Replay paired worlds](https://26medias.github.io/artificial-life/inspect.html) · [Browser experiments](#browser-experiments)
 
 ## Start with the engine
 
@@ -13,6 +13,14 @@ python -m examples.transfer --steps 400 --worlds 32
 ```
 
 See the [installation and extension guide](FRAMEWORK.md) and [transfer results](research/README.md). The transfer example uses a designed policy. It tests software interfaces, not the emergence of intelligence.
+
+## Can groups discover flocking?
+
+We selected 40 neural weights for time alive under pursuit. There was no reward for alignment or proximity. With direct strikes, selection favored groups traveling in the same direction while **increasing** the distance between neighbors. When nearby bodies could interfere with targeting, groups clustered tightly and traveled in different directions.
+
+[![Agreement and spacing of selected and unselected groups, with survival controls](results/collective/alignment.png)](research/coordination.md)
+
+[Inspect paired worlds](https://26medias.github.io/artificial-life/inspect.html) · [Read the evidence and limitations](research/coordination.md) · [Reproduce the experiments](research/collective.md)
 
 ## Learning within one life
 

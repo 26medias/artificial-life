@@ -260,6 +260,7 @@ if __name__ == "__main__":
         "--pressures", nargs="+", choices=tuple(PRESSURES), default=tuple(PRESSURES)
     )
     p.add_argument("--worlds", type=int, default=Test.worlds)
+    p.add_argument("--test-seed", type=int, default=Test.seed)
     p.add_argument("--occlusion", action="store_true")
     args = p.parse_args()
     torch.set_num_threads(2)
@@ -267,7 +268,7 @@ if __name__ == "__main__":
         args.root,
         args.out,
         args.device,
-        Test(worlds=args.worlds),
+        Test(worlds=args.worlds, seed=args.test_seed),
         seeds=args.seeds,
         pressures=args.pressures,
         occlusion=args.occlusion,

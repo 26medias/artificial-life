@@ -1,0 +1,66 @@
+[
+  {
+    "title": "No attacker · Fit 3001",
+    "file": "free-3001.json"
+  },
+  {
+    "title": "No attacker · Fit 3011",
+    "file": "free-3011.json"
+  },
+  {
+    "title": "No attacker · Fit 3023",
+    "file": "free-3023.json"
+  },
+  {
+    "title": "No attacker · Fit 3037",
+    "file": "free-3037.json"
+  },
+  {
+    "title": "No attacker · Fit 3041",
+    "file": "free-3041.json"
+  },
+  {
+    "title": "Nonlethal pursuit · Fit 3001",
+    "file": "pursued-3001.json"
+  },
+  {
+    "title": "Nonlethal pursuit · Fit 3011",
+    "file": "pursued-3011.json"
+  },
+  {
+    "title": "Nonlethal pursuit · Fit 3023",
+    "file": "pursued-3023.json"
+  },
+  {
+    "title": "Nonlethal pursuit · Fit 3037",
+    "file": "pursued-3037.json"
+  },
+  {
+    "title": "Nonlethal pursuit · Fit 3041",
+    "file": "pursued-3041.json"
+  },
+  {
+    "title": "Randomized visible velocities · Fit 3001",
+    "file": "scrambled-3001.json"
+  },
+  {
+    "title": "Randomized visible velocities · Fit 3011",
+    "file": "scrambled-3011.json"
+  },
+  {
+    "title": "Randomized visible velocities · Fit 3023",
+    "file": "scrambled-3023.json"
+  },
+  {
+    "title": "Randomized visible velocities · Fit 3037",
+    "file": "scrambled-3037.json"
+  },
+  {
+    "title": "Randomized visible velocities · Fit 3041",
+    "file": "scrambled-3041.json"
+  },
+  {
+    "title": "Peers hidden · Fit 3001",
+    "file": "transparent-3001.json"
+  }
+]

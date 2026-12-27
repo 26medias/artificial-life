@@ -1,0 +1,420 @@
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const colors = ["#6fe1c7", "#ffb37b"],
+    strokes = ["#08796c", "#ac531c"];
+  const controls = [
+    "save",
+    "play",
+    "previous",
+    "next",
+    "cursor",
+    "rate",
+    "focus",
+    "trails",
+  ];
+  let data,
+    panels = [],
+    frame = 0,
+    playing = false,
+    last = 0,
+    request = 0,
+    selected = null,
+    loaded = "";
+  const label = (tag, text) => {
+    const e = document.createElement(tag);
+    e.textContent = text;
+    return e;
+  };
+  const option = (title, value) => new Option(title, String(value));
+  const number = (n) => n.toFixed(3).replace(/\.?0+$/, "");
+  function pause() {
+    playing = false;
+    $("play").textContent = "Play";
+  }
+  function context(canvas) {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight,
+      dpr = Math.min(3, window.devicePixelRatio || 1);
+    if (
+      canvas.width !== Math.round(w * dpr) ||
+      canvas.height !== Math.round(h * dpr)
+    ) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+  function map(panel, index) {
+    const { canvas, frames } = panel;
+    const current = frames[frame],
+      { ctx, w, h } = context(canvas);
+    const view = Recording.viewport(w, h, data.extent),
+      { scale } = view;
+    ctx.fillStyle = "#0b1f23";
+    ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(view.left, view.top);
+    ctx.beginPath();
+    ctx.rect(0, 0, view.w, view.h);
+    ctx.clip();
+    ctx.fillStyle = "#112d32";
+    ctx.fillRect(0, 0, view.w, view.h);
+    ctx.strokeStyle = "#234347";
+    ctx.lineWidth = 0.7;
+    for (let i = 0; i <= 8; i++) {
+      ctx.beginPath();
+      ctx.moveTo((view.w * i) / 8, 0);
+      ctx.lineTo((view.w * i) / 8, view.h);
+      ctx.moveTo(0, (view.h * i) / 8);
+      ctx.lineTo(view.w, (view.h * i) / 8);
+      ctx.stroke();
+    }
+    function copies(x, y, pad, draw) {
+      const xs = [x],
+        ys = [y];
+      if (data.periodic) {
+        if (x < pad) xs.push(x + view.w);
+        if (x > view.w - pad) xs.push(x - view.w);
+        if (y < pad) ys.push(y + view.h);
+        if (y > view.h - pad) ys.push(y - view.h);
+      }
+      for (const u of xs) for (const v of ys) draw(u, v);
+    }
+    if ($("trails").checked) {
+      ctx.strokeStyle = colors[index];
+      ctx.lineCap = "round";
+      for (let t = Math.max(1, frame - 22); t <= frame; t++) {
+        const prior = panel.byId[t - 1];
+        for (const [id, x, y] of frames[t][2]) {
+          const p = prior.get(id);
+          if (!p) continue;
+          const dx =
+            scale * Recording.delta(x - p[1], data.extent[0], data.periodic);
+          const dy =
+            scale * Recording.delta(y - p[2], data.extent[1], data.periodic);
+          ctx.globalAlpha =
+            (1 - (frame - t) / 24) *
+            (selected === null ? 0.45 : id === selected ? 0.85 : 0.14);
+          ctx.lineWidth = selected === id ? 2.4 : 1.35;
+          copies(x * scale, y * scale, Math.hypot(dx, dy) + 2, (a, b) => {
+            ctx.beginPath();
+            ctx.moveTo(a - dx, b - dy);
+            ctx.lineTo(a, b);
+            ctx.stroke();
+          });
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    function glyph(x, y, r, angle, focus, marker) {
+      const radius = Math.min(Math.max(2.5, r * scale), 2 * Math.max(w, h));
+      copies(x * scale, y * scale, 2 * radius + 4, (a, b) => {
+        ctx.save();
+        ctx.translate(a, b);
+        ctx.rotate(angle);
+        if (focus) {
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, radius + 4, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        if (marker) {
+          ctx.moveTo(radius * 1.28, 0);
+          ctx.lineTo(0, radius);
+          ctx.lineTo(-radius, 0);
+          ctx.lineTo(0, -radius);
+        } else {
+          ctx.moveTo(radius * 1.32, 0);
+          ctx.lineTo(-radius * 0.87, radius * 0.84);
+          ctx.lineTo(-radius * 0.56, 0);
+          ctx.lineTo(-radius * 0.87, -radius * 0.84);
+        }
+        ctx.closePath();
+        ctx.fillStyle = marker ? "#ff6c72" : focus ? "#fff" : colors[index];
+        ctx.strokeStyle = "#0e2427";
+        ctx.lineWidth = 1.05;
+        ctx.fill();
+        ctx.stroke();
+        if (marker) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(radius * 0.8, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+    for (const [id, x, y, r, angle] of current[2])
+      if (id !== selected) glyph(x, y, r, angle, false, false);
+    for (const [x, y, r, angle] of current[3])
+      glyph(x, y, r, angle, false, true);
+    const focus = panel.byId[frame].get(selected);
+    if (focus) glyph(...focus.slice(1, 5), true, false);
+    ctx.restore();
+    panel.count.textContent = current[2].length + " bodies";
+    panel.values.forEach(
+      (element, i) => (element.textContent = current[1][i].toFixed(3)),
+    );
+    panel.status.textContent =
+      selected === null
+        ? "Group view"
+        : !focus
+          ? "Body " + selected + " absent"
+          : [
+              "Body " + selected,
+              ...data.properties.map(
+                (key, i) => key + " " + number(focus[5 + i]),
+              ),
+            ].join("  ·  ");
+  }
+  function history() {
+    const { ctx, w, h } = context($("history"));
+    const n = panels[0].frames.length;
+    let low = 0,
+      high = 0;
+    for (const p of panels)
+      for (const row of p.frames) {
+        low = Math.min(low, row[1][0]);
+        high = Math.max(high, row[1][0]);
+      }
+    const x = (i) => 7 + ((w - 14) * i) / Math.max(1, n - 1);
+    const y = (v) => h - 2 - ((h - 5) * (v - low)) / (high - low || 1);
+    for (const [index, p] of panels.entries()) {
+      ctx.beginPath();
+      ctx.strokeStyle = strokes[index];
+      ctx.lineWidth = 1.6;
+      p.frames.forEach((r, i) =>
+        i ? ctx.lineTo(x(i), y(r[1][0])) : ctx.moveTo(x(i), y(r[1][0])),
+      );
+      ctx.stroke();
+    }
+    ctx.strokeStyle = "#293d42";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x(frame), 0);
+    ctx.lineTo(x(frame), h);
+    ctx.stroke();
+  }
+  function draw() {
+    if (!data) return;
+    const n = panels[0].frames.length;
+    frame = Math.max(0, Math.min(n - 1, frame));
+    panels.forEach(map);
+    $("tick").textContent = "Tick " + panels[0].frames[frame][0];
+    $("cursor").value = frame;
+    $("previous").disabled = frame === 0;
+    $("next").disabled = frame === n - 1;
+    history();
+  }
+  function seek(i) {
+    pause();
+    frame = i;
+    draw();
+  }
+  function follow(id) {
+    selected = id;
+    $("focus").value = id === null ? "" : String(id);
+    draw();
+  }
+  function install(value, source) {
+    Recording.validate(value);
+    pause();
+    data = value;
+    loaded = source;
+    selected = null;
+    $("panels").replaceChildren();
+    const ids = new Set();
+    panels = data.panels.map((entry) => {
+      const root = $("panel").content.firstElementChild.cloneNode(true);
+      root.querySelector("h2").textContent = entry.title;
+      const canvas = root.querySelector("canvas");
+      canvas.setAttribute(
+        "aria-label",
+        entry.title + " — recorded positions and headings",
+      );
+      const values = data.metrics.map((name) => {
+        const group = label("div", ""),
+          value = label("dd", "0");
+        group.append(label("dt", name), value);
+        root.querySelector("dl").append(group);
+        return value;
+      });
+      $("panels").append(root);
+      const byId = entry.frames.map(
+        (row) =>
+          new Map(
+            row[2].map((b) => {
+              ids.add(b[0]);
+              return [b[0], b];
+            }),
+          ),
+      );
+      canvas.addEventListener("click", (event) => {
+        const rect = canvas.getBoundingClientRect();
+        const v = Recording.viewport(rect.width, rect.height, data.extent);
+        const q = [
+          (event.clientX - rect.left - v.left) / v.scale,
+          (event.clientY - rect.top - v.top) / v.scale,
+        ];
+        if (q.some((x, i) => x < 0 || x > data.extent[i])) return;
+        const id = Recording.closest(
+          entry.frames[frame],
+          q,
+          data.extent,
+          data.periodic,
+        );
+        if (id !== undefined) follow(id === selected ? null : id);
+      });
+      return {
+        canvas,
+        values,
+        byId,
+        frames: entry.frames,
+        count: root.querySelector("small"),
+        status: root.querySelector(".body"),
+      };
+    });
+    $("focus").replaceChildren(
+      option("All", ""),
+      ...[...ids].sort((a, b) => a - b).map((id) => option("#" + id, id)),
+    );
+    $("error").hidden = true;
+    $("note").textContent = data.note;
+    $("state").textContent =
+      panels[0].frames.length +
+      " frames · " +
+      (data.periodic ? "Periodic" : "Bounded");
+    $("definitions").hidden = source === "local";
+    $("timeline").textContent =
+      data.metrics[0] +
+      " across the recording. The timeline uses a shared scale.";
+    controls.forEach((id) => ($(id).disabled = false));
+    $("cursor").max = panels[0].frames.length - 1;
+    frame = Math.floor((panels[0].frames.length - 1) * 0.75);
+    draw();
+  }
+  function error(message) {
+    $("state").textContent = data
+      ? "Current recording retained"
+      : "No recording loaded";
+    $("error").textContent = message;
+    $("error").hidden = false;
+    if (data) $("recording").value = loaded;
+  }
+  async function get(file) {
+    const response = await fetch("records/" + file);
+    if (!response.ok) throw Error("Recording could not be loaded.");
+    return response.json();
+  }
+  async function load(file) {
+    if (!file || file === "local") return;
+    pause();
+    const now = ++request;
+    $("state").textContent = "Loading…";
+    try {
+      const result = await get(file);
+      if (now !== request) return;
+      install(result, file);
+      $("recording").querySelector('option[value="local"]')?.remove();
+    } catch (e) {
+      if (now === request) error(e.message);
+    }
+  }
+  $("recording").onchange = (e) => load(e.target.value);
+  $("focus").onchange = (e) =>
+    follow(e.target.value === "" ? null : Number(e.target.value));
+  $("trails").onchange = draw;
+  $("previous").onclick = () => seek(frame - 1);
+  $("next").onclick = () => seek(frame + 1);
+  $("cursor").oninput = (e) => seek(Number(e.target.value));
+  $("history").onclick = (e) => {
+    if (data)
+      seek(
+        Math.round(
+          ((e.offsetX - 7) / (e.currentTarget.clientWidth - 14)) *
+            Number($("cursor").max),
+        ),
+      );
+  };
+  $("play").onclick = () => {
+    if (playing) {
+      pause();
+      return;
+    }
+    if (frame === Number($("cursor").max)) frame = 0;
+    playing = true;
+    last = performance.now();
+    $("play").textContent = "Pause";
+    draw();
+  };
+  function animate(now) {
+    if (playing) {
+      const dt = 1000 / Number($("rate").value);
+      if (now - last >= dt) {
+        frame++;
+        last = now - ((now - last) % dt);
+        draw();
+        if (frame >= Number($("cursor").max)) pause();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  $("open").onclick = () => $("import").click();
+  $("import").onchange = async (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    const now = ++request;
+    try {
+      if (f.size > 16000000)
+        throw Error("Choose a recording smaller than 16 MB.");
+      const x = JSON.parse(await f.text());
+      if (now !== request) return;
+      install(x, "local");
+      $("recording").querySelector('option[value="local"]')?.remove();
+      $("recording").append(option(data.name, "local"));
+      $("recording").value = "local";
+    } catch (e) {
+      if (now === request) error(e.message);
+    }
+  };
+  $("save").onclick = () => {
+    if (!data) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([JSON.stringify(data)], { type: "application/json" }),
+    );
+    link.download = loaded === "local" ? "recording.json" : loaded;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  window.addEventListener("resize", draw);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pause();
+  });
+  controls.forEach((id) => ($(id).disabled = true));
+  requestAnimationFrame(animate);
+  if (location.protocol === "file:") {
+    error(
+      "Open a JSON recording from the records folder, or serve this directory over HTTP to browse the catalog.",
+    );
+    return;
+  }
+  get("catalog.json")
+    .then((items) => {
+      if (request) return;
+      if (!Array.isArray(items) || !items.length)
+        throw Error("The recording catalog is empty.");
+      $("recording").replaceChildren(
+        ...items.map((r) => option(r.title, r.file)),
+      );
+      return load(items[0].file);
+    })
+    .catch((e) => error(e.message));
+})();

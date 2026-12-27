@@ -1,0 +1,2994 @@
+{
+  "design": {
+    "seed": 94559,
+    "worlds": 64,
+    "steps": 384,
+    "burn_in": 192,
+    "every": 12,
+    "radius": 0.65
+  },
+  "records": [
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8741997731849551,
+        "local_defined": 0.984375,
+        "local_alignment": 0.869597645979079,
+        "local_excess": 0.01043547729828528,
+        "polarization": 0.9308377904817462,
+        "all_alignment": 0.85716403555125,
+        "nearest_alignment": 0.8755751019343734,
+        "nearest_distance": 0.8312425343319774,
+        "mean_neighbors": 0.05329241303843446,
+        "largest_component": 0.09458705561701208,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3836612105369568,
+        "terminal": 0.0011160714784637094,
+        "attempts": 13.984375,
+        "captures": 13.984375
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.10884573758812621,
+        "local_defined": 1,
+        "local_alignment": 0.008620053327831556,
+        "local_excess": 0.009565127194946399,
+        "polarization": 0.23543680389411747,
+        "all_alignment": -0.0005120229307067348,
+        "nearest_alignment": -0.0003741182590601966,
+        "nearest_distance": 0.6940126558765769,
+        "mean_neighbors": 0.4496372928842902,
+        "largest_component": 0.176130028674379,
+        "penetration": 1.2722532272482767e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8742775283753872,
+        "local_defined": 0.984375,
+        "local_alignment": 0.8695976526018173,
+        "local_excess": 0.01043547002509946,
+        "polarization": 0.9308633031323552,
+        "all_alignment": 0.8572163200005889,
+        "nearest_alignment": 0.8756160289049149,
+        "nearest_distance": 0.8312682835385203,
+        "mean_neighbors": 0.05329241303843446,
+        "largest_component": 0.09458705561701208,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3836612105369568,
+        "terminal": 0.0011160714784637094,
+        "attempts": 13.984375,
+        "captures": 13.984375
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8797033876180649,
+        "local_defined": 0.984375,
+        "local_alignment": 0.8875698759442284,
+        "local_excess": 0.023864011226650623,
+        "polarization": 0.9313841573894024,
+        "all_alignment": 0.8582422463223338,
+        "nearest_alignment": 0.8743379833176732,
+        "nearest_distance": 0.8313069082796574,
+        "mean_neighbors": 0.04840960037836339,
+        "largest_component": 0.09270368528086692,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3837426006793976,
+        "terminal": 0.0066964291036129,
+        "attempts": 13.90625,
+        "captures": 13.90625
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.3788060037768446,
+        "local_defined": 0.8125,
+        "local_alignment": 0.2518801173696724,
+        "local_excess": 0.10014572703781036,
+        "polarization": 0.4340378569904715,
+        "all_alignment": 0.16984174710160005,
+        "nearest_alignment": 0.34203805262222886,
+        "nearest_distance": 1.4483912605792284,
+        "mean_neighbors": 0.016043527648434974,
+        "largest_component": 0.07903181063011289,
+        "penetration": 2.4114604757485836e-10,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8979348139837384,
+        "local_defined": 1,
+        "local_alignment": 0.8712393408641219,
+        "local_excess": 0.05210407101367309,
+        "polarization": 0.9078973103314638,
+        "all_alignment": 0.8216577954590321,
+        "nearest_alignment": 0.8634972730651498,
+        "nearest_distance": 0.8262408683076501,
+        "mean_neighbors": 0.06790597434155643,
+        "largest_component": 0.03433663566829637,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.053420772617755574,
+        "local_defined": 1,
+        "local_alignment": -0.004988112745195394,
+        "local_excess": -0.006795275487093022,
+        "polarization": 0.12491706339642406,
+        "all_alignment": 0.001956677169800969,
+        "nearest_alignment": 0.0017426500635338016,
+        "nearest_distance": 0.6951658595353365,
+        "mean_neighbors": 0.45417133858427405,
+        "largest_component": 0.05763462872710079,
+        "penetration": 1.912537511607887e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.917068611830473,
+        "local_defined": 1,
+        "local_alignment": 0.906822239048779,
+        "local_excess": 0.010539731005337671,
+        "polarization": 0.9485291093587875,
+        "all_alignment": 0.8962203394621611,
+        "nearest_alignment": 0.905151984654367,
+        "nearest_distance": 0.6030492065474391,
+        "mean_neighbors": 0.9063895586878061,
+        "largest_component": 0.18624442373402417,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.01640139326627832,
+        "local_defined": 1,
+        "local_alignment": -0.07491749554174021,
+        "local_excess": -0.017011112273832563,
+        "polarization": 0.11896551307290792,
+        "all_alignment": -0.057772090658545494,
+        "nearest_alignment": -0.21161539177410305,
+        "nearest_distance": 0.14275732031092048,
+        "mean_neighbors": 10.508789598941803,
+        "largest_component": 0.8867885125800967,
+        "penetration": 0.170499274157919,
+        "penetration_gt_10": 0.582868333440274
+      },
+      "lethal": {
+        "survival": 0.3395589590072632,
+        "terminal": 0.00334821455180645,
+        "attempts": 25.859375,
+        "captures": 13.953125
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.03629399469900818,
+        "local_defined": 1,
+        "local_alignment": -0.034393715664919,
+        "local_excess": -0.004837146156702943,
+        "polarization": 0.1864668584894389,
+        "all_alignment": -0.029553860826126765,
+        "nearest_alignment": -0.0059410432004369795,
+        "nearest_distance": 0.132605638820678,
+        "mean_neighbors": 11.923270665109158,
+        "largest_component": 0.9653320349752903,
+        "penetration": 0.21998840221203864,
+        "penetration_gt_10": 0.6971959052607417
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.014766533689908101,
+        "local_defined": 1,
+        "local_alignment": -0.07849059760337695,
+        "local_excess": -0.018646705025275878,
+        "polarization": 0.11157747451215982,
+        "all_alignment": -0.059611039818264544,
+        "nearest_alignment": -0.15489960231934674,
+        "nearest_distance": 0.16764322901144624,
+        "mean_neighbors": 9.848772779107094,
+        "largest_component": 0.8717913078144193,
+        "penetration": 0.008155540182997356,
+        "penetration_gt_10": 0.0013950893480796367
+      },
+      "lethal": {
+        "survival": 0.3381842076778412,
+        "terminal": 0.005580357275903225,
+        "attempts": 25.28125,
+        "captures": 13.921875
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.02326251717749983,
+        "local_defined": 1,
+        "local_alignment": -0.06114425091072917,
+        "local_excess": -0.00850287313642184,
+        "polarization": 0.13422633369918913,
+        "all_alignment": -0.052559496951289475,
+        "nearest_alignment": -0.315874005202204,
+        "nearest_distance": 0.1222320580855012,
+        "mean_neighbors": 11.080357626080513,
+        "largest_component": 0.9556361623108387,
+        "penetration": 0.34760394296608865,
+        "penetration_gt_10": 0.7158203478902578
+      },
+      "lethal": {
+        "survival": 0.3365304470062256,
+        "terminal": 0.004464285913854837,
+        "attempts": 25.1875,
+        "captures": 13.9375
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.024542261295209755,
+        "local_defined": 1,
+        "local_alignment": -0.18797306739725173,
+        "local_excess": -0.13270234971423633,
+        "polarization": 0.12650339782703668,
+        "all_alignment": -0.05530914640985429,
+        "nearest_alignment": -0.3726730295456946,
+        "nearest_distance": 0.19354103645309806,
+        "mean_neighbors": 4.13058053702116,
+        "largest_component": 0.46428572991862893,
+        "penetration": 0.05709904643299524,
+        "penetration_gt_10": 0.21128627774305642
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.008172925918188412,
+        "local_defined": 1,
+        "local_alignment": -0.06919617747189477,
+        "local_excess": -0.05550967069575563,
+        "polarization": 0.05904109310358763,
+        "all_alignment": -0.013696053967578337,
+        "nearest_alignment": -0.22459176066331565,
+        "nearest_distance": 0.14405551413074136,
+        "mean_neighbors": 10.7899000197649,
+        "largest_component": 0.3071289206854999,
+        "penetration": 0.16692997282370925,
+        "penetration_gt_10": 0.5661272602155805
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.01890422746691911,
+        "local_defined": 1,
+        "local_alignment": -0.030912435307982378,
+        "local_excess": -0.024397403805778595,
+        "polarization": 0.09498300880659372,
+        "all_alignment": -0.0064943284160108306,
+        "nearest_alignment": -0.02488468761657714,
+        "nearest_distance": 0.13382973545230925,
+        "mean_neighbors": 12.733712911605835,
+        "largest_component": 0.357230068417266,
+        "penetration": 0.21512014558538795,
+        "penetration_gt_10": 0.6744559463113546
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.010966175199428108,
+        "local_defined": 1,
+        "local_alignment": -0.044539219117723405,
+        "local_excess": -0.01602019407368971,
+        "polarization": 0.08082987135276198,
+        "all_alignment": -0.028478595573687926,
+        "nearest_alignment": -0.1923457554075867,
+        "nearest_distance": 0.13212732947431505,
+        "mean_neighbors": 17.282227367162704,
+        "largest_component": 0.8348911963403225,
+        "penetration": 0.21774609317071736,
+        "penetration_gt_10": 0.6931850286200643
+      }
+    },
+    {
+      "seed": 3001,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8823713064193726,
+        "local_defined": 1,
+        "local_alignment": 0.8824179377406836,
+        "local_excess": 0.015657202986403718,
+        "polarization": 0.9362035291269422,
+        "all_alignment": 0.8677277490496635,
+        "nearest_alignment": 0.8801443297415972,
+        "nearest_distance": 0.790345192886889,
+        "mean_neighbors": 0.13741630024742335,
+        "largest_component": 0.11823381972499192,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3795456886291504,
+        "terminal": 0.0022321429569274187,
+        "attempts": 13.96875,
+        "captures": 13.96875
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.11129357122990768,
+        "local_defined": 1,
+        "local_alignment": 0.02219984639850736,
+        "local_excess": 0.01857705766451545,
+        "polarization": 0.24241419415920973,
+        "all_alignment": 0.0031744342268211767,
+        "nearest_alignment": 0.019528089120285586,
+        "nearest_distance": 0.6672391407191753,
+        "mean_neighbors": 0.5272042560391128,
+        "largest_component": 0.18687221594154835,
+        "penetration": 1.8460144914425602e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8820694535970688,
+        "local_defined": 1,
+        "local_alignment": 0.8816861817613244,
+        "local_excess": 0.014098807398113422,
+        "polarization": 0.9364277813583612,
+        "all_alignment": 0.8681875877082348,
+        "nearest_alignment": 0.8804605333134532,
+        "nearest_distance": 0.7903629364445806,
+        "mean_neighbors": 0.13504464842844754,
+        "largest_component": 0.11788504710420966,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3800485134124756,
+        "terminal": 0.0022321429569274187,
+        "attempts": 13.96875,
+        "captures": 13.96875
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8832261059433222,
+        "local_defined": 1,
+        "local_alignment": 0.8857876043766737,
+        "local_excess": 0.020721373715787195,
+        "polarization": 0.9354898268356919,
+        "all_alignment": 0.8663555206730962,
+        "nearest_alignment": 0.8799864882603288,
+        "nearest_distance": 0.7869961513206363,
+        "mean_neighbors": 0.1421596044820035,
+        "largest_component": 0.11997768306173384,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.375805139541626,
+        "terminal": 0.0022321429569274187,
+        "attempts": 13.96875,
+        "captures": 13.96875
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.38762830826453865,
+        "local_defined": 0.8125,
+        "local_alignment": 0.2421698126798639,
+        "local_excess": 0.13080799612753952,
+        "polarization": 0.44411907787434757,
+        "all_alignment": 0.17198830156121403,
+        "nearest_alignment": 0.3441655726637691,
+        "nearest_distance": 1.449331320822239,
+        "mean_neighbors": 0.019810268757282756,
+        "largest_component": 0.08084542618598789,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.902241313830018,
+        "local_defined": 1,
+        "local_alignment": 0.8722064839676023,
+        "local_excess": 0.03666810029062617,
+        "polarization": 0.9155013794079423,
+        "all_alignment": 0.8355938121676445,
+        "nearest_alignment": 0.8719839137047529,
+        "nearest_distance": 0.7707079965621233,
+        "mean_neighbors": 0.1917201530886814,
+        "largest_component": 0.04305594420293346,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.053023329252027906,
+        "local_defined": 1,
+        "local_alignment": -0.0020134127080382314,
+        "local_excess": -0.002598434511924097,
+        "polarization": 0.11864901997614652,
+        "all_alignment": 0.0004174172127022757,
+        "nearest_alignment": 0.003521448204992339,
+        "nearest_distance": 0.6650137137621641,
+        "mean_neighbors": 0.5388183803297579,
+        "largest_component": 0.06113978975918144,
+        "penetration": 3.1203465768268185e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9225926902145147,
+        "local_defined": 1,
+        "local_alignment": 0.9089747471734881,
+        "local_excess": 0.008863707620321293,
+        "polarization": 0.9504392081871629,
+        "all_alignment": 0.8999778628349304,
+        "nearest_alignment": 0.9089284483343363,
+        "nearest_distance": 0.539514587726444,
+        "mean_neighbors": 1.226004522293806,
+        "largest_component": 0.24741909350268543,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.01657362507103244,
+        "local_defined": 1,
+        "local_alignment": -0.0792717223521322,
+        "local_excess": -0.02189306435582239,
+        "polarization": 0.1196932247839868,
+        "all_alignment": -0.057340082013979554,
+        "nearest_alignment": -0.21142441383562982,
+        "nearest_distance": 0.14341167104430497,
+        "mean_neighbors": 10.005441188812256,
+        "largest_component": 0.8512137401849031,
+        "penetration": 0.16669413691852242,
+        "penetration_gt_10": 0.571847113315016
+      },
+      "lethal": {
+        "survival": 0.3293777108192444,
+        "terminal": 0.0,
+        "attempts": 24.5625,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.0373580249324732,
+        "local_defined": 1,
+        "local_alignment": -0.04118225604179315,
+        "local_excess": -0.008166150172712605,
+        "polarization": 0.1788096574600786,
+        "all_alignment": -0.03318999847397208,
+        "nearest_alignment": -0.04263234128302429,
+        "nearest_distance": 0.13399009045679122,
+        "mean_neighbors": 11.279855489730835,
+        "largest_component": 0.9249442014843225,
+        "penetration": 0.21161441935691983,
+        "penetration_gt_10": 0.6744559509679675
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.013945506541858776,
+        "local_defined": 1,
+        "local_alignment": -0.08489991136593744,
+        "local_excess": -0.02482497577148024,
+        "polarization": 0.11221030924934894,
+        "all_alignment": -0.05993103870423511,
+        "nearest_alignment": -0.1551772720995359,
+        "nearest_distance": 0.1678536320105195,
+        "mean_neighbors": 9.33858871459961,
+        "largest_component": 0.8281250111758709,
+        "penetration": 0.008216413873014972,
+        "penetration_gt_10": 0.001674107217695564
+      },
+      "lethal": {
+        "survival": 0.3212541937828064,
+        "terminal": 0.0,
+        "attempts": 23.796875,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.017952410983525624,
+        "local_defined": 1,
+        "local_alignment": -0.06347493140492588,
+        "local_excess": -0.012119940057345957,
+        "polarization": 0.13848449441138655,
+        "all_alignment": -0.051230214594397694,
+        "nearest_alignment": -0.3099130115006119,
+        "nearest_distance": 0.1236003648955375,
+        "mean_neighbors": 10.749721497297287,
+        "largest_component": 0.9275948703289032,
+        "penetration": 0.34535175818018615,
+        "penetration_gt_10": 0.7110072877258062
+      },
+      "lethal": {
+        "survival": 0.3393235206604004,
+        "terminal": 0.0,
+        "attempts": 25.390625,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.02001714863581583,
+        "local_defined": 1,
+        "local_alignment": -0.1961613966850564,
+        "local_excess": -0.14179572666762397,
+        "polarization": 0.12890479480847716,
+        "all_alignment": -0.05416895018424839,
+        "nearest_alignment": -0.32439160847570747,
+        "nearest_distance": 0.1919746936764568,
+        "mean_neighbors": 3.7919923551380634,
+        "largest_component": 0.43394253915175796,
+        "penetration": 0.0479742103634635,
+        "penetration_gt_10": 0.1855468813009793
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.0071563295196028776,
+        "local_defined": 1,
+        "local_alignment": -0.07391857251059264,
+        "local_excess": -0.06038647663081065,
+        "polarization": 0.0601524825906381,
+        "all_alignment": -0.013521797853172757,
+        "nearest_alignment": -0.20318503549788147,
+        "nearest_distance": 0.144637034740299,
+        "mean_neighbors": 10.139718785881996,
+        "largest_component": 0.29544504708610475,
+        "penetration": 0.16375030379276723,
+        "penetration_gt_10": 0.5586286596953869
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.017101683166401926,
+        "local_defined": 1,
+        "local_alignment": -0.03644306913338369,
+        "local_excess": -0.028682738024144783,
+        "polarization": 0.0896763292257674,
+        "all_alignment": -0.007774972799779789,
+        "nearest_alignment": -0.03874368045217125,
+        "nearest_distance": 0.13565428426954895,
+        "mean_neighbors": 11.86962939798832,
+        "largest_component": 0.34364538500085473,
+        "penetration": 0.20588387013413012,
+        "penetration_gt_10": 0.6534947296604514
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.010027835122855322,
+        "local_defined": 1,
+        "local_alignment": -0.04546004024450667,
+        "local_excess": -0.01687851963833964,
+        "polarization": 0.08080393937416375,
+        "all_alignment": -0.028570561844389886,
+        "nearest_alignment": -0.19110184104647487,
+        "nearest_distance": 0.13173420156817883,
+        "mean_neighbors": 17.150949478149414,
+        "largest_component": 0.8294154750183225,
+        "penetration": 0.22006308869458735,
+        "penetration_gt_10": 0.6947544990107417
+      }
+    },
+    {
+      "seed": 3011,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9026952460408211,
+        "local_defined": 0.96875,
+        "local_alignment": 0.9077952379180539,
+        "local_excess": 0.017800322078044467,
+        "polarization": 0.9474700707942247,
+        "all_alignment": 0.8903510924428701,
+        "nearest_alignment": 0.9018650986254215,
+        "nearest_distance": 0.8171303253620863,
+        "mean_neighbors": 0.06180245810537599,
+        "largest_component": 0.09751674393191934,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3882737159729004,
+        "terminal": 0.008928571827709675,
+        "attempts": 13.875,
+        "captures": 13.875
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.10757222802203614,
+        "local_defined": 1,
+        "local_alignment": 0.016296656540362164,
+        "local_excess": 0.013319774825504282,
+        "polarization": 0.24330799747258425,
+        "all_alignment": 0.0028064852303941734,
+        "nearest_alignment": 0.01516141868341947,
+        "nearest_distance": 0.676884918473661,
+        "mean_neighbors": 0.5030692112632096,
+        "largest_component": 0.18198940507136285,
+        "penetration": 1.887591372269626e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9024677043780684,
+        "local_defined": 0.96875,
+        "local_alignment": 0.9074426812510337,
+        "local_excess": 0.018131117473052245,
+        "polarization": 0.9474553605541587,
+        "all_alignment": 0.8903197757899761,
+        "nearest_alignment": 0.9017749857157469,
+        "nearest_distance": 0.8177582323551178,
+        "mean_neighbors": 0.06166294918511994,
+        "largest_component": 0.09744698950089514,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3883870840072632,
+        "terminal": 0.008928571827709675,
+        "attempts": 13.875,
+        "captures": 13.875
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8942869398742914,
+        "local_defined": 0.984375,
+        "local_alignment": 0.910237573442005,
+        "local_excess": 0.016366272353537617,
+        "polarization": 0.9477732786908746,
+        "all_alignment": 0.8909508604556322,
+        "nearest_alignment": 0.9012807244434953,
+        "nearest_distance": 0.819552443921566,
+        "mean_neighbors": 0.06319754722062498,
+        "largest_component": 0.09779576177243143,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3802810311317444,
+        "terminal": 0.005580357275903225,
+        "attempts": 13.921875,
+        "captures": 13.921875
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.5743914262857288,
+        "local_defined": 0.609375,
+        "local_alignment": 0.3506294603531177,
+        "local_excess": 0.09717545667902017,
+        "polarization": 0.612035402096808,
+        "all_alignment": 0.3717942365037743,
+        "nearest_alignment": 0.5039145604241639,
+        "nearest_distance": 1.498843828216195,
+        "mean_neighbors": 0.01339285790163558,
+        "largest_component": 0.07812500256113708,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9126671152189374,
+        "local_defined": 1,
+        "local_alignment": 0.8991029430180788,
+        "local_excess": 0.0386791149921919,
+        "polarization": 0.9287522099912167,
+        "all_alignment": 0.8603746835142374,
+        "nearest_alignment": 0.8922734428197145,
+        "nearest_distance": 0.80444669816643,
+        "mean_neighbors": 0.09371512557845563,
+        "largest_component": 0.03695242840331048,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.05932413582922891,
+        "local_defined": 1,
+        "local_alignment": 0.00566665192502569,
+        "local_excess": 0.0018378077475063037,
+        "polarization": 0.1289141831221059,
+        "all_alignment": 0.0034619952839420876,
+        "nearest_alignment": 0.012184124985651579,
+        "nearest_distance": 0.6748656062409282,
+        "mean_neighbors": 0.5173340141773224,
+        "largest_component": 0.060546876571606845,
+        "penetration": 3.5818501636919464e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9252551319077611,
+        "local_defined": 1,
+        "local_alignment": 0.9272070117294788,
+        "local_excess": 0.00872040969261434,
+        "polarization": 0.9597873222082853,
+        "all_alignment": 0.9184082048013806,
+        "nearest_alignment": 0.9263100940734148,
+        "nearest_distance": 0.5840884828940034,
+        "mean_neighbors": 1.0000698063522577,
+        "largest_component": 0.20438058488070965,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.015912530972855166,
+        "local_defined": 1,
+        "local_alignment": -0.08543032582383603,
+        "local_excess": -0.028118225393427565,
+        "polarization": 0.12050761526916176,
+        "all_alignment": -0.05730074452003464,
+        "nearest_alignment": -0.2358667649095878,
+        "nearest_distance": 0.14750598184764385,
+        "mean_neighbors": 9.293248198926449,
+        "largest_component": 0.8160574920475483,
+        "penetration": 0.15180120372679085,
+        "penetration_gt_10": 0.5373186636716127
+      },
+      "lethal": {
+        "survival": 0.3575585186481476,
+        "terminal": 0.0022321429569274187,
+        "attempts": 25.78125,
+        "captures": 13.96875
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.03801950632259832,
+        "local_defined": 1,
+        "local_alignment": -0.04407245414768113,
+        "local_excess": -0.012404503708239645,
+        "polarization": 0.18004023050889373,
+        "all_alignment": -0.03189383124845335,
+        "nearest_alignment": -0.025565888092387468,
+        "nearest_distance": 0.1364906815579161,
+        "mean_neighbors": 10.791853182017803,
+        "largest_component": 0.8967634020373225,
+        "penetration": 0.20074276835657656,
+        "penetration_gt_10": 0.6505999146029353
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.013806987457428477,
+        "local_defined": 1,
+        "local_alignment": -0.09074206213699654,
+        "local_excess": -0.029657480090918398,
+        "polarization": 0.1068797989282757,
+        "all_alignment": -0.061060959356836975,
+        "nearest_alignment": -0.2148521378985606,
+        "nearest_distance": 0.16930784238502383,
+        "mean_neighbors": 9.078962482511997,
+        "largest_component": 0.8111049244180322,
+        "penetration": 0.007319926422496792,
+        "penetration_gt_10": 0.001813616167055443
+      },
+      "lethal": {
+        "survival": 0.3406924605369568,
+        "terminal": 0.0,
+        "attempts": 24.875,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.02138880313214031,
+        "local_defined": 1,
+        "local_alignment": -0.06626705033704638,
+        "local_excess": -0.014498812664477612,
+        "polarization": 0.13674684485886246,
+        "all_alignment": -0.051518612483050674,
+        "nearest_alignment": -0.3387390305288136,
+        "nearest_distance": 0.12760867201723158,
+        "mean_neighbors": 10.303292855620384,
+        "largest_component": 0.9081333773210645,
+        "penetration": 0.33020724542438984,
+        "penetration_gt_10": 0.683384520933032
+      },
+      "lethal": {
+        "survival": 0.3394950032234192,
+        "terminal": 0.0,
+        "attempts": 25.453125,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.02021704902563215,
+        "local_defined": 1,
+        "local_alignment": -0.2083475822582841,
+        "local_excess": -0.15413117804564536,
+        "polarization": 0.12898068968206644,
+        "all_alignment": -0.054238646116573364,
+        "nearest_alignment": -0.34990888251923025,
+        "nearest_distance": 0.19309476157650352,
+        "mean_neighbors": 3.684012394398451,
+        "largest_component": 0.4284319393336773,
+        "penetration": 0.04217133844804266,
+        "penetration_gt_10": 0.1637137344077928
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.008014149420887406,
+        "local_defined": 1,
+        "local_alignment": -0.07798043574439362,
+        "local_excess": -0.06410390301607549,
+        "polarization": 0.057749090366996825,
+        "all_alignment": -0.013863893735106103,
+        "nearest_alignment": -0.23266344936564565,
+        "nearest_distance": 0.14777310309000313,
+        "mean_neighbors": 9.6968474984169,
+        "largest_component": 0.28967286297120154,
+        "penetration": 0.15199962654151022,
+        "penetration_gt_10": 0.5295584783889353
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.019393441511056153,
+        "local_defined": 1,
+        "local_alignment": -0.03607308663777076,
+        "local_excess": -0.028841827195719816,
+        "polarization": 0.09200308588333428,
+        "all_alignment": -0.007279843420292309,
+        "nearest_alignment": -0.04379586192953866,
+        "nearest_distance": 0.13751804479397833,
+        "mean_neighbors": 11.362444691359997,
+        "largest_component": 0.32395718386396766,
+        "penetration": 0.19681825675070286,
+        "penetration_gt_10": 0.6350272307172418
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.01008028324577026,
+        "local_defined": 1,
+        "local_alignment": -0.04874114732956514,
+        "local_excess": -0.020334996165729535,
+        "polarization": 0.08127547847107053,
+        "all_alignment": -0.028407785343006253,
+        "nearest_alignment": -0.20115700736641884,
+        "nearest_distance": 0.13443635613657534,
+        "mean_neighbors": 16.322057113051414,
+        "largest_component": 0.8016880750656128,
+        "penetration": 0.2061349485302344,
+        "penetration_gt_10": 0.669189483858645
+      }
+    },
+    {
+      "seed": 3023,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9368496714159846,
+        "local_defined": 0.859375,
+        "local_alignment": 0.9507641857320612,
+        "local_excess": 0.014555826061405241,
+        "polarization": 0.9700544169172645,
+        "all_alignment": 0.9366499418392777,
+        "nearest_alignment": 0.9428187720477581,
+        "nearest_distance": 0.8370596254244447,
+        "mean_neighbors": 0.04199218944995664,
+        "largest_component": 0.09054129803553224,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3937814235687256,
+        "terminal": 0.013392857275903225,
+        "attempts": 13.8125,
+        "captures": 13.8125
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.1416799789876677,
+        "local_defined": 1,
+        "local_alignment": 0.017371989285493328,
+        "local_excess": -0.0052398309899217566,
+        "polarization": 0.2730988529510796,
+        "all_alignment": 0.023054182984196814,
+        "nearest_alignment": 0.034746065735816956,
+        "nearest_distance": 0.6761076916009188,
+        "mean_neighbors": 0.5099051487632096,
+        "largest_component": 0.18436105479486287,
+        "penetration": 1.6880222757781338e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9368496695533395,
+        "local_defined": 0.859375,
+        "local_alignment": 0.9507641824808988,
+        "local_excess": 0.014555823081173003,
+        "polarization": 0.9700544159859419,
+        "all_alignment": 0.9366499409079552,
+        "nearest_alignment": 0.9428187692537904,
+        "nearest_distance": 0.837059622630477,
+        "mean_neighbors": 0.04199218944995664,
+        "largest_component": 0.09054129803553224,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.393865704536438,
+        "terminal": 0.013392857275903225,
+        "attempts": 13.8125,
+        "captures": 13.8125
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9361853217706084,
+        "local_defined": 0.8125,
+        "local_alignment": 0.9422610379182376,
+        "local_excess": 0.006488064196533882,
+        "polarization": 0.9695581896230578,
+        "all_alignment": 0.935609201900661,
+        "nearest_alignment": 0.9421725887805223,
+        "nearest_distance": 0.8376417895779014,
+        "mean_neighbors": 0.0379464299621759,
+        "largest_component": 0.08879743644502014,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.391270250082016,
+        "terminal": 0.0078125,
+        "attempts": 13.890625,
+        "captures": 13.890625
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.7826292167883366,
+        "local_defined": 0.28125,
+        "local_alignment": 0.5464657273971372,
+        "local_excess": 0.167271229541964,
+        "polarization": 0.796574694570154,
+        "all_alignment": 0.6354763694689609,
+        "nearest_alignment": 0.7446508635766804,
+        "nearest_distance": 1.5617780201137066,
+        "mean_neighbors": 0.005022321653086692,
+        "largest_component": 0.0739397348370403,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9524490721523762,
+        "local_defined": 1,
+        "local_alignment": 0.944688175804913,
+        "local_excess": 0.022064359262685684,
+        "polarization": 0.9611855121329427,
+        "all_alignment": 0.9225736828520894,
+        "nearest_alignment": 0.9402743605896831,
+        "nearest_distance": 0.8281930983066559,
+        "mean_neighbors": 0.040283205002197064,
+        "largest_component": 0.03023856141953729,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.06291054388566408,
+        "local_defined": 1,
+        "local_alignment": 0.009771048530637927,
+        "local_excess": 0.006622467141824018,
+        "polarization": 0.12919223168864846,
+        "all_alignment": 0.0030668344033983885,
+        "nearest_alignment": 0.017682166573649738,
+        "nearest_distance": 0.6765239546075463,
+        "mean_neighbors": 0.5132184997200966,
+        "largest_component": 0.06215122912544757,
+        "penetration": 2.893752410653219e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9486723560839891,
+        "local_defined": 1,
+        "local_alignment": 0.9535903846845031,
+        "local_excess": 0.0034141771632221207,
+        "polarization": 0.9755999045446515,
+        "all_alignment": 0.9500611582770944,
+        "nearest_alignment": 0.9536295467987657,
+        "nearest_distance": 0.5994714051485062,
+        "mean_neighbors": 0.9361747074872255,
+        "largest_component": 0.19213868002407253,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.015498633575589338,
+        "local_defined": 1,
+        "local_alignment": -0.07902731420472264,
+        "local_excess": -0.021896398180615506,
+        "polarization": 0.12037706794217229,
+        "all_alignment": -0.057072579744271934,
+        "nearest_alignment": -0.20577181712724268,
+        "nearest_distance": 0.14464849955402315,
+        "mean_neighbors": 10.040318563580513,
+        "largest_component": 0.8579799253493547,
+        "penetration": 0.16546670510433614,
+        "penetration_gt_10": 0.5675223437137902
+      },
+      "lethal": {
+        "survival": 0.3329002857208252,
+        "terminal": 0.0,
+        "attempts": 24.453125,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.0349293858234887,
+        "local_defined": 1,
+        "local_alignment": -0.05393566799466498,
+        "local_excess": -0.016810726987614544,
+        "polarization": 0.17035378236323595,
+        "all_alignment": -0.037029314480605535,
+        "nearest_alignment": -0.03587930993671762,
+        "nearest_distance": 0.13806313485838473,
+        "mean_neighbors": 10.184431374073029,
+        "largest_component": 0.8547014584764838,
+        "penetration": 0.192491720081307,
+        "penetration_gt_10": 0.6323940055444837
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.012550746747365338,
+        "local_defined": 1,
+        "local_alignment": -0.08454063144745305,
+        "local_excess": -0.023299979533703663,
+        "polarization": 0.10677468916401267,
+        "all_alignment": -0.06120216392446309,
+        "nearest_alignment": -0.17966997146140784,
+        "nearest_distance": 0.1680192279163748,
+        "mean_neighbors": 9.635184615850449,
+        "largest_component": 0.8538644090294838,
+        "penetration": 0.008535808332453598,
+        "penetration_gt_10": 0.002232142971479334
+      },
+      "lethal": {
+        "survival": 0.32763671875,
+        "terminal": 0.0011160714784637094,
+        "attempts": 24.453125,
+        "captures": 13.984375
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.023222099181111844,
+        "local_defined": 1,
+        "local_alignment": -0.06123355421004817,
+        "local_excess": -0.010035990846510856,
+        "polarization": 0.13780737365595996,
+        "all_alignment": -0.051049091562163085,
+        "nearest_alignment": -0.3014768227003515,
+        "nearest_distance": 0.1218398098135367,
+        "mean_neighbors": 10.92103847116232,
+        "largest_component": 0.9381277915090322,
+        "penetration": 0.349107398185879,
+        "penetration_gt_10": 0.7187500400468707
+      },
+      "lethal": {
+        "survival": 0.3272298574447632,
+        "terminal": 0.0,
+        "attempts": 25.203125,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.022634138535067905,
+        "local_defined": 1,
+        "local_alignment": -0.2125803445233032,
+        "local_excess": -0.1592917608213611,
+        "polarization": 0.13098462845664471,
+        "all_alignment": -0.05322651544702239,
+        "nearest_alignment": -0.3641469881404191,
+        "nearest_distance": 0.19371095998212695,
+        "mean_neighbors": 3.5863561742007732,
+        "largest_component": 0.4227818278595805,
+        "penetration": 0.04574786282864807,
+        "penetration_gt_10": 0.178222662085318
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.00829090231218288,
+        "local_defined": 1,
+        "local_alignment": -0.07527151732938364,
+        "local_excess": -0.06181368022225797,
+        "polarization": 0.06048482592450455,
+        "all_alignment": -0.013463783878250979,
+        "nearest_alignment": -0.20839315140619874,
+        "nearest_distance": 0.14435894787311554,
+        "mean_neighbors": 10.036830849945545,
+        "largest_component": 0.28881837287917733,
+        "penetration": 0.16443442995660007,
+        "penetration_gt_10": 0.5606340914964676
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.01833217602688819,
+        "local_defined": 1,
+        "local_alignment": -0.034596765668538865,
+        "local_excess": -0.02684674680858734,
+        "polarization": 0.08916512021096423,
+        "all_alignment": -0.007841065725642693,
+        "nearest_alignment": -0.026403277508507017,
+        "nearest_distance": 0.13540891138836741,
+        "mean_neighbors": 12.078823044896126,
+        "largest_component": 0.34866770450025797,
+        "penetration": 0.2077109927777201,
+        "penetration_gt_10": 0.6538435034453869
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.009868610746707418,
+        "local_defined": 1,
+        "local_alignment": -0.04691132815787569,
+        "local_excess": -0.018412643426813702,
+        "polarization": 0.0804949754383415,
+        "all_alignment": -0.02848392870509997,
+        "nearest_alignment": -0.19880380504764616,
+        "nearest_distance": 0.13205891870893538,
+        "mean_neighbors": 16.63295289874077,
+        "largest_component": 0.7924107331782579,
+        "penetration": 0.21647421875968575,
+        "penetration_gt_10": 0.6903599612414837
+      }
+    },
+    {
+      "seed": 3037,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8889092337340117,
+        "local_defined": 1,
+        "local_alignment": 0.8762793065980077,
+        "local_excess": 0.014191103509801906,
+        "polarization": 0.9319946942850947,
+        "all_alignment": 0.8592770788818598,
+        "nearest_alignment": 0.8734008790925145,
+        "nearest_distance": 0.8001861423254013,
+        "mean_neighbors": 0.10881696829164866,
+        "largest_component": 0.11363002751022577,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3886515498161316,
+        "terminal": 0.004464285913854837,
+        "attempts": 13.9375,
+        "captures": 13.9375
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.11174591656890698,
+        "local_defined": 1,
+        "local_alignment": 0.0038188678518054076,
+        "local_excess": -0.003899993229424581,
+        "polarization": 0.2501211315393448,
+        "all_alignment": 0.008810019869997632,
+        "nearest_alignment": 0.013393351728154812,
+        "nearest_distance": 0.6725888010114431,
+        "mean_neighbors": 0.5048828292638063,
+        "largest_component": 0.18359375651925802,
+        "penetration": 1.7212837735008923e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.887611092068255,
+        "local_defined": 1,
+        "local_alignment": 0.8746624421328306,
+        "local_excess": 0.013058977623586543,
+        "polarization": 0.9319583596661687,
+        "all_alignment": 0.8592070015147328,
+        "nearest_alignment": 0.873129271902144,
+        "nearest_distance": 0.8007277986034751,
+        "mean_neighbors": 0.10797991477011237,
+        "largest_component": 0.11349051853176206,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3886515498161316,
+        "terminal": 0.004464285913854837,
+        "attempts": 13.9375,
+        "captures": 13.9375
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8848440619185567,
+        "local_defined": 1,
+        "local_alignment": 0.8765095202252269,
+        "local_excess": 0.01457877143911901,
+        "polarization": 0.9317034846171737,
+        "all_alignment": 0.8588083311915398,
+        "nearest_alignment": 0.8755709137767553,
+        "nearest_distance": 0.7996330698952079,
+        "mean_neighbors": 0.11035156623984221,
+        "largest_component": 0.11321150069124997,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      },
+      "lethal": {
+        "survival": 0.3846436142921448,
+        "terminal": 0.0066964291036129,
+        "attempts": 13.90625,
+        "captures": 13.90625
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.3714661367703229,
+        "local_defined": 0.75,
+        "local_alignment": 0.20409773228069147,
+        "local_excess": 0.06775559516002734,
+        "polarization": 0.43689222843386233,
+        "all_alignment": 0.16867983973497758,
+        "nearest_alignment": 0.3336131521500647,
+        "nearest_distance": 1.4740840438753366,
+        "mean_neighbors": 0.014090402575675398,
+        "largest_component": 0.07826451177243143,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.8972875569015741,
+        "local_defined": 1,
+        "local_alignment": 0.8689290089532733,
+        "local_excess": 0.043400341128290165,
+        "polarization": 0.9104486480355263,
+        "all_alignment": 0.8262932654470205,
+        "nearest_alignment": 0.8651882950216532,
+        "nearest_distance": 0.7847265349701047,
+        "mean_neighbors": 0.1515415795147419,
+        "largest_component": 0.04038783547002822,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.05622358438267838,
+        "local_defined": 1,
+        "local_alignment": -0.001230792699061567,
+        "local_excess": -0.0040874380697459856,
+        "polarization": 0.12858130573295057,
+        "all_alignment": 0.003034131965250708,
+        "nearest_alignment": 0.005219485661655199,
+        "nearest_distance": 0.670419798232615,
+        "mean_neighbors": 0.5228794948197901,
+        "largest_component": 0.060076034686062485,
+        "penetration": 3.0309561767968146e-09,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.9027264900505543,
+        "local_defined": 1,
+        "local_alignment": 0.9033385002985597,
+        "local_excess": 0.010944330684878878,
+        "polarization": 0.9466317212209105,
+        "all_alignment": 0.8925072448328137,
+        "nearest_alignment": 0.9018132891505957,
+        "nearest_distance": 0.5632078070193529,
+        "mean_neighbors": 1.0970285097137094,
+        "largest_component": 0.22589984047226608,
+        "penetration": 0.0,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "direct",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.017946455758647062,
+        "local_defined": 1,
+        "local_alignment": -0.08292757358867675,
+        "local_excess": -0.026267295274578828,
+        "polarization": 0.12156469537876546,
+        "all_alignment": -0.056528378976508975,
+        "nearest_alignment": -0.18109765532426536,
+        "nearest_distance": 0.14650327968411148,
+        "mean_neighbors": 9.399554155766964,
+        "largest_component": 0.8268694402649999,
+        "penetration": 0.16008611244615167,
+        "penetration_gt_10": 0.5523856314830482
+      },
+      "lethal": {
+        "survival": 0.3251720666885376,
+        "terminal": 0.0,
+        "attempts": 24.265625,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.0030634158802058664,
+        "local_excess": -0.002621934028866235,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.00974288747238461,
+        "nearest_distance": 0.5418554162606597,
+        "mean_neighbors": 1.0936105363070965,
+        "largest_component": 0.3095005687791854,
+        "penetration": 0.00029189450185687985,
+        "penetration_gt_10": 0.0014648438373114914
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "reference",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.03522591622459004,
+        "local_defined": 1,
+        "local_alignment": -0.05365347240876872,
+        "local_excess": -0.015371984641205927,
+        "polarization": 0.16734671872109175,
+        "all_alignment": -0.038230410355026834,
+        "nearest_alignment": -0.04154479023418389,
+        "nearest_distance": 0.1360382109414786,
+        "mean_neighbors": 10.354632094502449,
+        "largest_component": 0.8645368423312902,
+        "penetration": 0.2032904663356021,
+        "penetration_gt_10": 0.6524832933209836
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.015959146341629094,
+        "local_defined": 1,
+        "local_alignment": -0.08623492857441306,
+        "local_excess": -0.026648851903019022,
+        "polarization": 0.11290297482628375,
+        "all_alignment": -0.05954042403027415,
+        "nearest_alignment": -0.15077869343804196,
+        "nearest_distance": 0.168679021531716,
+        "mean_neighbors": 9.309152156114578,
+        "largest_component": 0.8302874090149999,
+        "penetration": 0.008419192652581842,
+        "penetration_gt_10": 0.001255580413271673
+      },
+      "lethal": {
+        "survival": 0.325381338596344,
+        "terminal": 0.0011160714784637094,
+        "attempts": 23.96875,
+        "captures": 13.984375
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "harder",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01050221993125433,
+        "local_excess": 0.004770194911543513,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.012459340017812792,
+        "nearest_distance": 0.5416184663772583,
+        "mean_neighbors": 1.1042132209986448,
+        "largest_component": 0.3131278003565967,
+        "penetration": 7.757210848755719e-07,
+        "penetration_gt_10": 0.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.020286629671318224,
+        "local_defined": 1,
+        "local_alignment": -0.05940534814726561,
+        "local_excess": -0.009109286312877884,
+        "polarization": 0.14051615470089018,
+        "all_alignment": -0.05017140891868621,
+        "nearest_alignment": -0.30563395959325135,
+        "nearest_distance": 0.12038416368886828,
+        "mean_neighbors": 10.965541668236256,
+        "largest_component": 0.9374302504584193,
+        "penetration": 0.35636356472969055,
+        "penetration_gt_10": 0.7255859691649675
+      },
+      "lethal": {
+        "survival": 0.338506817817688,
+        "terminal": 0.0,
+        "attempts": 24.65625,
+        "captures": 14.0
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "pass_through",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": 0.01604477302316809,
+        "local_excess": 0.00975957744230982,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": 0.026723702972958563,
+        "nearest_distance": 0.5399097111076117,
+        "mean_neighbors": 1.08244982175529,
+        "largest_component": 0.3064313717186451,
+        "penetration": 0.024363180316868238,
+        "penetration_gt_10": 0.059361051593441516
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.01895882846065433,
+        "local_defined": 1,
+        "local_alignment": -0.20741693885065615,
+        "local_excess": -0.15451197605580091,
+        "polarization": 0.13264435320161283,
+        "all_alignment": -0.05288798190304078,
+        "nearest_alignment": -0.32958548376336694,
+        "nearest_distance": 0.19456419325433671,
+        "mean_neighbors": 3.5696151088923216,
+        "largest_component": 0.41838729567825794,
+        "penetration": 0.04109151276452394,
+        "penetration_gt_10": 0.16008650172443595
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "large_sparse",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.23671944648958743,
+        "local_defined": 1,
+        "local_alignment": -0.03236904855657485,
+        "local_excess": -0.03691250858537387,
+        "polarization": 0.24918897461611778,
+        "all_alignment": 0.005819610669277608,
+        "nearest_alignment": -0.0012219974159961566,
+        "nearest_distance": 1.0761785479262471,
+        "mean_neighbors": 0.2726004566065967,
+        "largest_component": 0.15115792746655643,
+        "penetration": 3.7436575147647456e-05,
+        "penetration_gt_10": 0.00020926340948790312
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.007525026292569237,
+        "local_defined": 1,
+        "local_alignment": -0.07547954079927877,
+        "local_excess": -0.06220575363840908,
+        "polarization": 0.061515986220911145,
+        "all_alignment": -0.013263441680464894,
+        "nearest_alignment": -0.1881540996255353,
+        "nearest_distance": 0.1451534596271813,
+        "mean_neighbors": 9.794922344386578,
+        "largest_component": 0.28505163080990314,
+        "penetration": 0.16266926052048802,
+        "penetration_gt_10": 0.5595180261880159
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.11435395061562303,
+        "local_defined": 1,
+        "local_alignment": 0.0028130041032454756,
+        "local_excess": 0.0025438864358875435,
+        "polarization": 0.12078706594184041,
+        "all_alignment": 0.00042499871688050916,
+        "nearest_alignment": 0.0070655580584571,
+        "nearest_distance": 0.536899452097714,
+        "mean_neighbors": 1.1627720892429352,
+        "largest_component": 0.12172154453583062,
+        "penetration": 0.00042279283381810306,
+        "penetration_gt_10": 0.0016043527502915822
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "large_equal_density",
+      "eye": "scrambled",
+      "metrics": {
+        "translation": 0.017983598894716124,
+        "local_defined": 1,
+        "local_alignment": -0.04394506249809638,
+        "local_excess": -0.03527646410657326,
+        "polarization": 0.0860009710304439,
+        "all_alignment": -0.00870717761972628,
+        "nearest_alignment": -0.04559977848111885,
+        "nearest_distance": 0.13664831826463342,
+        "mean_neighbors": 11.095110796391964,
+        "largest_component": 0.3192313192412257,
+        "penetration": 0.20301994099281728,
+        "penetration_gt_10": 0.6467111026868224
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "intact",
+      "metrics": {
+        "translation": 0.01028032717977112,
+        "local_defined": 1,
+        "local_alignment": -0.047643990837968886,
+        "local_excess": -0.019769574956626457,
+        "polarization": 0.08421012631151825,
+        "all_alignment": -0.02786118572112173,
+        "nearest_alignment": -0.1548839993774891,
+        "nearest_distance": 0.13156573369633406,
+        "mean_neighbors": 16.34396018087864,
+        "largest_component": 0.7777622942812741,
+        "penetration": 0.2186392650473863,
+        "penetration_gt_10": 0.6941964663565159
+      }
+    },
+    {
+      "seed": 3041,
+      "pressure": "interference",
+      "setting": "crowded",
+      "eye": "transparent",
+      "metrics": {
+        "translation": 0.16336937382584438,
+        "local_defined": 1,
+        "local_alignment": 0.015373240630651708,
+        "local_excess": 0.013280135344757582,
+        "polarization": 0.17234823753824458,
+        "all_alignment": 0.0020546853943415044,
+        "nearest_alignment": 0.019477952948363964,
+        "nearest_distance": 0.3801262495107949,
+        "mean_neighbors": 2.295480005443096,
+        "largest_component": 0.4429757436737418,
+        "penetration": 0.0012465665631355982,
+        "penetration_gt_10": 0.005266462321742438
+      }
+    }
+  ],
+  "device": "cuda",
+  "torch": "2.7.1+cu126"
+}

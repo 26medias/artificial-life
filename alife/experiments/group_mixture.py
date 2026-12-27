@@ -61,18 +61,22 @@ def mixed_simulation(arena, visible, blind, number, hidden, mode="transparent"):
 
 
 @torch.no_grad()
-def contest(sim, cfg):
+def durations(sim, cfg):
     state = sim.start(cfg.worlds, seed=cfg.seed)
     group = state.groups["cohort"]
     full = group.genes["full"]
-    if not full.any(1).all() or full.all(1).any():
-        raise ValueError("A contest requires both phenotypes in each world")
     # Keep the initial assignment. Dead rows no longer hold genes.
     duration = torch.zeros_like(group.age)
     for _ in range(cfg.steps):
         state = sim(state).state
         duration += state.groups["cohort"].alive
-    values = duration.float() / cfg.steps
+    return full, duration.float() / cfg.steps
+
+
+def contest(sim, cfg):
+    full, values = durations(sim, cfg)
+    if not full.any(1).all() or full.all(1).any():
+        raise ValueError("A contest requires both phenotypes in each world")
 
     def average(mask):
         return (values * mask).sum(1) / mask.sum(1)

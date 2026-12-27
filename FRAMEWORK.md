@@ -128,3 +128,20 @@ The [Mosaic adapter](alife/habitats/mosaic.py) demonstrates this separation. Eve
 ```bash
 python -m alife.experiments.mosaic --seeds 401 --worlds 8 --kinds stride inertia
 ```
+
+## Compare spatial histories
+
+The [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html) accepts a single paired JSON file. It displays real recorded states. It does not execute policies or infer the path between frames. The supplied pairs compare two steering controllers from the [collective motion study](research/collective.md). The format also accepts other 2D bodies, worlds and measurements.
+
+```bash
+python -m examples.record_movement --fit 3011 --view free
+python -m http.server 8703 --bind 127.0.0.1 -d docs
+```
+
+Open [the local viewer](http://127.0.0.1:8703/inspect.html) and select **Open JSON** to load `runs/movement.json`. It also works by opening `docs/inspect.html` directly and selecting a JSON file. Browser catalog loading requires HTTP. The viewer reads a chosen file locally. A recording contains no checkpoint or optimizer state. The [checkpoint API](alife/core/checkpoint.py) is the right tool for an exact continuation.
+
+To adapt the instrument, use `alife.analysis.recording.observe` on a pre-decision state. Supply a population name, world index and list of scalar measurements. Optional properties are scalar tensors with [world, slot] shape. Attach the action request for this tick or a recorded internal variable. The helper reads position, radius and heading or velocity. Match two lists of frames with `comparison` and write the result with `save`. The [example](examples/record_movement.py) keeps both clips on the same timeline. Both start with the same coordinates, orientations and world seed. IDs are local to their respective worlds. Choosing one ID highlights that row in either recording when present.
+
+The versioned format is `alife.xy.v1`. Its top-level fields are a name, a note, a two-element extent, a periodic flag, metric and property names and two panels. Each panel contains a title and frames. Each frame is an array of the tick, scalar metrics, bodies and markers. A body row holds UID, x, y, radius, heading in radians and the optional properties in order. A marker holds x, y, radius and heading. Coordinates increase rightward and downward. Historical tracks use the shortest wrapped displacement in periodic worlds. Capture frequently enough to avoid ambiguity after half-box crossings. Floating values round to five decimal places.
+
+The viewer starts paused three quarters of the way through a recording. Drag to the beginning to compare initial conditions. Playback advances at twelve recorded frames per second at normal speed. `python tools/check_inspector.py` runs browser checks against a locally served catalog when Playwright and Chrome are installed.
