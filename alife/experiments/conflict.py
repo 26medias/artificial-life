@@ -130,7 +130,7 @@ class Conflict(Probe):
         index = "AB".index(stimulus.material)
         cue = self.bank[:, index : index + 1]
         # Only the first action and time to first contact are measured. The
-        # test itself has the same inert outcome assignment in both branches.
+        # test itself has the same random outcome assignment in both branches.
         return {
             **f,
             "surfaces.material": cue + self.noise,
@@ -158,7 +158,9 @@ def diagnostic(data):
     after benefit and injury, pooled across both valid histories.
     """
     result = {}
-    for metric in READOUTS:
+    if set(data) != {(s, c) for s in SIGNS for c in TESTS}:
+        raise ValueError("All crossed histories and cues are required")
+    for metric in next(iter(data.values())):
         conflict = []
         anchor = []
         for (polarity, cue), row in data.items():

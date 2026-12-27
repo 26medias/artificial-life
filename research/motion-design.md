@@ -42,3 +42,31 @@ Force six contacts at fixed intervals. Draw four continuous spectra A through D.
 | 36 | − | D slow | D slow |
 
 Both branches have the same outcomes, timing, initial two experiences with A and B, most recent event and multiset of physical speed–material pairs. Angles and optical perturbations are paired by time. Only the middle order changes. A and B never appear at the other speed. After eight blank ticks, test **A slow** and **B fast**. Compare contact after the material history with contact after the motion history, with positive sign for the difference when material predicts benefit and negative otherwise. Average the two tests and two polarities in each paired world before estimating uncertainty. The score ranges from −1 to 1. A fixed strategy based only on speed or only on the past effect of the test material scores zero. Also retest A fast and B slow as familiar controls. These histories are interventions. A large contrast alone cannot establish explicit rule induction.
+
+## Measurements and replication
+
+Use 2,048 paired test worlds per policy. Keep seeds fixed across policies for free motion (853751), the single-contact test (829313) and the six-contact test (833057). Hold the controller fixed during all tests, allowing its private state to update. For the free runs report gains, injuries, movement and net outcome per life under each law. Also test a midlife reversal of the speed rule, completely unpredictable effects, independent drift and a slower motor. The slower and drifting conditions both use the speed rule.
+
+On the single-contact assay, rerun the entire history with each of the following independently suppressed. These tests leave other pathways available.
+
+- Recurrent state from the previous tick
+- Endocrine state and secretion
+- Retrieval of stored records
+- Fast weights
+- Optical velocity vectors, leaving any additional scalar reading intact
+- Outcome feedback
+- All private state carried over from previous ticks
+
+Two sensor conflicts keep the object's physical velocity unchanged. Reflect just its scalar speed channel around 0.105, either for the first impact measurement or for sight on the return. The original optical velocity vectors remain accurate. A strong inversion after reflecting both channels in **separate** trials supports their use both at acquisition and retrieval. It cannot establish whether the same response would have developed with another sensor.
+
+The speed sweep varies signed speed from −0.125 to 0.155 on a new material. Negative values move away. Compare initial motor expectation here since a receding object faster than the organism cannot be intercepted. A response to fast motion in both directions can be appropriate under the speed assignment law. It is insufficient to establish detection of imminent collision.
+
+Inspect key similarities separately using 4,096 pairs of unit spectra, seed 862317. Change speed from 0.085 to 0.125, appearance to an independent draw, or both. Report mean cosine similarity and the fraction at or above the learned store's fixed merge threshold. This checks the representation used by the store, independent of whether the controller actually uses its readout.
+
+The calibrated pilot had a large speed effect at two test speeds even when the material changed. It also moved away from a receding object of matching speed. This informed the direction diagnostics. The six-event histories are ordered and atypical. Even with high scores, check if a simple response to the most recent conflict or its timing could explain the behavior.
+
+```bash
+python -m alife.experiments.motion --device cuda --graph
+python -m alife.experiments.evaluate_motion --device cuda
+python -m tools.audit_motion runs/motion-eval
+```

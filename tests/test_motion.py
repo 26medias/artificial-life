@@ -17,6 +17,7 @@ from alife.experiments.conflict import (
     diagnostic,
     factorial,
 )
+from alife.experiments.evaluate_motion import ReversedReading, axes, intervention
 from alife.experiments.motion import DESIGNS
 from alife.habitats.encounters import Passage, build, motion_channels, plan
 from alife.learning.encounters import Course, Stimuli
@@ -172,3 +173,46 @@ class RuleDiscrimination(unittest.TestCase):
             metrics = diagnostic(pairs)["contact"]
             self.assertTrue(metrics["familiar"].eq(1).all())
             self.assertTrue(metrics["conflict"].eq(float(read_mode == "infer")).all())
+
+
+class SpeedControls(unittest.TestCase):
+    def test_motion_and_appearance_are_separate_axes(self):
+        cases = {}
+        for a in SPEEDS:
+            for b in SPEEDS:
+                for identity in ("novel", "familiar"):
+                    x = torch.tensor([float(a == b), float(a != b)])[:, None]
+                    y = torch.tensor(
+                        [float(identity == "familiar"), float(identity == "novel")]
+                    )[:, None]
+                    cases[a, b, identity] = {"response": x, "cue": y}
+        result = axes(cases)
+        self.assertEqual(result["response"]["speed"].item(), 1.0)
+        self.assertEqual(result["response"]["appearance"].item(), 0.0)
+        self.assertEqual(result["cue"]["speed"].item(), 0.0)
+        self.assertEqual(result["cue"]["appearance"].item(), 1.0)
+
+    def test_reverse_sensor_preserves_every_other_measurement(self):
+        for cfg in (DESIGNS["calibrated"], DESIGNS["coupled"]):
+            p = Probe(8, CPU, receptor=cfg, conditioning_speed=0.085)
+            m = Navigator(Navigation(channels=cfg.feature_width))
+            default = p.course.eye
+            f, b = p.course.initial(p.data)
+            ordinary = default.observe(f, b)
+            visual = ReversedReading(p.cfg, "reverse_visual").observe(f, b)
+            valid = visual["present"]
+            self.assertTrue(valid.any())
+            for key, x in ordinary.items():
+                if key != "spectrum":
+                    torch.testing.assert_close(visual[key], x)
+                    continue
+                torch.testing.assert_close(visual[key][..., :-2], x[..., :-2])
+                self.assertFalse(visual[key][~valid].any())
+                values = visual[key][..., -2][valid] * cfg.speed_scale + cfg.speed_zero
+                torch.testing.assert_close(values, torch.full_like(values, 0.125))
+            h = p.histories(m, delays=(0,))[0]
+            impact = ReversedReading(p.cfg, "reverse_impact").observe(h.fields, h.body)
+            v = impact["last_touch"][..., -2] * cfg.speed_scale + cfg.speed_zero
+            torch.testing.assert_close(v, torch.full_like(v, 0.125))
+            intervention(p, m, "slow", "reverse_impact")
+            self.assertIs(default, p.course.eye)
