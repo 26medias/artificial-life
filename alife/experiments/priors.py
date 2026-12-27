@@ -111,7 +111,7 @@ def contrast(values, positive, negative):
     return report
 
 
-def run_probes(probe, model, arm):
+def run_probes(probe, model, arm, *, ledger=None):
     memory = probe.histories(model, (8,), intervention=arm)[8]
     familiar = probe.run(model, memory, intervention=arm)
     novel = probe.run(model, memory, Return(novel=True), intervention=arm)
@@ -122,6 +122,14 @@ def run_probes(probe, model, arm):
         repeated[order] = probe.run(
             model, history, Return(novel=True), intervention=arm
         )
+    if ledger is not None:
+        tests = {"familiar": familiar, "novel": novel, **repeated}
+        # Keep the paired primary behavior for every order and intervention.
+        ledger["contact"] = {
+            key: x["contact"].to(torch.uint8).tolist() for key, x in tests.items()
+        }
+        if arm == "intact":
+            ledger["radial"] = {key: x["radial"].tolist() for key, x in tests.items()}
     matched = {
         k: torch.stack([r[k] for r in repeated.values()]).mean(0) for k in METRICS
     }
@@ -161,7 +169,9 @@ def summary(records):
 
 
 @torch.no_grad()
-def study(roots, device, worlds, *, seeds=SEEDS, controls=False):
+def study(roots, device, worlds, *, seeds=SEEDS, controls=False, ledgers=None):
+    if worlds < 2:
+        raise ValueError("At least two worlds required")
     probe = Probe(worlds, device, seed=SEED)
     cfgs = {k: Passage(prior=k) for k in LAWS}
     tests = {}
@@ -190,11 +200,18 @@ def study(roots, device, worlds, *, seeds=SEEDS, controls=False):
                 "free": {},
                 "probes": {},
             }
+            raw = {"free": {}, "probes": {}}
             for case, params in tests.items():
-                data, _ = free(brain, *params)
+                data, counts = free(brain, *params)
+                raw["free"][case] = counts.tolist()
                 row["free"][case] = data
             for arm in arms:
-                row["probes"][arm] = run_probes(probe, brain, arm)
+                raw["probes"][arm] = {}
+                row["probes"][arm] = run_probes(
+                    probe, brain, arm, ledger=raw["probes"][arm] if ledgers else None
+                )
+            if ledgers is not None:
+                save(ledgers / f"{name}-{seed}.json.gz", raw)
             records.append(row)
             print(
                 seed,
@@ -235,6 +252,11 @@ if __name__ == "__main__":
         key: args.base if key == "balanced" else args.root / key for key in args.laws
     }
     result = study(
-        roots, args.device, args.worlds, seeds=args.seeds, controls=args.controls
+        roots,
+        args.device,
+        args.worlds,
+        seeds=args.seeds,
+        controls=args.controls,
+        ledgers=args.out.parent / (args.out.stem + "-ledgers"),
     )
     save(args.out, result)
