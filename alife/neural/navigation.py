@@ -187,6 +187,8 @@ class Navigator(Controller):
         if self.spec.modular:
             context = torch.cat((h, memory["pool"]), -1)
             records = self.memory.write(memory, signature, effect, touched)
+            if "memory_capacity" in genes:
+                records = self.memory.limit(records, genes["memory_capacity"])
             state.update(records)
             recall = self.memory(queries, records)
             weights, rate = self.plastic.write(

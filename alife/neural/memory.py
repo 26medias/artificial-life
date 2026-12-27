@@ -6,7 +6,7 @@ import torch
 import torch.nn.functional as F
 from torch import Tensor, nn
 
-from alife.core import Layout, select
+from alife.core import Layout, masked, select
 
 
 class Episodes(nn.Module):
@@ -46,6 +46,21 @@ class Episodes(nn.Module):
             "effects": push("effects", effect),
             "occupied": push("occupied", valid),
         }
+
+    def limit(self, records, capacity):
+        """Retain at most a private integer number of the newest entries.
+
+        Clear payloads as well as occupancy. A subsequent increase in expressed
+        capacity cannot reveal the overwritten history of a smaller store.
+        """
+        used = records["occupied"]
+        if capacity.shape != used.shape[:-1] or capacity.dtype not in (
+            torch.int32,
+            torch.int64,
+        ):
+            raise ValueError("Expected one integer capacity per memory")
+        seats = torch.arange(self.count, device=capacity.device)
+        return masked(records, seats < capacity.unsqueeze(-1))
 
     def forward(self, queries, state):
         cosine = queries @ state["keys"].transpose(-1, -2)

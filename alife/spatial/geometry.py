@@ -237,3 +237,24 @@ def cast(
     return Image(
         torch.minimum(limit, torch.minimum(distance, wall)), present, colors, motion
     )
+
+
+def entry_time(
+    box: Box, separation: Tensor, velocity: Tensor, radius: Tensor
+) -> Tensor:
+    """First sphere contact in a tick, or infinity if the paths miss.
+
+    Pass relative position and relative velocity, and the sum of both radii.
+    For periodic geometry the nearest image is sufficient when the maximum
+    relative displacement plus radius is below half the shortest side.
+    """
+    offset = box.displacement(separation)
+    distance = offset.square().sum(-1) - radius.square()
+    speed2 = velocity.square().sum(-1)
+    approach = -(offset * velocity).sum(-1)
+    discriminant = approach.square() - speed2 * distance
+    # Rationalized smaller root avoids cancellation near initial contact.
+    denominator = approach + discriminant.clamp_min(0).sqrt()
+    t = distance / denominator.clamp_min(torch.finfo(distance.dtype).tiny)
+    hit = (approach > 0) & (discriminant >= 0) & (t <= 1)
+    return torch.where(distance <= 0, 0.0, t.masked_fill(~hit, torch.inf))
