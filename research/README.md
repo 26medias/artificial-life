@@ -32,3 +32,9 @@ python -m examples.transfer --device cuda --worlds 256 --steps 400
 An encoder compresses each ray from 12 measurements to eight values. The mean squared error on synthetic test scenes was 0.00147, compared with 0.00462 for PCA. In crowded dim worlds, resource intake under a fixed response came within 0.7% of raw sensing even as the decoder missed 84.5% of close approaches. We varied material properties while exactly preserving trajectories, then tested unlabeled calibration across five training seeds. More varied experience helped transfer but did not make aggregate reconstruction accuracy a reliable proxy for preserving motion cues.
 
 [Study, assumptions and reproduction commands](perception.md) · [Reference sensor](../alife/retina.py) · [Calibration results](../results/calibration.json)
+
+## 03 · Can a private experience change a later choice?
+
+In a contextual sampling task, the same material can have opposite effects across worlds and within a life. Five matched training seeds favor the modular policy over a recurrent baseline with the same experience and nearly identical trainable parameter count. The modular model has substantially more private memory. Blocking episodic recall drops its score from 0.591 to 0.401. Suppressing endocrine drive has very little effect in this task. Neither design preserves a strong preference through 64 unrelated contacts.
+
+[Study and limitations](adaptation.md) · [Evaluation results](../results/adaptation/learning.json) · [Branch a life at a single contact](../examples/experience.py)

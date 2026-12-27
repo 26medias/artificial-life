@@ -14,6 +14,21 @@ python -m examples.transfer --steps 400 --worlds 32
 
 See the [installation and extension guide](FRAMEWORK.md) and [transfer results](research/README.md). The transfer example uses a designed policy. It tests software interfaces, not the emergence of intelligence.
 
+## Learning within one life
+
+A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.
+
+[![A reversal exposes the cost of a previous preference and shows how quickly a single experience fades](results/adaptation/learning.png)](research/adaptation.md)
+
+Across five training seeds, the hybrid averaged **0.591 net benefit per decision**. A recurrent baseline with nearly the same parameter count averaged 0.478. A much larger recurrent model with comparable private storage reached 0.535. Resetting all private state brought scores near chance. Removing endocrine signaling barely changed this task's score. The study separates those findings from claims about emotion or survival.
+
+```bash
+python -m examples.experience
+python -m alife.experiments.evaluate_adaptation --root results/adaptation/policies
+```
+
+[Methods and limitations](research/adaptation.md) · [Sensory transfer](research/perception.md) · [Replay one life](FRAMEWORK.md#inspect-replay-and-intervene)
+
 ## Browser experiments
 
 [Living colony](https://26medias.github.io/artificial-life/) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)

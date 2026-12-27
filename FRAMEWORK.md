@@ -91,3 +91,30 @@ These rules are replaceable modeling choices. They are intentionally simpler tha
 `alife.neural.encoding.PointCodec(channels, latent, hidden)` applies one shared function to all sensory sites. `code = codec.encode(samples)` preserves the site axis. Use `codec.decode(code)` for a reconstruction loss. `AttentionPool` computes location weights from a private context and local features. Include coordinates in those features when location matters. The optional `moments` reduction projects a field onto body directions. It discards angular detail, so it is an explicit architectural choice.
 
 For a concrete 2D example, `alife.retina.Retina(grid, reach)` expects a scalar stock field and bodies with five material channels. `alife.retina.pretrained()` loads a small reference model for the instrument. The [compression study](research/perception.md) shows how to test new environments against raw and linear controls before attributing a behavior to cognition.
+
+## A recurrent brain for a variable number of sites
+
+`alife.neural.sites.SiteBrain` implements the controller interface for a body that can address one local site per action. The receptor contract is a tensor called `sites` with axes [world, slot, site, measurement] and a tensor called `feedback` with axes [world, slot, effect]. The action is one integer `site` per organism. The decoder has shared weights across sites. The number and order of sites can change between steps. A spatial head can use a site to address a direction, a field sample or a nearby location. A controller for a different action space can reuse the components separately.
+
+| Component | What persists privately | Update |
+|---|---|---|
+| Attention and working state | Recurrent state and previous local choice | Each decision |
+| Predictor | Forecast for the last site | Updated after choosing, compared with the next bodily feedback |
+| Episodic memory | A queue of local keys and sensed effects | Each experienced contact, with similarity and recency weighting |
+| Plastic map | Matrix from local key to effect | Gated delta update on the last sampled key, then available for all current sites |
+| Neural regulator | Recent frames, phase and previous secretion | Local clock. Held secretion between updates |
+| Concentrations | Bounded pools | Each tick, with separate retention, uptake and inhibitory interactions |
+
+The experiment trains the shared parameters. It passes no trainer loss or unchosen outcomes into the policy. Memory and fast weights reset in `initial`. A genome can provide a scalar `plasticity` trait with shape `(1,)` to shift the write gate before its sigmoid. The trait is a predisposition. Its presence does not pass down any association.
+
+A site predictor and a history-dependent write mechanism are strong architectural assumptions. The [private learning study](research/adaptation.md) includes a parameter-matched recurrent alternative and quantifies the additional state.
+
+## Inspect, replay and intervene
+
+`alife.core.trace.Life(group, world, uid)` identifies a single life. Pass it to `inspect_life` with a pre-step state and its returned step. The trace pairs the old occupant's observations, signals, actions and events. A final record includes death and the IDs of any offspring. A recycled slot cannot become the old individual's next record. Optional fields include pre-decision memory, genes and motor intents. This inspection path synchronizes device tensors and is intended for selected histories.
+
+```bash
+python -m examples.experience --seed 7787 --tick 6
+```
+
+The example saves a checkpoint, continues, restores, and verifies every JSON line of the replay. It branches again with just the **perceived** result of the last action reversed at tick 6. See `prior.jsonl`, `actual.jsonl`, `replay.jsonl` and `counterfactual.jsonl` in `runs/experience/`. The two branches have the same action sampling quantiles and future offers. Different actions can subsequently cause different outcomes. A single trace is an illustration. Use paired populations to measure the average response to an intervention.
