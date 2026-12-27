@@ -71,7 +71,7 @@ def rollout(brain, n, device, injury_cost, varied_speed):
                 w.step(action, injury_cost),
             )
         )
-    x, action, old, value, reward = [torch.stack(t) for t in zip(*frames)]
+    x, action, old, value, reward = [torch.stack(t) for t in zip(*frames, strict=True)]
     advantage = torch.empty_like(value)
     future = gae = 0
     for t in reversed(range(STEPS)):

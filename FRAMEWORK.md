@@ -1,0 +1,87 @@
+# Headless framework
+
+[Mission](MISSION.md) · [Engine source](alife/core) · [Runnable example](examples/transfer.py) · [Research log](research/README.md)
+
+## Run a first experiment
+
+Use Python 3.12 and the pinned PyTorch version for the recorded runs. From the repository root on Linux, a CPU installation is sufficient for these examples.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e . --no-deps
+python -m examples.transfer --steps 400 --worlds 32
+python -m unittest tests.test_runtime tests.test_spatial tests.test_habitats -v
+```
+
+The transfer example runs the **same hand-written response** through five configurations. It takes samples at an arbitrary number of local ports, favors larger readings and opens its intake more when its energy reserve falls. A rooted body can change intake only. An inertial body combines port outputs into local thrust. A rotor has a finite turning rate. An inertial body in a volume has three thrust axes. A graph hopper chooses an outgoing edge. There is no switch on the organism's name in the engine or controller.
+
+### Follow one step
+
+```python
+import torch
+from examples.transfer import build
+
+engine = build("rotor", capacity=16, founders=6)
+state = engine.start(worlds=8, seed=1171)
+with torch.no_grad():
+    step = engine.step(state)
+
+record = step.records["population"]
+print(record.observations["local.samples"].shape)  # [8, 16, 8, 1]
+print(record.actions["ports"][0, 0])
+print(step.state.groups["population"].size)
+```
+
+Run a set of worlds together by increasing `worlds`. Set `engine.to("cuda")` **before** calling `start` for GPU execution. The runtime does not need a graphical display, browser or game loop.
+
+## What belongs where
+
+| Component | Inputs | Outputs and responsibility |
+|---|---|---|
+| [Genome](alife/core/genetics.py) | A layout or a batch of parents' genes | Founder traits, bounded mutation and offspring genes. Override the two methods for a different representation. |
+| [Body](alife/core/components.py) | Placement, genes and motor requests | Develop the initial body. Convert subsequent requests to physically realizable intents. |
+| [Sensor](alife/core/components.py) | The physical state of the world and a population key | Measure local channels. This adapter is a trusted boundary. Keep roles, hidden parameters, identities and future outcomes out of the observation. |
+| [Controller](alife/core/components.py) | Measurements, previous private state, genes and a random stream | Return a `Decision` with actions, replacement private state and diagnostic signals. Parameters can be shared by all lives. |
+| [Habitat](alife/core/components.py) | All populations' proposed intents in one frame | Resolve interactions, physiology, survival, replacement fields, reproduction requests and measured events. |
+| [Engine](alife/core/runtime.py) | Habitat and named organism specifications | Keep time, allocate slots, apply inheritance, initialize newborns and return the next state and a per-population record. |
+
+A habitat and a body must agree on intent and state keys. The runtime makes these dependencies explicit without imposing a universal body or action space. To add another organism to the landscape, specify its receptor geometry, action interpretation and cost model. To replace the landscape entirely, implement `Habitat.start` and `Habitat.forward`. The exchange test in [test_runtime.py](tests/test_runtime.py) is a minimal example with no geometry.
+
+### Axes, ownership and timing
+
+- Individual tensors begin with **[world, slot]**. Additional axes can describe channels, appendages, a sensory image, a memory bank or weights. World fields have one row per independent world.
+- Treat the input state, its tensors and shared module parameters as read-only during a step. Components return new state. The engine masks empty slots and checks metadata. `debug=True` adds finite-value checks, which can synchronize a GPU.
+- Each population has its own fixed capacity. A UID of −1 denotes a vacant slot. Use (population name, world index, UID) to follow an individual. A slot number is temporary.
+- At tick t every sensor sees the same world. All organisms propose actions, then the habitat resolves interactions once. The record's UIDs, actions, events and deaths belong to tick t. Its newborn mask indexes tick t+1. Newborns act on the following tick.
+- Birth bids are limited to one per active parent per tick. Death frees a slot immediately. The engine chooses randomly among excess bids within a world. Only accepted bids debit a surviving parent. The body receives a placement and inherited genes. The controller initializes fresh memory. Private learned state has no implicit route through inheritance.
+- Engine state has no implicit running statistics. Keep each individual's recurrent state and acquired weights in its memory. Controllers remain ordinary PyTorch modules, so gradient computation is opt-in via the surrounding PyTorch context. Discrete survival and allocation steps are not differentiable.
+
+### Perception
+
+[Panorama](alife/spatial/sensors.py) resolves the nearest visible surface independently along each ray. All embodied populations participate. Static geometry can enter through the same material interface, including a surface absent from the organism designer's assumptions. The image contains proximity, presence, physical material channels, relative motion in a body frame and contact. Angular resolution belongs to the receptor. A panoramic eye, a narrow field or a 3D array can share the intersection code.
+
+[Receptors](alife/spatial/sensors.py) sample continuous fields at body-relative locations. [Grid](alife/spatial/fields.py) implements interpolation, deposition, diffusion and simultaneous local competition. Closed boxes reflect at boundaries. Periodic ray casting uses the closest image of each object, so keep reach plus object radius below half the shortest side. The reference spatial bodies are permeable to one another. Visibility surfaces provide sensory geometry, not rigid-body collision mechanics. The graph adapter measures adjacent stores without returning node identities. The transfer baseline uses field samples and internal energy only.
+
+### Save, fork and replay
+
+```python
+from alife.core import checkpoint
+
+recipe = {"experiment": "rotor", "capacity": 16, "founders": 6}
+checkpoint.save("runs/tick.pt", engine, step.state, recipe=recipe)
+second = build("rotor", capacity=16, founders=6)
+restored = checkpoint.load("runs/tick.pt", second, recipe=recipe)
+branch = restored.clone()
+```
+
+Checkpoints include shared weights, dynamic world fields, bodies, genes, ages, identity counters, private memory, seed and tick. Supply the same experiment configuration and trusted implementation on load. Put all non-tensor configuration in the recipe. The format stores data with PyTorch's weights-only loader. It does not package arbitrary code or optimizer state.
+
+The runtime gives each phase a named random stream derived from the seed and tick. Fork a stream for independent subcomponents. Keep stochastic behavior on those streams, avoid global random draws and batch-wide normalization across worlds. Replaying a branch requires the same shapes, implementation, software and device. Parallel floating-point reductions can give small differences, especially when several agents withdraw from the same cell on GPU. Do not assume bitwise agreement across devices.
+
+## Reference energy accounting
+
+[ResourceWorld](alife/habitats/resource.py) replenishes a scalar stock, moves all participants and distributes available resources to competing bodies in proportion to requests at each site. Intake, metabolic loss, overflow and death are recorded separately from the allocation of offspring. An accepted birth transfers stores between bodies. The accounting test compares initial field plus body energy with final field plus body energy, adding external replenishment and subtracting losses. It exercises births, deaths, empty rows and full populations.
+
+These rules are replaceable modeling choices. They are intentionally simpler than the conditions needed to infer natural evolution or animal physiology.

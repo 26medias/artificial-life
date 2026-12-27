@@ -1,0 +1,37 @@
+{
+  "anchored": {
+    "mean_alive": 9.15625,
+    "births": 301,
+    "deaths": 200,
+    "consumed_per_world": 20.8836727142334,
+    "max_generation": 4
+  },
+  "thrust": {
+    "mean_alive": 16.0,
+    "births": 512,
+    "deaths": 192,
+    "consumed_per_world": 42.63205337524414,
+    "max_generation": 3
+  },
+  "rotor": {
+    "mean_alive": 16.0,
+    "births": 512,
+    "deaths": 192,
+    "consumed_per_world": 42.67713928222656,
+    "max_generation": 2
+  },
+  "volume": {
+    "mean_alive": 16.0,
+    "births": 512,
+    "deaths": 192,
+    "consumed_per_world": 42.147987365722656,
+    "max_generation": 2
+  },
+  "network": {
+    "mean_alive": 15.90625,
+    "births": 509,
+    "deaths": 192,
+    "consumed_per_world": 41.029476165771484,
+    "max_generation": 3
+  }
+}

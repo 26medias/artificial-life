@@ -80,7 +80,7 @@ console.log(JSON.stringify(cases.map(opts => trial(weights, opts))));
                 ["node", "-e", js], text=True, input=json.dumps([self.weights, cases])
             )
         )
-        for options, path in zip(cases, paths):
+        for options, path in zip(cases, paths, strict=True):
             w = Arena(1, "cpu")
             w.danger.fill_(1.0)
             w.start(torch.tensor([[options.get("hue", 1.0)]]))

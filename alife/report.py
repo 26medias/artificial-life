@@ -42,11 +42,11 @@ def render():
     for i, title in enumerate(HEADERS):
         label(191 + 130 * i, 35, title, True)
     for group, (key, title) in enumerate(
-        zip(SETTINGS, ["Cost 4", "Cost 2", "Varied speed"])
+        zip(SETTINGS, ["Cost 4", "Cost 2", "Varied speed"], strict=True)
     ):
         scores = json.loads(Path(f"results/{key}.json").read_text())
         rows = [values(scores[f"seed{i}"]) for i in range(1, 6)]
-        print(key, *(f"{mean(col):.2f}" for col in zip(*rows)))
+        print(key, *(f"{mean(col):.2f}" for col in zip(*rows, strict=True)))
         for i, row in enumerate(rows):
             y = 50 + group * 181 + 33 * i
             if i == 0:

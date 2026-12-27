@@ -1,10 +1,24 @@
 # Artificial Life
 
-The [research mission](MISSION.md) is to build a general-purpose framework for studying how behavior emerges through experience, learning and evolution across different kinds of simulated life.
+A [general-purpose artificial life research framework](MISSION.md) for studying how bodies, experience, internal signals and evolution shape behavior.
 
-[**Run the living colony →**](https://26medias.github.io/artificial-life/) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)
+[**Headless framework**](FRAMEWORK.md) · [Research log](research/README.md) · [Experiments](#browser-experiments)
 
-The current prototype uses an NPC controller and a persistent 2D ecosystem to study how memory, internal signals and competition shape behavior. The same movement networks run in controlled PyTorch experiments, a browser simulation and headless Node.js batches.
+## Start with the engine
+
+The PyTorch runtime separates the habitat, body, receptors, controller and inheritance. It can run parallel worlds on CPU or GPU. The first compatibility test uses a common local response in continuous 2D and 3D environments and on a graph. It exercises reproduction, competition, death and individual state without a renderer.
+
+```bash
+python -m examples.transfer --steps 400 --worlds 32
+```
+
+See the [installation and extension guide](FRAMEWORK.md) and [transfer results](research/README.md). The transfer example uses a designed policy. It tests software interfaces, not the emergence of intelligence.
+
+## Browser experiments
+
+[Living colony](https://26medias.github.io/artificial-life/) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)
+
+The earlier prototype uses an NPC controller and a persistent 2D ecosystem to study memory, internal signals and competition. These experiments have their own task-specific interfaces. They remain available for reproduction and comparison.
 
 [![A selected forager after a bite, showing its view, alarm, stress and learned associations](results/colony.png)](https://26medias.github.io/artificial-life/)
 

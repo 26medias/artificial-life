@@ -125,7 +125,13 @@ def assay(brain, model, mode, reverse, n=1024, device="cpu", seed=417):
     # Exactly one safe and one risky visitor in each pair for every agent.
     pairs = torch.stack(metrics).reshape(8, 2, -1).sum(1) / n
     return [
-        dict(zip(("bites", "safe_food", "risk_contact", "safe_contact"), row[1:]))
+        dict(
+            zip(
+                ("bites", "safe_food", "risk_contact", "safe_contact"),
+                row[1:],
+                strict=True,
+            )
+        )
         for row in pairs.tolist()
     ]
 
