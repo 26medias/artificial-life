@@ -5,7 +5,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 url = sys.argv[1] if len(sys.argv) > 1 else Path("docs/index.html").resolve().as_uri()
 Path("runs").mkdir(exist_ok=True)
@@ -50,7 +50,7 @@ with sync_playwright() as p:
         == Path("runs/restore-me.json").read_text()
     )
     page.locator("#rates button").last.click()
-    page.wait_for_timeout(450)
+    page.wait_for_function("start => world.tick > start", arg=state["tick"])
     page.locator("#pause").click()
     assert page.evaluate("world.tick") > state["tick"]
     page.locator("[data-tool=food]").click()
@@ -65,15 +65,18 @@ with sync_playwright() as p:
     page.get_by_text("Coral bite", exact=True).click()
     assert "Coral bite" in page.locator("#sequence").inner_text()
     page.locator('a[href="conditioning.html"]').click()
-    page.locator('[data-trial="1"]').click()
+    page.wait_for_selector("#runs button")
+    trial = page.locator('[data-trial="1"]')
+    trial.click()
+    expect(trial).to_have_attribute("aria-pressed", "true")
     page.locator("#scrub").evaluate(
         "e=>{e.value=32;e.dispatchEvent(new Event('input'))}"
     )
-    page.wait_for_timeout(200)
-    assert page.locator("#event").inner_text() == "Unhurt"
+    expect(page.locator("#play")).to_have_attribute("aria-label", "Play")
+    expect(page.locator("#event")).to_have_text("Unhurt")
     page.set_viewport_size({"width": 375, "height": 830})
     page.goto(url)
-    page.wait_for_timeout(450)
+    expect(page.locator("#day")).to_contain_text("Day")
     print(
         "Mobile",
         page.evaluate("document.documentElement.scrollWidth"),

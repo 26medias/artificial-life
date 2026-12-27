@@ -536,3 +536,4 @@ try {
 }
 change(world);
 requestAnimationFrame(animate);
+document.querySelector("main").inert = false;

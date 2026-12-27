@@ -249,3 +249,4 @@ for (const [group, title] of [
 set("id", "cost4 / 2");
 select(0);
 requestAnimationFrame(loop);
+document.querySelector("main").inert = false;

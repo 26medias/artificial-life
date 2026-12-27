@@ -145,3 +145,4 @@ function show() {
 }
 update();
 show();
+document.querySelector("main").inert = false;

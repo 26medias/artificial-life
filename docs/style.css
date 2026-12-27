@@ -359,3 +359,12 @@ footer {
     gap: 5px;
   }
 }
+main[inert] {
+  opacity: 0.55;
+}
+main[inert]::before {
+  content: "Loading simulation…";
+  display: block;
+  padding-top: 1rem;
+  font-weight: 600;
+}
