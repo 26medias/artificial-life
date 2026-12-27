@@ -26,3 +26,9 @@ The census is at tick 400. [CPU results](../results/transfer/cpu.json) use 32 wo
 python -m examples.transfer --worlds 32 --steps 400
 python -m examples.transfer --device cuda --worlds 256 --steps 400
 ```
+
+## 02 · What survives sensory compression?
+
+An encoder compresses each ray from 12 measurements to eight values. The mean squared error on synthetic test scenes was 0.00147, compared with 0.00462 for PCA. In crowded dim worlds, resource intake under a fixed response came within 0.7% of raw sensing even as the decoder missed 84.5% of close approaches. We varied material properties while exactly preserving trajectories, then tested unlabeled calibration across five training seeds. More varied experience helped transfer but did not make aggregate reconstruction accuracy a reliable proxy for preserving motion cues.
+
+[Study, assumptions and reproduction commands](perception.md) · [Reference sensor](../alife/retina.py) · [Calibration results](../results/calibration.json)

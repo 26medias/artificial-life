@@ -1,6 +1,7 @@
 docs/weights.js linguist-generated=true
 docs/scores.js linguist-generated=true
 docs/contact.js linguist-generated=true
+alife/assets/*.json linguist-generated=true
 docs/reversal-data.js linguist-generated=true
 results/reversal.json linguist-generated=true
 results/population.csv linguist-generated=true

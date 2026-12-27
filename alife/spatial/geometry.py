@@ -145,7 +145,7 @@ def cast(
     Exclude, if supplied, holds the observer's own surface index (or -1).
     Periodic geometry uses the closest image of each surface. Choose reach
     plus the largest radius below half the shortest side in periodic worlds.
-    Exact ties resolve to the earlier surface, or the wall for a wall tie.
+    The sensing horizon is exclusive. Ties resolve to the earlier surface, or the wall for a wall tie.
     """
     n = origin.shape[1]
     if chunk is not None:
@@ -204,7 +204,7 @@ def cast(
         valid = (along >= 0) & (discriminant >= 0) & enabled[:, :, None, :]
         entry = (along - discriminant.clamp_min(0).sqrt()).clamp_min(0)
         distance, index = entry.masked_fill(~valid, torch.inf).min(-1)
-        visible = (distance < wall) & (distance <= limit)
+        visible = (distance < wall) & (distance < limit)
         material = _read(objects.material, index)
         target_velocity = _read(objects.velocity, index) * visible[..., None]
     else:
@@ -212,7 +212,7 @@ def cast(
         visible = torch.zeros_like(limit, dtype=torch.bool)
         material = origin.new_zeros(*limit.shape, objects.material.shape[-1])
         target_velocity = torch.zeros_like(rays)
-    hit_wall = (wall <= limit) & ~visible
+    hit_wall = (wall < limit) & ~visible
     present = visible | hit_wall
     background = 0.0 if boundary is None else boundary * hit_wall[..., None]
     colors = torch.where(visible[..., None], material, background)

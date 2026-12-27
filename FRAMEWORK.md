@@ -85,3 +85,9 @@ The runtime gives each phase a named random stream derived from the seed and tic
 [ResourceWorld](alife/habitats/resource.py) replenishes a scalar stock, moves all participants and distributes available resources to competing bodies in proportion to requests at each site. Intake, metabolic loss, overflow and death are recorded separately from the allocation of offspring. An accepted birth transfers stores between bodies. The accounting test compares initial field plus body energy with final field plus body energy, adding external replenishment and subtracting losses. It exercises births, deaths, empty rows and full populations.
 
 These rules are replaceable modeling choices. They are intentionally simpler than the conditions needed to infer natural evolution or animal physiology.
+
+## Local encoders and attention
+
+`alife.neural.encoding.PointCodec(channels, latent, hidden)` applies one shared function to all sensory sites. `code = codec.encode(samples)` preserves the site axis. Use `codec.decode(code)` for a reconstruction loss. `AttentionPool` computes location weights from a private context and local features. Include coordinates in those features when location matters. The optional `moments` reduction projects a field onto body directions. It discards angular detail, so it is an explicit architectural choice.
+
+For a concrete 2D example, `alife.retina.Retina(grid, reach)` expects a scalar stock field and bodies with five material channels. `alife.retina.pretrained()` loads a small reference model for the instrument. The [compression study](research/perception.md) shows how to test new environments against raw and linear controls before attributing a behavior to cognition.
