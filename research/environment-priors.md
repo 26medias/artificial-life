@@ -23,3 +23,20 @@ In a more stringent paired history, hold the sequence of bodily effects fixed. S
 Under the balanced law the fourth material must be beneficial in the first branch and harmful in the second. Under fair independent assignments the posterior remains .5 in both. In the mixed environments the first branch gives evidence for fewer positive materials. The number of positive contacts, energy account, time and most recent outcome all match. Measure the difference in contact and first movement. A weak result on this test would limit the interpretation of a strong one-contact effect. A network can learn a useful response without representing an explicit count.
 
 These are post hoc tests of a model family. The hidden assignment law was designed. Even a response consistent with conditional probabilities would not establish that organisms implement an explicit probabilistic inference algorithm.
+
+## Which private states carry the response?
+
+An exploratory check on the first three balanced and independent fits (128 worlds) suggested a dissociation. Preventing the use of the previous working state removed much of the response to a novel material in the balanced fits. Blocking associative recall reversed the usual preference on familiar materials. These whole-life ablations can disrupt encoding and motor execution as well as remembered information.
+
+A separate intervention uses 2,048 new paired histories per fit, seed 718103. Process a single benefit or injury and forced rest with all modules intact. Immediately before the test scene, independently choose which history supplies each of four private state groups.
+
+| Group | Transferred state |
+|---|---|
+| Association | Keys, effects and occupied flags |
+| Recurrent | Working state of the recurrent cell |
+| Plastic | Private weights updated during this life |
+| Regulator | Three recent frames, secretion clock, drive and concentrations |
+
+For all 16 combinations, expose the same body to the familiar or a new material. Measure contact within 14 steps and radial propulsion on the first frame. The two intact histories are the all-benefit and all-injury rows. The other combinations can put the controller into unfamiliar states. Compare combinations at eight blank ticks. Repeat after one, 32 and 96 ticks to study timing. Only stored states change at that boundary. Subsequent dynamics are intact.
+
+Use the mean behavior when a group comes from the beneficial history minus its mean when that group comes from the harmful history, averaging over the other eight combinations. This is a marginal effect of the stored state given this particular intervention distribution. Interactions can make it differ from the effect with all other states held to the same history. Report the full table. Confirm algebraically that the four main effects and the four normalized three-factor contrasts reconstruct the intact difference. This tests what carries information at a particular time, not whether a module was necessary to form the memory or develop the decision rule.
