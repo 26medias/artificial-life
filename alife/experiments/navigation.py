@@ -47,7 +47,7 @@ def design(name, channels, rays):
 
 
 def train(method, seed, cfg, fit, device, *, graph=False, every=25, verbose=True):
-    spec = design(method, cfg.channels, cfg.rays)
+    spec = design(method, cfg.feature_width, cfg.rays)
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
         model = Navigator(spec).to(device)

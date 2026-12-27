@@ -48,10 +48,22 @@ class Passage:
     reverse: bool = False
     unpredictable: bool = False
     prior: str = "balanced"
+    motion_probability: float = 0.0
+    measure_speed: bool = False
+    speed_zero: float = 0.0
+    speed_scale: float = 0.1
 
     def __post_init__(self):
         if min(self.steps, self.period, self.surfaces, self.channels, self.rays) < 1:
             raise ValueError("Invalid encounter dimensions")
+        if not math.isfinite(self.speed_zero) or not (0 < self.speed_scale < math.inf):
+            raise ValueError("Invalid speed calibration")
+        if not 0 <= self.motion_probability <= 1:
+            raise ValueError("Invalid motion contingency")
+        if self.motion_probability and (self.slow == self.fast or self.unpredictable):
+            raise ValueError(
+                "Motion contingencies require varied speeds and persistent effects"
+            )
         if self.prior not in {"balanced", "independent", "clustered"}:
             raise ValueError("Unknown assignment law")
         if self.materials < 2 or (self.prior == "balanced" and self.materials % 2):
@@ -85,6 +97,10 @@ class Passage:
             >= self.side / 2
         ):
             raise ValueError("Motion or sensing exceeds the nearest periodic image")
+
+    @property
+    def feature_width(self):
+        return self.channels + (2 if self.measure_speed else 0)
 
     @property
     def box(self):
@@ -144,6 +160,12 @@ def plan(cfg: Passage, layout: Layout, rng):
     offset = cfg.offset * (uniform("offset", n, 1) * 2 - 1)
     start = cfg.launch * bearing + offset * lateral
     speed = cfg.slow + (cfg.fast - cfg.slow) * uniform("speed", n, 1)
+    if cfg.motion_probability:
+        # Only consequences change. No speed class or mapping enters the sensor.
+        depends_on_speed = uniform("contingency", 1) < cfg.motion_probability
+        positive_above = uniform("polarity", 1) < 0.5
+        fast = speed[..., 0] > 0.5 * (cfg.slow + cfg.fast)
+        good = torch.where(depends_on_speed, fast == positive_above, good)
     drift = direction(2 * math.pi * uniform("drift", n))
     tangent = -bearing if cfg.aim else drift
     older = cfg.surfaces - 1
@@ -208,7 +230,7 @@ class Motor(Body):
         self.register_buffer("directions", torch.cat([torch.zeros(1, 2), circle(8)]))
 
     def develop(self, layout, placement, genes, rng):
-        return {
+        result = {
             "position": placement["position"],
             "velocity": layout.zeros(2),
             "radius": layout.full(self.cfg.radius),
@@ -218,6 +240,9 @@ class Motor(Body):
             "fatigue": layout.zeros(),
             "balance": layout.zeros(),
         }
+        if getattr(self.cfg, "measure_speed", False):
+            result["impact"] = layout.zeros(2)
+        return result
 
     def forward(self, body, actions, genes, rng):
         cfg = self.cfg
@@ -229,6 +254,18 @@ class Motor(Body):
             "velocity": cfg.inertia * body["velocity"] + (1 - cfg.inertia) * thrust,
             "effort": throttle,
         }
+
+
+def motion_channels(cfg, material, relative, self_motion, present):
+    """Pair an appearance with measured speed and a contact/presence indicator.
+
+    Relative and self motion use the same axes. An affine calibration of the
+    continuous reading is shared across vision and contact. There are no bins.
+    """
+    speed = (relative + self_motion).norm(dim=-1, keepdim=True)
+    valid = present.unsqueeze(-1).to(material.dtype)
+    calibrated = (speed - cfg.speed_zero) * (1 / cfg.speed_scale)
+    return torch.cat((material, calibrated * valid, valid), -1)
 
 
 class FieldOfView(Sensor):
@@ -253,12 +290,24 @@ class FieldOfView(Sensor):
             self.directions,
             torch.full_like(body["radius"], self.cfg.reach),
         )
+        visible, touch = x.material, body["last_touch"]
+        if self.cfg.measure_speed:
+            visible = motion_channels(
+                self.cfg, visible, x.motion, body["velocity"].unsqueeze(-2), x.present
+            )
+            touch = motion_channels(
+                self.cfg,
+                touch,
+                body["impact"],
+                body["velocity"],
+                body["feedback"].sum(-1) > 0,
+            )
         return {
             "proximity": 1 - x.distance / self.cfg.reach,
             "present": x.present,
-            "spectrum": x.material,
+            "spectrum": visible,
             "motion": x.motion,
-            "last_touch": body["last_touch"],
+            "last_touch": touch,
             "feedback": body["feedback"],
             "fatigue": body["fatigue"],
             "velocity": body["velocity"],
@@ -303,6 +352,11 @@ def advance(cfg, fields, body, intent, tick):
         "balance": body["balance"] + net,
         "fatigue": 0.9 * body["fatigue"] + 0.1 * effort,
     }
+    if cfg.measure_speed:
+        # The local mechanical measurement is relative to the motion that
+        # actually brought the body into contact. Mix simultaneous impulses.
+        impact = (relative * contact.unsqueeze(-1)).sum(1, keepdim=True)
+        body["impact"] = impact / feedback.sum(-1, keepdim=True).clamp_min(1)
     fields = {
         **fields,
         "surfaces.position": cfg.box.move(

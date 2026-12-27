@@ -22,3 +22,6 @@ results/modulation/**/*.json linguist-generated=true
 results/modulation/**/*.json.gz linguist-generated=true
 results/navigation/**/*.json.gz linguist-generated=true
 results/navigation/**/*.json linguist-generated=true
+results/priors/**/*.json* linguist-generated=true
+results/capacity/**/*.json* linguist-generated=true
+results/motion/**/*.json* linguist-generated=true

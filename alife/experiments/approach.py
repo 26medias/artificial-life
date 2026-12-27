@@ -41,15 +41,29 @@ class Probe:
     horizon = 14
     conditioning = 6
 
-    def __init__(self, worlds, device, *, seed=PROBE_SEED, rays=32):
+    def __init__(
+        self,
+        worlds,
+        device,
+        *,
+        seed=PROBE_SEED,
+        rays=32,
+        receptor=None,
+        conditioning_speed=0.1,
+    ):
+        if not 0 < conditioning_speed <= 0.2:
+            raise ValueError("Unsupported conditioning speed")
         cfg = Passage(
             steps=128,
             period=128,
             side=8,
             surfaces=1,
-            slow=0.10,
-            fast=0.10,
-            launch=0.75,
+            slow=conditioning_speed,
+            fast=conditioning_speed,
+            launch=0.2 + 5.5 * conditioning_speed,
+            measure_speed=receptor.measure_speed if receptor else False,
+            speed_zero=receptor.speed_zero if receptor else 0.0,
+            speed_scale=receptor.speed_scale if receptor else 0.1,
             offset=0.0,
             rays=rays,
         )
