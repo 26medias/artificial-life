@@ -1,8 +1,10 @@
 # Artificial Life
 
+The [research mission](MISSION.md) is to build a general-purpose framework for studying how behavior emerges through experience, learning and evolution across different kinds of simulated life.
+
 [**Run the living colony →**](https://26medias.github.io/artificial-life/) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)
 
-An experimental NPC controller and a persistent 2D ecosystem for studying how memory, internal signals and competition shape behavior. The same movement networks run in controlled PyTorch experiments, a browser simulation and headless Node.js batches.
+The current prototype uses an NPC controller and a persistent 2D ecosystem to study how memory, internal signals and competition shape behavior. The same movement networks run in controlled PyTorch experiments, a browser simulation and headless Node.js batches.
 
 [![A selected forager after a bite, showing its view, alarm, stress and learned associations](results/colony.png)](https://26medias.github.io/artificial-life/)
 
