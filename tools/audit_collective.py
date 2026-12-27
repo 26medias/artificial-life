@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from alife.experiments.group_tests import averages, summarize
+from alife.experiments.rare import summarize as endpoints
 
 
 def audit(folder):
@@ -40,10 +41,41 @@ def audit(folder):
     return len(computed), worlds
 
 
+def audit_rare(path):
+    with gzip.open(path, "rt") as f:
+        data = json.load(f)
+    tests = data["tests"]
+    seeds = {cfg["seed"] for cfg in tests}
+    lengths = {cfg["steps"] for cfg in tests}
+    if len(seeds) != len(tests) or len(lengths) != 1:
+        raise ValueError("Need unique batches and matched exposure")
+    n = sum(c["worlds"] for c in tests)
+    rows = data["records"]
+    if any(len(r["ticks"]) != n for r in rows):
+        raise ValueError("Missing paired world")
+    if endpoints(rows, lengths.pop()) != data["metrics"]:
+        raise ValueError("Focal individual metrics differ")
+    # Changing the comparator leaves the all-intact trajectory unchanged.
+    for seed in {r["seed"] for r in rows}:
+        same = [r for r in rows if r["seed"] == seed]
+        if len(same) != 2 or {r["filter"] for r in same} != {"occluded", "transparent"}:
+            raise ValueError("Need two comparators per fit")
+        if any(
+            a[3] != b[3]
+            for a, b in zip(same[0]["ticks"], same[1]["ticks"], strict=True)
+        ):
+            raise ValueError("Different all-intact subjects in two comparisons")
+    return n
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "folder", type=Path, nargs="?", default=Path("results/collective/evaluation")
     )
-    runs, n = audit(p.parse_args().folder)
+    folder = p.parse_args().folder
+    runs, n = audit(folder)
     print(f"Verified {runs} search results, with {n} held-out worlds per condition.")
+    rare = folder.parent / "rare.json.gz"
+    if rare.exists():
+        print(f"Verified {audit_rare(rare)} matched endpoint worlds for each fit.")

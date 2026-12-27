@@ -100,6 +100,21 @@ If offspring numbers were proportional to time alive and offspring inherited the
 
 The difference between these two controls matters. Transparent bodies let a subject see hazards behind a neighbor. Masked bodies can block a hazard without providing a signal about the blocker. The peer-visible controller may therefore lose a source of information relative to one control even as it gains access to social cues. The direct-strike differences close to the endpoints are small compared with the uncertainty across sampled worlds. A zero crossing in these curves is poor evidence for a stable threshold.
 
+### Replicate the rare and common limits
+
+We repeated the direct endpoints on [8,192 new worlds per fit](../results/collective/rare.json.gz). Each comparison changes just one focal individual between two otherwise identical starting worlds. At the rare endpoint all 13 others use the control. At the common endpoint all 13 have peer vision. The subject's location, motor noise and all other initial conditions are paired. The subsequent actions of others can change in response.
+
+| Comparator | Peer vision | Intact | Control | Difference | World SE | Range over fits |
+|---|---|---:|---:|---:|---:|---:|
+| Transparent | Rare | .5840 | .6304 | −.0464 | .0024 | −.0521 to −.0409 |
+| Transparent | Common | .6419 | .6337 | +.0082 | .0023 | −.0034 to +.0231 |
+| Masked | Rare | .5932 | .5935 | −.0003 | .0025 | −.0059 to +.0052 |
+| Masked | Common | .6419 | .5856 | +.0563 | .0024 | +.0432 to +.0712 |
+
+**The apparent rare advantage against masked vision did not replicate.** A single peer-visible individual surrounded by masked individuals performed about the same as a masked individual in its place. Against transparent peers the rare disadvantage grew to 8.9 ticks. In a group of peer-visible neighbors, the advantage over masked vision was 10.8 ticks. The average advantage over transparent vision was only 1.6 ticks there and one fit had the opposite sign.
+
+Each standard error uses one value per world after averaging the five paired fits in that world. It measures world sampling uncertainty for these policies. The range summarizes variation across optimizations. The larger endpoint study takes priority over the earlier endpoint estimates. We retain the original exploratory curves above, including the failed prediction, and do not infer a precise invasion threshold from them.
+
 ## Reproduction and checks
 
 The [independent CPU evaluation](../results/collective/cpu/) repeats all ten fits on 64 fresh worlds per condition, with seed 130711. Mean direct and interference polarization are .940 and .121. Nearest distances are .812 and .151. Intact survival is .6326 and .6058 versus .6198 and .6465 for independent training with transparent peers. This checks the direction of the main results using a different random stream. Both evaluations use the same trained weights.
