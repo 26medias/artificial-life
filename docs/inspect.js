@@ -12,6 +12,7 @@
     "rate",
     "focus",
     "trails",
+    "metric",
   ];
   let data,
     panels = [],
@@ -110,7 +111,7 @@
       }
       ctx.globalAlpha = 1;
     }
-    function glyph(x, y, r, angle, focus, marker) {
+    function glyph(x, y, r, angle, focus, marker, still = false) {
       const radius = Math.min(Math.max(2.5, r * scale), 2 * Math.max(w, h));
       copies(x * scale, y * scale, 2 * radius + 4, (a, b) => {
         ctx.save();
@@ -129,6 +130,8 @@
           ctx.lineTo(0, radius);
           ctx.lineTo(-radius, 0);
           ctx.lineTo(0, -radius);
+        } else if (still) {
+          ctx.arc(0, 0, radius, 0, Math.PI * 2);
         } else {
           ctx.moveTo(radius * 1.32, 0);
           ctx.lineTo(-radius * 0.87, radius * 0.84);
@@ -150,14 +153,18 @@
         ctx.restore();
       });
     }
-    for (const [id, x, y, r, angle] of current[2])
-      if (id !== selected) glyph(x, y, r, angle, false, false);
+    const still = (row) =>
+      data.restProperty !== undefined && row[5 + data.restProperty] === 0;
+    for (const body of current[2])
+      if (body[0] !== selected)
+        glyph(...body.slice(1, 5), false, false, still(body));
     for (const [x, y, r, angle] of current[3])
       glyph(x, y, r, angle, false, true);
     const focus = panel.byId[frame].get(selected);
-    if (focus) glyph(...focus.slice(1, 5), true, false);
+    if (focus) glyph(...focus.slice(1, 5), true, false, still(focus));
     ctx.restore();
-    panel.count.textContent = current[2].length + " bodies";
+    panel.count.textContent =
+      current[2].length === 1 ? "1 body" : current[2].length + " bodies";
     panel.values.forEach(
       (element, i) => (element.textContent = current[1][i].toFixed(3)),
     );
@@ -176,12 +183,13 @@
   function history() {
     const { ctx, w, h } = context($("history"));
     const n = panels[0].frames.length;
+    const series = Number($("metric").value);
     let low = 0,
       high = 0;
     for (const p of panels)
       for (const row of p.frames) {
-        low = Math.min(low, row[1][0]);
-        high = Math.max(high, row[1][0]);
+        low = Math.min(low, row[1][series]);
+        high = Math.max(high, row[1][series]);
       }
     const x = (i) => 7 + ((w - 14) * i) / Math.max(1, n - 1);
     const y = (v) => h - 2 - ((h - 5) * (v - low)) / (high - low || 1);
@@ -190,7 +198,9 @@
       ctx.strokeStyle = strokes[index];
       ctx.lineWidth = 1.6;
       p.frames.forEach((r, i) =>
-        i ? ctx.lineTo(x(i), y(r[1][0])) : ctx.moveTo(x(i), y(r[1][0])),
+        i
+          ? ctx.lineTo(x(i), y(r[1][series]))
+          : ctx.moveTo(x(i), y(r[1][series])),
       );
       ctx.stroke();
     }
@@ -289,11 +299,25 @@
     $("state").textContent =
       panels[0].frames.length +
       " frames · " +
-      (data.periodic ? "Periodic" : "Bounded");
-    $("definitions").hidden = source === "local";
-    $("timeline").textContent =
-      data.metrics[0] +
-      " across the recording. The timeline uses a shared scale.";
+      (data.periodic ? "Periodic" : "Non-wrapping view");
+    $("definitions").hidden = source === "local" && !data.guide?.length;
+    $("guide").replaceChildren(...(data.guide || []).map((s) => label("p", s)));
+    $("movement").hidden = Boolean(data.guide?.length);
+    $("metric").replaceChildren(...data.metrics.map((s, i) => option(s, i)));
+    $("landmarks").replaceChildren(
+      ...(data.landmarks || []).map(([tick, name]) => {
+        const b = label("button", name);
+        b.type = "button";
+        b.onclick = () =>
+          seek(panels[0].frames.findIndex((row) => row[0] === tick));
+        return b;
+      }),
+    );
+    if (ids.size === 1) {
+      selected = ids.values().next().value;
+      $("focus").value = String(selected);
+    }
+    $("rate").value = panels[0].frames.length < 60 ? "3" : "12";
     controls.forEach((id) => ($(id).disabled = false));
     $("cursor").max = panels[0].frames.length - 1;
     frame = Math.floor((panels[0].frames.length - 1) * 0.75);
@@ -321,12 +345,16 @@
       const result = await get(file);
       if (now !== request) return;
       install(result, file);
+      const locationKey = new URL(location.href);
+      locationKey.searchParams.set("record", file);
+      window.history.replaceState(null, "", locationKey);
       $("recording").querySelector('option[value="local"]')?.remove();
     } catch (e) {
       if (now === request) error(e.message);
     }
   }
   $("recording").onchange = (e) => load(e.target.value);
+  $("metric").onchange = draw;
   $("focus").onchange = (e) =>
     follow(e.target.value === "" ? null : Number(e.target.value));
   $("trails").onchange = draw;
@@ -411,10 +439,21 @@
       if (request) return;
       if (!Array.isArray(items) || !items.length)
         throw Error("The recording catalog is empty.");
-      $("recording").replaceChildren(
-        ...items.map((r) => option(r.title, r.file)),
-      );
-      return load(items[0].file);
+      const groups = new Map();
+      for (const r of items) {
+        const name = r.group || "Collective movement";
+        if (!groups.has(name)) {
+          const g = document.createElement("optgroup");
+          g.label = name;
+          groups.set(name, g);
+        }
+        groups.get(name).append(option(r.title, r.file));
+      }
+      $("recording").replaceChildren(...groups.values());
+      const requested = new URLSearchParams(location.search).get("record");
+      const current = items.find((r) => r.file === requested) || items[0];
+      $("recording").value = current.file;
+      return load(current.file);
     })
     .catch((e) => error(e.message));
 })();

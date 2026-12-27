@@ -62,5 +62,20 @@
   {
     "title": "Peers hidden · Fit 3001",
     "file": "transparent-3001.json"
+  },
+  {
+    "title": "Familiar cue · Fit 503",
+    "file": "encounter-contact-503.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "New cue · Fit 503",
+    "file": "encounter-novel-503.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Without episode recall · Fit 503",
+    "file": "encounter-blocked-503.json",
+    "group": "Individual learning"
   }
 ]

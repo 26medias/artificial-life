@@ -417,3 +417,29 @@ details p {
     padding-top: 14px;
   }
 }
+
+.analysis,
+#landmarks,
+#timeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.analysis {
+  margin-top: 10px;
+  gap: 14px;
+}
+#timeline {
+  padding-top: 0;
+}
+#metric,
+#landmarks button {
+  height: 30px;
+  font-size: 0.8rem;
+  max-width: min(270px, 78vw);
+}
+#landmarks:empty {
+  display: none;
+}

@@ -162,3 +162,19 @@ state = engine.start(worlds=8, seed=207071)
 ```
 
 The [retention study](research/retention.md) shows why the number of entries and their replacement rules should be varied independently. A fresh transplant copies learned parameters and changes only the configured store.
+
+### Replaying conditioned movement
+
+[An individual after first contact](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) · [Response to a new cue](https://26medias.github.io/artificial-life/inspect.html?record=encounter-novel-503.json) · [Block episodic retrieval](https://26medias.github.io/artificial-life/inspect.html?record=encounter-blocked-503.json)
+
+Use the event buttons to move between contact and a new approach. At tick 14 both subjects see the same scene. The instrument panel shows the next motor request beside the body's previous velocity. Choose **Approach** under the shared timeline to plot the expected command toward the current surface. The first free command uses the same bearing as the paired statistical probe. Later frames recalculate that bearing as the subject and surface move.
+
+These are fixed-seed CPU recordings, separate from the analysis worlds. To make another from the [physical encounter experiment](research/approach-design.md), run the following.
+
+```bash
+python -m examples.record_contact --fit 503 --scene contact
+python -m alife.experiments.evaluate_navigation --root results/navigation/policies --seeds 503 --methods hybrid --primary --worlds 64
+python -m tools.audit_navigation runs/navigation-eval
+```
+
+The inspector accepts optional record-specific reading instructions in `guide`, event links as `landmarks` containing pairs of tick and label, and `restProperty`, a zero-based index into `properties` whose value is zero when a stationary body should be drawn as a circle. All three fields are optional. A catalog can group recordings by study. Only filenames already in the catalog are eligible for direct links.

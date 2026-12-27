@@ -76,6 +76,30 @@ const Recording = (() => {
         );
       }
     }
+    if (data.guide !== undefined)
+      check(
+        Array.isArray(data.guide) &&
+          data.guide.length <= 12 &&
+          data.guide.every(label),
+      );
+    if (data.restProperty !== undefined)
+      check(
+        Number.isInteger(data.restProperty) &&
+          data.restProperty >= 0 &&
+          data.restProperty < data.properties.length,
+      );
+    if (data.landmarks !== undefined)
+      check(
+        Array.isArray(data.landmarks) &&
+          data.landmarks.length <= 16 &&
+          data.landmarks.every(
+            (p) =>
+              Array.isArray(p) &&
+              p.length === 2 &&
+              ticks.includes(p[0]) &&
+              label(p[1]),
+          ),
+      );
     return data;
   }
   function viewport(width, height, extent) {

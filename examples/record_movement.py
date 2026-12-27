@@ -104,9 +104,10 @@ def main():
             save(args.out / filename, entry)
             items.append({"title": entry["name"], "file": filename})
             print(filename, flush=True)
-    (args.out / "catalog.json").write_text(
-        json.dumps(items, indent=2, ensure_ascii=False) + "\n"
-    )
+    catalog = args.out / "catalog.json"
+    if catalog.exists():
+        items.extend([r for r in json.loads(catalog.read_text()) if r.get("group")])
+    catalog.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

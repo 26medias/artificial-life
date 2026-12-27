@@ -11,7 +11,9 @@ function read(name) {
 
 test("paired spatial records have synchronized times and matching initial bodies", () => {
   const catalog = read("catalog.json");
-  assert.equal(catalog.length, 16);
+  assert.equal(catalog.filter((r) => !r.group).length, 16);
+  assert.ok(catalog.some((r) => r.group === "Individual learning"));
+  assert.equal(new Set(catalog.map((x) => x.file)).size, catalog.length);
   for (const item of catalog) {
     const pair = R.validate(read(item.file));
     assert.equal(pair.name, item.title);
@@ -20,7 +22,17 @@ test("paired spatial records have synchronized times and matching initial bodies
       a.frames[0][2].map((x) => x.slice(0, 5)),
       b.frames[0][2].map((x) => x.slice(0, 5)),
     );
-    assert.equal(a.frames.length, 193);
+    if (item.file.startsWith("encounter-")) {
+      assert.equal(a.frames.length, 28);
+      assert.equal(a.frames[6][1][0], 1);
+      assert.equal(b.frames[6][1][0], -1);
+      assert.equal(a.frames[14][3].length, 1);
+      assert.deepEqual(a.frames[14][3], b.frames[14][3]);
+      assert.deepEqual(
+        a.frames[14][2][0].slice(0, 5),
+        b.frames[14][2][0].slice(0, 5),
+      );
+    } else assert.equal(a.frames.length, 193);
     if (item.file.startsWith("transparent")) {
       assert.deepEqual(a.frames, b.frames);
     }
@@ -53,4 +65,11 @@ test("picking and trails use the periodic shortest distance", () => {
     left: 10,
     top: 0,
   });
+});
+
+test("recording metadata cannot address a missing frame or property", () => {
+  const r = read("encounter-contact-503.json");
+  assert.throws(() => R.validate({ ...r, landmarks: [[999, "bad"]] }));
+  assert.throws(() => R.validate({ ...r, restProperty: r.properties.length }));
+  assert.throws(() => R.validate({ ...r, guide: [{}] }));
 });

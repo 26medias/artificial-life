@@ -34,8 +34,8 @@
         >
         <nav>
           <a
-            href="https://github.com/26medias/artificial-life/blob/main/research/collective.md"
-            >Study ↗</a
+            href="https://github.com/26medias/artificial-life/blob/main/research/README.md"
+            >Studies ↗</a
           ><a
             href="https://github.com/26medias/artificial-life/blob/main/FRAMEWORK.md"
             >Framework ↗</a
@@ -112,43 +112,58 @@
         </div>
         <output id="tick" for="cursor">Tick 0</output>
         <select id="rate" aria-label="Playback rate">
+          <option value="3">0.25×</option>
           <option value="6">0.5×</option>
           <option value="12" selected>1×</option>
           <option value="24">2×</option>
         </select>
       </div>
-      <p id="timeline"></p>
+      <div class="analysis">
+        <label id="timeline"
+          >Shared scale
+          <select
+            id="metric"
+            aria-label="Timeline measurement"
+            disabled
+          ></select>
+        </label>
+        <div id="landmarks" role="group" aria-label="Jump to an event"></div>
+      </div>
       <p id="note"></p>
       <details id="definitions">
         <summary>How to read these recordings</summary>
-        <p>
-          Both panels show the same world before each decision. The triangles
-          indicate heading. Opposite edges meet. A red diamond marks a pursuing
-          hazard when present. It cannot remove individuals in these recordings.
-        </p>
-        <p>
-          The training conditions differ in how a strike resolves. A direct
-          strike always succeeds. In the other condition, additional bodies near
-          the target can interfere with a strike. Both optimizations use
-          survival time alone.
-        </p>
-        <p>
-          Polarization ranges from zero for balanced opposing headings to one
-          when every heading agrees. Nearest distance is measured in world
-          units. Nearest alignment is the mean dot product between each heading
-          and its nearest neighbor's heading, from −1 to 1. The motor request is
-          a signed turn before noise. Occupied rays count visible surfaces
-          across 24 bearings.
-        </p>
-        <p>
-          Each pair is one trajectory from a separate inspection seed. See the
-          <a
-            href="https://github.com/26medias/artificial-life/blob/main/research/collective.md"
-            >study</a
-          >
-          for population estimates. Playback reads recorded states in sequence.
-          No model runs in the browser.
-        </p>
+        <div id="guide"></div>
+        <div id="movement">
+          <p>
+            Both panels show the same world before each decision. The triangles
+            indicate heading. Opposite edges meet. A red diamond marks a
+            pursuing hazard when present. It cannot remove individuals in these
+            recordings.
+          </p>
+          <p>
+            The training conditions differ in how a strike resolves. A direct
+            strike always succeeds. In the other condition, additional bodies
+            near the target can interfere with a strike. Both optimizations use
+            survival time alone.
+          </p>
+          <p>
+            Polarization ranges from zero for balanced opposing headings to one
+            when every heading agrees. Nearest distance is measured in world
+            units. Nearest alignment is the mean dot product between each
+            heading and its nearest neighbor's heading, from −1 to 1. The motor
+            request is a signed turn before noise. Occupied rays count visible
+            surfaces across 24 bearings.
+          </p>
+          <p>
+            Each pair is one trajectory from a separate inspection seed. See the
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/README.md"
+              >study</a
+            >
+            for population estimates. Playback reads recorded states in
+            sequence. No model runs in the browser.
+          </p>
+        </div>
       </details>
     </main>
     <template id="panel">
