@@ -47,12 +47,21 @@ class Passage:
     fatigue: float = 0.0
     reverse: bool = False
     unpredictable: bool = False
+    prior: str = "balanced"
 
     def __post_init__(self):
         if min(self.steps, self.period, self.surfaces, self.channels, self.rays) < 1:
             raise ValueError("Invalid encounter dimensions")
-        if self.materials < 2 or self.materials % 2:
-            raise ValueError("Balanced assignments require an even number of materials")
+        if self.prior not in {"balanced", "independent", "clustered"}:
+            raise ValueError("Unknown assignment law")
+        if self.materials < 2 or (self.prior == "balanced" and self.materials % 2):
+            raise ValueError(
+                "Need at least two materials and an even count for exact balance"
+            )
+        if self.unpredictable and self.prior != "balanced":
+            raise ValueError(
+                "Choose either a material law or independent outcomes per contact"
+            )
         if (
             min(self.side, self.reach, self.radius, self.disc, self.launch, self.thrust)
             <= 0
@@ -90,6 +99,23 @@ def direction(angle: Tensor):
     return torch.stack((angle.cos(), angle.sin()), -1)
 
 
+def assignments(cfg, uniform):
+    """Preserve the random order across laws and vary how many signs are positive.
+
+    The number of positive materials is independent of the permutation. For a
+    binomial count a uniformly chosen subset has conditionally independent signs
+    given the common probability of a positive outcome.
+    """
+    order = uniform("effects", cfg.materials).argsort(-1)
+    if cfg.prior == "balanced":
+        return order < cfg.materials // 2
+    chance = 0.5
+    if cfg.prior == "clustered":
+        chance = torch.where(uniform("climate", 1) < 0.5, 0.2, 0.8)
+    count = (uniform("count", cfg.materials) < chance).sum(-1, keepdim=True)
+    return order < count
+
+
 def plan(cfg: Passage, layout: Layout, rng):
     """Exogenous draws. Only the actual scene can be sampled by the receptors."""
     if layout.slots != 1:
@@ -103,7 +129,7 @@ def plan(cfg: Passage, layout: Layout, rng):
     spectra = normalize(
         rng.fork("spectra").normal(w, cfg.materials, cfg.channels, dtype=layout.dtype)
     )
-    effects = uniform("effects", cfg.materials).argsort(-1) < cfg.materials // 2
+    effects = assignments(cfg, uniform)
     selection = (uniform("surfaces", n) * cfg.materials).long()
     tactile = spectra.gather(1, selection[..., None].expand(w, n, cfg.channels))
     good = effects.gather(1, selection)

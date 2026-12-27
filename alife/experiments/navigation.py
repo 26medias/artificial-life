@@ -148,6 +148,9 @@ if __name__ == "__main__":
     p.add_argument("--batches", type=int, default=Fit.batches)
     p.add_argument("--worlds", type=int, default=Fit.worlds)
     p.add_argument("--lr", type=float, default=Fit.lr)
+    p.add_argument(
+        "--prior", choices=("balanced", "independent", "clustered"), default="balanced"
+    )
     p.add_argument("--steps", type=int, default=Passage.steps)
     p.add_argument("--every", type=int, default=25)
     args = p.parse_args()
@@ -157,7 +160,7 @@ if __name__ == "__main__":
             model, report = train(
                 method,
                 seed,
-                Passage(steps=args.steps),
+                Passage(steps=args.steps, prior=args.prior),
                 Fit(worlds=args.worlds, batches=args.batches, lr=args.lr),
                 args.device,
                 graph=args.graph and args.device.startswith("cuda"),
