@@ -50,3 +50,14 @@ Before this comparison, fixed-capacity CPU pilots with policy 503 and seed 99193
 ```bash
 python -m alife.experiments.capacity --device cuda --policies results/navigation/policies
 ```
+
+## Follow-up on drift and shared ancestry
+
+The final paired difference in inherited capacity was 1.881 entries. The neutral marker also moved, by .364. These numbers prompted a conditional check. All five control policies share the same 128 world seeds, founder permutations and mutation streams, and many worlds finish with just one founder represented. Treating the 629 surviving pairs as independent could exaggerate precision.
+
+For the paid inherited condition, use two complementary diagnostics.
+
+- Reflect all neutral marker values from *m* to *8 − m* with probability one half per world index. Use one decision per index across all five policies and both laws. A reflection also reverses the sign of every marker mutation, including outward steps that get clamped. The neutral marker never changes a birth or a movement. Under symmetric mutations and random labels these are equally likely orientations for a fixed history. Compare the observed absolute marker difference with the distribution after reflection. The test conditions on magnitudes and therefore only addresses the alignment of signs. Reflection would change the course of an ecology for a trait used by the policy. Do not apply this argument to capacity.
+- Reconstruct the final mean of the **original founder values** using the final number of descendants of each founder. Compare this with the final expressed values, which include mutation. Permute the nine original values independently for each world index, retaining a common permutation across fits and laws. This gives a reference for a randomly assigned immutable label on the same family trees. The comparison can reveal a chance association with large families. It does not simulate changing founders' actual capacities.
+
+Use 131,072 draws and seed 882169. Report the empirical central 95% range, a two-sided tail fraction with the plus-one correction, and the observed difference. For sampling uncertainty in the actual capacity contrast resample the 128 world indices jointly across fits and laws, retaining only extant pairs within each fit. Use 16,384 draws. This describes new worlds for these fixed policies. It cannot account for uncertainty from fitting new policies. Report heterogeneity across fits separately.
