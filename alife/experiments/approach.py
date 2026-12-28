@@ -96,7 +96,9 @@ class Probe:
         )
 
     @torch.no_grad()
-    def histories(self, model, delays=DELAYS, *, intervention="intact", capture=None):
+    def histories(
+        self, model, delays=DELAYS, *, intervention="intact", capture=None, exposed=True
+    ):
         if (
             not delays
             or min(delays) < 0
@@ -104,6 +106,9 @@ class Probe:
         ):
             raise ValueError("Delay exceeds available history")
         fields, body = self.course.initial(self.data)
+        if not exposed:
+            # Age a naive subject on an empty scene with the same forced rest.
+            fields["surfaces.active"] = torch.zeros_like(fields["surfaces.active"])
         memory = model.initial(self.data.layout, {})
         rest = self.data.layout.zeros(dtype=torch.long)
         snapshots = {}
@@ -117,9 +122,13 @@ class Probe:
             fields, body, _ = self.course.advance(fields, body, decision.actions, t)
             memory = decision.memory
             k = t + 1 - self.conditioning
-            if k == 0 and (
-                not body["feedback"][: self.worlds, ..., 0].eq(1).all()
-                or not body["feedback"][self.worlds :, ..., 1].eq(1).all()
+            if (
+                exposed
+                and k == 0
+                and (
+                    not body["feedback"][: self.worlds, ..., 0].eq(1).all()
+                    or not body["feedback"][self.worlds :, ..., 1].eq(1).all()
+                )
             ):
                 raise RuntimeError("Expected the first contact at exactly tick six")
             if k in delays:

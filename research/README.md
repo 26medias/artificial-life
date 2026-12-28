@@ -70,3 +70,15 @@ An added network learned to discount older evidence after a surprising injury. T
 With four times as much training and four learned rate parameters, the regulator recovered the primary gap. A separate intervention verified contributions from both rapid and slowly decaying levels. These gains depended on how often many cues changed together.
 
 [Study](modulation.md) · [Design and follow-up](modulation-design.md) · [All fitted networks](../results/modulation/policies/)
+
+## 09 · Can a single injury change how an organism moves?
+
+In an identical scene with a familiar moving surface, the hybrid made contact in 10,240 of 10,240 trials after benefit and just one after injury. The initial response was active withdrawal and sideways movement. There was a similar response to a receding surface. Without forced exposure, 41% of hybrid lives escaped injury. Increasing material diversity, reversing consequences or removing directed approaches reduced return substantially.
+
+[Evidence and failure cases](approach.md) · [Paired recording](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) · [Controller](../alife/neural/navigation.py) · [Measurements](../results/navigation/evaluation/)
+
+## 10 · What does the organism expect from a new material?
+
+A single injury made an unfamiliar surface attractive when exactly two of four materials helped. Training with independently assigned effects almost eliminated the contrast. Training with effects that tended to agree reversed it. Crossing individual memory components between two histories showed distinct contributions from recurrent and associative state. When we held the order of outcomes fixed and varied how many distinct materials produced them, the responses were inconsistent across orders.
+
+[Study](priors.md) · [Predictions](environment-priors.md) · [State interventions](../alife/experiments/transplants.py) · [All 16 combinations](../results/priors/transplants/)

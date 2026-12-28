@@ -48,6 +48,22 @@ class PairedEncounters(unittest.TestCase):
             torch.testing.assert_close(value[:48], value[48:], rtol=0, atol=0)
         self.assertTrue(obs["present"].any(-1).all())
 
+    def test_naive_subject_sees_only_blank_frames_before_test(self):
+        def check(tick, fields, body, observation, decision):
+            self.assertFalse(observation["present"].any())
+            self.assertFalse(body["feedback"].any())
+
+        past = self.test.histories(self.model, (8,), exposed=False, capture=check)[8]
+        self.assertEqual(past.tick, 14)
+        self.assertFalse(past.memory["occupied"].any())
+        self.assertTrue(past.body["balance"].eq(0).all())
+        before = self.test.run(self.model, past)
+        for v in before.values():
+            torch.testing.assert_close(v[0], v[1])
+        self.assertTrue(
+            self.test.histories(self.model, (8,))[8].memory["occupied"].any()
+        )
+
     def test_suppression_makes_the_histories_equivalent(self):
         for arm in ("no_feedback", "reset"):
             h = self.test.histories(self.model, delays=(8,), intervention=arm)[8]

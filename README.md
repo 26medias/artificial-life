@@ -47,6 +47,16 @@ The [framework guide](FRAMEWORK.md) describes the runtime, sensing, learned modu
 
 The runtime separates the habitat, body, receptors, controller and inheritance. A single designed response can operate a rooted body, two different mobile bodies in 2D, an inertial body in 3D and a graph hopper. Learned controllers are tested on narrower sets of compatible sensors and actions. Changing a motor or receptor can break a learned strategy even when the software interfaces still work.
 
+## What happens after an injury?
+
+[Compare two lives](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) that differ only in what happened at first contact. When the same material approached again, the trained hybrid usually moved toward it after benefit and away after injury. It even withdrew when the material was already moving away. In free movement, 41% of lives escaped injury entirely.
+
+[![Contact probability, propulsion and free outcomes across matched controllers](results/navigation/approach.png)](research/approach.md)
+
+An unfamiliar material produced a surprise. [After an injury, some organisms approached a new material more readily](research/priors.md). Changing how good and bad encounters were correlated during training reversed that behavior. Swapping parts of two individuals’ memories helped distinguish what they remembered about a particular surface from what they expected of a new one.
+
+[Experimental controls and failure cases](research/approach.md) · [Compare private memories](research/priors.md#swap-parts-of-two-memories) · [Reproduce the encounters](research/approach.md#reproduce)
+
 ## Can groups discover flocking?
 
 We selected 40 neural weights for time alive under pursuit. There was no reward for alignment or proximity. With direct strikes, selection favored groups traveling in the same direction while **increasing** the distance between neighbors. When nearby bodies could interfere with targeting, groups clustered tightly and traveled in different directions.
