@@ -92,6 +92,25 @@ const Recording = (() => {
         data.properties.every(label),
     );
     check(Array.isArray(data.panels) && data.panels.length === 2);
+    const rings = data.rings;
+    if (rings !== undefined) {
+      check(Array.isArray(rings) && rings.length > 0 && rings.length <= 16);
+      for (const r of rings)
+        check(
+          r &&
+            label(r.name) &&
+            r.name.length &&
+            typeof r.center === "boolean" &&
+            Number.isInteger(r.tips) &&
+            r.tips > 0 &&
+            r.tips <= 64 &&
+            Array.isArray(r.range) &&
+            r.range.length === 2 &&
+            r.range.every(numeric) &&
+            r.range[0] < r.range[1],
+        );
+      check(new Set(rings.map((r) => r.name)).size === rings.length);
+    }
     const f = data.field;
     if (f !== undefined) {
       check(
@@ -120,6 +139,12 @@ const Recording = (() => {
       check(panel && label(panel.title) && Array.isArray(panel.frames));
       check(panel.frames.length > 0 && panel.frames.length <= 50000);
       check(
+        rings
+          ? Array.isArray(panel.rings) &&
+              panel.rings.length === panel.frames.length
+          : panel.rings === undefined,
+      );
+      check(
         f
           ? Array.isArray(panel.layers) &&
               panel.layers.length === panel.frames.length
@@ -142,6 +167,23 @@ const Recording = (() => {
         );
         check(Array.isArray(bodies) && bodies.length <= 3000);
         if (f) layer(f, panel.layers[index], bodies.length);
+        if (rings) {
+          const values = panel.rings[index];
+          check(Array.isArray(values) && values.length === rings.length);
+          for (const [i, r] of rings.entries()) {
+            const rows = values[i];
+            check(
+              Array.isArray(rows) &&
+                rows.length === bodies.length &&
+                rows.every(
+                  (a) =>
+                    Array.isArray(a) &&
+                    a.length === r.tips + Number(r.center) &&
+                    a.every(numeric),
+                ),
+            );
+          }
+        }
         const ids = new Set();
         for (const body of bodies) {
           check(
@@ -169,14 +211,13 @@ const Recording = (() => {
       }
     }
     if (data.startTick !== undefined) check(ticks.includes(data.startTick));
-    if (data.focusBody !== undefined)
-      check(
-        data.panels.some((panel) =>
-          panel.frames.some((row) =>
-            row[2].some((b) => b[0] === data.focusBody),
+    for (const key of ["focusBody", "metricBody"])
+      if (data[key] !== undefined)
+        check(
+          data.panels.some((panel) =>
+            panel.frames.some((row) => row[2].some((b) => b[0] === data[key])),
           ),
-        ),
-      );
+        );
     if (data.guide !== undefined)
       check(
         Array.isArray(data.guide) &&

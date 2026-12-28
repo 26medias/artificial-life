@@ -8,6 +8,14 @@ Let a body try to withdraw energy from another. Make two copies of the world jus
 
 ![Two pairs of closely tracking choices, the effects of changing flow and sensed outcome separately, and the spread of paired responses](../results/first-exchange/one-success.png)
 
+## Inspect a single life
+
+[Allow or block one withdrawal](https://26medias.github.io/artificial-life/inspect.html?record=exchange-success.json) · [Hide one success](https://26medias.github.io/artificial-life/inspect.html?record=exchange-sensing.json) · [Follow the body that lost energy](https://26medias.github.io/artificial-life/inspect.html?record=exchange-loss.json)
+
+Try **Hide one success**. At tick 1 both copies have 512.233 energy. They sense different changes in reserves. The probability of trying to withdraw in the standard contact probe has already diverged, 48.2% versus 40.4%. Jump to **First different choice** at tick 4. Until that point the same random draws produced the same actions despite different probabilities. The final difference reaches 86.4 points in this pair, much larger than the average. The replays use the first qualifying individual in each role from a separate CPU batch.
+
+Use **View** to switch from all stock to the local readings of a selected body. Compare scent with the first visible surface along each bearing. A body can pick up chemical traces where no surface is currently visible. The figures below the map and the timeline follow body 0 even when inspecting a neighbor.
+
 ## How the event arose
 
 Each of six bodies learned movement and pump use through a [private actor and critic](exchange.md). They sampled nearby stock, chemical traces, light occlusion, motion and contact. The learner received a change in the body's energy. Nobody got a label for another individual, a successful transfer, a threat or a desirable action. The learning rule, sensory features, transfer mechanism and the importance of energy were designed. No offline training or inheritance was used.
@@ -53,7 +61,8 @@ Surprisingly, loss also increased the tendency to **take** on contact by 4.45 po
 ## Reproduce and audit
 
 ```bash
-python -m unittest tests.test_event_alignment tests.test_first_exchange
+python -m unittest tests.test_event_alignment tests.test_first_exchange tests.test_exchange_recording
+python -m examples.record_exchange
 python -m alife.experiments.first_exchange --device cuda --resume
 python -m alife.experiments.first_exchange --out results/first-exchange --audit
 MPLBACKEND=Agg python -m tools.plot_first_exchange

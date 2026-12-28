@@ -174,6 +174,14 @@ Run `python -m examples.record_motor` and open a file from `runs/recordings/`. T
 
 A field adds top-level `field` metadata with `name`, `cells` as [width, height], `range` and optional `span` and `tips`. A panel's `layers` list aligns with its frames. Each entry contains a base64 string followed by the array of receptor rows. The display plane stores one byte per cell in rows along x, clipped to the declared range and rounded to the nearest of 256 levels. Values at receptors are saved separately to five decimal places. Reconstruction from the displayed map has quantization error. Record the actual physical readings before any neural processing.
 
+### Compare several senses at the same moment
+
+[Hide one outcome in a shared world](https://26medias.github.io/artificial-life/inspect.html?record=exchange-sensing.json) or run `python -m examples.record_exchange`. The **View** menu includes locally measured scent, surface presence, proximity, both components of relative motion and touch. Choose a body to see its readings. Each display scale is shared between both panels.
+
+To include any set of directional channels, pass `rings=(receptor_ring("Pressure", readings, limits=(0, 1)),)` to `observe`. Supply [visible body, direction] readings from +x toward +y at equal angles. For an additional reading at the center, put it first and set `center=True`. The range affects colors only. Up to 16 uniquely named channels can coexist, with or without a global field. The [recording example](examples/record_exchange.py) saves observations before any learned processing and calculates control probes from copies of the private weights afterward.
+
+The top-level `rings` list describes each channel's `name`, `range`, number of directional `tips` and Boolean `center`. Each panel's `rings` has axes [frame, channel, visible body, reading]. Optional `metricBody` identifies a fixed individual whose measurements remain on the timeline when the viewer inspects another body.
+
 ### Compare private memory mechanisms
 
 A site controller can retain separate events or update a bounded dictionary of normalized sensory keys. Widths, similarity, discount and write threshold are part of its specification. Keys, experienced effects, occupancy and private fast weights belong to each life. Saving a trained policy and starting it again gives a fresh state. To preserve a specific life, save the engine checkpoint instead.

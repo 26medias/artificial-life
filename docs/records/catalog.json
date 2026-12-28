@@ -432,5 +432,20 @@
     "title": "Private learning with a neural regulator",
     "group": "Motor learning",
     "file": "motor-regulated.json"
+  },
+  {
+    "title": "One early success",
+    "group": "Individual experience",
+    "file": "exchange-success.json"
+  },
+  {
+    "title": "Hiding one success",
+    "group": "Individual experience",
+    "file": "exchange-sensing.json"
+  },
+  {
+    "title": "One early loss",
+    "group": "Individual experience",
+    "file": "exchange-loss.json"
   }
 ]

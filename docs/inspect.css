@@ -187,6 +187,15 @@ small {
   background: #10272b;
   cursor: crosshair;
 }
+.metric-owner {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 9px 12px 0;
+  color: var(--key);
+}
+.metric-owner + dl {
+  padding-top: 6px;
+}
 dl {
   display: flex;
   flex-wrap: wrap;

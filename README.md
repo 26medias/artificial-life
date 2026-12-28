@@ -72,7 +72,7 @@ We moved copies of each individual into two new groups of strangers and let them
 
 What started these differences? Allowing a single early withdrawal to succeed [raised the probability of trying again by 8.9 percentage points](research/first-exchange.md) over a thousand decisions later. Giving the learner the same reserve reading after a failed attempt produced a similar effect. The extra attempts had little effect on final net energy per tick.
 
-[When does the ability to take or offer energy spread through a population?](research/pump-access.md)
+[Compare the two lives and their senses](https://26medias.github.io/artificial-life/inspect.html?record=exchange-sensing.json) · [When does the ability to take or offer energy spread through a population?](research/pump-access.md)
 
 [How the two actions are learned](FRAMEWORK.md#learn-more-than-one-action-at-a-time) · [Individual differences, sensory controls and the cost to a group](research/exchange.md)
 

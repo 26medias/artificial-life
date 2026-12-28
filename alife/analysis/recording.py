@@ -20,6 +20,49 @@ def rounded(x):
 
 
 @dataclass(frozen=True)
+class ReceptorRing:
+    """Measurements at equally spaced directions from +x toward +y."""
+
+    spec: dict
+    samples: list[list[float]]
+
+
+def receptor_ring(name, readings, *, limits, center=False):
+    """Record local directional measurements without assuming a global map.
+
+    Pass [visible body, direction]. If a center reading is present, put it
+    first. Limits describe the color scale only. Values are never clipped.
+    """
+    low, high = limits
+    if (
+        not isinstance(name, str)
+        or not 1 <= len(name) <= 1024
+        or type(center) is not bool
+        or readings.ndim != 2
+        or not 1 <= readings.shape[1] - int(center) <= 64
+        or not torch.isfinite(readings).all()
+        or not (math.isfinite(low) and math.isfinite(high) and low < high)
+    ):
+        raise ValueError(
+            "Supply finite readings in visible body order and a display range"
+        )
+    spec = {
+        "name": name,
+        "range": [low, high],
+        "tips": readings.shape[1] - int(center),
+        "center": center,
+    }
+
+    def compact(x):
+        v = rounded(x)
+        return int(v) if v.is_integer() else v
+
+    return ReceptorRing(
+        spec, [list(map(compact, x)) for x in readings.detach().tolist()]
+    )
+
+
+@dataclass(frozen=True)
 class FieldLayer:
     """One observer's map and optional readings indexed in visible body order."""
 
@@ -78,6 +121,7 @@ class Frame:
     bodies: list[list]
     markers: list[list]
     layer: FieldLayer | None = None
+    rings: tuple[ReceptorRing, ...] = ()
 
     def row(self):
         return [self.tick, self.metrics, self.bodies, self.markers]
@@ -92,6 +136,7 @@ def observe(
     properties=(),
     markers=(),
     layer=None,
+    rings=(),
 ):
     """Sample one population without accessing the controller or renderer.
 
@@ -131,6 +176,7 @@ def observe(
         rows,
         [list(map(rounded, p)) for p in markers],
         layer,
+        tuple(rings),
     )
 
 
@@ -142,6 +188,9 @@ def comparison(name, left, right, *, extent, periodic, metrics, properties=(), n
         raise ValueError("Both clips need the same nonempty timeline")
     start = left[1][0].layer
     field = start.spec if start else None
+    rings = [r.spec for r in left[1][0].rings]
+    if len(rings) > 16 or len({r["name"] for r in rings}) != len(rings):
+        raise ValueError("Use at most 16 uniquely named receptor rings")
     panels = []
     for title, frames in (left, right):
         if any(a.tick >= b.tick for a, b in zip(frames, frames[1:], strict=False)):
@@ -158,13 +207,22 @@ def comparison(name, left, right, *, extent, periodic, metrics, properties=(), n
                 raise ValueError("Both timelines need a consistent physical field")
             if layer and "tips" in field and len(layer.samples) != len(frame.bodies):
                 raise ValueError("Supply one sensor array per recorded body")
+            if [r.spec for r in frame.rings] != rings or any(
+                len(r.samples) != len(frame.bodies) for r in frame.rings
+            ):
+                raise ValueError(
+                    "Match receptor rings to the visible bodies in every frame"
+                )
         panel = {"title": title, "frames": [f.row() for f in frames]}
         if field:
             panel["layers"] = [[f.layer.pixels, f.layer.samples] for f in frames]
+        if rings:
+            panel["rings"] = [[r.samples for r in f.rings] for f in frames]
         panels.append(panel)
     return {
         "format": FORMAT,
         **({"field": field} if field else {}),
+        **({"rings": rings} if rings else {}),
         "name": name,
         "note": note,
         "extent": list(extent),

@@ -76,6 +76,32 @@ test("paired spatial records have synchronized times and matching initial bodies
           180,
         );
       }
+    } else if (item.file.startsWith("exchange-")) {
+      assert.equal(a.frames.length, 1025);
+      assert.deepEqual(a.frames[0], b.frames[0]);
+      assert.equal(pair.rings.length, 6);
+      assert.equal(pair.focusBody, 0);
+      assert.equal(pair.startTick, 1);
+      assert.deepEqual(a.rings.slice(0, 2), b.rings.slice(0, 2));
+      assert.deepEqual(a.layers.slice(0, 2), b.layers.slice(0, 2));
+      const aa = a.frames[1][1],
+        bb = b.frames[1][1];
+      assert.notEqual(aa[0], bb[0]);
+      const loss = item.file === "exchange-loss.json";
+      assert.ok(Math.abs(aa[2] - bb[2] - (loss ? -55 : 49.5)) < 0.13);
+      assert.equal(aa[3] === bb[3], item.file === "exchange-sensing.json");
+      for (const panel of pair.panels) {
+        for (const [scent, hits, near, dx, dy, touch] of panel.rings) {
+          assert.equal(scent[0].length, 9);
+          for (const [j, row] of hits.entries())
+            for (const [k, hit] of row.entries()) {
+              assert.ok(hit === 0 || hit === 1);
+              assert.ok(touch[j][k] <= hit);
+              if (!hit)
+                assert.ok(near[j][k] === 0 && dx[j][k] === 0 && dy[j][k] === 0);
+            }
+        }
+      }
     } else if (item.file.startsWith("community-")) {
       assert.equal(a.frames.length, 401);
       for (const panel of pair.panels) {
@@ -157,8 +183,8 @@ test("family identities cannot switch parents or form cycles", () => {
 });
 
 test("all recorded receptor samples agree with the separately quantized field", () => {
-  for (const name of read("catalog.json").filter((x) =>
-    x.file.startsWith("motor-"),
+  for (const name of read("catalog.json").filter(
+    (x) => x.file.startsWith("motor-") || x.file.startsWith("exchange-"),
   )) {
     const pair = read(name.file);
     const {
@@ -224,5 +250,32 @@ test("local imports reject malformed maps and receptor samples", () => {
     const bad = structuredClone(pair);
     damage(bad);
     assert.throws(() => R.validate(bad));
+  }
+});
+
+test("directional readings can stand alone and must match visible bodies", () => {
+  const pair = read("exchange-success.json");
+  delete pair.field;
+  delete pair.landmarks;
+  pair.panels.forEach((panel) => {
+    delete panel.layers;
+    panel.frames.length = panel.rings.length = 2;
+  });
+  R.validate(pair);
+  for (const change of [
+    (p) => (p.rings[0].center = false),
+    (p) => (p.rings[0].name = p.rings[1].name),
+    (p) => (p.rings[1].tips = 0),
+    (p) => (p.rings[0].range = [1, 0]),
+    (p) => (p.panels[0].rings[1][1][0][0] = Infinity),
+    (p) => p.panels[0].rings[0].pop(),
+    (p) => p.panels[1].rings[1][1].pop(),
+    (p) => p.panels[0].rings[0][0][0].pop(),
+    (p) => delete p.panels[1].rings,
+    (p) => delete p.rings,
+  ]) {
+    const copy = structuredClone(pair);
+    change(copy);
+    assert.throws(() => R.validate(copy));
   }
 });

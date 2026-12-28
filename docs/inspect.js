@@ -41,8 +41,8 @@
       Math.round(v + (ramp[j + 1][k] - v) * (u - j)),
     );
   });
-  function colorIndex(value) {
-    const [lo, hi] = data.field.range;
+  function colorIndex(value, spec = data.field) {
+    const [lo, hi] = spec.range;
     return Math.max(
       0,
       Math.min(255, Math.round((255 * (value - lo)) / (hi - lo))),
@@ -66,7 +66,7 @@
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(plane, 0, 0, view.w, view.h);
   }
-  function probes(ctx, w, h, readings) {
+  function probes(ctx, w, h, readings, spec) {
     ctx.save();
     ctx.translate(w / 2, h / 2);
     ctx.textAlign = "center";
@@ -78,7 +78,8 @@
       ctx.restore();
       return;
     }
-    const n = readings.length - 1;
+    const n = spec.tips;
+    const center = spec.center ?? true;
     const distance = Math.min(w, h) * 0.34;
     const radius = Math.min(
       34,
@@ -86,11 +87,12 @@
       distance * Math.sin(Math.PI / Math.max(2, n)) * 0.89,
     );
     const marks = readings.map((value, k) => {
-      const theta = (2 * Math.PI * (k - 1)) / n;
+      const angle = k - Number(center);
+      const theta = (2 * Math.PI * angle) / n;
       return {
         value,
-        x: k ? distance * Math.cos(theta) : 0,
-        y: k ? distance * Math.sin(theta) : 0,
+        x: angle >= 0 ? distance * Math.cos(theta) : 0,
+        y: angle >= 0 ? distance * Math.sin(theta) : 0,
       };
     });
     ctx.lineWidth = 1;
@@ -103,7 +105,7 @@
     }
     ctx.stroke();
     for (const { x, y, value } of marks) {
-      const p = colorIndex(value);
+      const p = colorIndex(value, spec);
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
       ctx.fillStyle = "rgb(" + palette[p].join(",") + ")";
@@ -144,6 +146,13 @@
     ctx.clearRect(0, 0, w, h);
     return { ctx, w, h };
   }
+  function viewMode() {
+    const mode = data.field || data.rings ? $("field-mode").value : "off";
+    const channel = mode.startsWith("ring-") ? Number(mode.slice(5)) : null;
+    const local = channel !== null || mode === "probes";
+    const spec = channel === null ? data.field : data.rings[channel];
+    return { mode, channel, local, spec };
+  }
   function map(panel, index) {
     const { canvas, frames } = panel;
     const current = frames[frame],
@@ -152,31 +161,34 @@
       { scale } = view;
     ctx.fillStyle = "#0b1f23";
     ctx.fillRect(0, 0, w, h);
-    const mode = data.field ? $("field-mode").value : "off";
+    const { mode, channel, local, spec } = viewMode();
     const focus = panel.byId[frame].get(selected);
-    const samples =
-      data.field?.tips && focus
-        ? panel.layers[frame][1][current[2].indexOf(focus)]
-        : null;
-    const description =
-      mode === "probes"
-        ? "Local readings"
-        : mode === "map"
-          ? "Positions and " + data.field.name
-          : "Positions and headings";
+    let samples = null;
+    if (spec?.tips && focus && mode !== "off") {
+      const rows =
+        channel === null ? panel.layers[frame][1] : panel.rings[frame][channel];
+      samples = rows[current[2].indexOf(focus)];
+    }
+    const description = local
+      ? "Local readings of " + spec.name
+      : mode === "map"
+        ? "Positions and " + data.field.name
+        : "Positions and headings";
     canvas.setAttribute(
       "aria-label",
       panel.title +
         " — " +
         description +
         (samples && mode !== "off"
-          ? ". Center then clockwise from the right, " +
+          ? (channel !== null && !spec.center
+              ? ". Clockwise from the right, "
+              : ". Center then clockwise from the right, ") +
             samples.map(number).join(", ")
           : ""),
     );
-    canvas.style.cursor = mode === "probes" ? "default" : "crosshair";
-    if (mode === "probes") {
-      probes(ctx, w, h, samples);
+    canvas.style.cursor = local ? "default" : "crosshair";
+    if (local) {
+      probes(ctx, w, h, samples, spec);
     } else {
       ctx.save();
       ctx.translate(view.left, view.top);
@@ -378,14 +390,18 @@
     const n = panels[0].frames.length;
     frame = Math.max(0, Math.min(n - 1, frame));
     panels.forEach(map);
-    if (data.field) {
-      const mode = $("field-mode").value;
-      $("field-help").textContent =
-        mode === "probes"
-          ? "Selected body · measured before movement"
-          : mode === "map"
-            ? "Observer view · all cells"
-            : "Field hidden";
+    if (data.field || data.rings) {
+      const { mode, local, spec } = viewMode();
+      $("field-title").textContent = mode === "off" ? "" : spec.name;
+      if (spec) {
+        $("field-low").textContent = number(spec.range[0]);
+        $("field-high").textContent = number(spec.range[1]);
+      }
+      $("field-help").textContent = local
+        ? "Selected body · measured before movement"
+        : mode === "map"
+          ? "Observer view · all cells"
+          : "Field hidden";
       document.querySelector(".scale").hidden = mode === "off";
     }
     $("tick").textContent = "Tick " + panels[0].frames[frame][0];
@@ -457,15 +473,21 @@
     pause();
     data = value;
     loaded = source;
-    $("field-controls").hidden = !data.field;
-    if (data.field) {
-      $("field-mode").value = "map";
-      $("field-mode").querySelector('[value="probes"]').disabled =
-        !data.field.tips;
-      $("field-title").textContent = data.field.name;
-      $("field-low").textContent = number(data.field.range[0]);
-      $("field-high").textContent = number(data.field.range[1]);
-    }
+    $("field-controls").hidden = !data.field && !data.rings;
+    const choices = [];
+    if (data.field) choices.push(option("Full field", "map"));
+    if (data.field?.tips)
+      choices.push(
+        option(
+          data.rings ? data.field.name + " samples" : "Receptors",
+          "probes",
+        ),
+      );
+    for (const [i, ring] of (data.rings ?? []).entries())
+      choices.push(option(ring.name, "ring-" + i));
+    choices.push(option("Positions only", "off"));
+    $("field-mode").replaceChildren(...choices);
+    $("field-mode").value = data.field ? "map" : "off";
     selected = null;
     $("panels").replaceChildren();
     const ids = new Set();
@@ -477,6 +499,11 @@
         "aria-label",
         entry.title + " — recorded positions and headings",
       );
+      if (data.metricBody !== undefined) {
+        const owner = label("div", "Measurements for body " + data.metricBody);
+        owner.className = "metric-owner";
+        root.querySelector("dl").before(owner);
+      }
       const values = data.metrics.map((name) => {
         const group = label("div", ""),
           value = label("dd", "0");
@@ -497,7 +524,7 @@
           ),
       );
       canvas.addEventListener("click", (event) => {
-        if (data.field && $("field-mode").value === "probes") return;
+        if (viewMode().local) return;
         const rect = canvas.getBoundingClientRect();
         const v = Recording.viewport(rect.width, rect.height, data.extent);
         const q = [
@@ -517,6 +544,7 @@
         canvas,
         title: entry.title,
         layers: entry.layers,
+        rings: entry.rings,
         plane: data.field ? document.createElement("canvas") : null,
         values,
         byId,

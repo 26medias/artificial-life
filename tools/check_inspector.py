@@ -171,6 +171,41 @@ with sync_playwright() as p:
     page.locator("#landmarks").get_by_text("Motor turns").click()
     expect(page.locator("#tick")).to_have_text("Tick 320")
     assert len(set(page.locator(".measures").all_text_contents())) == 1
+    page.select_option("#recording", "exchange-sensing.json")
+    expect(page.locator("#tick")).to_have_text("Tick 1")
+    expect(page.locator("#field-mode option")).to_have_count(9)
+    expect(page.locator("#focus")).to_have_value("0")
+    assert len(set(page.locator(".measures").all_text_contents())) == 2
+    page.screenshot(path=out / "exchange.png", full_page=True)
+    page.select_option("#field-mode", "probes")
+    assert len(set(canvases())) == 1
+    page.select_option("#field-mode", label="Relative motion X")
+    expect(page.locator("#field-low")).to_have_text("-0.2")
+    expect(page.locator(".world").first).to_have_attribute(
+        "aria-label", re.compile("Relative motion X. Clockwise")
+    )
+    assert len(set(canvases())) == 1
+    page.locator("#landmarks").get_by_text("First different choice").click()
+    expect(page.locator("#tick")).to_have_text("Tick 4")
+    page.select_option("#field-mode", label="Scent")
+    expect(page.locator(".world").first).to_have_attribute(
+        "aria-label", re.compile("Scent. Center then clockwise")
+    )
+    original = canvases()
+    page.select_option("#focus", "3")
+    expect(page.locator(".metric-owner").first).to_have_text("Measurements for body 0")
+    assert canvases() != original
+    for width in (360, 420, 760, 1080):
+        page.set_viewport_size({"width": width, "height": 870})
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        if width == 420:
+            page.screenshot(path=out / "small-scent.png", full_page=True)
+    page.select_option("#focus", "0")
+    page.locator("#landmarks").get_by_text("1,024").click()
+    assert len(set(canvases())) == 2
+    page.select_option("#recording", "motor-regulated.json")
+    expect(page.locator("#field-mode option")).to_have_count(3)
+    expect(page.locator("#field-mode")).to_have_value("map")
     page.select_option("#recording", "free-3001.json")
     expect(page.locator("#field-controls")).not_to_be_visible()
     assert not errors, errors

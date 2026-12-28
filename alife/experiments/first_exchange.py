@@ -194,20 +194,23 @@ class Reading(Controller):
         return replace(decision, memory={**decision.memory, "previous": actual})
 
 
-def continue_learning(cfg, sim, initial, report):
+def first_feedback(sim, initial, report):
+    """Intervene on one reserve reading, with true baselines thereafter."""
     group = sim.groups[GROUP]
-    state = initial
-    timings = cfg.times()
-    snapshots = []
-    data = []
-    # An experimental wrapper replaces a single reading for just this step.
     agent = Reading(group.controller)
     agent.once = report.groups[GROUP].body["energy"][:, 0]
     group.controller = agent
     try:
-        first = sim(state)
+        return sim(initial)
     finally:
         group.controller = agent.brain
+
+
+def continue_learning(cfg, sim, initial, report):
+    timings = cfg.times()
+    snapshots = []
+    data = []
+    first = first_feedback(sim, initial, report)
     state = first.state
     memory = state.groups[GROUP].memory
     torch.testing.assert_close(
