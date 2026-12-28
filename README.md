@@ -129,6 +129,10 @@ The same frozen controller can operate in a spatial habitat with limited local s
 
 [Can selection find a useful placement?](research/inheritance.md) After roughly 19 generations, descendants with inherited receptor traits outperformed founders in fresh worlds with empty memories. The advantage depended on the motor they evolved with. A control that redraws each newborn's traits and a neutral genetic marker help isolate what inheritance contributed.
 
+Can an organism's private memory shape what another population looks like? When a navigator learned to approach a beneficial surface, some harmful surfaces [evolved a similar marking](research/resemblance.md). They had a better chance to reproduce if they made contact. No one rewarded resemblance. After 128 generations, 54 of 160 populations accounted for nearly all successful contacts in a fresh test.
+
+[![Inherited markings, contacts in 160 populations and transfer to a different navigator](results/resemblance/selection.png)](research/resemblance.md)
+
 ## Can a neighbor benefit from another's experience?
 
 Starting with random neural weights, populations evolved for 3,000 generations on the energy retained by each individual. After one body made contact, its unexposed neighbor chose the beneficial material 82% of the time in sibling pairs. The same test with partners from different populations gave 50%. Even populations raised with only their own scent reached 63% when allowed to smell one another for the first time.

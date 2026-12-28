@@ -243,7 +243,9 @@ A navigator approached markings that had accompanied an energy gain and withdrew
 
 ## 37 · Can one population's experience shape another's appearance?
 
-[Design for selection through contact, invisible markers and transfer to new observers](resemblance-design.md)
+When contact raised reproductive weight, some populations evolved markings that resembled a surface a navigator had learned to approach. Selected descendants made contact in 30.42% of new encounters and neutral descendants in .25%. Swapping the beneficial marking almost eliminated the advantage. Just 54 of 160 populations accounted for 99.8% of contacts.
+
+[Study](resemblance.md) · [Design](resemblance-design.md) · [Selection records and fresh lives](../results/resemblance/)
 
 ## 38 · Why did only some populations evolve a lookalike?
 
