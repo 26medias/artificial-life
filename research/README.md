@@ -270,3 +270,7 @@ Before ever sampling a material, an observer used changes in supply left by anot
 Only the first body received feedback. After 16 transfers, the final observer gave materials that helped the founder a 98.98% chance of being chosen. With one transfer blocked this fell to 50%. The last two bodies still agreed on the exact material at handover 99.70% of the time.
 
 [Study](chains.md) · [Design](chains-design.md) · [Measurements](../results/chains/)
+
+## 42 · Do groups travel together when both sides have to see to steer?
+
+[Two neural policies, joint movement criteria and survival against an unfamiliar opponent](hunt-design.md)
