@@ -88,6 +88,8 @@ class ClearingCourse:
         isolated=None,
         sense_own=True,
         donors=None,
+        donor_mask=None,
+        receive_external=None,
         block_regulation=False,
         block_working=False,
         diagnostics=False,
@@ -114,6 +116,19 @@ class ClearingCourse:
             quiet or donors.shape != (cfg.steps, *layout.shape, 2)
         ):
             raise ValueError("External replay requires a matching coupled history")
+        if donor_mask is not None and (
+            donors is None
+            or donor_mask.shape != donors.shape[:-1]
+            or donor_mask.device != layout.device
+            or donor_mask.dtype != torch.bool
+        ):
+            raise ValueError("Replay requires a source mask by tick, world and body")
+        if receive_external is not None and (
+            receive_external.shape != layout.shape
+            or receive_external.device != layout.device
+            or receive_external.dtype != torch.bool
+        ):
+            raise ValueError("Supply one external receptor switch per body")
         genes = {} if emit is None else {"emit": emit}
         first = plan.first != 0
         actions, events, inputs, signals = [], [], [], []
@@ -125,7 +140,16 @@ class ClearingCourse:
                 scent = concentrations(self.internal, past) if sense_own else empty
                 if not quiet:
                     supplied = past if donors is None else donors[:t]
-                    scent = scent + concentrations(self.external, supplied)
+                    if donor_mask is not None:
+                        # Intervene on selected outgoing deposits only. The
+                        # other body's newer actions continue to change the field.
+                        supplied = torch.where(
+                            donor_mask[:t, ..., None], supplied, past
+                        )
+                    outside = concentrations(self.external, supplied)
+                    if receive_external is not None:
+                        outside = outside * receive_external.unsqueeze(-1)
+                    scent = scent + outside
             else:
                 scent = empty
             sites = plan.offers if t == cfg.decision else empty

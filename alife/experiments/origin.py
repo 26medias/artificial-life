@@ -100,7 +100,15 @@ def intake(trial, plan, layout):
 
 @torch.inference_mode()
 def evolve(
-    params, arm, seed, device="cpu", *, verbose=False, sense_own=True, transmission=None
+    params,
+    arm,
+    seed,
+    device="cpu",
+    *,
+    verbose=False,
+    sense_own=True,
+    transmission=None,
+    return_path=True,
 ):
     cfg, brain, genome = params.setup(arm)
     device = torch.device(device)
@@ -120,6 +128,7 @@ def evolve(
             inherited=pair_genes(genes),
             sense_own=sense_own,
             isolated=None if transmission is None else not transmission,
+            receive_external=None if return_path else plan.first.eq(0),
         )
         metrics = intake(trial, plan, group)
         weights = trial.body["balance"].view(*group.shape) + params.initial
@@ -170,6 +179,7 @@ def evolve(
         "torch": str(torch.__version__),
         "design": asdict(params),
         "sense_own": sense_own,
+        "return_path": return_path,
         "transmission": (not cfg.isolated) if transmission is None else transmission,
         "loci": brain.spec.loci,
         "history": history,
