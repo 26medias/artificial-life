@@ -77,12 +77,14 @@ class PrivateActorCritic(nn.Module):
         *,
         prior=None,
         gain=None,
+        retention=None,
         learn=True,
     ):
         """Update on the previous action, then sample and remember a new one.
 
         choices has shape [world, slot, action, policy_width]. features is
         [world, slot, value_width]. gain optionally scales learning per body.
+        retention can vary per body and decision, clipped to [0, 1].
         A frozen readout clears eligibility, so resuming cannot assign a
         later change in reserve to an old decision.
         """
@@ -97,6 +99,7 @@ class PrivateActorCritic(nn.Module):
             or choices.shape[-1] != self.width
             or (prior is not None and prior.shape != choices.shape[:-1])
             or (gain is not None and gain.shape != shape)
+            or (retention is not None and retention.shape != shape)
         ):
             raise ValueError("Supply one learning problem per world and slot")
         h = self.rates
@@ -118,7 +121,8 @@ class PrivateActorCritic(nn.Module):
         error = torch.where(valid, reward + h.discount * current - previous, 0.0)
         if learn:
             change = error if gain is None else error * gain
-            keep = 1 - valid.to(features.dtype) * (1 - h.retention)
+            factor = h.retention if retention is None else retention.clamp(0, 1)
+            keep = 1 - valid.to(features.dtype) * (1 - factor)
             theta = self._limit(
                 keep[..., None] * theta + (h.actor * change)[..., None] * trace_a
             )

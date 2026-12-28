@@ -405,7 +405,8 @@ class OpenField(Habitat):
             local = {**pop.body, **{k: v[:, idx] for k, v in updates.items()}}
             history = {k: v[:, idx] for k, v in events.items()}
             e = local["energy"]
-            survives = pop.alive & (pop.age + 1 < budget.lifespan) & e.gt(0)
+            lifespan = pop.body.get("lifespan", budget.lifespan)
+            survives = pop.alive & (pop.age + 1 < lifespan) & e.gt(0)
             history["lost"] = (
                 history["spent"]
                 + (1 - cfg.efficiency) * history["received"]

@@ -124,6 +124,7 @@ class IntakeLearner(Controller):
             draw,
             learn=self.learn,
             gain=genes.get("plasticity"),
+            retention=genes.get("retention"),
         )
         state["previous"] = reserve
         return Decision({"motor": action}, state, signals)

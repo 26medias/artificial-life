@@ -78,6 +78,19 @@ class LifelongTests(unittest.TestCase):
             self.assertFalse(frozen[key + "_trace"].any())
         self.assertFalse(frozen["experienced"].any())
 
+    def test_different_weight_retention_per_body(self):
+        _, state, _ = self.step(self.first, self.layout.zeros())
+        _, state, _ = self.step(state, self.layout.full(0.1))
+        keep = self.layout.full(1.0)
+        keep[:, 0] = 0.20
+        _, next_state, _ = self.step(
+            state, self.layout.zeros(), gain=self.layout.zeros(), retention=keep
+        )
+        for key in ("actor", "critic"):
+            torch.testing.assert_close(next_state[key], state[key] * keep[..., None])
+        with self.assertRaises(ValueError):
+            self.step(state, self.layout.zeros(), retention=keep[:, 0])
+
     def test_bound_extreme_errors_and_reject_broadcast(self):
         _, state, _ = self.step(self.first, self.layout.zeros())
         _, new, _ = self.step(state, self.layout.full(1e7))
