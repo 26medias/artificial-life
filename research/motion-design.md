@@ -70,3 +70,20 @@ python -m alife.experiments.motion --device cuda --graph
 python -m alife.experiments.evaluate_motion --device cuda
 python -m tools.audit_motion runs/motion-eval
 ```
+
+## Follow-up after inspecting the six-contact results
+
+The original contrast was .425 for the five variable-environment fits. However, on previously unobserved combinations alone, benefit minus injury under the correct rule was −.150 for the material-consistent history and +1.000 for the motion-consistent history. Even coupled controllers trained only on the speed law produced a contrast of .227. A result above zero can reflect a weaker speed preference after contradictory evidence. Describing it as rule switching could overstate what the organism learned.
+
+Test how the result depends on the order of evidence. Use all five fits from coupled, calibrated, variable and material training. Keep the two histories, the signs, the test time and probes defined above. For each of 1,024 fresh worlds (116003), assign matching draws across histories and apply a common permutation to both six-event schedules. Apply it to the outcome signs as well. Bearings and optical perturbations remain paired by time. Draw the permutation before testing. Use four orders.
+
+- Repeat the original order on the new worlds.
+- Put A and B first in random order and shuffle the remaining four events.
+- Shuffle the four events involving C and D first. Then place A and B in random order. The final two experiences are identical in both histories.
+- Shuffle all six events together.
+
+Run each twice, also exchanging slow and fast in both the learning histories and the tests. This balances which material is experienced at the higher speed. Repeat both outcome polarities and test all four combinations of the two probe materials and two speeds as before. Allow all private state to update. The analysis uses contact within 14 ticks, with no new scoring signal during the tests.
+
+Separately for each history, measure the probability of contact when the history's rule predicts benefit minus that probability when it predicts injury. Restrict the primary diagnostic to the **two crossed combinations**. The original contrast is the mean of those two signed history scores. Also report material preference at fixed speed and speed preference at fixed material, using all four tests. Here a positive material preference follows A's and B's experienced outcomes and a positive speed preference follows their experienced speeds. Compare the two histories on the same cues.
+
+For the variable policies the question is whether both signed scores become positive. We expect at least some of the original effect to diminish when A and B come last. Report every training fit, averaging both physical orientations, and descriptive 95% percentile intervals over matched training indices (32,768 draws, 116017). Treat this as an exploratory check. Conditional contact preferences alone do not establish a representation of an abstract rule.
