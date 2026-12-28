@@ -105,6 +105,8 @@ If the surface vanishes before a second impact, [the encounter can still change 
 
 In [competition for drifting resources](research/competition.md), the four-image lineage accounted for 57.3% of time lived across seven follow-up comparisons. It lost in the pilot pair. The four-image residents took more injuries per tick in the follow-ups. They also moved more, found more resources and had more offspring.
 
+When we [continued motor training inside living populations](research/residents.md), the resulting lineages accounted for 58.7% of time lived against their earlier versions. Was seeing other residents during training responsible? Against controllers trained with neighbors blocking light but reflecting none, they took 52.3%. The uncertainty interval includes an even split.
+
 ### Earlier experiments with direct measurements of motion
 
 [Compare two lives](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) that differ only in what happened at first contact. When the same material approached again, the trained hybrid usually moved toward it after benefit and away after injury. It even withdrew when the material was already moving away. In free movement, 41% of lives escaped injury entirely.

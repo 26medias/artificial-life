@@ -357,7 +357,9 @@ After a familiar surface disappeared and its image cleared, an earlier approach 
 
 ## 56 · Does seeing other bodies during learning help a lineage compete?
 
-[Training a shared policy inside a physical community under three optical conditions](residents-design.md)
+Against the same actor trained only in isolation, a policy given additional training in a living population took 58.7% of time lived. Seeing the neighbors' coating during training gave a less certain result. Four of seven comparisons favored visible training.
+
+[Study](residents.md) · [Design](residents-design.md) · [Measurements](../results/residents/) · [Test the effect of familiar optics](specialization-design.md)
 
 ## 57 · Can a learned dodge turn a near miss into an injury?
 
