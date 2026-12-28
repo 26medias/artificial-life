@@ -273,7 +273,9 @@ Only the first body received feedback. After 16 transfers, the final observer ga
 
 ## 42 · Do groups travel together when both sides have to see to steer?
 
-[Two neural policies, joint movement criteria and survival against an unfamiliar opponent](hunt-design.md)
+Peer vision added 6.8 ticks of life against a pursuer with short reach. Heading agreement averaged .980 in the absence of a pursuer. Close spacing, agreement and sustained travel coincided on just four of 196,608 measured ticks. One controller selected with random ranks met all three on 99.5% of ticks.
+
+[Study](hunt.md) · [Design](hunt-design.md) · [Measurements](../results/hunt/) · [Inspect a pursuit](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json)
 
 ## 43 · Can using the ground change which collective movement survives?
 

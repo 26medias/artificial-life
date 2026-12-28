@@ -106,6 +106,8 @@ We selected 40 neural weights for time alive under pursuit. There was no reward 
 
 In [320 populations selected through individual reproduction](research/dispersal.md), the effect of seeing peers depended on who else could see them. Under interference, individuals raised with siblings lived **7.4 ticks longer** with peer vision when their companions also had it. When the companions’ peer signals were blocked, the focal individual lost **2.9 ticks** by seeing peers. [Test one body at a time](research/dispersal.md#what-if-only-one-individuals-vision-changes).
 
+With [neural steering on both sides](research/hunt.md), vision still helped. Against a short-sighted pursuer it added 6.8 ticks of life. Groups traveled in the same direction at wide spacing. A controller selected with random ranks met the close-travel test on 99.5% of ticks and died much earlier. [Inspect the rays behind a turn](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json).
+
 What if both sides must see to steer? In the [two-sided pursuit experiment](research/hunt-design.md), each body gets its own panoramic image. [Inspect a pursuit](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json) and [reconstruct a turn](FRAMEWORK.md#inspect-the-rays-that-affected-a-turn) from the measurements on its 24 rays.
 
 ## Learning within one life
