@@ -377,6 +377,8 @@ def validate(data, setting, base):
         "survival": mean(ok),
         "time": mean((day + 1).clamp_max(cfg.ticks)),
         "count": mean(n),
+        "archive_tick": mean(day),
+        "archive_size": mean(live.sum(1)),
         "births": mean(b),
         "deaths": mean(d),
         "generation": float(g.sum().double() / n.sum()) if ok.any() else None,

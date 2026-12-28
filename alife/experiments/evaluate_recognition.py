@@ -123,7 +123,35 @@ def inspect(root, base, seed):
         populations[setting.name] = exp.validate(data, setting, base)
         if setting.name in ("walker-low-0", "walker-low-1"):
             banks["stable" if setting.replacement == 0.0 else "rapid"] = data
-    return populations, {k: sample(banks[k], base) for k in SOURCES}
+    survived = [
+        torch.tensor(banks[k]["last"]["tick"]).eq(base.ticks)
+        for k in ("stable", "rapid")
+    ]
+    return (
+        populations,
+        {k: sample(banks[k], base) for k in SOURCES},
+        survived[0] & survived[1],
+    )
+
+
+def paired_survivors(cases, alive):
+    """Exploratory sensitivity analysis for extinction in the two source worlds.
+
+    Each world supplies REPEATS independent tests. Preserve the original world
+    pairing and drop both partners if either last cohort predates the endpoint.
+    """
+    result = {"worlds": int(alive.sum())}
+    mask = alive.repeat_interleave(REPEATS)
+    for target in TESTS:
+        duration = {
+            source: torch.tensor(
+                cases[source]["outcomes"][target]["time"], dtype=torch.float64
+            )
+            for source in ("rapid", "stable")
+        }
+        delta = duration["rapid"] - duration["stable"]
+        result[target] = float(delta[mask].mean()) if mask.any() else None
+    return result
 
 
 def verify(raw, base, seed, populations, genes):
@@ -186,7 +214,8 @@ def summarize(records):
     return {
         "seeds": [r["seed"] for r in records],
         "means": {
-            k: combine([r[k] for r in records]) for k in ("populations", "garden")
+            k: combine([r[k] for r in records])
+            for k in ("populations", "garden", "paired_survivors")
         },
         "effects": {
             k: paired_estimate([v[k] for v in effects], seed=BOOT_SEED)
@@ -211,7 +240,7 @@ def study(policies, root, out, seeds=None, *, resume=False, audit=False):
     records = []
     for seed in seeds:
         base = exp.Ecology(seed=exp.SEEDS[seed])
-        populations, genes = inspect(root, base, seed)
+        populations, genes, both_living = inspect(root, base, seed)
         path = out / f"{seed}.json.gz"
         if audit or (resume and path.exists()):
             raw = load(path)
@@ -235,6 +264,7 @@ def study(policies, root, out, seeds=None, *, resume=False, audit=False):
             }
             save(path, raw)
         report = verify(raw, base, seed, populations, genes)
+        report["paired_survivors"] = paired_survivors(raw["cases"], both_living)
         records.append(report)
         print(
             seed,

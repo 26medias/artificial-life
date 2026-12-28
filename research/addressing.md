@@ -62,7 +62,7 @@ For each training seed the table shows the original fixed host minus that same h
 
 On the excluded seed 108007, the fresh response was .517 with its own keys and .003 with grounded keys. Mean walker duration was 42.74 versus 70.46.
 
-A local memory can serve a second function when the signals normally available for general predictions are fixed. This intervention identifies a mechanism in trained individuals. It leaves open which training gradients produced the geometry or what an organism would learn after adapting to an exchanged encoder. The [inheritance study](recognition-design.md) asks whether selection can change that geometry through a single inherited difference.
+A local memory can serve a second function when the signals normally available for general predictions are fixed. This intervention identifies a mechanism in trained individuals. It leaves open which training gradients produced the geometry or what an organism would learn after adapting to an exchanged encoder. The [inheritance study](recognition.md) asks whether selection can change that geometry through a single inherited difference.
 
 ## Reproduce
 

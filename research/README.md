@@ -161,7 +161,9 @@ When the internal concentrations stayed fixed, 92.3% of unrelated marks were sim
 
 ## 24 · Can selection change what an organism treats as familiar?
 
-[Heritable recognition and competition design](recognition-design.md)
+Selection changed how sensory measurements were used to retrieve memories. In fresh lives with empty memories, individuals from stable populations lived 9.55 ticks longer in a stable world. Those from fast-changing populations lived 2.28 ticks longer under rapid replacement, close to the founder baseline.
+
+[Study](recognition.md) · [Heritable recognition and competition design](recognition-design.md) · [8,960 populations](../results/recognition/) · [Transfer tests](../results/recognition/gardens/)
 
 ## 25 · Does withdrawing after injury keep an organism alive?
 

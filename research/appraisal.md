@@ -79,7 +79,7 @@ On an unfamiliar image, the ordinary probabilities were .9998 and .3225. With ze
 
 Swapping both concentrations can create a conflict between a general expectation and an intact record of an individual material. Single-channel interventions need not add. These tests show a causal contribution to intake decisions in this setting. They do not establish that the concentrations are universally calibrated or that these organisms experience a subjective emotion.
 
-One result complicates a simple division of labor. Even with the two signals fixed, an individual opened .518 more often after benefit than injury on unfamiliar images. Blocking recall removed the entire difference. The [memory exchange experiment](addressing-design.md) asks how a memory for particular encounters could achieve that.
+One result complicates a simple division of labor. Even with the two signals fixed, an individual opened .518 more often after benefit than injury on unfamiliar images. Blocking recall removed the entire difference. The [memory exchange experiment](addressing.md) asks how a memory for particular encounters could achieve that.
 
 ## Reproduce
 

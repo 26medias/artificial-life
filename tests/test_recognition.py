@@ -129,11 +129,35 @@ class HabitatTests(unittest.TestCase):
         self.assertEqual(result["survival"], 0)
         self.assertIsNone(result["living_offset"])
         self.assertEqual(result["time"], 1)
+        self.assertEqual(result["archive_tick"], 0)
+        self.assertEqual(result["archive_size"], cfg.slots)
+        self.assertEqual(result["count"], 0)
         self.assertAlmostEqual(result["offset"], LIMIT / 2, places=7)
         self.assertEqual(data["last"]["tick"], [0] * cfg.worlds)
         data["change"][0][0][0] = 0.1
         with self.assertRaises(ValueError):
             exp.validate(data, setting, cfg)
+
+    def test_conditional_garden_drops_regions_in_pairs(self):
+        def sample(a, b, c):
+            return {
+                "time": [a] * garden.REPEATS
+                + [b] * garden.REPEATS
+                + [c] * garden.REPEATS
+            }
+
+        cases = {
+            "stable": {
+                "outcomes": {"stable": sample(30, 40, 50), "rapid": sample(60, 70, 80)}
+            },
+            "rapid": {
+                "outcomes": {"stable": sample(20, 90, 40), "rapid": sample(61, 3, 85)}
+            },
+        }
+        result = garden.paired_survivors(cases, torch.tensor([True, False, True]))
+        self.assertEqual(result, {"worlds": 2, "stable": -10.0, "rapid": 3.0})
+        result = garden.paired_survivors(cases, torch.zeros(3, dtype=torch.bool))
+        self.assertEqual(result, {"worlds": 0, "stable": None, "rapid": None})
 
     def test_archive_checks_birth_and_death_balance(self):
         cfg = replace(self.cfg, ticks=7)
