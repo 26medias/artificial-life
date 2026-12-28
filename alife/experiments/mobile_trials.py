@@ -265,13 +265,24 @@ def record(values, design, evo):
 
 @torch.inference_mode()
 def evaluate(
-    arm, seed, motors, genes, design=DEFAULT, evo=p.DEFAULT, *, capture=0, verbose=False
+    arm,
+    seed,
+    motors,
+    genes,
+    design=DEFAULT,
+    evo=p.DEFAULT,
+    *,
+    capture=0,
+    verbose=False,
+    observe=None,
 ):
     runner = Branches(arm, motors, genes, design, evo, capture=capture)
     rows = []
     for i in range(runner.batches):
         results = runner.run(i, seed)
         rows.append({name: x.cpu() for name, x in results.items()})
+        if observe is not None:
+            observe(rows[-1])
         if verbose:
             print("batch", i + 1, "of", runner.batches, seed, arm, flush=True)
     return {

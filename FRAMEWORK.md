@@ -1135,3 +1135,30 @@ assert second.state.groups["filter"].memory["activity"].shape == (2, 8, 2, 4)
 Each filter sees every port. The selector receives only its previous use and the meal. Its `gene_shapes` declare the per-body channels needed as the fourth argument to its forward method. Selector genes have a `selector.` prefix in the population and lose that prefix inside the selector. A motor never receives them. A newborn has zero activity. The first decision is symmetric, including when the two assemblies would obtain very different meals.
 
 [Replacement generations](alife/experiments/prospecting.py) run the same engine and sample parents by lifetime intake. The [branch test](alife/experiments/evaluate_prospecting.py) shows how to insert one trial with `Hold`. It overrides the selected index at one decision in an experimental copy. The original rule updates its activity normally and then receives the outcome of the executed command.
+
+## Adapt a private feedback scale
+
+Wrap an existing selector in [RelativeFeedback](alife/neural/calibration.py). It maintains an independent average magnitude per body over completed options. The rule sees the last outcome divided by that reference. This also works for signed outcomes. With `freeze=True` the reference stops changing after the specified number of samples. The default continues to update it with rate `1 / window`. An empty or zero reference gives a zero signal.
+
+```python
+import torch
+from alife.core import Engine, Organism
+from alife.habitats.extraction import Assembly, Extraction
+from alife.habitats.inlets import Filters, Taps
+from alife.neural.calibration import RelativeFeedback
+from alife.neural.choices import SampleValues
+from alife.neural.repertoire import Repertoire
+
+rule = RelativeFeedback(SampleValues(), window=8)
+control = Repertoire(Assembly(), 2, "intake", selector=rule)
+body = Organism(8, Taps(), control, genome=Filters(2))
+engine = Engine(Extraction(), {"filter": body})
+first = engine(engine.start(2, seed=185004))
+second = engine(first.state)
+assert first.state.groups["filter"].memory["samples"].eq(0).all()
+info = second.records["filter"].signals
+assert torch.equal(info["reference"], info["payoff"])
+assert info["relative"].eq(1).all()
+```
+
+In this habitat every meal is positive. The first completed meal sets the reference to its own magnitude. With `duration` greater than one, movements accumulate into a single measurement. Read the signals on an option boundary. The sample count in memory saturates at `window`. Calibration adds no genes. A newborn begins without a reference even when the inner selector inherits synapses. The [gain experiment](research/relative-intake-design.md) tests the cost of losing information about absolute intake.

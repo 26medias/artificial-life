@@ -113,7 +113,7 @@ def compare(worlds, imposed, yields):
 
 
 @torch.inference_mode()
-def evaluate(trial, forced, synapses, repeats=REPEATS):
+def evaluate(trial, forced, synapses, repeats=REPEATS, *, observe=None):
     bank = {"band": trial.founders["band"]}
     genes = RepertoireGenome.combine(
         bank, {k: x.to(trial.device) for k, x in synapses.items()}
@@ -131,6 +131,8 @@ def evaluate(trial, forced, synapses, repeats=REPEATS):
             other, _ = trial.start(genes, index, arm)
             _, outcomes[arm] = trial.segment(other, draws, p.TICKS)
         rows.append(compare(outcomes, imposed, trial.design.yields))
+        if observe is not None:
+            observe(outcomes)
     return {k: torch.stack([r[k] for r in rows]).mean(0).tolist() for k in rows[0]}
 
 
