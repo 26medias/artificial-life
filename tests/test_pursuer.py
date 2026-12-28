@@ -6,6 +6,7 @@ import torch
 
 from alife.experiments import evaluate_pursuer as stats
 from alife.experiments import pursuer as p
+from alife.experiments import replay_pursuit as replay
 from alife.habitats.basin import Senses
 from alife.neural.navigation import Navigation, Navigator
 
@@ -80,6 +81,45 @@ class ReactiveTests(unittest.TestCase):
             torch.full((cfg.worlds, 1), 1.25),
         )
         self.assertTrue(record.observations["last_touch"][..., -1].eq(1.0).all())
+
+    def test_cross_first_report_with_identical_paths(self):
+        cfg = replace(self.config, steps=48, worlds=6, speed=0.125)
+        data = replay.cross(self.brain, self.senses, cfg)
+        report = replay.measure(data, cfg)
+        self.assertAlmostEqual(report["motion"] + report["retained"], report["total"])
+        for record in data.values():
+            outcomes = record["outcomes"]
+            self.assertEqual(set(outcomes), set(replay.BRANCHES))
+            self.assertEqual(len(record["path"]["commands"][0]), cfg.recovery)
+            self.assertEqual(
+                outcomes["accurate"]["approach"], outcomes["opposite"]["approach"]
+            )
+        data["opposite"]["path"]["commands"][0][0] = -1
+        with self.assertRaisesRegex(ValueError, "recovery path"):
+            replay.measure(data, cfg)
+
+    def test_short_recovery_has_no_imputed_counterfactuals(self):
+        cfg = replace(self.config, steps=43, worlds=5, recovery=6)
+        data = replay.cross(self.brain, self.senses, cfg)
+        report = replay.measure(data, cfg)
+        self.assertNotIn("retained", report)
+        for source, record in data.items():
+            self.assertEqual(list(record["outcomes"]), [source])
+        del data["accurate"]["outcomes"]["accurate"]
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            replay.measure(data, cfg)
+
+    def test_forced_commands_cannot_broadcast_across_lives(self):
+        cfg = self.config
+        sim = p.build(self.brain, self.senses, cfg)
+        state = p.expose(sim, cfg)
+        for commands in (
+            torch.zeros(cfg.recovery, 1, 1, dtype=torch.long),
+            torch.zeros(cfg.recovery, cfg.worlds, 1),
+            torch.full((cfg.recovery, cfg.worlds, 1), -1, dtype=torch.long),
+        ):
+            with self.assertRaisesRegex(ValueError, "forced movement"):
+                p.follow(sim, cfg, state, "accurate", commands=commands)
 
     def test_reserve_bound_cooldown_and_deadline(self):
         model, senses = stats.policy(

@@ -98,6 +98,7 @@ class Exposure(Controller):
         self.model = model
         self.intro = True
         self.report = "accurate"
+        self.override = None
 
     def initial(self, layout, genes):
         return self.model.initial(layout, genes)
@@ -118,7 +119,9 @@ class Exposure(Controller):
             genes,
             draw=draw,
             intervention=self.model.intervention,
-            forced=torch.zeros_like(draw, dtype=torch.long) if self.intro else None,
+            forced=torch.zeros_like(draw, dtype=torch.long)
+            if self.intro
+            else self.override,
         )
 
 
@@ -167,6 +170,7 @@ def phase(sim, tick, report="accurate"):
     if report not in REPORTS:
         raise ValueError("Unknown first feedback")
     focal = sim.groups[FOCAL].controller
+    focal.override = None
     focal.intro = tick <= FIRST
     sim.groups[OTHER].controller.intro = focal.intro
     focal.report = report if tick == FIRST + 1 else "accurate"
@@ -204,7 +208,14 @@ def expose(sim, cfg):
 
 
 @torch.inference_mode()
-def follow(sim, cfg, initial, report):
+def follow(sim, cfg, initial, report, *, commands=None, observe=None):
+    if commands is not None and (
+        commands.dtype != torch.long
+        or commands.shape != (cfg.recovery, cfg.worlds, 1)
+        or commands.device != initial.device
+        or ((commands < 0) | (commands > 8)).any()
+    ):
+        raise ValueError("Expected one forced movement per body and recovery tick")
     state = initial
     life = torch.zeros(cfg.worlds, device=state.device, dtype=torch.long)
     new_hit = torch.full_like(life, cfg.steps)
@@ -214,8 +225,12 @@ def follow(sim, cfg, initial, report):
     attempts = loss.clone()
     for t in range(FIRST + 1, cfg.steps):
         phase(sim, t, report)
+        if commands is not None and t <= FIRST + cfg.recovery:
+            sim.groups[FOCAL].controller.override = commands[t - FIRST - 1]
         a, b = state.groups[FOCAL], state.groups[OTHER]
         step = sim(state)
+        if observe is not None:
+            observe(state, step)
         r = step.records[FOCAL]
         injury = r.events["injury"][:, 0]
         life += a.alive[:, 0]
