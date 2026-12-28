@@ -339,7 +339,9 @@ Two surfaces can look identical until the eye moves. A controller trained with c
 
 ## 53 · Can a body learn to escape an approach using images and a single past injury?
 
-[Moving bodies, spectral history, matched trajectories and free lifetimes](escape-design.md)
+After a single injury, a body with a four-image eye avoided 85.9% of direct repeat contacts. One image at a time gave 24.0% despite working memory. Muting two private forms of association erased avoidance. A sudden fast return hit even the four-image body 75.5% of the time.
+
+[Study](escape.md) · [Design](escape-design.md) · [Measurements](../results/escape/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=escape-preview.json)
 
 ## 54 · Can visual experience during an approach give a lineage an advantage?
 
