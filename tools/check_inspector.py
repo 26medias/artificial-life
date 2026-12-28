@@ -355,6 +355,26 @@ with sync_playwright() as p:
         expect(page.locator("#bearing option")).to_have_count(65)
         page.set_viewport_size({"width": 360, "height": 820})
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    for case, tick, sign in (("injury", 54, -1), ("gain", 55, 1)):
+        page.select_option("#recording", f"arbitration-{case}.json")
+        expect(page.locator("#tick")).to_have_text("Tick 49")
+        expect(page.locator(".body").first).to_contain_text("Motor 4")
+        expect(page.locator(".body").last).to_contain_text("Motor 0")
+        expect(page.locator("#guide")).to_contain_text("random threshold")
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        if case == "injury":
+            page.screenshot(path=out / "gate-mobile.png", full_page=True)
+        page.set_viewport_size({"width": 1370, "height": 950})
+        if case == "injury":
+            page.screenshot(path=out / "gate.png", full_page=True)
+        page.select_option("#field-mode", "ring-0")
+        assert len(set(page.locator(".reading").all_text_contents())) == 1
+        page.locator("#landmarks").get_by_text("Contact feedback").click()
+        expect(page.locator("#tick")).to_have_text(f"Tick {tick}")
+        expect(page.locator(".body").first).to_contain_text("Last outcome 0")
+        expect(page.locator(".body").last).to_contain_text(f"Last outcome {sign}")
+        page.set_viewport_size({"width": 360, "height": 820})
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.select_option("#recording", "free-3001.json")
     expect(page.locator("#optics-control")).to_be_hidden()
     expect(page.locator("#field-controls")).not_to_be_visible()

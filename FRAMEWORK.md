@@ -932,3 +932,22 @@ with torch.inference_mode():
 This example starts with two trained motors and a new gate. Its initial weight is .5 for every body. Internal concentrations can differ before any training because the sensory histories differ. A weight of .5 has no effect when the proposals agree. In this example, multiplying the weight by the total variation distance between the proposals gives the distance of the mixture from the second proposal.
 
 Use [JointTrainer](alife/learning/paired.py) to train the same gate on lives drawn from two engines. A `Cohort` specifies an engine's [sampling schedule](alife/learning/windows.py) and its population name. The objective receives a batch of [lives](alife/learning/populations.py) for one cohort and returns a scalar loss and statistics. The two losses receive equal weight even if the cohorts have different sizes. Each reward belongs to the body that acted, with credit stopped at death. Both engines must share the same trainable module. See the [training recipe](alife/experiments/arbitration.py) and [matched tests](research/arbitration-design.md).
+
+### Trace a single change in action
+
+[Follow an avoided injury](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-injury.json) or [follow a missed gain](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-gain.json). Both recorded examples use the same [fitted gate](results/arbitration/gates/pool-167011.json.gz). At tick 48 the right copy receives **only the four concentrations** from a founder of the same age in a crowded world. Its wiring, sensory map, contact memories, recent input summaries and two motor states are unchanged. This intervention differs from the complete gate transfer in the [study design](research/arbitration-memory-design.md).
+
+Select **Move or rest**. Both copies still see the same world. The probabilities labelled Linked move and Plain move match across copies. Only the mixture differs. Each copy moves if its resulting probability exceeds the same random threshold. In both examples motor 4 moves the original body and motor 0 keeps the other still. Select **Contact feedback** to see the consequence sensed on the next tick after contact.
+
+| History | Move chance, original | Move chance, changed | Shared threshold | Feedback when resting |
+|---|---:|---:|---:|---|
+| 171 | 38.1% | 13.8% | 36.0% | Injury at tick 54 |
+| 9 | 2.3% | .9% | 2.0% | Gain at tick 55 |
+
+[The exporter](examples/record_arbitration.py) checks a further intervention. It sets the motor command at tick 49 to either 0 or 4 under each set of concentrations and immediately restores free choice. For both histories and both concentration settings, resting at tick 49 led to the contact in the table. Movement avoided it. We chose these two examples from 256 separate CPU histories for the same change in command followed by opposite outcomes. They illustrate a mechanism and cannot estimate its typical value.
+
+```bash
+python -m examples.record_arbitration
+```
+
+Open either JSON file from `runs/arbitration-view` in the [inspector](https://26medias.github.io/artificial-life/inspect.html). Both panels use the same periodic origin, chosen to put the dusk encounter near the middle of the display. The field is an observer map. The organism receives the actual ring measurements.

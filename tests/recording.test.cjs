@@ -48,6 +48,24 @@ test("paired spatial records have synchronized times and matching initial bodies
       // Only group membership can differ for body 6.
       const focus = (row) => row[2].find((x) => x[0] === 6).slice(0, -2);
       assert.deepEqual(a.frames.map(focus), b.frames.map(focus));
+    } else if (item.file.startsWith("arbitration-")) {
+      assert.equal(a.frames.length, 96);
+      assert.equal(pair.rings.length, 15);
+      for (const panel of pair.panels) {
+        for (const [tick, rings] of panel.rings.entries()) {
+          if (tick >= 48)
+            assert.ok(
+              rings
+                .slice(9)
+                .flat(2)
+                .every((x) => x === 0),
+            );
+        }
+        for (const [, [w, p], [body]] of panel.frames) {
+          const [full, plain] = body.slice(8, 10);
+          assert.ok(Math.abs(p - (w * full + (1 - w) * plain)) < 0.00002);
+        }
+      }
     } else if (item.file.startsWith("nocturnal-")) {
       assert.equal(pair.startTick, 48);
       assert.equal(a.frames.length, 61);
@@ -538,4 +556,26 @@ test("rays rotate with the body and preserve blank readings", () => {
   }
   masked.rings[0][1][0][0] = 0.8;
   assert.throws(() => R.validate(data));
+});
+
+test("the gate branches share senses through the first changed movement", () => {
+  for (const [name, tick, effect] of [
+    ["injury", 54, -1],
+    ["gain", 55, 1],
+  ]) {
+    const pair = R.validate(read("arbitration-" + name + ".json"));
+    const [x, y] = pair.panels;
+    assert.equal(pair.startTick, 49);
+    assert.deepEqual(x.frames.slice(0, 48), y.frames.slice(0, 48));
+    assert.deepEqual(x.rings.slice(0, 50), y.rings.slice(0, 50));
+    assert.deepEqual(x.layers.slice(0, 50), y.layers.slice(0, 50));
+    assert.deepEqual(
+      x.frames[49][2][0].slice(7, 11),
+      y.frames[49][2][0].slice(7, 11),
+    );
+    assert.equal(x.frames[49][2][0][6], 4);
+    assert.equal(y.frames[49][2][0][6], 0);
+    assert.equal(x.frames[tick][1][2], 0);
+    assert.equal(y.frames[tick][1][2], effect);
+  }
 });

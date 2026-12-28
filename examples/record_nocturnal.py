@@ -32,14 +32,15 @@ SIZE = 64
 
 
 def plane(fields, course, j, resolution):
+    return scent_layer(fields, course.cfg.side, course.eye.plume, j, resolution)
+
+
+def scent_layer(fields, size, plume, j, resolution):
     """Measure after the decision for the observer. Sum before mapping to a color."""
-    size = course.cfg.side
     x = (0.5 + torch.arange(resolution)) * (size / resolution)
     points = torch.stack(torch.meshgrid(x, x, indexing="ij"), -1)
     amount = fields["pulse.amount"][j].sum(-1, keepdim=True)
-    density = course.eye.plume.sample(
-        fields["pulse.position"][j], amount, points.flatten(0, 1)
-    )
+    density = plume.sample(fields["pulse.position"][j], amount, points.flatten(0, 1))
     return scalar_field(
         "Log total scent",
         torch.log1p(4 * density).view(resolution, resolution),
@@ -47,28 +48,7 @@ def plane(fields, course, j, resolution):
     )
 
 
-def frame(t, j, fields, body, obs, decision, layer):
-    speed = body["velocity"][j, 0]
-    angle = math.atan2(speed[1], speed[0])
-    brain = decision.signals
-    recall = brain["recall"][j, 0]
-    movement = 1 - brain["logits"][j, 0].softmax(-1)[0]
-    outcome = body["feedback"][j, 0, 0] - body["feedback"][j, 0, 1]
-    properties = [
-        speed.norm(),
-        decision.actions["motor"][j, 0],
-        int("odor" in obs),
-        outcome,
-        decision.memory["occupied"][j, 0].sum(),
-        *brain["levels"][j, 0],
-        *brain["secretion"][j, 0],
-    ]
-    record = [
-        0,
-        *map(
-            rounded, [*body["position"][j, 0], body["radius"][j, 0], angle, *properties]
-        ),
-    ]
+def chemical_scene(fields, obs, speed, j):
     markers = []
     for i in fields["surfaces.active"][j].nonzero().flatten():
         v = fields["surfaces.velocity"][j, i]
@@ -95,6 +75,32 @@ def frame(t, j, fields, body, obs, decision, layer):
             rings.append(
                 receptor_ring(f"{title} {band + 1}", values[..., band], limits=limits)
             )
+    return markers, tuple(rings)
+
+
+def frame(t, j, fields, body, obs, decision, layer):
+    speed = body["velocity"][j, 0]
+    angle = math.atan2(speed[1], speed[0])
+    brain = decision.signals
+    recall = brain["recall"][j, 0]
+    movement = 1 - brain["logits"][j, 0].softmax(-1)[0]
+    outcome = body["feedback"][j, 0, 0] - body["feedback"][j, 0, 1]
+    properties = [
+        speed.norm(),
+        decision.actions["motor"][j, 0],
+        int("odor" in obs),
+        outcome,
+        decision.memory["occupied"][j, 0].sum(),
+        *brain["levels"][j, 0],
+        *brain["secretion"][j, 0],
+    ]
+    record = [
+        0,
+        *map(
+            rounded, [*body["position"][j, 0], body["radius"][j, 0], angle, *properties]
+        ),
+    ]
+    markers, rings = chemical_scene(fields, obs, speed, j)
     metrics = [recall[0], recall[1], movement, body["balance"][j, 0]]
     return Frame(t, list(map(rounded, metrics)), [record], markers, layer, tuple(rings))
 

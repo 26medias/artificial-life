@@ -522,5 +522,15 @@
     "file": "overlays.json",
     "title": "Apparent group travel in separate worlds",
     "group": "Collective movement"
+  },
+  {
+    "file": "arbitration-injury.json",
+    "title": "A movement that prevented injury",
+    "group": "Individual learning"
+  },
+  {
+    "file": "arbitration-gain.json",
+    "title": "A movement that missed a gain",
+    "group": "Individual learning"
   }
 ]

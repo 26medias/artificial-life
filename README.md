@@ -65,6 +65,8 @@ During continuous movement, [all seven follow-up motors benefited from the conne
 
 What if the ability to form this connection is inherited? In a crowded world of drifting materials, the learning lineage moved more at night and took [46.5% of the time lived](research/daylight.md) against a lineage without the connection. At first dusk, bodies recalled outcomes with 79% accuracy for materials they had touched and 37% for those they had never touched. In fresh populations, [making night movement free for everyone](research/night-cost.md) raised the learners’ share from 46.7% to 50.6%. [Run a population through nightfall](FRAMEWORK.md#put-sight-and-smell-into-a-shared-habitat).
 
+What changes a single decision? In two recorded lives, exchanging four internal concentrations changed a movement to rest. The same movement [prevented an injury](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-injury.json) in one encounter and [missed a gain](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-gain.json) in the other. [Test the command independently](FRAMEWORK.md#trace-a-single-change-in-action).
+
 ## Can a body teach itself how to move?
 
 Every individual gets a motor attached at a different angle. It can sense the stock around it and its own energy. All action weights start at zero. After 320 ticks of practice we turn the motor halfway around without warning. In the last 80 ticks of the test, **12 of 1,024** full-retention learners gained energy. With 1% decay per update, **1,017** did. Keeping a memory also had a benefit. The full-retention learners gained more energy when the motor stayed put.
