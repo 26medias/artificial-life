@@ -226,6 +226,7 @@ We gave each individual [three private weights](research/motor-history.md) that 
 | [Does the learning rate evolve?](research/brood.md) | With 30% replenishment, the mean reached .618 for anchored bodies. After 2,048 decisions 69.8% of worlds remained occupied, compared with 55.7% when the gene was silent. Moving bodies showed a smaller shift and lower persistence. |
 | [Does it help the individual?](research/offspring.md) | In a fresh solitary life, the inherited rate cost 6.89 steps compared with switching it off. Reversing its sign was much worse. |
 | [Can a shorter life still provide for more offspring?](research/fecundity.md) | A separate test set the rate to one or zero. Alone, learning allowed .77 more transfers at a cost of 8.53 steps. With competitors, learning allowed 1.24 more transfers at similar lifespans. |
+| [Can selection change what reinforces an action?](research/valuation.md) | The inherited weight on resources given to newborns rose by .241 relative to a silent copy. At the mean weights this offset most of the loss from reproduction in anchored bodies. |
 
 These tests isolate different parts of the life cycle. The transfer test uses surviving families, and the parent test removes offspring immediately. Neither determines the fate of the descendants a particular parent would have raised.
 

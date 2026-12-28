@@ -543,7 +543,9 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 
 ## 87 · Can selection change what an individual finds reinforcing?
 
-[Experiment design](valuation-design.md)
+Giving offspring resources depleted both of the parent's stores. In all sixteen comparisons, an inherited weight that offset the loss rose relative to the same weight when it was silent. The mean offset almost covered the cost for stationary bodies. The difference in births was uncertain.
+
+[Study](valuation.md) · [Design](valuation-design.md) · [Measurements](../results/valuation/)
 
 ## 88 · Can an injury teach a moving body when to risk another one?
 
