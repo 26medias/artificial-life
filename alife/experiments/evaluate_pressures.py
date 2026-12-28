@@ -179,7 +179,7 @@ def inspect_movement(row, cfg):
     return metrics, float((x - metrics["translation"]).abs().max())
 
 
-def inspect_survival(row, cfg):
+def inspect_survival(row, cfg, *, ground=p.g.GROUND):
     arena = p.ARENA
     n = arena.count
     alive = torch.tensor(row["alive"])
@@ -209,7 +209,6 @@ def inspect_survival(row, cfg):
     ):
         raise ValueError("Invalid reserves or intake")
     received, loss, energy, stock, refill = arrays
-    ground = p.g.GROUND
     cells = ground.cells**2
     errors = (
         torch.stack(

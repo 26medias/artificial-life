@@ -9,7 +9,7 @@ from time import monotonic
 
 import torch
 
-from alife.core import Engine, Organism, RandomStream
+from alife.core import Engine, FounderGenome, Genome, Organism, RandomStream
 from alife.experiments.archive import load, save
 from alife.experiments.collective import CohortGenome, Search
 from alife.habitats.grazing import Grazer, Grazing, Ground, SurfaceArray
@@ -31,6 +31,15 @@ def policy(arena=ARENA, hidden=5):
     return AngularPolicy(arena.rays, hidden=hidden, samples=2)
 
 
+def steering_genome(weights, slots, dimensions):
+    """Share a policy within a group or assign a measured one to each slot."""
+    if weights.ndim == 2 and len(weights) and weights.shape[1] == dimensions:
+        return CohortGenome(weights)
+    if weights.ndim == 3 and len(weights) and weights.shape[1:] == (slots, dimensions):
+        return FounderGenome(Genome(), {"steering": weights})
+    raise ValueError("One complete steering network per group or per individual")
+
+
 def build(
     weights,
     *,
@@ -43,18 +52,12 @@ def build(
     contact=True,
 ):
     controller = policy(arena, hidden)
-    if (
-        weights.ndim != 2
-        or weights.shape[-1] != controller.dimensions
-        or not weights.shape[0]
-    ):
-        raise ValueError("One complete steering network per candidate is required")
     organism = Organism(
         arena.count,
         SurfaceArray(arena, ground, eye=eye, contact=contact),
         controller,
         Grazer(arena, ground),
-        CohortGenome(weights),
+        steering_genome(weights, arena.count, controller.dimensions),
     )
     return Engine(
         Grazing(arena, ground, cover, replicas=replicas), {"cohort": organism}

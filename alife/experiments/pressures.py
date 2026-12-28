@@ -57,10 +57,7 @@ def build(
     policy = g.policy(arena, hidden)
     predator = AngularPolicy(arena.rays)
     if (
-        cohort.ndim != 2
-        or not len(cohort)
-        or cohort.shape[1] != policy.dimensions
-        or hunter.ndim != 2
+        hunter.ndim != 2
         or not len(hunter)
         or hunter.shape[1] != predator.dimensions
         or hunter.device != cohort.device
@@ -74,7 +71,7 @@ def build(
             SurfaceArray(arena, ground, eye=eye, contact=contact),
             policy,
             Grazer(arena, ground),
-            CohortGenome(cohort),
+            g.steering_genome(cohort, arena.count, policy.dimensions),
         ),
         "hunter": Organism(
             1,
