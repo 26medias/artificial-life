@@ -230,3 +230,7 @@ A single successful withdrawal increased the probability of trying again in a ma
 ## 35 · Does the regulator use its recent sensory history?
 
 [Design for single-frame interventions and simple replacement rules](credit-memory-design.md)
+
+## 36 · Can a body use what it learned about a particular neighbor?
+
+[New test with interacting bodies, appearance swaps, selective erasure and survival](markings-design.md)
