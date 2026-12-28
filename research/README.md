@@ -145,4 +145,6 @@ In 128 populations, exchanging deposits older than a tick with a twin that had t
 
 ## 22 · Can a partner carry an experience back to its source?
 
-[Directed transmission and selection design](return-design.md)
+In populations of siblings that evolved with two-way transmission, replacing the exposed individual's outgoing scent reduced its own success from .855 to .316. With the return path closed, this substitution had no effect on the original individual's actions. Neither individual could sense its own scent.
+
+[Study](return.md) · [Directed transmission and selection design](return-design.md) · [All 256 new populations](../results/return-path/fresh/)

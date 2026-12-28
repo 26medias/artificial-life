@@ -97,6 +97,10 @@ Starting with random neural weights, populations evolved for 3,000 generations o
 
 [Follow a single release](research/origin.md#from-a-local-measurement-to-a-different-decision) · [Compare all 384 populations](research/origin.md) · [Rebuild two lives from inherited synapses](examples/inheritance.py)
 
+A chemical trace can also serve as [private memory](research/field-memory.md). Swapping [only the older deposits](research/persistence.md) between opposite experiences changed later choices. In another experiment, individuals unable to sense their own releases could [use a partner’s response](research/return.md). Replacing the scent sent to a sibling cut the original sender’s success from 85.5% to 31.6%.
+
+A different path to the behavior uses [reinforcement learning](research/signaling.md). Partners with the same trained weights nearly always agreed on which material would help. Changing partners often reversed the result. Whether individuals [retained the ability to emit](research/signal-maintenance.md) depended on the cost of emission and which individuals grew up together.
+
 ## Browser experiments
 
 [Original colony](https://26medias.github.io/artificial-life/) · [Conditioning](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal](https://26medias.github.io/artificial-life/reversal.html) · [Prototype guide](PROTOTYPES.md) · [Game integration](ECOSYSTEM.md#embed-a-single-forager)
