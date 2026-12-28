@@ -2,11 +2,13 @@
 
 One injury can change how a body reacts when the same material returns. [Removing both kinds of association](escape.md) abolished the response. [Changing the regulatory signals](aftereffect.md) had a small average effect on a later decision about a new material. What happens if the organism remembers a gain in one part of its brain and an injury in another?
 
+We previously [exchanged four kinds of private state](priors.md#swap-parts-of-two-memories) in a body that could sense motion and proximity directly. Its contact records usually carried the effect of a familiar encounter. Here the body must derive motion from a sequence of spectral images. The motor, body and training experience also differ. We can test for a similar division of labor across these controllers. We cannot attribute a difference solely to the sensors.
+
 ## Give one individual two pasts
 
 Reuse the eight pairs of [fitted optical controllers](escape-design.md). Neither the eye nor the policy undergoes additional training. For each, simulate 512 new pairs in two batches of 256 from seeds 186101 and 186102, shared across all fits. Use 186001 for execution checks. The first training pair contributed to the original protocol development. Report it separately.
 
-As before, give a resting body a single contact on the sixth tick. One copy receives a gain, its twin an injury. Hold still for eight blank ticks. At that point body measurements, posture, empty images and the most recent optical frames must match exactly. The body's learned state can differ.
+As before, give a resting body a single contact on the sixth tick. One copy receives a gain, its twin an injury. Hold still for eight blank ticks. At that point body measurements, posture, empty images and the most recent optical frames must match exactly. The simulator keeps a different running balance of outcomes, which neither enters the sensors nor affects the mechanics. The body's learned state can differ.
 
 Independently choose one of the two copies as the source of each of these four parts.
 
@@ -21,9 +23,11 @@ The entire record associated with the same material moves as one unit. The senso
 
 ## Test the effect in actual motion
 
-Use every one of the 16 possible combinations. Present three images of an approaching surface before letting the organism move. At its first free decision the surface is .68 units away and moving at .12 units per tick. Start it from a new direction relative to the conditioning contact. Follow 14 decisions, including rest, with identical action draws across copies. Measure escape as no contact during those decisions. Also measure first movement probability, signed expected movement toward the surface and effort over the first four steps.
+Use every one of the 16 possible combinations. Present three images of an approaching surface before letting the organism move. At its first free decision the surface is .68 units away and moving at .12 units per tick. Start it from a new direction relative to the conditioning contact. Follow 14 decisions, including rest, with identical action draws across copies. Measure escape as no contact during those decisions. Also measure first movement probability, signed expected movement toward the surface and effort over the first four steps. Count movement through the contact step only. In this geometry contact is possible on step three, so the fourth step could otherwise respond to a new outcome.
 
 Run the same experiment with a novel material. Also repeat both tests after 96 blank ticks. Include both temporal and snapshot eyes. Exchanging all four parts must reverse the two complete histories for these outcomes. Check the original and swapped copies explicitly. Validate that the position, spectrum and receptors match through the first free decision and that the only remaining difference in the physical encounter is an effect applied at contact.
+
+The execution check with seed 186001 found a maximum absolute difference of 1.79 × 10⁻⁷ in the two continuous motor statistics when the same neural state changed batch position. Contact times and effort counts matched exactly. Require exact agreement on the discrete events and an absolute tolerance of 2 × 10⁻⁶ on the continuous values.
 
 ## Separate storage from a later response
 
