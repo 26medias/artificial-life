@@ -258,3 +258,7 @@ When offspring copied their parents' markings exactly, the same 16 populations o
 A neighbor with a selected marking took 34.5% more energy from the navigator in free movement. When all four withdrawing neighbors wore markings from the same population, the extra payment to the first one fell by 75%. Receiving less energy from the other bodies cost the navigator more than the increase in withdrawals.
 
 [Study](crowd.md) · [Design](crowd-design.md) · [World records](../results/crowd/)
+
+## 40 · Can an individual learn a preference before its first meal?
+
+[Independent consumers and the evidence that remains after a resource is replenished](observation-design.md)
