@@ -33,7 +33,7 @@ PATHS = {
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80),
+        (78, 79, 80, 81),
         "Follow one controller from competing needs to movement. See how an accurate memory of a harmless meal can lead to starvation.",
     ),
     "senses": (
@@ -61,6 +61,7 @@ TOPICS = {
         69,
         73,
         77,
+        81,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66, 80),

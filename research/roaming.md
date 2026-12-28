@@ -32,7 +32,7 @@ In the anchored body, recall reduced deaths by injury from 38.5% to 20.4% while 
 
 [Inspect the first different choice](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json&tick=4). Two bodies have just eaten from the fourth tip. Both have seven energy and eight integrity. The body with recall assigns 97.75% probability to that same tip. Its twin assigns 7.56%. The first gets 1.25 units and pays two. Its twin draws five from a different spot. The first keeps returning until it dies with full integrity.
 
-This clip uses an extra seed and a selected example. It illustrates a possible cause. The [supply test](depletion-design.md) varies the replenishment rate and moves the food itself, counting how often a whole sequence of harmless meals ends in starvation.
+This clip uses an extra seed and a selected example. It illustrates a possible cause. The [supply test](depletion.md) varies the replenishment rate and moves the food itself, counting how often a whole sequence of harmless meals ends in starvation.
 
 ## What else transferred?
 

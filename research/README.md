@@ -507,7 +507,9 @@ A controller trained to open two inlets gained 11.69 steps from sensing its rese
 
 ## 81 · When can a useful memory lead to starvation?
 
-[Experiment design](depletion-design.md)
+When a single cell could no longer support the body, recall kept it feeding at the same spot. With 25% replenishment, 36.83% of anchored bodies starved after a run of harmless meals there. Moving the food eliminated those deaths.
+
+[Study](depletion.md) · [Design](depletion-design.md) · [Measurements](../results/depletion/)
 
 ## 82 · Can close relatives still coordinate when their steering differs?
 
