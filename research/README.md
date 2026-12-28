@@ -411,7 +411,9 @@ A trained gate gave a sight–smell link 60% weight during aimed approaches and 
 
 ## 65 · Can two survival pressures favor sustained travel together?
 
-[Experiment design](pressures-design.md) · [Apparent turn design](apparent-turn-design.md)
+Flocking appeared on 53.65% of measured steps after group selection under both hunger and pursuit. Either risk alone gave less than .01%. Scrambling the motion seen on peers abolished close travel. A different controller selected with peer images masked lived about as long.
+
+[Study](pressures.md) · [Design](pressures-design.md) · [Apparent turn design](apparent-turn-design.md) · [Measurements](../results/pressures/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=surface-peers.json)
 
 ## 66 · Will selection for feeding favor moving a loose object?
 

@@ -151,6 +151,14 @@ How does a body discover an opportunity? When a previously smooth disk began exp
 
 ## Can groups discover flocking?
 
+**Yes, under some survival pressures.** When we [combined hunger and pursuit](research/pressures.md), groups traveled close together in the same direction on **53.65%** of measured steps in a separate test without a hunter. With either pressure alone it was less than .01%. Each candidate brain steered the whole group. Only time alive counted toward selection.
+
+[![How the two pressures affected alignment, group travel and survival](results/pressures/pressures.png)](research/pressures.md)
+
+[Hide the neighbors](https://26medias.github.io/artificial-life/inspect.html?record=surface-peers.json) and the same brain stops producing flocks. Even [a single false turn](research/pressures.md#can-one-apparent-turn-spread-through-the-group) influenced bodies outside the original line of sight one decision later. A different controller selected without images of its peers survived about as long without flocking.
+
+### What else can look like a flock?
+
 An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.
 
 When real populations shared resources, seeing other bodies increased time lived. Traveling trios appeared in **2.7%** of worlds with visible neighbors and **30.5%** with transparent neighbors. Every follow-up controller aligned less with neighbors it could see.
