@@ -64,6 +64,62 @@ def dots(ax, x, values, color, marker="o", *, label=None, spread=0.04):
     )
 
 
+def paired_row(
+    ax,
+    data,
+    key,
+    row,
+    color,
+    *,
+    index=-1,
+    scale=1,
+    spread=0.24,
+    marker="o",
+    label=None,
+):
+    """Draw an archived estimate, its interval and the independent observations.
+
+    Use the exact membership of paired_blocks. Keep missing estimates visible.
+    """
+    n = len(data["development"])
+    values = data["fits"][key][n:]
+    offsets = np.linspace(-spread, spread, len(values)) if len(values) > 1 else [0]
+    for value, offset in zip(values, offsets, strict=True):
+        if value is not None:
+            ax.scatter(
+                value[index] * scale,
+                row + offset,
+                s=19,
+                facecolors="white",
+                edgecolors=color,
+                lw=1,
+                zorder=3,
+            )
+    if key not in data["estimates"]:
+        ax.text(
+            0.98,
+            row,
+            "undefined",
+            transform=ax.get_yaxis_transform(),
+            ha="right",
+            va="center",
+            color=GRAY,
+        )
+        return
+    estimate = data["estimates"][key]
+    low, high = estimate["percentiles"][index]
+    ax.hlines(row, low * scale, high * scale, color=color, lw=2.7, zorder=4)
+    ax.scatter(
+        estimate["mean"][index] * scale,
+        row,
+        s=47,
+        color=color,
+        marker=marker,
+        zorder=5,
+        label=label,
+    )
+
+
 def finish(fig, path, caption, *, legend=None, columns=2):
     if legend is not None:
         handles, labels = legend.get_legend_handles_labels()
