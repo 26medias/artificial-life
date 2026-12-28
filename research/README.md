@@ -267,4 +267,6 @@ Before ever sampling a material, an observer used changes in supply left by anot
 
 ## 41 · Can a preference pass through 16 individuals without further feedback?
 
-[Paired transmission chains, an interrupted link and the role of seeing one's own consumption](chains-design.md)
+Only the first body received feedback. After 16 transfers, the final observer gave materials that helped the founder a 98.98% chance of being chosen. With one transfer blocked this fell to 50%. The last two bodies still agreed on the exact material at handover 99.70% of the time.
+
+[Study](chains.md) · [Design](chains-design.md) · [Measurements](../results/chains/)

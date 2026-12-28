@@ -145,6 +145,8 @@ One body ate while a second could only observe the local stores. We refilled eve
 
 [Try four conditions on CPU](examples/observation.py) · [Remember a site before acting on it](FRAMEWORK.md#remember-a-site-before-acting-on-it) · [Inspect all six fits](results/observation/evaluation/)
 
+What if only the first body gets feedback? After [16 transfers to new observers](research/chains.md), the final observer gave the founder's beneficial materials a **98.98%** chance of being chosen. Blocking one transfer brought this back to 50%. The last two individuals still agreed on the exact material 99.70% of the time.
+
 Starting with random neural weights, populations evolved for 3,000 generations on the energy retained by each individual. After one body made contact, its unexposed neighbor chose the beneficial material 82% of the time in sibling pairs. The same test with partners from different populations gave 50%. Even populations raised with only their own scent reached 63% when allowed to smell one another for the first time.
 
 [Follow a single release](research/origin.md#from-a-local-measurement-to-a-different-decision) · [Compare all 384 populations](research/origin.md) · [Rebuild two lives from inherited synapses](examples/inheritance.py)

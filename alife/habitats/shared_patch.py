@@ -65,7 +65,7 @@ class Patch:
         return VISITOR if tick >= self.opening else None
 
 
-def arrange(cfg, layout, rng):
+def arrange(cfg, layout, rng, *, signature=None):
     """The fields contain both physical variables and latent consequences."""
     if layout.slots != 1:
         raise ValueError("Use one slot in each population")
@@ -75,7 +75,14 @@ def arrange(cfg, layout, rng):
     def uniform(key, *dims):
         return rng.fork(key).uniform(*dims, dtype=layout.dtype)
 
-    signature = 2 * uniform("appearance", w, n, cfg.bands) - 1
+    if signature is None:
+        signature = 2 * uniform("appearance", w, n, cfg.bands) - 1
+    if (
+        signature.shape != (w, n, cfg.bands)
+        or signature.dtype != layout.dtype
+        or signature.device != torch.empty(0, device=layout.device).device
+    ):
+        raise ValueError("Provide one compatible material array per world")
     rich = uniform("consequence", w, 1, n).argsort(-1) < n // 2
     # Each individual has its own receiver ordering and noise. A port is
     # meaningful only on the current tick.
@@ -96,13 +103,15 @@ def ports(fields, tick, group):
     return fields["order"][:, tick, i : i + 1]
 
 
-def observe(cfg, fields, tick, group, feedback, *, visibility="full"):
+def observe(cfg, fields, tick, group, feedback, *, visibility="full", amount=None):
     """Alter only the amount channel in the sensory control conditions."""
     if visibility not in ("full", "blank", "last", "early"):
         raise ValueError("Unrecognized supply receptor")
     i = ORDER.index(group)
     x = fields["image"][:, tick, i : i + 1]
-    if group == VISITOR:
+    if amount is None:
+        amount = group == VISITOR
+    if amount:
         stock = fields["stock"].gather(-1, ports(fields, tick, group))
         if tick < cfg.opening and (
             visibility == "blank"
@@ -114,7 +123,7 @@ def observe(cfg, fields, tick, group, feedback, *, visibility="full"):
     return {"sites": x, "feedback": feedback}
 
 
-def take(cfg, fields, tick, choice, *, reverse=False):
+def take(cfg, fields, tick, choice, *, reverse=False, neutral=False):
     """Resolve one intake. The same volume leaves either kind of site."""
     group = cfg.active(tick)
     stock = fields["stock"]
@@ -122,10 +131,13 @@ def take(cfg, fields, tick, choice, *, reverse=False):
     if group is None:
         return torch.ones_like(stock), stock.new_zeros(*stock.shape[:2], 2)
     index = ports(fields, tick, group).gather(-1, choice.unsqueeze(-1))
-    helps = fields["rich"].gather(-1, index)
-    if reverse and group == RESIDENT:
-        helps = ~helps
-    feedback = torch.cat([helps, ~helps], -1).to(stock.dtype)
+    if neutral:
+        feedback = stock.new_zeros(*stock.shape[:2], 2)
+    else:
+        helps = fields["rich"].gather(-1, index)
+        if reverse and group == RESIDENT:
+            helps = ~helps
+        feedback = torch.cat([helps, ~helps], -1).to(stock.dtype)
     # For 0 < portion <= renewal every request is fully funded, including
     # repeated withdrawals from the same site.
     updated = available.scatter_add(
@@ -135,10 +147,11 @@ def take(cfg, fields, tick, choice, *, reverse=False):
 
 
 class Receptors(Sensor):
-    def __init__(self, cfg, visibility):
+    def __init__(self, cfg, visibility, *, amount=None):
         super().__init__()
         self.cfg = cfg
         self.visibility = visibility
+        self.amount = amount
 
     def forward(self, state, group, rng):
         return observe(
@@ -148,14 +161,16 @@ class Receptors(Sensor):
             group,
             state.groups[group].body["feedback"],
             visibility=self.visibility,
+            amount=self.amount,
         )
 
 
 class Stores(Habitat):
-    def __init__(self, cfg, *, reverse=False):
+    def __init__(self, cfg, *, reverse=False, neutral=False):
         super().__init__()
         self.cfg = cfg
         self.reverse = reverse
+        self.neutral = neutral
 
     def start(self, layouts, rng):
         if set(layouts) != set(ORDER) or any(v.slots != 1 for v in layouts.values()):
@@ -167,7 +182,12 @@ class Stores(Habitat):
         active = self.cfg.active(state.tick)
         choice = None if active is None else intents[active]["sample"]
         stock, signal = take(
-            self.cfg, state.fields, state.tick, choice, reverse=self.reverse
+            self.cfg,
+            state.fields,
+            state.tick,
+            choice,
+            reverse=self.reverse,
+            neutral=self.neutral,
         )
         output = {}
         for key, group in state.groups.items():
@@ -177,7 +197,12 @@ class Stores(Habitat):
             output[key] = Outcome(
                 body,
                 group.alive,
-                events={"net": net, "intake": self.cfg.portion * net.abs()},
+                events={
+                    "net": net,
+                    "intake": torch.full_like(
+                        net, self.cfg.portion if key == active else 0.0
+                    ),
+                },
             )
         return Resolution({**state.fields, "stock": stock}, output)
 
