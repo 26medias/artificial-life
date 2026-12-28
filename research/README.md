@@ -552,3 +552,7 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 ## 89 · Does the body keep acting hungry after its reserves recover?
 
 [Experiment design](after-hunger-design.md)
+
+## 90 · Can a body find food when nothing aims at it?
+
+[Experiment design](scatter-design.md)
