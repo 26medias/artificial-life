@@ -200,3 +200,7 @@ After 4,608 ticks, populations with stable motors retained 99.694% of their acti
 After 1,024 private learning steps, the mean probability of trying to take energy in a controlled scene was 51.8% at contact and 16.2% with nobody in view. Keeping the learned pump timing beat delaying those same actions in 203 of 256 fresh worlds. Average motion was away from a nearby surface, yet many of the most frequent pump users moved toward it.
 
 [Study and individual differences](exchange.md) · [Design](exchange-design.md) · [Private policies, costs and interventions](../results/exchange/)
+
+## 31 · Do acquired differences survive a change of neighbors?
+
+[Independent replication, all pairings of private skills and continued learning](individuality-design.md)
