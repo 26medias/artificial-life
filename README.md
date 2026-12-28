@@ -45,6 +45,8 @@ node --test tests/*.cjs                       # optional browser runtime tests
 
 The [framework guide](FRAMEWORK.md) describes the runtime, sensing, learned modules, custom bodies, checkpoints and replay. The [research log](research/README.md) links to protocols, training commands, fitted parameters, measurements and limits on the findings. Recorded runs use PyTorch 2.7.1 and Node.js 24. CUDA is optional for these examples.
 
+To regenerate study figures, also run `python -m pip install -r requirements-figures.txt`. Run each study's plotting command from the repository root. The headless simulations can run without Matplotlib.
+
 ## How general is the framework?
 
 The runtime separates the habitat, body, receptors, controller and inheritance. A single designed response can operate a rooted body, two different mobile bodies in 2D, an inertial body in 3D and a graph hopper. Learned controllers are tested on narrower sets of compatible sensors and actions. Changing a motor or receptor can break a learned strategy even when the software interfaces still work.

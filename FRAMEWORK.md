@@ -1060,3 +1060,31 @@ A custom selector implements `initial(layout, options)` and `forward(memory, pay
 At tick 672 the right selector reads the intake of a third copy that used the same motor on a disk that stayed smooth. Its body keeps the food it actually took in. The draw is above both probabilities, so the bodies follow the same path for another 32 ticks. Select **Different choices**. Both copies now have the same latest reading. The earlier intervention survives in the recent history and the concentrations. This example alone cannot tell us which memory mattered more. The [controlled trial](research/trial-choice-design.md) also tests clearing each one separately.
 
 The [exporter](examples/record_choice.py) verifies decisions and readings against the archived batch of 256 bodies before displaying world zero. It shifts the periodic map by whole cells to keep the disk in view. Only an observer can see this map. Select **Open ground samples** to see samples available to the motor.
+
+## Give a feeding population a life cycle
+
+[BreedingSurface](alife/habitats/succession.py) adds local reproduction and aging to an energy-based habitat. The wrapped habitat must first resolve movement, feeding and any mortality. Its primary population needs a finite reserve, a life span and the `received` and `loss` events. Only surviving individuals can apply for a birth. The engine debits the parent only for an accepted birth. Other populations keep their own sensors, controllers and settlement outcomes.
+
+The [mixed competition](research/mixed-travel-design.md) wraps [Foraging](alife/habitats/foraging.py). A hunter still moves, resolves contact and enters recovery. The smaller bodies compete for local stock, age and pay for births. A child inherits steering parameters and a receptor sensitivity. A [ThresholdEye](alife/habitats/succession.py) takes the complete panorama before blanking dim returns for individuals lacking that sensitivity. These bodies can still see a brighter surface when it is unobstructed. Everybody feels the same kind of local ground array.
+
+```python
+from pathlib import Path
+from alife.experiments import evaluate_pressures, mixed_travel
+
+policies, hunters, _ = evaluate_pressures.controllers(
+    175101, Path("results/pressures/policies")
+)
+sim = mixed_travel.build(
+    policies, hunters["short"], mixed_travel.matches()["adapted"], "lethal"
+)
+state = sim.start(16, seed=179093)
+births = 0
+for _ in range(192):
+    step = sim(state)
+    births += int(step.records["cohort"].newborn.sum())
+    state = step.state
+print("Births", births)
+print("Living", state.groups["cohort"].size.tolist())
+```
+
+This CPU example produced 45 births across 16 worlds. Replace `"lethal"` with `"harmless"` to disable mortality from capture alone. Replace `"adapted"` with `"masked"` to make the second lineage use the same steering weights as the first with reduced optical sensitivity. Both of these comparisons keep the hunter and the feeding dynamics. A [census](alife/experiments/succession.py) can follow families despite slot reuse. Its optional `observe(tick, before, step)` callback receives a one-based count of completed movements, the state that generated the movement and the resulting transition.

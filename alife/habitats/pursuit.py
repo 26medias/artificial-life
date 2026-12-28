@@ -140,6 +140,21 @@ class HeadingBody(Body):
         return {"rotate": self.turn * actions["turn"].clamp(-1.0, 1.0)}
 
 
+def dim_surface_filter(image, sensitivity=None):
+    """Blank dim surfaces after casting, optionally per individual.
+
+    Sensitivity is a boolean [world, slot] tensor. Foreground surfaces still
+    occlude more distant ones. In this arena peers have reflectance .22 and
+    the pursuer has reflectance .86.
+    """
+    keep = image["material"].squeeze(-1) > 0.5
+    if sensitivity is not None:
+        if sensitivity.shape != keep.shape[:-1] or sensitivity.dtype != torch.bool:
+            raise ValueError("Expected one sensitivity flag per body")
+        keep = keep | sensitivity[..., None]
+    return {k: select(keep, v) for k, v in image.items()}
+
+
 class AngularEye(Panorama):
     """A full local panorama with optional optical interventions on peers.
 
@@ -169,8 +184,7 @@ class AngularEye(Panorama):
         if self.mode == "occluded":
             # Analyst intervention after casting. An occupied ray can obscure
             # the hazard without reporting the foreground body to the subject.
-            keep = image["material"].squeeze(-1) > 0.5
-            return {k: select(keep, v) for k, v in image.items()}
+            return dim_surface_filter(image)
         return image
 
     def surfaces(self, state, group, rng):

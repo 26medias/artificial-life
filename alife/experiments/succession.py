@@ -53,11 +53,12 @@ BASE = Design()
 class Lineages(Genome):
     """Two clonal founder types randomly interleaved in the same population."""
 
-    def __init__(self, first, second, n, life):
+    def __init__(self, first, second, n, life, *, swap=False):
         super().__init__()
         if type(n) is not int or not 0 <= n <= life.founders:
             raise ValueError("Invalid number of founders of the first type")
         self.n = n
+        self.swap = swap
         self.life = life
         self.register_buffer("steering", torch.stack([second[0], first[0]]))
         self.register_buffer(
@@ -67,7 +68,7 @@ class Lineages(Genome):
     def founders(self, layout, rng):
         ranks = rng.fork("types").uniform(layout.worlds, self.life.founders).argsort(1)
         label = layout.zeros(dtype=torch.bool)
-        label[:, : self.life.founders] = ranks < self.n
+        label[:, : self.life.founders] = (ranks < self.n) ^ self.swap
         which = label.long()
         return {
             "label": label,
@@ -156,7 +157,7 @@ def pedigree(p):
 
 
 @torch.inference_mode()
-def census(engine, cfg, seed):
+def census(engine, cfg, seed, *, observe=None):
     """Cumulative events by inherited tag with a complete world-level budget."""
     state = engine.start(cfg.worlds, seed=seed)
     life = engine.habitat.life
@@ -180,6 +181,8 @@ def census(engine, cfg, seed):
             (1 - stock).sum((1, 2), dtype=torch.float64) * engine.habitat.cover.refill
         )
         result = engine(state)
+        if observe is not None:
+            observe(tick, state, result)
         state = result.state
         after = state.groups["cohort"]
         current = groups(after)
