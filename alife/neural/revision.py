@@ -12,7 +12,49 @@ from alife.neural.evidence import PredictiveMemory
 from alife.neural.regulation import Kinetics, Regulator, reservoirs
 
 
-class Revision(nn.Module):
+class Retention(nn.Module):
+    """Two contact-clock retentions supplied separately for each body."""
+
+    inherited_inputs = ("retention",)
+
+    def __init__(self, source: PredictiveMemory):
+        super().__init__()
+        self.base = copy.deepcopy(source).requires_grad_(False)
+        self.spec = source.spec
+
+    def initial(self, layout):
+        return {
+            **self.base.initial(layout),
+            "strength": layout.zeros(self.spec.count),
+        }
+
+    def forward(self, signal, memory, *, fixed=False):
+        return self.base(signal, memory, fixed=fixed)
+
+    @staticmethod
+    def update(memory, event, state, rates):
+        if rates.shape != (*event.valid.shape, 2):
+            raise ValueError("Supply two retention multipliers per slot")
+        retain = select(event.valid, rates.clamp(0, 1), 1)
+        # Apply score retention after incorporating the contact's score.
+        # A zero resets the mixture to equal confidence going forward.
+        state["scores"] = state["scores"] * retain[..., 1:]
+        older = memory["strength"][..., :-1] * retain[..., :1]
+        state["strength"] = select(
+            event.valid,
+            torch.cat((torch.ones_like(retain[..., :1]), older), -1),
+            memory["strength"],
+        )
+        return retain
+
+    def write(self, memory, signal, outcome, active, *, retention):
+        event = self.base.assess(memory, signal, outcome, active)
+        state = self.base.remember(memory, event)
+        self.update(memory, event, state, retention)
+        return state
+
+
+class Revision(Retention):
     """Keep two kinds of evidence for independently variable lengths of time.
 
     The clock counts experienced contacts. Unobserved events and inactive
@@ -21,13 +63,13 @@ class Revision(nn.Module):
     """
 
     prefix = "revision."
+    inherited_inputs = ()
 
     def __init__(
         self, source: PredictiveMemory, *, kind="leaky", tied=False, hidden=24
     ):
-        super().__init__()
-        self.base = copy.deepcopy(source).requires_grad_(False)
-        self.spec = spec = source.spec
+        super().__init__(source)
+        spec = self.spec
         self.kind = kind
         self.tied = tied
         self.intervention = None
@@ -47,13 +89,9 @@ class Revision(nn.Module):
 
     def initial(self, layout):
         return {
-            **self.base.initial(layout),
-            "strength": layout.zeros(self.spec.count),
+            **super().initial(layout),
             **{self.prefix + k: v for k, v in self.regulator.initial(layout).items()},
         }
-
-    def forward(self, signal, memory, *, fixed=False):
-        return self.base(signal, memory, fixed=fixed)
 
     def step(self, memory, signal, outcome, active, *, override=None):
         """Advance one contact. An intervention can replace the retention pair.
@@ -92,19 +130,8 @@ class Revision(nn.Module):
         proposed = raw.sigmoid()
         if callable(override):
             override = override(proposed, predicted, event.value)
-        if override is not None and override.shape != proposed.shape:
-            raise ValueError("Supply two retention multipliers per slot")
-        rates = proposed if override is None else override.clamp(0, 1)
-        retain = select(event.valid, rates, 1)
-        # Apply score retention after incorporating the contact's score.
-        # A zero resets the mixture to equal confidence going forward.
-        state["scores"] = state["scores"] * retain[..., 1:]
-        older = memory["strength"][..., :-1] * retain[..., :1]
-        state["strength"] = select(
-            event.valid,
-            torch.cat((torch.ones_like(retain[..., :1]), older), -1),
-            memory["strength"],
-        )
+        rates = proposed if override is None else override
+        retain = self.update(memory, event, state, rates)
         return state, {
             "retention": retain,
             "proposed": proposed,

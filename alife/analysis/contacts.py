@@ -27,7 +27,7 @@ class History:
         x = self.readings
         return Layout(*x.shape[:2], x.device, x.dtype)
 
-    def replay(self, module, *, initial=None):
+    def replay(self, module, *, initial=None, **traits):
         """Yield memory at each boundary for a component that advances on touch."""
         state = module.initial(self.layout) if initial is None else initial
         blocks, n = self.tick.shape[-2:]
@@ -38,6 +38,7 @@ class History:
                     self.readings[:, :, i, j].contiguous(),
                     self.feedback[:, :, i, j].contiguous(),
                     (self.tick[:, :, i, j] >= 0).contiguous(),
+                    **traits,
                 )
             yield state
 

@@ -49,7 +49,8 @@ class Anticipator(Navigator):
     ):
         if "memory_capacity" in genes:
             raise ValueError("This memory has a fixed number of records")
-        records = self.memory.write(memory, contact, effect, touched)
+        traits = {k: genes[k] for k in getattr(self.memory, "inherited_inputs", ())}
+        records = self.memory.write(memory, contact, effect, touched, **traits)
         forecast, strength = self.memory(image, records, fixed=self.fixed)
         if self.invert:
             forecast = forecast.flip(-1)

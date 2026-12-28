@@ -274,6 +274,10 @@ class Community(Habitat):
         self.cfg = cfg
         self.founders = founders
 
+    def consequences(self, state):
+        """Actual contact effects. Sensors receive only physical measurements."""
+        return state.fields["positive"]
+
     def start(self, layouts, rng):
         if self.founders.keys() != layouts.keys():
             raise ValueError("Declare initial counts for each population")
@@ -336,7 +340,8 @@ class Community(Habitat):
             cfg.box, f, start, speed, radius, alive, rng.fork("contest")
         )
         counts = contact.to(start.dtype)
-        signs = torch.stack((f["positive"], ~f["positive"]), -1).to(start.dtype)
+        positive = self.consequences(state)
+        signs = torch.stack((positive, ~positive), -1).to(start.dtype)
         feedback = counts @ signs
         touch = (counts @ f["contact_spectrum"]) / feedback.sum(
             -1, keepdim=True
@@ -358,6 +363,12 @@ class Community(Habitat):
                 rng.fork("birth").fork(key),
             )
             outcome.events["missed"] = (eligible[:, sl] & ~contact[:, sl]).sum(-1)
+            if "impact" in pop.body:
+                # The skin measures relative motion at the actual contact.
+                touched = counts[:, sl]
+                num = touched.sum(-1, keepdim=True)
+                motion = (touched @ f["surfaces.velocity"]) / num.clamp_min(1)
+                outcome.body["impact"] = select(num > 0, motion - speed[:, sl])
             results[key] = outcome
             offset += n
         survive = torch.cat([results[k].survives for k in keys], 1)
