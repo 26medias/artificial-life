@@ -195,3 +195,66 @@ class MotionTests(unittest.TestCase):
             source(root)
             args = {"root": root, "device": "cuda", "fit": SMALL}
             self.assertEqual(e.train(SEED, **args), e.train(SEED, **args, graph=True))
+
+
+class TransferTests(unittest.TestCase):
+    def test_recover_the_path_under_each_motion_intervention(self):
+        from alife.analysis import odometry as a
+        from alife.analysis.exploration import Design
+        from alife.experiments.evaluate_odometry import PRIMARY, experiment
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            source(root)
+            out = root / "policies"
+            e.study(out, root=root, seeds=[SEED], fit=SMALL)
+            test = experiment(out, SMALL)
+            opt = {"root": root, "out": root / "evaluation", "design": Design(4, 4, 4)}
+            row = test.trial(SEED, **opt)
+            self.assertEqual(test.development, 1)
+            self.assertIn("volume.disturbed.intact.visits.same", row)
+            self.assertEqual(row[PRIMARY].numel(), 1)
+            for op in ("reproduce", "audit"):
+                again = test.trial(SEED, **opt, **{op: True})
+                for key, v in row.items():
+                    if v is None:
+                        self.assertIsNone(again[key])
+                    else:
+                        self.assertTrue(v.equal(again[key]))
+            data = load(opt["out"] / f"{SEED}.json.gz")["records"]["plane"]
+            del data["records"]["steady"]["erase"]
+            with self.assertRaisesRegex(ValueError, "intervention"):
+                a.inspect(data, h.SPACES["plane"], opt["design"])
+
+    def test_arms_agree_until_a_history_can_make_a_difference(self):
+        from alife.analysis.odometry import ARMS, check_prefix
+
+        commands = {k: torch.zeros(10, 2, dtype=torch.long) for k in ARMS}
+        receipt = torch.zeros(10, 2, 2)
+        receipt[2, 0, 0] = 1
+        commands["reverse"][4, 0] = 2
+        check_prefix(commands, receipt)
+        commands["erase"][3, 0] = 1
+        with self.assertRaisesRegex(ValueError, "directional"):
+            check_prefix(commands, receipt)
+        commands["erase"][3, 0] = 0
+        commands["reverse"][9, 1] = 1
+        with self.assertRaisesRegex(ValueError, "directional"):
+            check_prefix(commands, receipt)
+        commands["exact"][0, 0] = 1
+        with self.assertRaisesRegex(ValueError, "Newborn"):
+            check_prefix(commands, receipt)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
+    def test_graph_and_ordinary_transfers_agree(self):
+        from alife.analysis import odometry as a
+        from alife.analysis.exploration import Design
+
+        mixture, model, _ = learning.train(SEED, FIT)
+        terrain = h.SPACES["volume"]
+        args = (model, mixture, e.create(SEED), terrain, 827001)
+        kwargs = {"design": Design(4, 4, 4), "device": "cuda"}
+        regular = a.sample(*args, **kwargs)
+        fast = a.sample(*args, **kwargs, capture=2)
+        self.assertEqual(regular, fast)
+        a.inspect(fast, terrain, kwargs["design"])

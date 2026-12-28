@@ -146,6 +146,7 @@ CONDITIONS = (
     "no_pool",
     "no_texture",
     "no_stores",
+    "no_motion",
 )
 
 
@@ -167,6 +168,8 @@ class MotionController(Controller):
     def forward(self, observations, memory, genes, rng):
         pulse = observations["intake"]
         movement = observations["motion"]
+        if self.condition == "no_motion":
+            movement = torch.zeros_like(movement)
         state, previous = self.traces(memory, movement, pulse)
         direction = {"erase": 0.0, "reverse": -1.0}.get(self.condition, 1.0)
         distance, options = comparisons(state, previous, movement, direction=direction)
