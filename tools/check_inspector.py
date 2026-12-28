@@ -350,6 +350,15 @@ with sync_playwright() as p:
     page.select_option("#bearing", "30")
     assert len(set(page.locator(".reading").all_text_contents())) == 1
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.select_option("#recording", "recall.json")
+    expect(page.locator("#landmarks")).to_contain_text("Record exchanged")
+    expect(page.locator("#tick")).to_have_text("Tick 17")
+    page.select_option("#bearing", "10")
+    expect(page.locator(".reading").first).to_contain_text("-0.90079")
+    expect(page.locator(".reading").last).to_contain_text("0.90079")
+    page.select_option("#field-mode", "ring-3")
+    assert len(set(page.locator(".reading").all_text_contents())) == 1
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
     for fit in (161037, 161061):
         page.select_option("#recording", f"passing-{fit}.json")
         expect(page.locator("#landmarks")).to_contain_text("Contact or clear")

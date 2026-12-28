@@ -122,6 +122,21 @@ test("paired spatial records have synchronized times and matching initial bodies
         injuries,
         item.file === "passing-161037.json" ? [[6, 23], [6]] : [[6], [6, 23]],
       );
+    } else if (item.file === "recall.json") {
+      assert.equal(pair.startTick, 17);
+      assert.deepEqual(a.frames.slice(0, 14), b.frames.slice(0, 14));
+      assert.deepEqual(a.rings.slice(0, 14), b.rings.slice(0, 14));
+      for (let t = 14; t <= 17; ++t) {
+        assert.deepEqual(a.frames[t][3], b.frames[t][3]);
+        assert.deepEqual(a.rings[t].slice(3), b.rings[t].slice(3));
+      }
+      assert.ok(a.frames[17][1][1] < 0 && b.frames[17][1][1] > 0);
+      assert.deepEqual(
+        pair.panels.map((p) =>
+          p.frames.filter((f) => f[2][0].at(-1) === -1).map((f) => f[0]),
+        ),
+        [[6], [6, 21]],
+      );
     } else if (item.file.startsWith("escape-")) {
       const preview = item.file === "escape-preview.json";
       assert.equal(a.frames.length, 31);

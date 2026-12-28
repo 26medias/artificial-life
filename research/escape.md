@@ -29,6 +29,8 @@ We copied each initial encounter into two branches. Only the sign of the first c
 
 Each intervention starts separately at the first image of the return. The specificity measure subtracts the effect of injury on a novel material from the effect on a familiar one. The difference between eyes was **61.6 percentage points** [48.7, 73.0]. All eight pairs favored the four-image eye. Suppressing both associative recall and the private plastic map erased avoidance even though working memory remained available. The experiment cannot separate the roles of those two pathways.
 
+A [follow-up moved each kind of memory separately](recall.md). The contact record carried most of the change in escape. In the [paired replay](https://26medias.github.io/artificial-life/inspect.html?record=recall.json) both bodies were injured and only the record changes.
+
 ## What the body saw before it moved
 
 At the first free decision the same 64 rays and six bands could belong to an approaching surface, a retreating one, or one on a path that would miss a resting body by .045. We checked the images for exact equality. Only earlier views could reveal the difference.

@@ -9,6 +9,7 @@ import torch
 
 from alife.analysis.factorial import ordered_switches
 from alife.experiments import recall as r
+from examples.record_recall import recording
 
 
 class Switches(unittest.TestCase):
@@ -46,6 +47,21 @@ class Exchange(unittest.TestCase):
         cls.model = r.e.e.read(r.ROOT, "history", r.SEEDS[0])
         cls.probe = r.e.Encounter(r.e.Assay(pairs=4, pair_seed=186001), "cpu")
         cls.prior = cls.probe.histories(cls.model, (8,))[8]
+
+    def test_replay_loses_escape_only_after_exchange(self):
+        pair = recording()
+        left, right = pair["panels"]
+        for key in ("frames", "rings"):
+            self.assertEqual(left[key][:14], right[key][:14])
+        for t in range(14, 18):
+            self.assertEqual(left["rings"][t][3:], right["rings"][t][3:])
+            self.assertEqual(left["frames"][t][3], right["frames"][t][3])
+        self.assertLess(left["frames"][17][1][1], 0)
+        self.assertGreater(right["frames"][17][1][1], 0)
+        for panel, events in ((left, [6]), (right, [6, 21])):
+            self.assertEqual(
+                [f[0] for f in panel["frames"] if f[2][0][-1] == -1], events
+            )
 
     def test_all_exchanges_preserve_optical_frames(self):
         prior = self.prior

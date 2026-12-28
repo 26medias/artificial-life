@@ -105,6 +105,8 @@ An approaching surface hurts the body once. When the same material returns, [a b
 
 [Watch a gain and an injury change the next choice](https://26medias.github.io/artificial-life/inspect.html?record=escape-conditioning.json) · [Remove three images before the choice](https://26medias.github.io/artificial-life/inspect.html?record=escape-preview.json)
 
+In a [new test on the same controllers](research/recall.md), injured bodies with four-image eyes escaped 89.0% of repeat approaches. [Replace just their contact record](https://26medias.github.io/artificial-life/inspect.html?record=recall.json) with one from a twin that benefited and none escaped. Their other memories stayed in place.
+
 Two controllers avoided every direct return but [steered into near misses on opposite sides](research/passing.md). Watch [one turn](https://26medias.github.io/artificial-life/inspect.html?record=passing-161037.json) and [its opposite](https://26medias.github.io/artificial-life/inspect.html?record=passing-161061.json) at tick 17. Six other controllers avoided all 6,144 passes in the same test.
 
 If the surface vanishes before a second impact, [the encounter can still change a later choice](research/aftereffect.md). Some controllers became more willing to approach an unfamiliar surface. Others became less willing. Switching the recorded hormone signals had a much smaller average effect than changing the earlier scene.

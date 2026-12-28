@@ -17,7 +17,7 @@ SEED = 161173
 
 
 @torch.inference_mode()
-def record_path(model, probe, j, case, *, extent=2.8):
+def record_path(model, probe, j, case, *, extent=2.8, history_map=None):
     """Return both outcomes on any matched single-surface path."""
     cfg = probe.cfg
     observer = FieldOfView(cfg)
@@ -100,6 +100,8 @@ def record_path(model, probe, j, case, *, extent=2.8):
             )
 
     history = probe.histories(model, (8,), capture=capture)[8]
+    if history_map is not None:
+        history = history_map(history)
     probe.run_path(
         model,
         history,
