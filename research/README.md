@@ -137,7 +137,9 @@ In 128 populations, exchanging deposits older than a tick with a twin that had t
 
 ## 20 · Can an internal signal anticipate an injury?
 
-[Design and engineering pilot](appraisal-design.md)
+Training one concentration to predict benefit and one to predict injury improved direct prediction in all eight paired runs. It made little difference to return. Exchanging the two concentrations between individuals reversed their response to an unfamiliar surface after a single contact.
+
+[Study](appraisal.md) · [Design and engineering pilot](appraisal-design.md) · [40 fitted controllers](../results/appraisal/policies/) · [Paired lives](../results/appraisal/evaluation/)
 
 ## 21 · Can the same intake policy survive in a mobile body?
 
