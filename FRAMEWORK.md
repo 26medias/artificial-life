@@ -119,6 +119,26 @@ python -m examples.experience --seed 7787 --tick 6
 
 The example saves a checkpoint, continues, restores, and verifies every JSON line of the replay. It branches again with just the **perceived** result of the last action reversed at tick 6. See `prior.jsonl`, `actual.jsonl`, `replay.jsonl` and `counterfactual.jsonl` in `runs/experience/`. The two branches have the same action sampling quantiles and future offers. Different actions can subsequently cause different outcomes. A single trace is an illustration. Use paired populations to measure the average response to an intervention.
 
+### Align events that happen at different times
+
+Use [FirstEvents](alife/analysis/events.py) to capture one transition per world while continuing the source run. Supply a Boolean vector of length `state.worlds` on the state device. Additional measurements can be tensors or nested dictionaries with a leading world axis and stable shapes.
+
+```python
+from alife.analysis.events import FirstEvents
+
+events = FirstEvents()
+for _ in range(128):
+    step = sim(state)
+    record = step.records[group]
+    hit = record.events["contacts"][:, 0] > 0
+    events.observe(state, step.state, hit, intents=record.intents)
+    state = step.state
+
+pairs = events.finish(seed=129002)
+```
+
+This example uses a habitat with contact counts and follows slot zero. In a population with deaths, also check the original individual's ID. The observer stores the first hit only, in constant space with respect to run length. `pairs.worlds` and `pairs.ticks` identify qualifying source transitions. Check for an empty cohort before simulation. `pairs.before` and `pairs.after` start at ticks zero and one under the new seed. Use saved intents to resolve the event again. Rerunning the controller will draw different actions. When physics depends on absolute time or random draws, preserve those inputs too. The [single exchange study](research/first-exchange.md) validates exact settlement before changing one request.
+
 ## Separate what a body takes in from what it gains
 
 In a `ResourceWorld`, every group submits demands simultaneously. The default `assimilate` hook treats the entire receipt as usable energy. To model an unusable or harmful material, return an `Assimilation` with the assimilated fraction, total cost, optional body channels and diagnostic events. The `received` event always records physical withdrawal. The energy ledger counts unassimilated stock, actual expenditure, overflow and unrecovered stores at death as losses. Birth transfers stay within the population.

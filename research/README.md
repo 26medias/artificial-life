@@ -219,4 +219,6 @@ Cheap pumps gave carriers a competitive advantage when they could learn both mov
 
 ## 33 · Can a single early exchange change a later habit?
 
-[Separate the physical outcome from a one-decision change in a private reading](first-exchange-design.md)
+A single successful withdrawal increased the probability of trying again in a matched scene by 8.9 percentage points after 1,024 further decisions. Changing only the perceived outcome reproduced most of the effect. The final window showed little difference in net energy. A loss during idleness changed both movement and pump choice, with no clear lasting avoidance.
+
+[Study](first-exchange.md) · [Design](first-exchange-design.md) · [All four continuations](../results/first-exchange/)

@@ -31,3 +31,53 @@ def paired_estimate(differences, *, seed, repeats=32768):
         "repeats": repeats,
         "percentiles": bounds.tolist(),
     }
+
+
+def paired_curves(differences, *, seed, repeats=8192):
+    """Pointwise intervals with the same whole-unit resample across outcomes.
+
+    Each entry is a matrix [independent unit, measurement]. A reuse-count
+    matrix avoids materializing [repeats, units, measurements]. Original
+    observations should be archived separately. These are marginal intervals.
+    """
+    data = {
+        k: torch.as_tensor(x, device="cpu", dtype=torch.float64)
+        for k, x in differences.items()
+    }
+    if not data or repeats < 1:
+        raise ValueError("Supply data and positive resample count")
+    if any(
+        x.ndim != 2 or min(x.shape) < 1 or not x.isfinite().all() for x in data.values()
+    ):
+        raise ValueError("Expected finite paired outcome matrices")
+    if len({x.shape[0] for x in data.values()}) != 1:
+        raise ValueError("All outcomes must use the same independent units")
+    values = torch.cat(list(data.values()), -1)
+    units = len(values)
+    rng = torch.Generator().manual_seed(seed)
+    boot = []
+    for start in range(0, repeats, 1024):
+        draws = torch.randint(units, (min(1024, repeats - start), units), generator=rng)
+        weights = torch.zeros_like(draws, dtype=torch.float64)
+        weights.scatter_add_(1, draws, torch.ones_like(weights))
+        boot.append(weights @ values / units)
+    percentiles = torch.quantile(
+        torch.cat(boot), values.new_tensor([0.025, 0.975]), dim=0
+    )
+    result = {}
+    offset = 0
+    for name, x in data.items():
+        end = offset + x.shape[1]
+        result[name] = {
+            "mean": x.mean(0).tolist(),
+            "percentiles": percentiles[:, offset:end].T.tolist(),
+            "positive": x.gt(0).sum(0).tolist(),
+            "zero": x.eq(0).sum(0).tolist(),
+        }
+        offset = end
+    return {
+        "units": units,
+        "bootstrap_seed": seed,
+        "repeats": repeats,
+        "estimates": result,
+    }
