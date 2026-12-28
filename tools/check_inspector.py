@@ -162,6 +162,15 @@ with sync_playwright() as p:
     page.select_option("#recording", "motor-retention.json")
     expect(page.locator("#field-mode")).to_have_value("map")
     expect(page.locator(".measures").last).to_contain_text("99.000")
+    page.select_option("#recording", "motor-regulated.json")
+    expect(page.locator("#tick")).to_have_text("Tick 332")
+    expect(page.locator(".body").last).to_contain_text("Pool 2")
+    expect(page.locator("#metric option").first).to_have_text("Kept (%)")
+    assert len(set(page.locator(".measures").all_text_contents())) == 2
+    page.screenshot(path=out / "regulation.png", full_page=True)
+    page.locator("#landmarks").get_by_text("Motor turns").click()
+    expect(page.locator("#tick")).to_have_text("Tick 320")
+    assert len(set(page.locator(".measures").all_text_contents())) == 1
     page.select_option("#recording", "free-3001.json")
     expect(page.locator("#field-controls")).not_to_be_visible()
     assert not errors, errors

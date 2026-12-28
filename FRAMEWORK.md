@@ -343,3 +343,23 @@ with torch.inference_mode():
 The controller can pass `prior` for shared action logits and `gain` or `retention` for a scalar per body. The latter two affect the current update. In the [population example](alife/experiments/learning_ecology.py) retention comes from an inherited gene. The runtime initializes each newborn's actor, critic and traces independently of its parent.
 
 [Population tracking](alife/analysis/cohorts.py) records births, deaths and generation totals alongside scalar genes. `follow` archives the last living cohort in every world. `verify` checks histories for a closed population starting at full capacity, including extinction dates and the integrated contributions of births, deaths and transmission. `sample` draws from occupied slots at supplied quantiles. The [competition assay](alife/experiments/evaluate_learning_ecology.py) uses this to seed new bodies and reverses the allocation of genomes to starting slots.
+
+## Let neural signals regulate private learning
+
+A [retention gate](alife/neural/consolidation.py) takes a local sensory vector and its own private state. At each step an encoder compresses the measurements. Three consecutive embeddings and the previous concentrations drive secretion. A bounded readout of the resulting concentrations supplies `retention` to the learner. The gate has no action outputs. Changing `width` and the vector construction adapts it to another sensory array. Learned weights apply to the original input ordering and scale.
+
+In the previous example, replace `sim = build(...)` with the following lines before starting the world. Keep the loop and the branch at tick 320.
+
+```python
+from pathlib import Path
+from alife.experiments import consolidation
+
+policy = Path("results/consolidation/policies/leaky-119023.json.gz")
+brain, source = consolidation.read(policy)
+sim = build()
+sim.groups[GROUP].controller = brain
+```
+
+For any decision `step = sim(state)`, read `step.records[GROUP].signals`. The keys `embedding`, `drive`, `pool`, `proposed` and `retention` describe the sensory representation, secretion, concentration, intended retention and actual retention. A replay intervention can replace the last quantity for some or all bodies. All gates still process the consequences of the real movement.
+
+Run `python -m examples.record_motor --regulated` to generate a pair, or [inspect the archived recording](https://26medias.github.io/artificial-life/inspect.html?record=motor-regulated.json). Select **Motor turns** to see the same internal state in the two bodies. **12 steps later** shows a large disagreement in how much of their learned weights they keep. Follow **Actor norm** to see the size of the movement weights. A drop can also occur without any physical change to the motor.

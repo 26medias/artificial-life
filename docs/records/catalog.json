@@ -427,5 +427,10 @@
     "title": "Forgetting after a motor change",
     "group": "Motor learning",
     "file": "motor-retention.json"
+  },
+  {
+    "title": "Private learning with a neural regulator",
+    "group": "Motor learning",
+    "file": "motor-regulated.json"
   }
 ]

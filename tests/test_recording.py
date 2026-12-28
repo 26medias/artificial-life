@@ -60,6 +60,26 @@ class RecordingTests(unittest.TestCase):
             self.assertEqual(a["layers"][:4], b["layers"])
             self.assertEqual(a["frames"][:4], b["frames"])
 
+    def test_neural_regulation_is_recorded_at_the_decision(self):
+        archived = json.loads(Path("docs/records/motor-regulated.json").read_text())
+        pair = motor("regulated", ticks=333)
+        self.assertEqual(pair["metrics"], archived["metrics"])
+        self.assertEqual(pair["properties"], archived["properties"])
+        left, right = pair["panels"]
+        self.assertEqual(left["frames"][320][1], right["frames"][320][1])
+        self.assertNotEqual(left["frames"][321][1], right["frames"][321][1])
+        for a, b in zip(pair["panels"], archived["panels"], strict=True):
+            for t in [0, 319, 320, 321, 332]:
+                self.assertEqual(a["layers"][t], b["layers"][t])
+                for section in (1, 2):
+                    actual, expected = [panel["frames"][t][section] for panel in (a, b)]
+                    torch.testing.assert_close(
+                        torch.tensor(actual),
+                        torch.tensor(expected),
+                        atol=0.0001,
+                        rtol=0,
+                    )
+
     def test_map_uses_row_major_pixels_without_changing_field(self):
         x = torch.tensor([[0.0, 0.2, 0.4], [0.6, 0.8, 1.0]])
         before = x.clone()

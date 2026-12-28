@@ -53,7 +53,16 @@ test("paired spatial records have synchronized times and matching initial bodies
       assert.equal(b.frames[7][2][0][offset], 1);
     } else if (item.file.startsWith("motor-")) {
       assert.equal(a.frames.length, 640);
-      assert.equal(pair.startTick, 352);
+      if (item.file === "motor-regulated.json") {
+        assert.equal(pair.startTick, 332);
+        assert.equal(pair.metrics[0], "Kept (%)");
+        assert.deepEqual(a.frames[320][1], b.frames[320][1]);
+        assert.ok(a.frames[332][1][0] > 99);
+        assert.ok(b.frames[332][1][0] < 85);
+        assert.deepEqual(pair.properties.slice(-2), ["Pool 1", "Pool 2"]);
+      } else {
+        assert.equal(pair.startTick, 352);
+      }
       assert.equal(pair.focusBody, 0);
       assert.deepEqual(pair.field.cells, [24, 24]);
       assert.equal(pair.field.tips, 8);

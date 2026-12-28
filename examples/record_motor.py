@@ -71,6 +71,7 @@ def capture(cfg, kind, right, seed, root, ticks):
             rec.signals["error"],
         ]
         if kind == "regulated":
+            metrics[0], metrics[2] = metrics[2], metrics[0]
             properties.extend(rec.signals["pool"].unbind(-1))
         layer = scalar_field(
             "Available stock",
@@ -119,7 +120,9 @@ def record(
         (right, capture(cfg, kind, True, seed, root, ticks)),
         extent=(cfg.side, cfg.side),
         periodic=True,
-        metrics=FIELDS,
+        metrics=(FIELDS[2], FIELDS[1], FIELDS[0], FIELDS[3])
+        if kind == "regulated"
+        else FIELDS,
         properties=labels,
         note=note,
     )
@@ -132,11 +135,13 @@ def record(
         (480, "Later"),
         (639, "Last decision"),
     ]
+    if kind == "regulated":
+        events.insert(4, (332, "12 steps later"))
     item.update(
         guide=guide,
         restProperty=0,
         focusBody=0,
-        startTick=min(REVERSAL + 32, ticks - 1),
+        startTick=min(REVERSAL + (12 if kind == "regulated" else 32), ticks - 1),
         landmarks=[[t, s] for t, s in events if t < ticks],
     )
     return item
