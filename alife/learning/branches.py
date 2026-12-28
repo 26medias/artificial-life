@@ -94,7 +94,13 @@ class PairedSegment:
         self.copies = None
 
     @torch.inference_mode()
-    def __call__(self, state, end):
+    def __call__(self, state, end, *, intervene=None):
+        """Optionally edit each fresh draw block outside any captured graph.
+
+        The intervention receives the starting tick and a new DrawTable.
+        All unedited draws stay paired. No intervention state is sent to
+        an organism and the table's names and shapes must remain fixed.
+        """
         if (
             end <= state.tick
             or end % self.block
@@ -118,6 +124,8 @@ class PairedSegment:
                 worlds=self.worlds,
                 copies=copies,
             )
+            if intervene is not None:
+                intervene(state.tick, draws)
             state, trace = self.segment(state, draws, self.block, offset=0)
             history.append(trace)
         return state, torch.cat(history)

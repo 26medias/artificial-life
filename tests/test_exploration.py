@@ -152,3 +152,61 @@ class FitChecks(unittest.TestCase):
             eager = e.train(SEED, root=root, device="cuda", fit=SMALL)
             graph = e.train(SEED, root=root, device="cuda", fit=SMALL, graph=True)
             self.assertEqual(eager, graph)
+
+
+class Timing(unittest.TestCase):
+    def test_complete_life_replay_in_all_bodies_and_changed_timing(self):
+        from alife.analysis import exploration as a
+        from alife.experiments.evaluate_exploration import PRIMARY, experiment
+
+        design = a.Design(5, 4, 4)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source(root)
+            policies = root / "policies"
+            e.study(policies, root=root, seeds=[SEED], fit=SMALL)
+            test = experiment(policies, SMALL)
+            out = root / "test"
+            opts = {"root": root, "out": out, "design": design}
+            results = test.trial(SEED, **opts)
+            self.assertEqual(results[PRIMARY].numel(), 1)
+            for op in ("audit", "reproduce"):
+                again = test.trial(SEED, **opts, **{op: True})
+                self.assertTrue(again[PRIMARY].equal(results[PRIMARY]))
+            self.assertEqual(test.development, 1)
+            shape = torch.Size((design.worlds, design.end))
+            data = load(out / f"{SEED}.json.gz")["records"]["plane"]
+            for row in data["records"].values():
+
+                def schedule(key, row=row):
+                    return a.r.decode(row[key]["mask_and_draw"], shape) % 2
+
+                self.assertTrue(schedule("shift").equal(schedule("own").roll(1, 0)))
+                self.assertFalse(schedule("p0").any())
+                self.assertTrue(schedule("p32").all())
+                self.assertTrue((schedule("p1") <= schedule("p2")).all())
+            shifted = data["records"]["distinct"]["shift"]
+            changed = a.r.decode(shifted["mask_and_draw"], shape)
+            changed[0, 0] ^= 1
+            shifted["mask_and_draw"] = a.r.encode(changed)
+            with self.assertRaisesRegex(ValueError, "Reassigned schedule"):
+                a.inspect(data, h.SPACES["plane"], design)
+            changed[0, 0] = 0
+            shifted["mask_and_draw"] = a.r.encode(changed)
+            with self.assertRaisesRegex(ValueError, "command set"):
+                a.inspect(data, h.SPACES["plane"], design)
+        with self.assertRaises(ValueError):
+            a.Design(1, 4, 4)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
+    def test_captured_schedule_shift_and_ordinary_replay_agree(self):
+        from alife.analysis import exploration as a
+
+        mix, model, _ = learning.train(SEED, FIT)
+        body = h.SPACES["volume"]
+        args = (model, mix, e.create(SEED), body, 7190)
+        design = a.Design(4, 4, 4)
+        ordinary = a.sample(*args, device="cuda", design=design)
+        captured = a.sample(*args, device="cuda", design=design, capture=2)
+        self.assertEqual(captured, ordinary)
+        a.inspect(captured, body, design)

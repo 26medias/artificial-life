@@ -27,6 +27,9 @@ class RouteTrials:
     settings: Callable
     generate: Callable
     verify: Callable
+    seeds: tuple[int, ...] = SEEDS
+    development: int = 0
+    read: Callable = routes.read
 
     def trial(
         self,
@@ -41,7 +44,7 @@ class RouteTrials:
         resume=False,
         **options,
     ):
-        if seed not in SEEDS or sum((audit, reproduce, resume)) > 1:
+        if seed not in self.seeds or sum((audit, reproduce, resume)) > 1:
             raise ValueError("Use a registered fit and one operation")
         design = self.design if design is None else design
         cfg = self.settings(seed, root, design)
@@ -53,7 +56,7 @@ class RouteTrials:
                 raise ValueError("Changed sensory model or comparison")
             records = saved["records"]
         if not reuse or reproduce:
-            mixture, model = routes.read(root, seed)
+            mixture, model = self.read(root, seed)
             candidate = self.generate(model, mixture, design, cfg, device, **options)
             if reproduce and candidate != records:
                 raise ValueError("Predictions, readouts or movements changed")
@@ -71,9 +74,10 @@ class RouteTrials:
             )
         return metrics
 
-    def study(self, out=None, *, seeds=SEEDS, repeats=32768, **options):
+    def study(self, out=None, *, seeds=None, repeats=32768, **options):
         out = self.out if out is None else out
-        if not seeds or len(seeds) != len(set(seeds)) or set(seeds) - set(SEEDS):
+        seeds = self.seeds if seeds is None else seeds
+        if not seeds or len(seeds) != len(set(seeds)) or set(seeds) - set(self.seeds):
             raise ValueError("Use distinct encoders from the route study")
         fits = {}
         for seed in seeds:
@@ -86,10 +90,14 @@ class RouteTrials:
                 round(monotonic() - start, 2),
                 flush=True,
             )
-        if set(fits) == set(SEEDS):
+        if set(fits) == set(self.seeds):
             path = out / "summary.json"
             metrics = paired_blocks(
-                fits, SEEDS, development=0, seed=self.boot, repeats=repeats
+                fits,
+                self.seeds,
+                development=self.development,
+                seed=self.boot,
+                repeats=repeats,
             )
             if options.get("audit") or options.get("reproduce"):
                 if load(path) != metrics:
@@ -103,7 +111,7 @@ class RouteTrials:
         parser.add_argument("--out", type=Path, default=self.out)
         parser.add_argument("--root", type=Path, default=ROOT)
         parser.add_argument(
-            "--seeds", nargs="+", type=int, choices=SEEDS, default=SEEDS
+            "--seeds", nargs="+", type=int, choices=self.seeds, default=self.seeds
         )
         parser.add_argument("--device", default="cpu")
         group = parser.add_mutually_exclusive_group()
