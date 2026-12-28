@@ -112,6 +112,29 @@ class Segment:
         return replace(state, tick=tick + steps, seed=seed), trace
 
 
+def paired_replay(first, second, state, end, *, block=32):
+    """Advance two segments from one snapshot and one realized random stream.
+
+    The engines may be on different devices. Generate the draws with the
+    first segment, then copy them to the second. Preserve the same block
+    offsets as trace_blocks. Each segment receives independent storage.
+    """
+    if block < 1 or end <= state.tick or (end - state.tick) % block:
+        raise ValueError("Align the end of the replay with the draw blocks")
+    target = next(iter(second.engine.layouts(state.worlds).values())).device
+    other = state.copy_to(target)
+    requests = signature(first.engine, state)
+    if signature(second.engine, other) != requests:
+        raise ValueError("Both segments must make the same random requests")
+    while state.tick < end:
+        draws = DrawTable(
+            block, state.device, (state.seed << 32) + state.tick, requests
+        )
+        state, a = first(state, draws, block, offset=0)
+        other, b = second(other, draws.copy_to(target), block, offset=0)
+        yield (state, a), (other, b)
+
+
 def trace_blocks(sim, state, end, measure, *, block=32, capture=0):
     """Yield each state and within-block measurements on a matched stream.
 

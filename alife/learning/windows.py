@@ -74,6 +74,19 @@ class DrawTable:
             raise ValueError("No prepared draws at that tick")
         return _Slice(self, tick)
 
+    def copy_to(self, device):
+        """Copy realized draws. Reusing only the seed can change every draw."""
+        if not self.sealed:
+            raise ValueError("Prepare a complete draw table before copying it")
+        target = torch.empty(0, device=device).device
+        copy = DrawTable(self.steps, target, self.seed)
+        copy.signature = dict(self.signature)
+        copy.series = {
+            k: x.to(device=target, copy=True) for k, x in self.series.items()
+        }
+        copy.sealed = True
+        return copy
+
     def copy_(self, other):
         if (
             not self.sealed

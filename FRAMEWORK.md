@@ -1222,6 +1222,24 @@ The first number is the average probability of using network zero at the last de
 
 A [Segment](alife/learning/segments.py) advances a copy and stacks one observer tensor per tick. The default starting offset into the [draw table](alife/learning/windows.py) is the snapshot tick. A named request gets identical draws on both branches, even when the actions diverge. A dry step discovers the requests. Use only fixed layouts and pure modules with the same request shapes throughout. The segment holds Python seed and tick at zero inside every step. Put any changing clock in a tensor. The returned state still has the correct elapsed time. On CUDA, `Segment(engine, sample, capture=4)` replays groups of four steps when the length is a multiple of four. Keep the engine and tensor layout fixed between calls. A draw table uses a different random sequence from individual engine calls with the same seed.
 
+### Copy a life and its future draws between devices
+
+The same integer seed can generate different worlds on CPU and CUDA. For a matched comparison, `past.copy_to("cuda")` forks a complete, detached snapshot on the GPU. Move a prepared table with `draws.copy_to("cuda")`. Both operations copy the underlying tensors, even on the original device. Provide a corresponding copy of the engine with the same weights.
+
+For long rollouts, [paired_replay](alife/learning/segments.py) does this in blocks. It draws the future on the first device and transfers the realized values, keeping the same sequence as `trace_blocks`. To try it, continue the example above on a CUDA machine.
+
+```python
+from copy import deepcopy
+from alife.learning.segments import paired_replay
+
+reference = Segment(rough, sample)
+replica = Segment(deepcopy(rough).to("cuda"), sample, capture=4)
+for (host, x), (gpu, y) in paired_replay(reference, replica, past, 384, block=32):
+    print(host.tick, gpu.tick, (x - y.cpu()).abs().max().item())
+```
+
+The first engine must match the initial snapshot. Both engines need compatible state and random request shapes. The end tick is absolute. A branch from tick 320 to 384 runs two 32-step blocks. Use the same block length when reproducing a prior history. Identical inputs can still lead to numerical differences. The [lineage comparison](research/lineage-test-design.md#matched-device-replay) shows how to check for changes in actions and family membership.
+
 ### Move the selector into another body
 
 A [choice network](alife/neural/choices.py) can replace the private actor and critic. This one was trained on a [stationary body](alife/habitats/inlets.py) with three possible filters. The body measures every band at eight inlets. The chosen filter opens the inlet with the highest reading in its own band. The band the body can metabolize can change without warning. The selector receives only the previous option and the body's single intake reading.

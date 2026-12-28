@@ -40,3 +40,23 @@ This is a competition between two equally common founder types. A lineage can do
 The first implementation check used fit 187117 on CPU, then CUDA with seed 202101. Both identical competitions gave an exact zero. For the outflow change the CPU difference was +1.22 bodies and the CUDA difference was −0.75. The same integer seed on these backends produces different ground, positions and future draws. A second backend is useful as a separate sample. It is not a controlled test of numerical precision.
 
 Keep the CUDA comparison as planned. Repeat the identical and no-outflow comparisons with the immediate controller and anchored body on CPU for every fit. Use the same sampled donors and paired position exchange. Archive these histories separately, report the two estimates side by side and do not count the CPU runs as new independently trained policies. This check was added after seeing the two results for fit 187117.
+
+## Matched device replay
+
+To separate different draws from arithmetic effects, we took the actual starting state and future draws from each device and copied them to the other one. We kept the weights, 82 competitions from 41 source worlds, two assignments of positions, block length and 512 ticks fixed. The observer compared each chosen command, the occupant IDs before and after each decision and the inherited family labels.
+
+| Source of inputs | Decisions | Different commands | Worlds with a changed identity or family | Mean difference on CPU | Mean difference on CUDA |
+|---|---:|---:|---:|---:|---:|
+| [CPU](../results/lineage-test/cpu/immediate.anchor.no_export-187117.json.gz) | 966,733 | 0 | 0 of 164 | +1.2195 | +1.2195 |
+| [CUDA](../results/lineage-test/immediate.anchor.no_export-187117.json.gz) | 995,997 | 0 | 0 of 164 | −0.7500 | −0.7500 |
+
+The different signs followed the two samples of worlds and subsequent draws. These checks cover the discrete histories for this one fit. Other controllers or continuous measurements may differ across devices. This replay reuses both existing samples and adds no independent observations.
+
+[Observer](../tools/check_lineage_transfer.py) · [Paired results](../results/lineage-test/device.json) · [Transfer API](../FRAMEWORK.md#copy-a-life-and-its-future-draws-between-devices)
+
+```bash
+# Compare the archived histories and the saved replay counts on CPU.
+python -m unittest tests.test_lineage_transfer
+# Recreate all four runs using a CUDA host.
+python -m tools.check_lineage_transfer --out results/lineage-test/device.json --reproduce
+```

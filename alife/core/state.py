@@ -87,6 +87,22 @@ class State:
             groups={k: Population(**v) for k, v in data["groups"].items()},
         )
 
+    def copy_to(self, device) -> State:
+        """Fork a snapshot on another device, preserving the realized world.
+
+        This copies detached tensors even for the same device. The model
+        and future random draws are separate from the snapshot.
+        """
+
+        def transfer(value):
+            if isinstance(value, dict):
+                return {k: transfer(v) for k, v in value.items()}
+            if isinstance(value, torch.Tensor):
+                return value.to(device=device, copy=True)
+            return value
+
+        return State.from_tensors(transfer(self.tensors()))
+
     def clone(self) -> State:
         """Fork all private and shared state, without retaining an autograd graph."""
         return State.from_tensors(self.tensors(clone=True))
