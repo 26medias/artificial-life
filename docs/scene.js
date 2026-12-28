@@ -31,12 +31,21 @@ const Scene = (() => {
       background = null,
       samples = null,
       sampleColor = null,
+      rays = null,
+      highlighted = null,
     },
   ) {
     const { scale } = view,
       { frames } = panel,
       current = frames[frame],
       focus = panel.byId[frame].get(selected);
+    const ink = (id) => {
+      if (!data.populations) return color;
+      const index = id % data.populations.length;
+      return index
+        ? ["#ff8e9f", "#c9afff", "#f8d86e", "#8acbff"][(index - 1) % 4]
+        : color;
+    };
     ctx.save();
     ctx.translate(view.left, view.top);
     ctx.beginPath();
@@ -70,13 +79,13 @@ const Scene = (() => {
       for (const u of xs) for (const v of ys) draw(u, v);
     }
     if (trails) {
-      ctx.strokeStyle = color;
       ctx.lineCap = "round";
       for (let t = Math.max(1, frame - 22); t <= frame; t++) {
         const prior = panel.byId[t - 1];
         for (const [id, x, y] of frames[t][2]) {
           const p = prior.get(id);
           if (!p) continue;
+          ctx.strokeStyle = ink(id);
           const dx =
             scale * Recording.delta(x - p[1], data.extent[0], data.periodic);
           const dy =
@@ -95,7 +104,56 @@ const Scene = (() => {
       }
       ctx.globalAlpha = 1;
     }
-    function glyph(x, y, r, angle, focus, marker, still = false) {
+    if (focus && rays) {
+      ctx.save();
+      const x = focus[1] * scale,
+        y = focus[2] * scale;
+      rays.forEach(({ hit, dx, dy }, i) => {
+        const selectedRay = highlighted === i;
+        const shade = "rgb(" + sampleColor(samples[i]).join(",") + ")";
+        ctx.globalAlpha = selectedRay
+          ? 1
+          : highlighted !== null
+            ? 0.15
+            : hit
+              ? 0.98
+              : 0.35;
+        ctx.setLineDash(hit ? [] : [2, 4]);
+        ctx.lineWidth = selectedRay ? 3 : hit ? 2 : 1;
+        ctx.strokeStyle = hit ? shade : "#c7e2e2";
+        ctx.fillStyle = shade;
+        copies(x, y, Math.hypot(dx, dy) * scale + 5, (a, b) => {
+          const px = a + dx * scale,
+            py = b + dy * scale;
+          ctx.beginPath();
+          ctx.moveTo(a, b);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+          if (hit || selectedRay) {
+            ctx.beginPath();
+            ctx.arc(px, py, selectedRay ? 4.5 : 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.save();
+            ctx.setLineDash([]);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = "#f9ffff";
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      });
+      ctx.restore();
+    }
+    function glyph(
+      x,
+      y,
+      r,
+      angle,
+      focus,
+      marker,
+      still = false,
+      pigment = color,
+    ) {
       const radius = Math.min(
         Math.max(2.5, r * scale),
         2 * Math.max(view.w, view.h),
@@ -126,7 +184,7 @@ const Scene = (() => {
           ctx.lineTo(-radius * 0.87, -radius * 0.84);
         }
         ctx.closePath();
-        ctx.fillStyle = marker ? "#ff6c72" : focus ? "#fff" : color;
+        ctx.fillStyle = marker ? "#ff6c72" : focus ? "#fff" : pigment;
         ctx.strokeStyle = "#0e2427";
         ctx.lineWidth = 1.05;
         ctx.fill();
@@ -144,7 +202,7 @@ const Scene = (() => {
       data.restProperty !== undefined && row[5 + data.restProperty] === 0;
     for (const body of current[2])
       if (body[0] !== selected)
-        glyph(...body.slice(1, 5), false, false, still(body));
+        glyph(...body.slice(1, 5), false, false, still(body), ink(body[0]));
     for (const [x, y, r, angle] of current[3])
       glyph(x, y, r, angle, false, true);
     if (background && samples && focus) {

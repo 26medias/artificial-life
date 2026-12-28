@@ -538,3 +538,21 @@ for group, record in step.records.items():
 The eye casts rays through both populations, excluding only the body that owns it. The image has 24 bearings per body. The two observation shapes for `present` are `[32, 14, 24]` and `[32, 1, 24]`. The larger body has no shortcut to a target. The habitat resolves contact after both bodies move. Only that resolution uses their actual positions to decide which body is caught.
 
 To study the influence of one kind of surface, call `build(..., eye="occluded")`. The smaller bodies receive blank readings on rays that hit a peer. The peer still blocks the view behind it. The other population keeps all its readings. [Tests](tests/test_hunt.py) check these boundaries and compare the accelerated search with ordinary simulation.
+
+### Inspect the rays that affected a turn
+
+[Short reach](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json) · [Long reach](https://26medias.github.io/artificial-life/inspect.html?record=optics-long.json) · [Generate the recordings](examples/record_hunt.py)
+
+At tick zero of the short-range recording, choose **Traveler #0**. Five rays returned a signal on the left. After masking, all 24 rays read blank on the right. Bearing 30° contributed +.14417 to the left turn calculation. Sum the contributions at all bearings, then apply `tanh`. The resulting request is +.12965 on the left and zero on the right. A positive angle moves clockwise in screen coordinates. The motor multiplies the request by the turn limit before the habitat adds noise.
+
+Select **Pursuer #0** at tick 50. It receives two measurements in each world. Bearing 345° contributes −1.20471 on the left. Select a bearing to see the value beyond the color scale. Uncheck **Show rays in world** to inspect a ring with the body's forward direction pointing right. Dotted rays indicate blank readings, including returns suppressed by the experiment. A blank reading cannot show whether the physical path is clear.
+
+To build a recording for several populations, pass their names in a fixed order to `observe_populations`. Use matching display names in `comparison(..., populations=...)`. The file identifier is the local UID times the number of populations plus the population index. The inspector recovers the population name and local UID for each body. When recording parent relationships, pass the same property index to `observe_populations` as `parent_property` and declare it as `parentProperty` in the recording.
+
+For full-circle optical readings, use `optics={"proximity": 1, "present": 2, "reach": 2}` in `comparison` if rings 1 and 2 contain normalized proximity and presence and body property 2 gives the optical reach. All rings use the same bearings with zero straight ahead and no central value. The inspector reconstructs the segment length from the recorded reach times one minus proximity. It does not recast a ray against the rendered scene. All values in a recording are rounded to five decimal places.
+
+```bash
+python -m examples.record_hunt --out runs/optics
+```
+
+Open either file beginning with `optics-` in the inspector. The example uses the first training fit. For clarity the illustrated trial starts with all bodies separated, using the first CPU seed from 148117 with no overlapping travelers and the pursuer more than .8 units from all of them. The statistical evaluation uses different, unrestricted starts.

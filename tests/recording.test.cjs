@@ -53,6 +53,31 @@ test("paired spatial records have synchronized times and matching initial bodies
         assert.deepEqual(a.frames, b.frames);
         assert.deepEqual(a.rings, b.rings);
       }
+    } else if (item.file.startsWith("optics-")) {
+      assert.deepEqual(pair.populations, ["Traveler", "Pursuer"]);
+      assert.equal(a.frames.length, 129);
+      assert.equal(pair.focusBody, 1);
+      assert.equal(R.identity(pair.populations, 1), "Pursuer #0");
+      assert.equal(R.identity(pair.populations, 26), "Traveler #13");
+      assert.deepEqual(
+        a.rings[0].map((r) => r.at(-1)),
+        b.rings[0].map((r) => r.at(-1)),
+      );
+      for (const panel of pair.panels) {
+        for (const [tick, row] of panel.frames.entries()) {
+          const [vote, , present] = panel.rings[tick];
+          assert.equal(row[2].length, row[1][0] + 1);
+          assert.equal(row[2].at(-1)[0], 1);
+          for (const [slot, body] of row[2].entries()) {
+            assert.equal(
+              body[6],
+              present[slot].reduce((x, y) => x + y, 0),
+            );
+            const motor = Math.tanh(vote[slot].reduce((x, y) => x + y, 0));
+            assert.ok(Math.abs(motor - body[5]) < 0.00013);
+          }
+        }
+      }
     } else if (item.file.startsWith("pursuit-")) {
       assert.equal(a.frames.length, 96);
       assert.equal(pair.focusBody, 0);
@@ -310,4 +335,38 @@ test("probe selection follows bearing and an optional center", () => {
       i,
     );
   }
+});
+
+test("rays rotate with the body and preserve blank readings", () => {
+  const data = read("optics-short.json");
+  const p = data.panels[0];
+  const masked = data.panels[1];
+  const body = [...p.frames[0][2][0]];
+  body[4] = Math.PI / 2;
+  const blocked = R.rays(data.optics, body, masked.rings[0], 0);
+  assert.ok(blocked.every((r) => !r.hit));
+  assert.ok(Math.abs(blocked[0].dx) < 1e-9);
+  assert.equal(blocked[0].dy, 1.65);
+  assert.ok(Math.abs(blocked[6].dx + 1.65) < 1e-9);
+  const normal = R.rays(data.optics, body, p.rings[0], 0);
+  assert.equal(normal.filter((r) => r.hit).length, 5);
+  assert.ok(normal[2].hit);
+  assert.ok(
+    Math.abs(
+      Math.hypot(normal[2].dx, normal[2].dy) - 1.65 * (1 - p.rings[0][1][0][2]),
+    ) < 1e-9,
+  );
+  assert.throws(() => R.validate({ ...data, populations: ["A", "A"] }));
+  for (const spec of [
+    { reach: -1 },
+    { proximity: 0.5 },
+    { present: 8 },
+    { present: 1 },
+  ]) {
+    assert.throws(() =>
+      R.validate({ ...data, optics: { ...data.optics, ...spec } }),
+    );
+  }
+  masked.rings[0][1][0][0] = 0.8;
+  assert.throws(() => R.validate(data));
 });

@@ -92,6 +92,15 @@ const Recording = (() => {
         data.properties.every(label),
     );
     check(Array.isArray(data.panels) && data.panels.length === 2);
+    const names = data.populations;
+    if (names !== undefined)
+      check(
+        Array.isArray(names) &&
+          names.length >= 1 &&
+          names.length <= 32 &&
+          names.every((x) => label(x) && x.length >= 1 && x.length <= 100) &&
+          names.length === new Set(names).size,
+      );
     const rings = data.rings;
     if (rings !== undefined) {
       check(Array.isArray(rings) && rings.length > 0 && rings.length <= 16);
@@ -111,6 +120,20 @@ const Recording = (() => {
         );
       check(new Set(rings.map((r) => r.name)).size === rings.length);
     }
+    const optics = data.optics;
+    if (optics !== undefined)
+      check(
+        optics &&
+          rings &&
+          Number.isInteger(optics.reach) &&
+          optics.reach >= 0 &&
+          optics.reach < data.properties.length &&
+          [optics.proximity, optics.present].every(
+            (i) => Number.isInteger(i) && i >= 0 && i < rings.length,
+          ) &&
+          optics.proximity !== optics.present &&
+          rings.every((r) => !r.center && r.tips === rings[0].tips),
+      );
     const f = data.field;
     if (f !== undefined) {
       check(
@@ -185,7 +208,7 @@ const Recording = (() => {
           }
         }
         const ids = new Set();
-        for (const body of bodies) {
+        for (const [slot, body] of bodies.entries()) {
           check(
             Array.isArray(body) &&
               body.length === 5 + data.properties.length &&
@@ -196,6 +219,20 @@ const Recording = (() => {
               body.every(numeric),
           );
           ids.add(body[0]);
+          if (optics) {
+            const reach = body[5 + optics.reach],
+              values = panel.rings[index],
+              present = values[optics.present][slot],
+              near = values[optics.proximity][slot];
+            check(
+              reach > 0 &&
+                reach <= Math.min(...data.extent) &&
+                present.every(
+                  (p, i) =>
+                    (p === 0 || p === 1) && near[i] >= 0 && near[i] <= p,
+                ),
+            );
+          }
         }
         check(
           Array.isArray(markers) &&
@@ -289,6 +326,36 @@ const Recording = (() => {
     const index = Math.round((Math.atan2(dy, dx) * spec.tips) / (2 * Math.PI));
     return (index + spec.tips) % spec.tips;
   }
-  return { validate, viewport, delta, closest, families, pixels, probeAt };
+  function identity(names, id) {
+    return names
+      ? names[id % names.length] + " #" + Math.floor(id / names.length)
+      : "Body " + id;
+  }
+  // Use the actual return mask. A hidden surface can block a ray without
+  // returning a measurement. Recasting against displayed bodies loses this.
+  function rays(optics, body, readings, slot) {
+    const reach = body[5 + optics.reach],
+      near = readings[optics.proximity][slot];
+    return readings[optics.present][slot].map((hit, i) => {
+      const length = reach * (1 - near[i]);
+      const angle = body[4] + (i * 2 * Math.PI) / near.length;
+      return {
+        hit: Boolean(hit),
+        dx: Math.cos(angle) * length,
+        dy: Math.sin(angle) * length,
+      };
+    });
+  }
+  return {
+    validate,
+    viewport,
+    delta,
+    closest,
+    families,
+    pixels,
+    probeAt,
+    identity,
+    rays,
+  };
 })();
 if (typeof module !== "undefined") module.exports = Recording;

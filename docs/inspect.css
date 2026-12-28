@@ -489,7 +489,8 @@ details p {
   gap: 8px;
   font-weight: 600;
 }
-#bearing-control[hidden] {
+#bearing-control[hidden],
+#optics-control[hidden] {
   display: none;
 }
 .reading:not([hidden]) {
@@ -497,7 +498,9 @@ details p {
   color: #f6fafa;
   padding: 10px 16px;
   overflow-wrap: anywhere;
-  font: 0.86rem ui-monospace, monospace;
+  font:
+    0.86rem ui-monospace,
+    monospace;
 }
 #field-title {
   overflow-wrap: anywhere;
@@ -526,4 +529,7 @@ details p {
   height: 9px;
   border-radius: 3px;
   background: linear-gradient(90deg, #0e232e, #17676b, #b6c772);
+}
+.ramp.optical {
+  background: linear-gradient(90deg, #f3875d, #8393a8, #77e6d6);
 }

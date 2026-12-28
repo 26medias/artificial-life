@@ -41,6 +41,16 @@
       Math.round(v + (ramp[j + 1][k] - v) * (u - j)),
     );
   });
+  const opticalPalette = Array.from({ length: 256 }, (_, i) => {
+    const value = (i * 2) / 255 - 1;
+    const to = value < 0 ? [243, 135, 93] : [119, 230, 214];
+    return [131, 147, 168].map((v, k) =>
+      Math.round(v + (to[k] - v) * Math.abs(value)),
+    );
+  });
+  function sampleColor(value, spec) {
+    return (data.optics ? opticalPalette : palette)[colorIndex(value, spec)];
+  }
   function colorIndex(value, spec = data.field) {
     const [lo, hi] = spec.range;
     return Math.max(
@@ -109,14 +119,14 @@
       const p = colorIndex(value, spec);
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = "rgb(" + palette[p].join(",") + ")";
+      ctx.fillStyle = "rgb(" + sampleColor(value, spec).join(",") + ")";
       ctx.fill();
       ctx.strokeStyle = "#bed4d4";
       ctx.stroke();
       if (radius >= 18) {
         ctx.font =
           "600 " + Math.min(15, radius * 0.53) + "px ui-monospace, monospace";
-        ctx.fillStyle = p >= 164 ? "#081b24" : "#f6fafa";
+        ctx.fillStyle = data.optics || p >= 164 ? "#081b24" : "#f6fafa";
         ctx.fillText(
           value.toFixed(3).replace(/^0\./, "."),
           x,
@@ -145,11 +155,21 @@
     const channel = mode.startsWith("ring-") ? Number(mode.slice(5)) : null;
     const local = channel !== null || mode === "probes";
     const spec = channel === null ? data.field : data.rings[channel];
-    return { mode, channel, local, spec };
+    const projected = Boolean(
+      channel !== null && data.optics && $("project").checked,
+    );
+    return { mode, channel, local, spec, projected };
   }
   function bearings() {
-    const { local, spec } = viewMode();
+    const { local, spec, channel } = viewMode();
+    $("optics-control").hidden = !data.optics || channel === null;
     const control = $("bearing");
+    control.setAttribute(
+      "aria-label",
+      data.optics && channel !== null
+        ? "Bearing clockwise from the body's heading"
+        : "Bearing clockwise from right",
+    );
     $("bearing-control").hidden = !local;
     if (!local) {
       control.replaceChildren();
@@ -174,7 +194,7 @@
     const view = Recording.viewport(w, h, data.extent);
     ctx.fillStyle = "#0b1f23";
     ctx.fillRect(0, 0, w, h);
-    const { mode, channel, local, spec } = viewMode();
+    const { mode, channel, local, spec, projected } = viewMode();
     const focus = panel.byId[frame].get(selected);
     let samples = null;
     if (spec?.tips && focus && mode !== "off") {
@@ -182,24 +202,29 @@
         channel === null ? panel.layers[frame][1] : panel.rings[frame][channel];
       samples = rows[current[2].indexOf(focus)];
     }
-    const description = local
-      ? "Local readings of " + spec.name
-      : mode === "map"
-        ? "Positions and " + data.field.name
-        : "Positions and headings";
+    const description = projected
+      ? "Positions and recorded rays for " + spec.name
+      : local
+        ? "Local readings of " + spec.name
+        : mode === "map"
+          ? "Positions and " + data.field.name
+          : "Positions and headings";
     canvas.setAttribute(
       "aria-label",
       panel.title +
         " — " +
         description +
         (samples && mode !== "off"
-          ? (channel !== null && !spec.center
-              ? ". Clockwise from the right, "
-              : ". Center then clockwise from the right, ") +
+          ? (channel !== null && data.optics
+              ? ". Clockwise from the body's heading, "
+              : channel !== null && !spec.center
+                ? ". Clockwise from the right, "
+                : ". Center then clockwise from the right, ") +
             samples.map(number).join(", ")
           : ""),
     );
-    canvas.style.cursor = local && !samples ? "default" : "crosshair";
+    canvas.style.cursor =
+      local && !projected && !samples ? "default" : "crosshair";
     const bearing = $("bearing");
     const highlighted =
       local && samples && bearing.value !== ""
@@ -214,7 +239,7 @@
             spec.name,
             samples[highlighted].toFixed(5),
           ].join(" · ");
-    if (local) {
+    if (local && !projected) {
       probes(ctx, w, h, samples, spec, highlighted);
     } else {
       Scene.draw(ctx, view, {
@@ -226,7 +251,17 @@
         trails: $("trails").checked,
         background: mode === "map" ? background : null,
         samples,
-        sampleColor: (x) => palette[colorIndex(x)],
+        rays:
+          projected && focus
+            ? Recording.rays(
+                data.optics,
+                focus,
+                panel.rings[frame],
+                current[2].indexOf(focus),
+              )
+            : null,
+        highlighted,
+        sampleColor: (x) => sampleColor(x, spec),
       });
     }
     panel.count.textContent =
@@ -238,9 +273,9 @@
       selected === null
         ? "Group view"
         : !focus
-          ? "Body " + selected + " absent"
+          ? Recording.identity(data.populations, selected) + " absent"
           : [
-              "Body " + selected,
+              Recording.identity(data.populations, selected),
               ...data.properties.map(
                 (key, i) => key + " " + number(focus[5 + i]),
               ),
@@ -298,17 +333,23 @@
     frame = Math.max(0, Math.min(n - 1, frame));
     panels.forEach(map);
     if (data.field || data.rings) {
-      const { mode, local, spec } = viewMode();
+      const { mode, local, spec, projected } = viewMode();
       $("field-title").textContent = mode === "off" ? "" : spec.name;
       if (spec) {
         $("field-low").textContent = number(spec.range[0]);
         $("field-high").textContent = number(spec.range[1]);
       }
-      $("field-help").textContent = local
-        ? "Select a reading · clockwise from right"
-        : mode === "map"
-          ? "Observer view · all cells"
-          : "Field hidden";
+      $("field-help").textContent = projected
+        ? selected === null
+          ? "Select a body to see its rays"
+          : "Solid hits · dotted blanks · 0° ahead"
+        : local
+          ? data.optics
+            ? "Select a reading · 0° ahead"
+            : "Select a reading · clockwise from right"
+          : mode === "map"
+            ? "Observer view · all cells"
+            : "Field hidden";
       document.querySelector(".scale").hidden = mode === "off";
     }
     $("tick").textContent = "Tick " + panels[0].frames[frame][0];
@@ -379,6 +420,9 @@
     Recording.validate(value);
     pause();
     data = value;
+    document
+      .querySelector(".ramp")
+      .classList.toggle("optical", Boolean(data.optics));
     loaded = source;
     $("field-controls").hidden = !data.field && !data.rings;
     const choices = [];
@@ -394,7 +438,8 @@
       choices.push(option(ring.name, "ring-" + i));
     choices.push(option("Positions only", "off"));
     $("field-mode").replaceChildren(...choices);
-    $("field-mode").value = data.field ? "map" : "off";
+    $("project").checked = true;
+    $("field-mode").value = data.optics ? "ring-0" : data.field ? "map" : "off";
     bearings();
     selected = null;
     $("panels").replaceChildren();
@@ -433,8 +478,8 @@
       );
       canvas.addEventListener("click", (event) => {
         const rect = canvas.getBoundingClientRect();
-        const { local, spec } = viewMode();
-        if (local) {
+        const { local, spec, projected } = viewMode();
+        if (local && !projected) {
           const index = Recording.probeAt(
             event.clientX - rect.left - rect.width / 2,
             event.clientY - rect.top - rect.height / 2,
@@ -480,7 +525,19 @@
     });
     $("focus").replaceChildren(
       option("All", ""),
-      ...[...ids].sort((a, b) => a - b).map((id) => option("#" + id, id)),
+      ...[...ids]
+        .sort((a, b) => {
+          const n = data.populations?.length ?? 1;
+          return (a % n) - (b % n) || a - b;
+        })
+        .map((id) =>
+          option(
+            data.populations
+              ? Recording.identity(data.populations, id)
+              : "#" + id,
+            id,
+          ),
+        ),
     );
     $("error").hidden = true;
     $("note").textContent = data.note;
@@ -564,6 +621,7 @@
     draw();
   };
   $("bearing").onchange = draw;
+  $("project").onchange = draw;
   $("previous").onclick = () => seek(frame - 1);
   $("next").onclick = () => seek(frame + 1);
   $("cursor").oninput = (e) => seek(Number(e.target.value));

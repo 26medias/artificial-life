@@ -457,5 +457,15 @@
     "file": "resemblance-rare.json",
     "title": "Inherited markings · Rare contact",
     "group": "Inherited markings"
+  },
+  {
+    "title": "Optical pursuit · Short reach",
+    "file": "optics-short.json",
+    "group": "Optical pursuit"
+  },
+  {
+    "title": "Optical pursuit · Long reach",
+    "file": "optics-long.json",
+    "group": "Optical pursuit"
   }
 ]

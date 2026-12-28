@@ -180,7 +180,73 @@ def observe(
     )
 
 
-def comparison(name, left, right, *, extent, periodic, metrics, properties=(), note=""):
+def observe_populations(
+    state: State,
+    groups,
+    world: int,
+    metrics,
+    *,
+    properties=None,
+    markers=(),
+    rings=(),
+    layer=None,
+    parent_property=None,
+):
+    """Keep local identities distinct in a shared scene, including after death.
+
+    Use a stable group order in every frame and in the population labels of
+    comparison(). Supply rings in that order, omitting inactive bodies.
+    Parent IDs in a declared property belong to the same population.
+    """
+    groups = tuple(groups)
+    if not groups or len(set(groups)) != len(groups):
+        raise ValueError("Use a nonempty sequence of distinct population keys")
+    if properties is None:
+        properties = dict.fromkeys(groups, ())
+    if (
+        set(properties) != set(groups)
+        or len({len(x) for x in properties.values()}) != 1
+    ):
+        raise ValueError("Use the same property layout for all populations")
+    if parent_property is not None and not 0 <= parent_property < len(
+        properties[groups[0]]
+    ):
+        raise ValueError("Invalid parent property")
+    bodies = []
+    for i, key in enumerate(groups):
+        frame = observe(state, key, world, (), properties=properties[key])
+        for row in frame.bodies:
+            row[0] = row[0] * len(groups) + i
+            if parent_property is not None:
+                parent = row[5 + parent_property]
+                if parent < -1 or not float(parent).is_integer():
+                    raise ValueError("Use a parent identifier or -1 for founders")
+                if parent >= 0:
+                    row[5 + parent_property] = int(parent) * len(groups) + i
+            bodies.append(row)
+    return Frame(
+        state.tick,
+        list(map(rounded, metrics)),
+        bodies,
+        [list(map(rounded, p)) for p in markers],
+        layer,
+        tuple(rings),
+    )
+
+
+def comparison(
+    name,
+    left,
+    right,
+    *,
+    extent,
+    periodic,
+    metrics,
+    properties=(),
+    note="",
+    populations=(),
+    optics=None,
+):
     """Two synchronized clips. Each clip is a (name, sequence of Frame) pair."""
     if len(extent) != 2 or min(extent) <= 0 or not metrics:
         raise ValueError("Specify two dimensions and at least one scalar metric")
@@ -189,6 +255,22 @@ def comparison(name, left, right, *, extent, periodic, metrics, properties=(), n
     start = left[1][0].layer
     field = start.spec if start else None
     rings = [r.spec for r in left[1][0].rings]
+    if (
+        len(populations) > 32
+        or not all(isinstance(k, str) and 1 <= len(k) <= 100 for k in populations)
+        or len(set(populations)) != len(populations)
+    ):
+        raise ValueError("Give each population a distinct display name")
+    if optics is not None and (
+        set(optics) != {"proximity", "present", "reach"}
+        or any(type(v) is not int for v in optics.values())
+        or not 0 <= optics["reach"] < len(properties)
+        or not 0 <= optics["proximity"] < len(rings)
+        or not 0 <= optics["present"] < len(rings)
+        or optics["proximity"] == optics["present"]
+        or any(r["center"] or r["tips"] != rings[0]["tips"] for r in rings)
+    ):
+        raise ValueError("Optical overlays require a common set of body-relative rays")
     if len(rings) > 16 or len({r["name"] for r in rings}) != len(rings):
         raise ValueError("Use at most 16 uniquely named receptor rings")
     panels = []
@@ -213,6 +295,20 @@ def comparison(name, left, right, *, extent, periodic, metrics, properties=(), n
                 raise ValueError(
                     "Match receptor rings to the visible bodies in every frame"
                 )
+            if optics is not None:
+                near = frame.rings[optics["proximity"]].samples
+                hit = frame.rings[optics["present"]].samples
+                if any(
+                    not 0 < row[5 + optics["reach"]] <= min(extent)
+                    for row in frame.bodies
+                ) or any(
+                    s not in (0, 1) or not 0 <= p <= s
+                    for a, b in zip(near, hit, strict=True)
+                    for p, s in zip(a, b, strict=True)
+                ):
+                    raise ValueError(
+                        "Invalid reach, return mask or normalized proximity"
+                    )
         panel = {"title": title, "frames": [f.row() for f in frames]}
         if field:
             panel["layers"] = [[f.layer.pixels, f.layer.samples] for f in frames]
@@ -221,6 +317,8 @@ def comparison(name, left, right, *, extent, periodic, metrics, properties=(), n
         panels.append(panel)
     return {
         "format": FORMAT,
+        **({"populations": list(populations)} if populations else {}),
+        **({"optics": dict(optics)} if optics is not None else {}),
         **({"field": field} if field else {}),
         **({"rings": rings} if rings else {}),
         "name": name,
