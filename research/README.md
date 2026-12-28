@@ -399,4 +399,6 @@ Traveling trios appeared in 2.7% of worlds with visible bodies and 30.5% with tr
 
 ## 63 · Does the ability to learn a link between senses help a lineage persist?
 
-[Compete across repeated days and nights](daylight-design.md) · [Test the map and the contact records separately](daylight-probe-design.md) · [Change the movement price after dark](night-cost-design.md)
+After one day, individuals recalled whether a material helped or hurt with 79% accuracy for materials they had touched and 37% for others. Over eight nights, lineages that could form a link between sight and smell took 46.5% of time lived against those without the link.
+
+[Study](daylight.md) · [Design](daylight-design.md) · [Test the map and the contact records separately](daylight-probe-design.md) · [Change the movement price after dark](night-cost-design.md) · [Measurements](../results/daylight/)
