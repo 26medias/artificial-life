@@ -4,10 +4,31 @@ from copy import deepcopy
 import torch
 
 from alife.experiments import daylight_probe as p
+from alife.experiments import daylight_records as r
 from alife.spatial import circle
 
 
 class IsolatedProbe(unittest.TestCase):
+    def test_exposure_history_preserves_record_timing_and_original_scores(self):
+        models = p.d.actors(p.d.t.n.read(p.d.t.ROOT, p.d.SEEDS[0]))
+        row = r.measure(models, 173002, 5)
+        reference = p.measure(models, 173002, 5)
+        report = r.inspect(row, reference)
+        self.assertEqual(sum(report["coverage"]), sum(reference["living"]))
+        self.assertLessEqual(
+            report["metrics"]["mean_writes"], report["metrics"]["mean_contact_ticks"]
+        )
+        self.assertGreater(report["metrics"]["mean_known"], 0)
+        self.assertLess(report["metrics"]["mean_known"], 4)
+        self.assertGreater(report["metrics"]["query.encountered.seen"], 0.98)
+        damaged = deepcopy(row)
+        damaged["samples"][0][0] += 1
+        with self.assertRaises(ValueError):
+            r.inspect(damaged, reference)
+        reference["sums"][0][0][1] += 0.5
+        with self.assertRaises(ValueError):
+            r.inspect(row, reference)
+
     def test_rest_hits_and_moving_away_escapes(self):
         directions = torch.cat((torch.zeros(1, 2), circle(8)))
         actual = p.hits(directions)
