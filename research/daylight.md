@@ -43,7 +43,7 @@ At dusk we copied each learner's inputs and erased its 54 synapses for one decis
 | Gains | 18.75 | 18.63 | +.12 [−.46, +.71] |
 | Injuries | 17.91 | 18.35 | −.44 [−.93, +.11] |
 
-At .016 per move the extra steps cost about 2.77 energy units per 1,000 decisions. Injuries affect health separately. The lineages also encountered different states as they lived. A [follow-up](night-cost-design.md) changes the price of movement at night and separates the probability of moving from the choice of direction.
+At .016 per move the extra steps cost about 2.77 energy units per 1,000 decisions. Injuries affect health separately. The lineages also encountered different states as they lived. In a [follow-up with new worlds](night-cost.md), making movement free for everyone after dark raised the learners' share from 46.66% to 50.58%. Separate tests changed the probability of moving and the choice of direction.
 
 ## Test recognition with one material at a time
 

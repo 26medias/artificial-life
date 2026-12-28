@@ -401,8 +401,8 @@ Traveling trios appeared in 2.7% of worlds with visible bodies and 30.5% with tr
 
 After one day, individuals recalled whether a material helped or hurt with 79% accuracy for materials they had touched and 37% for others. Over eight nights, lineages that could form a link between sight and smell took 46.5% of time lived against those without the link.
 
-[Study](daylight.md) · [Design](daylight-design.md) · [Test the map and the contact records separately](daylight-probe-design.md) · [Change the movement price after dark](night-cost-design.md) · [Measurements](../results/daylight/)
+[Study](daylight.md) · [Design](daylight-design.md) · [Test the map and the contact records separately](daylight-probe-design.md) · [Change the movement price after dark](night-cost.md) · [Measurements](../results/daylight/)
 
 ## 64 · Can a body learn when to use an acquired sensory link?
 
-[Training and test design](arbitration-design.md)
+[Training and test design](arbitration-design.md) · [Competition design](inherited-arbitration-design.md)

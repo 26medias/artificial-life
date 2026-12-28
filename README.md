@@ -63,7 +63,7 @@ Can that link form inside one life? Give every body a different order of smell c
 
 During continuous movement, [all seven follow-up motors benefited from the connection they acquired](research/twilight.md). Multiplying the learning rate by five reversed the result for every motor. [Branch a life at nightfall](examples/branch_senses.py) to compare two different ways of remembering the day.
 
-What if the ability to form this connection is inherited? In a crowded world of drifting materials, the learning lineage moved more at night and took [46.5% of the time lived](research/daylight.md) against a lineage without the connection. At first dusk, bodies recalled outcomes with 79% accuracy for materials they had touched and 37% for those they had never touched. [Run a population through nightfall](FRAMEWORK.md#put-sight-and-smell-into-a-shared-habitat).
+What if the ability to form this connection is inherited? In a crowded world of drifting materials, the learning lineage moved more at night and took [46.5% of the time lived](research/daylight.md) against a lineage without the connection. At first dusk, bodies recalled outcomes with 79% accuracy for materials they had touched and 37% for those they had never touched. In fresh populations, [making night movement free for everyone](research/night-cost.md) raised the learners’ share from 46.7% to 50.6%. [Run a population through nightfall](FRAMEWORK.md#put-sight-and-smell-into-a-shared-habitat).
 
 ## Can a body teach itself how to move?
 
