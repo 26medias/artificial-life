@@ -257,6 +257,31 @@ def rates(x, m):
     }
 
 
+def inspect_night(v, size, capacity, case, fixed=None):
+    n = len(size)
+    blocks = a.d.LIGHT.night // BLOCK
+    night = events(v["worlds"], n, case, a.d.LIGHT.night)
+    remaining = integers(v["remaining"], (n,))
+    by_block = integers(v["counts"], (blocks, len(COUNTS)))
+    m = torch.tensor(v["moments"], dtype=torch.float64)
+    if (
+        m.shape != (blocks, len(MOMENTS))
+        or not torch.equal(by_block.sum(0), night.sum(0))
+        or not torch.equal(size + night[:, 4] - night[:, 5], remaining)
+        or (remaining > capacity).any()
+        or (night[:, 0] < size).any()
+        or ((size == 0) & (night[:, 0] > 0)).any()
+    ):
+        raise ValueError("Inconsistent night counts")
+    scores = []
+    for x, h in zip(by_block, m, strict=True):
+        if x[0] > capacity * n * BLOCK or x[3] > x[0] or x[4] + x[5] > x[0]:
+            raise ValueError("Invalid activity over a block")
+        check_moments(h, x[0], fixed)
+        scores.append(rates(x, h))
+    return {"all": rates(by_block.sum(0), m.sum(0)), "blocks": scores}
+
+
 def inspect(row, case, seed, design=DEFAULT, *, weight=None):
     calibration = weight is None
     index, n = schedule(case, seed, design, calibrate=calibration)
@@ -271,29 +296,9 @@ def inspect(row, case, seed, design=DEFAULT, *, weight=None):
     if (size < 0).any() or (size > capacity).any() or (day[:, 0] < founders).any():
         raise ValueError("Inconsistent at dusk")
     data = {}
-    blocks = a.d.LIGHT.night // BLOCK
     for label, v in row["arms"].items():
         fixed = weight if label == "calibrated" else FIXED.get(label)
-        night = events(v["worlds"], n, case, a.d.LIGHT.night)
-        remaining = integers(v["remaining"], (n,))
-        by_block = integers(v["counts"], (blocks, len(COUNTS)))
-        m = torch.tensor(v["moments"], dtype=torch.float64)
-        if (
-            m.shape != (blocks, len(MOMENTS))
-            or not torch.equal(by_block.sum(0), night.sum(0))
-            or not torch.equal(size + night[:, 4] - night[:, 5], remaining)
-            or (remaining > capacity).any()
-            or (night[:, 0] < size).any()
-            or ((size == 0) & (night[:, 0] > 0)).any()
-        ):
-            raise ValueError("Inconsistent night counts")
-        scores = []
-        for x, h in zip(by_block, m, strict=True):
-            if x[0] > capacity * n * BLOCK or x[3] > x[0] or x[4] + x[5] > x[0]:
-                raise ValueError("Invalid activity over a block")
-            check_moments(h, x[0], fixed)
-            scores.append(rates(x, h))
-        data[label] = {"all": rates(by_block.sum(0), m.sum(0)), "blocks": scores}
+        data[label] = inspect_night(v, size, capacity, case, fixed)
     return data
 
 
