@@ -326,3 +326,7 @@ Four panoramic images cut contact prediction loss by 37% compared with a single 
 ## 52 · Can an organism learn when and where to take a second look?
 
 [One movable receptor, an action cost and two distributions of visual experience](aperture-design.md)
+
+## 53 · Can a body learn to escape an approach using images and a single past injury?
+
+[Moving bodies, spectral history, matched trajectories and free lifetimes](escape-design.md)

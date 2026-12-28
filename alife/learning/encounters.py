@@ -56,10 +56,10 @@ class Course:
     motor. The same body, sensors and contact calculation run inside the engine.
     """
 
-    def __init__(self, cfg: Passage, device):
+    def __init__(self, cfg: Passage, device, *, sensor=FieldOfView):
         self.cfg = cfg
         self.body = Motor(cfg).to(device)
-        self.eye = FieldOfView(cfg).to(device)
+        self.eye = sensor(cfg).to(device)
 
     def initial(self, data):
         fields = start(self.cfg, data.fields)
