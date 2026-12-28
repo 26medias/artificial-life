@@ -382,3 +382,7 @@ A controller trained to move in light used memory to avoid .307 injuries per lif
 Each body started with 54 zero synapses and a different order of smell channels. Recall of visual experiences through smell reached 67.5% after 64 simultaneous scenes. Swapping when the smells arrived gave 50.4%. After a change in wiring, bodies could learn again.
 
 [Study](rewiring.md) · [Design](calibration-design.md) · [Measurements](../results/rewiring/)
+
+## 61 · Can a moving body learn the link between its own senses?
+
+[A private sensory projection, a frozen motor and a change of illumination](twilight-design.md)

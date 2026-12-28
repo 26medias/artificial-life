@@ -24,20 +24,20 @@ class Exposure:
     switch: int | None = None
 
     def __post_init__(self):
-        if self.first not in ("light", "odor") or (
+        if self.first not in ("light", "odor", "both") or (
             self.switch is not None
             and (type(self.switch) is not int or self.switch < 1)
         ):
-            raise ValueError("Use one initial modality and an optional later switch")
+            raise ValueError("Use light, odor or both with an optional later switch")
 
     def at(self, tick):
         if self.switch is None or tick < self.switch:
             return self.first
-        return "odor" if self.first == "light" else "light"
+        return "light" if self.first == "odor" else "odor"
 
     @property
     def uses_odor(self):
-        return self.first == "odor" or self.switch is not None
+        return self.first != "light" or self.switch is not None
 
 
 class Deposits:
@@ -93,7 +93,7 @@ class TrailsHabitat(Encounters):
 
 
 class Alternating(Sensor):
-    """A single external sensory array and private contact feedback.
+    """One or both external sensory arrays with private contact feedback.
 
     No tactile identity reaches the controller. It must attribute the most
     recent feedback using its own earlier sensory history.
@@ -106,12 +106,27 @@ class Alternating(Sensor):
         self.plume = Plume(cfg.box, chemistry.diffusivity, chemistry.loss)
         self.sensitivity = chemistry.sensitivity
         self.register_buffer("directions", circle(chemistry.sites))
+        self.register_buffer("odor_order", None, persistent=False)
+
+    def wire(self, order):
+        """Permute chemical channels at every site of each receptor array."""
+        if order is not None:
+            if order.ndim != 3 or order.dtype != torch.long:
+                raise ValueError(
+                    "Supply indices for each world, body and chemical channel"
+                )
+            expected = torch.arange(order.shape[-1], device=order.device)
+            if not torch.equal(order.sort(-1).values, expected.expand_as(order)):
+                raise ValueError("Each body must have a permutation of the channels")
+        self.odor_order = order
+        return self
 
     def observe(self, fields, body, tick):
         mode = self.exposure.at(tick)
-        if mode == "light":
-            x = self.eye.observe(fields, body)["spectrum"]
-        else:
+        readings = {}
+        if mode in ("light", "both"):
+            readings["light"] = self.eye.observe(fields, body)["spectrum"]
+        if mode in ("odor", "both"):
             sites = (
                 body["position"].unsqueeze(-2)
                 + body["radius"][..., None, None] * self.directions
@@ -122,15 +137,28 @@ class Alternating(Sensor):
             x = torch.log1p(self.sensitivity * concentration).unflatten(
                 1, sites.shape[1:3]
             )
-        return {mode: x, **{k: body[k] for k in ("feedback", "velocity", "fatigue")}}
+            if self.odor_order is not None:
+                if self.odor_order.shape != (*x.shape[:-2], x.shape[-1]):
+                    raise ValueError("Receptor order does not match the body")
+                x = x.gather(-1, self.odor_order.unsqueeze(-2).expand_as(x))
+            readings["odor"] = x
+        return {**readings, **{k: body[k] for k in ("feedback", "velocity", "fatigue")}}
 
     def forward(self, state, group, rng):
         return self.observe(state.fields, state.groups[group].body, state.tick)
 
 
-def build(cfg, controller, *, exposure=Exposure(), chemistry=CHEMISTRY, debug=False):
+def build(
+    cfg,
+    controller,
+    *,
+    exposure=Exposure(),
+    chemistry=CHEMISTRY,
+    order=None,
+    debug=False,
+):
     world = TrailsHabitat(cfg, chemistry)
     organism = Organism(
-        1, Alternating(cfg, exposure, chemistry), controller, Motor(cfg)
+        1, Alternating(cfg, exposure, chemistry).wire(order), controller, Motor(cfg)
     )
     return Engine(world, {world.group: organism}, debug=debug)
