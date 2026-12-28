@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 import torch
@@ -67,6 +68,36 @@ class PrivateActorCritic(nn.Module):
         size = weights.norm(dim=-1, keepdim=True)
         return weights / (size / self.rates.max_norm).clamp_min(1.0)
 
+    @staticmethod
+    def _sample(theta, choices, draw, prior, learn):
+        shape = theta.shape[:2]
+        if (
+            draw.shape != shape
+            or choices.ndim != 4
+            or choices.shape[:2] != shape
+            or choices.shape[-2] < 1
+            or choices.shape[-1] != theta.shape[-1]
+            or (prior is not None and prior.shape != choices.shape[:-1])
+        ):
+            raise ValueError("Use one set of possible actions and one draw per body")
+        logits = (theta.unsqueeze(-2) * choices).sum(-1)
+        if prior is not None:
+            logits = logits + prior
+        probability = logits.softmax(-1)
+        action = categorical(probability, draw)
+        score = None
+        if learn:
+            index = action[..., None, None].expand(*shape, 1, theta.shape[-1])
+            selected = choices.gather(-2, index).squeeze(-2)
+            expected = (probability[..., None] * choices).sum(-2)
+            # Exact log-softmax gradient with respect to private actor weights.
+            score = selected - expected
+        return action, probability, score
+
+    def _actions(self, theta, choices, draw, prior, learn):
+        action, probability, score = self._sample(theta, choices, draw, prior, learn)
+        return action, {"probability": probability}, score
+
     def forward(
         self,
         state,
@@ -91,13 +122,7 @@ class PrivateActorCritic(nn.Module):
         shape = reward.shape
         if (
             len(shape) != 2
-            or draw.shape != shape
             or features.shape != (*shape, self.values)
-            or choices.ndim != 4
-            or choices.shape[:2] != shape
-            or choices.shape[-2] < 1
-            or choices.shape[-1] != self.width
-            or (prior is not None and prior.shape != choices.shape[:-1])
             or (gain is not None and gain.shape != shape)
             or (retention is not None and retention.shape != shape)
         ):
@@ -129,22 +154,14 @@ class PrivateActorCritic(nn.Module):
             w = self._limit(
                 keep[..., None] * w + (h.critic * change)[..., None] * trace_v
             )
-        logits = (theta.unsqueeze(-2) * choices).sum(-1)
-        if prior is not None:
-            logits = logits + prior
-        probability = logits.softmax(-1)
-        action = categorical(probability, draw)
+        action, probabilities, score = self._actions(theta, choices, draw, prior, learn)
         value = (w * features).sum(-1)
         if learn:
-            index = action[..., None, None].expand(*shape, 1, self.width)
-            selected = choices.gather(-2, index).squeeze(-2)
-            expected = (probability[..., None] * choices).sum(-2)
-            # Exact log-softmax gradient with respect to private actor weights.
             decay = h.discount * h.trace
             memory = {
                 "actor": theta,
                 "critic": w,
-                "actor_trace": decay * trace_a + (selected - expected),
+                "actor_trace": decay * trace_a + score,
                 "critic_trace": decay * trace_v + features,
                 "prediction": value,
                 "experienced": torch.ones_like(valid),
@@ -163,7 +180,55 @@ class PrivateActorCritic(nn.Module):
             memory,
             {
                 "error": error,
-                "probability": probability,
+                **probabilities,
                 "value": value,
             },
         )
+
+
+class FactoredActorCritic(PrivateActorCritic):
+    """Simultaneous categorical actions with a shared private critic.
+
+    Supply an ordered mapping from actuator names to feature widths. At a
+    decision, choices and draws are mappings with exactly those names. A
+    shared prior may contribute logits for any subset. The actor is one
+    concatenated vector in the declared order. Its gradient is the sum of
+    the scores for the independent distributions in disjoint coordinates.
+    Learning, decay and the norm constraint apply to the entire policy.
+    """
+
+    def __init__(self, widths: Mapping[str, int], value_width: int, rates=TraceRates()):
+        if not widths or any(
+            not isinstance(k, str) or not k or not isinstance(n, int) or n < 1
+            for k, n in widths.items()
+        ):
+            raise ValueError("Declare named actuators with positive feature widths")
+        super().__init__(sum(widths.values()), value_width, rates)
+        self.widths = dict(widths)
+
+    def parts(self, vector):
+        """Return views of private weights or traces, one per actuator."""
+        return dict(
+            zip(self.widths, vector.split(tuple(self.widths.values()), -1), strict=True)
+        )
+
+    def _actions(self, theta, choices, draw, prior, learn):
+        if prior is None:
+            prior = {}
+        if (
+            not all(isinstance(item, Mapping) for item in (choices, draw, prior))
+            or choices.keys() != self.widths.keys()
+            or draw.keys() != self.widths.keys()
+            or not prior.keys() <= self.widths.keys()
+        ):
+            raise ValueError("Supply choices and draws for each declared actuator")
+        actions, signals, scores = {}, {}, []
+        for key, weights in self.parts(theta).items():
+            action, probability, score = self._sample(
+                weights, choices[key], draw[key], prior.get(key), learn
+            )
+            actions[key] = action
+            signals[key + "_probability"] = probability
+            if learn:
+                scores.append(score)
+        return actions, signals, torch.cat(scores, -1) if learn else None

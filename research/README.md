@@ -194,3 +194,7 @@ After 4,608 ticks, populations with stable motors retained 99.694% of their acti
 ## 29 · Does a useful neural regulator spread through a population?
 
 [Competition between descendants with regulated and fixed retention](gate-selection-design.md)
+
+## 30 · Can individuals learn when to take energy from one another?
+
+[Simultaneous movement and transfer in a population of private learners](exchange-design.md)
