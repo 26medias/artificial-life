@@ -489,7 +489,9 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 
 ## 78 · Can a hungry body learn to risk a familiar injury?
 
-[Experiment design](hunger-design.md)
+A regulator with access to internal reserves gained 3.15 steps of life in a 48-step current. Updating its signals without passive retention gave the longest survival. Fixing its readings at half capacity cost 12.70 steps.
+
+[Study](hunger.md) · [Design](hunger-design.md) · [Measurements](../results/hunger/) · [Body and receptor](../FRAMEWORK.md#sense-two-competing-needs)
 
 ## 79 · Does a body need a history of hunger to risk an injury?
 
