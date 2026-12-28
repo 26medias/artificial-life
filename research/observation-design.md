@@ -35,3 +35,12 @@ The engineering run with seed 143003 used 900 updates on batches of 512 fresh li
 Use Adam with learning rate .003, gradient norm limit 1, discount .97, trace .90, critic weight .25 and entropy weight .008. The personal forecast loss has weight .3 and the field reconstruction term .08. The first consumer uses sampled actions. Score each visitor with a fresh set of 4,096 worlds keyed by 143101 plus the fit index. Use fit 409 as the alternate resident, and 16 extra ticks for the longer wait.
 
 Add one simple, **programmed** comparison after the pilot. On the last frame with a depleted store, record the observed spectrum at the site with the least supply. On the visitor's first meal choose the closest spectrum by squared distance. This tests whether the final visible trace alone can suffice. Compare the fitted observers with only that last supply frame available, and with the supply receptor intact until that frame but blanked on that frame. Keep sensory noise, order and stock matched across policies.
+
+## Exploratory follow-up after the main measurements
+
+The field memory fits lost nearly all of their advantage across 16 extra observations and corrected misleading preferences more slowly than the two comparison models. Test two explanations using the same held-out worlds and parameters.
+
+1. Does information disappear through passive decay, further writes or changes elsewhere? Reuse the long wait and intervene **after** the final depleted image. At 0, 1, 2, 4, 8 and 16 extra ticks query the same first-meal image from a copy of the current state. Compare normal updates, decay without new writes, a held matrix and restoring just the original matrix after normal updates. Measure the norm and direction of the matrix separately.
+2. Is the field matrix still needed for the persistent wrong choices? Allow the first decision to happen unchanged under both ordinary and reversed histories. After that meal, zero the field matrix once, or before every remaining choice. Both branches keep the initial choice and its bodily consequences. Separately suppress just the visitor's own feedback from then on. Record all four actual choices.
+
+These are interventions chosen after seeing the main results. Reproduce the original probabilities and first choices against the archives as a condition for interpreting the comparisons. A channel replacement can create combinations outside the training distribution.

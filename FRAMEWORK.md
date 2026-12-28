@@ -109,6 +109,28 @@ The experiment trains the shared parameters. It passes no trainer loss or unchos
 
 A site predictor and a history-dependent write mechanism are strong architectural assumptions. The [private learning study](research/adaptation.md) includes a parameter-matched recurrent alternative and quantifies the additional state.
 
+### Remember a site before acting on it
+
+[FieldMemory](alife/neural/field_memory.py) can attach a vector of recalled features to each local measurement. It has no input for a target, identity or outcome. Use it with a field of any size. The number and ordering of sites can change at the next observation. The matrix has fixed size per individual.
+
+```python
+import torch
+from alife.core import Layout
+from alife.neural.field_memory import FieldMemory, FieldSpec
+
+layout = Layout(2, 1, torch.device("cpu"))
+module = FieldMemory(FieldSpec(channels=7))
+matrix = module.initial(layout)
+for count in (4, 6):
+    x = torch.rand(2, 1, count, 7)
+    remembered, matrix, measurements = module(x, matrix)
+    print(remembered.shape, measurements["field_write"].sum(-1))
+```
+
+The first read returns zeros. Each site queries the old matrix with a normalized key. A learned function of the embedding and its recalled vector produces a write priority and a target vector. A softmax distributes a total weight of at most one over the sites, with an extra option to skip writing. The update decays the old matrix, then adds all weighted corrections to the predicted targets simultaneously. An optional boolean `present` mask excludes absent readings from recall, writing and reconstruction loss. When all sites are absent, decay alone remains.
+
+[FieldPolicy](alife/neural/sites.py) appends these features to the input of a `SiteBrain`. Specify the raw channel count in both `SiteSpec(features=7)` and `FieldSpec(channels=7)`. The private `field` entry in memory is independent of the selected site's history. The `field_write`, `field_recall` and `field_error` diagnostics report the allocation, recalled vectors and mean reconstruction error per body. Random initial weights demonstrate the interface. The [observation experiment](research/observation-design.md) trains the write mechanism and policy together.
+
 ## Inspect, replay and intervene
 
 `alife.core.trace.Life(group, world, uid)` identifies a single life. Pass it to `inspect_life` with a pre-step state and its returned step. The trace pairs the old occupant's observations, signals, actions and events. A final record includes death and the IDs of any offspring. A recycled slot cannot become the old individual's next record. Optional fields include pre-decision memory, genes and motor intents. This inspection path synchronizes device tensors and is intended for selected histories.
