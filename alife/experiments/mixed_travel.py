@@ -97,23 +97,44 @@ def pair(
     cover=p.g.LAYER,
 ):
     """Assign two (steering, sensitivity) pairs independently of the census mark."""
+    dimensions = p.g.policy(arena).dimensions
+    if any(
+        w.shape != (dimensions,) or not w.isfinite().all() or type(eye) is not bool
+        for w, eye in (marked, others)
+    ):
+        raise ValueError("Expected complete steering networks and optical settings")
+    genes = s.Lineages(marked, others, n, life, swap=swap)
+    return population(
+        genes,
+        hunter,
+        stage,
+        device=device,
+        life=life,
+        arena=arena,
+        ground=ground,
+        cover=cover,
+    )
+
+
+def population(
+    genes,
+    hunter,
+    stage,
+    *,
+    device="cpu",
+    life=s.LIFE,
+    arena=p.ARENA,
+    ground=p.g.GROUND,
+    cover=p.g.LAYER,
+):
+    """Expose the same physical life cycle to different inheritance mechanisms."""
     if stage not in STAGES:
         raise ValueError("Unknown contact consequence")
     cfg = replace(arena, count=life.capacity)
     motor = p.g.policy(cfg)
     predator = p.AngularPolicy(cfg.rays)
-    if (
-        any(
-            w.shape != (motor.dimensions,)
-            or not w.isfinite().all()
-            or type(eye) is not bool
-            for w, eye in (marked, others)
-        )
-        or hunter.shape != (predator.dimensions,)
-        or not hunter.isfinite().all()
-    ):
-        raise ValueError("Expected complete steering networks for both roles")
-    genes = s.Lineages(marked, others, n, life, swap=swap)
+    if hunter.shape != (predator.dimensions,) or not hunter.isfinite().all():
+        raise ValueError("Expected a complete hunter steering network")
     groups = {
         e.GROUP: Organism(
             life.capacity,
