@@ -94,6 +94,10 @@ class Panorama(Sensor):
         """Override in a receptor to change optical properties before casting."""
         return survey(state, group)
 
+    def availability(self, state, group, objects):
+        """Optional per-observer visibility before occlusion."""
+        return None
+
     def forward(self, state, group, rng):
         b = state.groups[group].body
         reach = (
@@ -112,6 +116,7 @@ class Panorama(Sensor):
             self.directions,
             reach,
             exclude=exclude,
+            available=self.availability(state, group, objects),
             boundary=self.wall,
             chunk=self.chunk,
         )

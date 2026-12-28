@@ -151,6 +151,7 @@ def cast(
     reach: Tensor,
     *,
     exclude: Tensor | None = None,
+    available: Tensor | None = None,
     boundary: Tensor | None = None,
     chunk: int | None = None,
 ) -> Image:
@@ -159,11 +160,20 @@ def cast(
     Observer arrays start with [world, observer]. Directions are normalized
     local vectors [ray, dimension]. A basis has one row per local axis.
     Exclude, if supplied, holds the observer's own surface index (or -1).
+    An optional [world, observer, surface] boolean mask suppresses unavailable
+    surfaces before finding the nearest intersection. It cannot enable an
+    inactive surface or bring back the observer's own excluded surface.
     Periodic geometry uses the closest image of each surface. Choose reach
     plus the largest radius below half the shortest side in periodic worlds.
     The sensing horizon is exclusive. Ties resolve to the earlier surface, or the wall for a wall tie.
     """
     n = origin.shape[1]
+    if available is not None and (
+        available.shape != (*origin.shape[:2], objects.position.shape[1])
+        or available.dtype != torch.bool
+        or available.device != origin.device
+    ):
+        raise ValueError("Expected a boolean availability per observer and surface")
     if chunk is not None:
         if chunk <= 0:
             raise ValueError("Observer chunk must be positive")
@@ -181,6 +191,7 @@ def cast(
                         directions,
                         reach[:, segment],
                         exclude=None if exclude is None else exclude[:, segment],
+                        available=None if available is None else available[:, segment],
                         boundary=boundary,
                     )
                 )
@@ -213,6 +224,8 @@ def cast(
         squared = delta.square().sum(-1) - objects.radius[:, None, :].square()
         discriminant = along.square() - squared[:, :, None, :]
         enabled = objects.active[:, None, :]
+        if available is not None:
+            enabled = enabled & available
         if exclude is not None:
             enabled = enabled & (
                 torch.arange(count, device=origin.device) != exclude[..., None]

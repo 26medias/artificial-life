@@ -28,3 +28,16 @@ A benefit from optical exposure could arise from occlusion, confusion with food 
 ## Replication
 
 Specify this comparison before running the shared worlds. Use all eight sets of policies, with the development set 197011 shown separately. For each set draw 256 worlds on CUDA, using the training seed plus 4,000. Use identical random streams for each treatment. Average over all eight founders in every world including those that die early, then all worlds, then equally over the seven independent follow-up fits. Use 32,768 whole-fit paired resamples with seed 206201 for descriptive pointwise 95% intervals. Show each paired primary result.
+
+## Reproduce
+
+The [habitat](../alife/habitats/visible_rivals.py) uses the [community contact solver](../alife/habitats/commons.py). Its [observer](../alife/analysis/visible_rivals.py) stores the realized starting geometry, the actions, surface indices consumed, remaining copies and paths through both reserves. The offline check replays motion and entry times without the policy to verify each meal and each missed contact. It allows any equally early winner of an exact tie. The separate seeded reproduction also checks which winner the lottery selected.
+
+```bash
+python -m alife.experiments.visible_rivals --device cuda --resume
+python -m alife.experiments.visible_rivals --audit
+python -m alife.experiments.visible_rivals --device cuda --reproduce
+python -m unittest tests.test_visible_rivals
+```
+
+The default archive directory is `runs/visible-rivals`. Use `--seeds 197011 --modes buffered` to select only the development controller. The examples require the [trained policies](risk-design.md) and their original visual encoders.

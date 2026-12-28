@@ -485,6 +485,27 @@ Select `"drift"` for a motor that can change velocity in one step or `"still"` t
 
 The controller receives `spectrum`, `last_touch`, `feedback` and `internal`. The image covers 64 bearings in six bands. The contact signals give food and damage from the last movement in units of one meal and one injury. Internal readings give the fractions of energy and integrity left. An unseen disc has no entry in the image. `step.records[sim.habitat.group]` contains observations, the action, learned signals and physical events for inspection. Use the [paired replay](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11) to see how the regulator changes the action after an experimental shift in both reserves.
 
+### Separate vision from competition
+
+The [finite shared field](alife/habitats/visible_rivals.py) accepts the same learned controller. Eight bodies use their own reserves and contact histories. Try changing `appearance` from `"visible"` to `"transparent"` to let bodies see through one another. Switching to `"dark"` preserves occlusion but removes the reflected signal. The controller still receives a six-band image and its own three bodily measurements.
+
+```python
+from pathlib import Path
+import torch
+from alife.experiments import risk
+from alife.habitats import visible_rivals
+
+brain = risk.read(Path("results/risk/policies"), "buffered", 197011)
+sim = visible_rivals.build(brain, supply="shared", appearance="visible")
+state = sim.start(4, seed=211000)
+with torch.inference_mode():
+    for _ in range(16):
+        state = sim(state).state
+print(state.groups["residents"].size.tolist())
+```
+
+With `supply="private"` each body can consume each surface once. Each copy disappears only for the body that took it. An optical sensor can implement this with `Panorama.availability(state, group, objects)`. Return a boolean `[world, observer, surface]` array. The ray caster filters out unavailable objects before testing for the nearest intersection. Inactive surfaces and the observer's own surface stay excluded. The [control study](research/visible-rivals-design.md) crosses this intervention with the three appearances. The [isolation test](tests/test_visible_rivals.py) replays the same individuals on their own.
+
 ## Competing populations and private movement
 
 The [shared habitat](alife/habitats/commons.py) uses the same controller and physical measurements as the [one-body encounter assay](research/approach-design.md). Moving materials and other bodies can all occlude a ray. The body translates a motor index into a velocity. A disc resolves at the first intersection of two paths, with random resolution of ties. Several contacts in one step provide separate counts of gains and injuries and one mean tactile reading.
