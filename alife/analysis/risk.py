@@ -2,27 +2,12 @@
 
 from __future__ import annotations
 
-import base64
-
 import torch
 
+from alife.analysis.measurements import decode, encode
 from alife.analysis.returning import NEEDS, interaction
 
 CHANNELS = ("motor", "alive", "food", "damage", "energy", "integrity")
-
-
-def encode(array):
-    raw = array.byte()
-    if not torch.equal(raw.to(array.dtype), array):
-        raise ValueError("Expected exact unsigned byte measurements")
-    return base64.b64encode(bytes(raw.flatten().tolist())).decode("ascii")
-
-
-def decode(data, shape):
-    raw = bytearray(base64.b64decode(data, validate=True))
-    if len(raw) != shape.numel():
-        raise ValueError("Wrong number of subjects, decisions or signals")
-    return torch.frombuffer(raw, dtype=torch.uint8).long().view(shape)
 
 
 def pack(record):

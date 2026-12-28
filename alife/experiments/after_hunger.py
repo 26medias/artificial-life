@@ -3,10 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
-import sys
-from array import array
 from dataclasses import asdict
 from pathlib import Path
 from time import monotonic
@@ -16,6 +13,7 @@ import torch
 from alife.analysis import risk as archive
 from alife.analysis import satiation as s
 from alife.analysis.estimates import paired_blocks
+from alife.analysis.measurements import encode_floats, floats
 from alife.core import Layout
 from alife.experiments import evaluate_risk as evaluation
 from alife.experiments import risk as r
@@ -29,29 +27,6 @@ BOOT = 199201
 CUES = ("injury", "harmless")
 ARMS = {0: ("pool", "frames", "both"), 3: ("pool",)}
 MAIN = "buffered.injury.change"
-
-
-def encode_floats(values):
-    """Retain the complete opening distribution as little-endian float32."""
-    if values.dtype != torch.float32 or not values.isfinite().all():
-        raise ValueError("Use finite float32 values")
-    raw = array("f", values.flatten().tolist())
-    if sys.byteorder != "little":
-        raw.byteswap()
-    return base64.b64encode(raw.tobytes()).decode("ascii")
-
-
-def floats(data, shape):
-    raw = array("f")
-    raw.frombytes(base64.b64decode(data, validate=True))
-    if sys.byteorder != "little":
-        raw.byteswap()
-    if len(raw) != shape.numel():
-        raise ValueError("Unexpected number of opening measurements")
-    x = torch.frombuffer(raw, dtype=torch.float32).view(shape)
-    if not x.isfinite().all():
-        raise ValueError("Nonfinite measurements")
-    return x.double()
 
 
 def record(trace, law):
