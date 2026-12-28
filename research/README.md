@@ -170,3 +170,7 @@ Selection changed how sensory measurements were used to retrieve memories. In fr
 Accurate injury feedback prompted withdrawal in all ten fits. Against a pursuer that could change direction, the feedback prolonged life at one speed and shortened it at another. Replaying the same early movements showed that the first report also affected subsequent decisions.
 
 [Study](pursuer.md) · [Design](pursuer-design.md) · [Recorded worlds and playback](../results/pursuer/) · [Watch one pursuit](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json)
+
+## 26 · Can an individual learn how to use its own body?
+
+[Private action learning, changed motors and forgetting](motor-learning-design.md)
