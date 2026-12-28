@@ -45,6 +45,8 @@ We took the map alone, with the same receptor wiring, to a stationary [test with
 
 The body's own map beat the matched donor by only .15 percentage points in the new world (−.31 to +.62). In its original world the same body earned .067 more with its own map. A donor lived through different materials, trajectories and contacts. This comparison leaves open which differences account for the advantage. Matching a donor's wiring requires observer knowledge.
 
+[Follow-up design](donors-design.md) · Replay both daylight paths with both sets of materials, then compare alternative movements in the original world.
+
 ## Limits and failures
 
 | Change | Own net | Zero net | Difference | 95% interval |
