@@ -189,7 +189,9 @@ After 4,608 ticks, populations with stable motors retained 99.694% of their acti
 
 ## 28 · Can an internal signal regulate when a body should forget?
 
-[Neural regulation of private action learning and replay tests](consolidation-design.md)
+Two internal concentrations controlled how much of the private movement policy survived each update. Their learned timing improved net energy by 58.7% over the best constant in a mixture of stable and reversed motors. A direct recurrent readout did slightly better. Delaying the same retention values impaired recovery.
+
+[Study](consolidation.md) · [Design](consolidation-design.md) · [24 regulators and paired replays](../results/consolidation/) · [Inspect one reversal](https://26medias.github.io/artificial-life/inspect.html?record=motor-regulated.json)
 
 ## 29 · Does a useful neural regulator spread through a population?
 
