@@ -86,6 +86,8 @@ An approaching surface hurts the body once. When the same material returns, [a b
 
 Two controllers avoided every direct return but [steered into near misses on opposite sides](research/passing.md). Watch [one turn](https://26medias.github.io/artificial-life/inspect.html?record=passing-161037.json) and [its opposite](https://26medias.github.io/artificial-life/inspect.html?record=passing-161061.json) at tick 17. Six other controllers avoided all 6,144 passes in the same test.
 
+If the surface vanishes before a second impact, [the encounter can still change a later choice](research/aftereffect.md). Some controllers became more willing to approach an unfamiliar surface. Others became less willing. Switching the recorded hormone signals had a much smaller average effect than changing the earlier scene.
+
 In [competition for drifting resources](research/competition.md), the four-image lineage accounted for 57.3% of time lived across seven follow-up comparisons. It lost in the pilot pair. The four-image residents took more injuries per tick in the follow-ups. They also moved more, found more resources and had more offspring.
 
 ### Earlier experiments with direct measurements of motion

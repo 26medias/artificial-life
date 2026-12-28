@@ -351,7 +351,9 @@ With four founders of each type, the four-image lineage accounted for 57.3% of t
 
 ## 55 · Can a familiar danger change a later decision without touching the body?
 
-[Matched visual histories, interrupted approaches and the replay of internal signals](aftereffect-design.md)
+After a familiar surface disappeared and its image cleared, an earlier approach could still affect a choice about a different material. Some actors moved more readily and some moved less. Replacing hormone signals alone had a much smaller average effect.
+
+[Study](aftereffect.md) · [Design](aftereffect-design.md) · [Measurements](../results/aftereffect/)
 
 ## 56 · Does seeing other bodies during learning help a lineage compete?
 

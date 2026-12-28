@@ -44,7 +44,7 @@ At the first free decision the same 64 rays and six bands could belong to an app
 
 Step components use one full motor step as the unit and include rest. The approach–retreat difference in movement probability was 55.7 points larger with four images [38.9, 72.1]. Over the next few decisions even the snapshot controllers moved much less during retreats.
 
-The channel trained to report injury was *lower* on approach. Clearing the concentrations and stopping regulation during the return left avoidance intact. Earlier signals could still have influenced the private memory. This is evidence for **conditioned avoidance**. It gives little support to a claim that an anticipatory fear signal caused escape. [An interrupted approach](aftereffect-design.md) tests for a more persistent effect.
+The channel trained to report injury was *lower* on approach. Clearing the concentrations and stopping regulation during the return left avoidance intact. Earlier signals could still have influenced the private memory. This is evidence for **conditioned avoidance**. It gives little support to a claim that an anticipatory fear signal caused escape. [An interrupted approach](aftereffect.md) tests for a more persistent effect.
 
 ## When escape fails
 
