@@ -48,6 +48,16 @@ The [framework guide](FRAMEWORK.md) describes the runtime, sensing, learned modu
 
 The runtime separates the habitat, body, receptors, controller and inheritance. A single designed response can operate a rooted body, two different mobile bodies in 2D, an inertial body in 3D and a graph hopper. Learned controllers are tested on narrower sets of compatible sensors and actions. Changing a motor or receptor can break a learned strategy even when the software interfaces still work.
 
+## Can a body teach itself how to move?
+
+Every individual gets a motor attached at a different angle. It can sense the stock around it and its own energy. All action weights start at zero. After 320 ticks of practice we turn the motor halfway around without warning. In the last 80 ticks of the test, **12 of 1,024** full-retention learners gained energy. With 1% decay per update, **1,017** did. Keeping a memory also had a benefit. The full-retention learners gained more energy when the motor stayed put.
+
+[![Energy and survival before and after a hidden change to the body](results/motor/learning.png)](research/motor-learning.md)
+
+[Learn an action policy from scratch](FRAMEWORK.md#learn-a-policy-inside-one-life) · [Reversal and transfer tests](research/motor-learning.md) · [What happens when the rate of forgetting is inherited?](research/learning-ecology.md)
+
+With births and deaths, populations in stable worlds evolved to keep more of their movement weights. When descendants of each population competed for the same resources, the stable lineage stayed ahead even in changing worlds. The [competition test](research/learning-ecology.md#do-descendants-do-best-at-home) separates a change in the inherited trait from a survival advantage.
+
 ## What happens after an injury?
 
 [Compare two lives](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) that differ only in what happened at first contact. When the same material approached again, the trained hybrid usually moved toward it after benefit and away after injury. It even withdrew when the material was already moving away. In free movement, 41% of lives escaped injury entirely.
@@ -57,6 +67,8 @@ The runtime separates the habitat, body, receptors, controller and inheritance. 
 An unfamiliar material produced a surprise. [After an injury, some organisms approached a new material more readily](research/priors.md). Changing how good and bad encounters were correlated during training reversed that behavior. Swapping parts of two individuals’ memories helped distinguish what they remembered about a particular surface from what they expected of a new one.
 
 [Experimental controls and failure cases](research/approach.md) · [Compare private memories](research/priors.md#swap-parts-of-two-memories) · [Reproduce the encounters](research/approach.md#reproduce)
+
+Following an [active pursuer](research/pursuer.md) exposed a limit. An early injury report bought about 14 ticks of life at one speed and cost about 31 at another. [Replay an encounter](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json) to see how the same response can have different consequences.
 
 ## Can groups discover flocking?
 

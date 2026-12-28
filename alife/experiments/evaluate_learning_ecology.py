@@ -131,6 +131,13 @@ def comparisons(banks):
         "changing_minus_stable": estimate(delta(allocation=True)),
         "minus_ordinary": estimate(delta(allocation=True) - delta()),
     }
+    for label, gap in HAZARDS.items():
+        sensed = banks[exp.Condition(gap, allocation=True)]
+        ordinary = banks[exp.Condition(gap)]
+        result["allocation"][label] = {
+            k: estimate(getattr(sensed, k).double() - getattr(ordinary, k).double())
+            for k in ("survived", "births", "size")
+        }
     return result
 
 

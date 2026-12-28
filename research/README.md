@@ -173,8 +173,12 @@ Accurate injury feedback prompted withdrawal in all ten fits. Against a pursuer 
 
 ## 26 · Can an individual learn how to use its own body?
 
-[Private action learning, changed motors and forgetting](motor-learning-design.md)
+Each body started with zero movement weights and an unknown motor mounting. After an unexpected reversal, 12 of 1,024 full-retention learners ended with positive net energy. With 1% decay per step, 1,017 did. Erasing the actor at the reversal helped. Erasing the critic alone did little.
+
+[Study and a failure in the energy ledger](motor-learning.md) · [Design](motor-learning-design.md) · [Private weights, transfers and corrected tests](../results/motor/)
 
 ## 27 · Can selection tune how long a learned movement lasts?
 
-[Generations of private learners and a mixed-population test](learning-ecology-design.md)
+After 4,608 ticks, populations with stable motors retained 99.694% of their action and value weights per update. With a 1/128 chance of reversal each tick, they retained 99.185%. In direct competition the stable lineage stayed ahead under both hazards. Giving parents a reading of their reproductive expenditure raised persistence in changing worlds from 182 to 216 of 256.
+
+[Study](learning-ecology.md) · [Design](learning-ecology-design.md) · [3,072 source populations and fresh competitions](../results/learning-ecology/)

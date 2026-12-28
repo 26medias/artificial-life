@@ -306,3 +306,32 @@ Omitted commands default to zero. The choice of available actuators and the ener
 [Contact settlement](alife/spatial/exchange.py) uses the swept paths over a whole tick. The boundaries are permeable, so a fast pass can create contact and the bodies can separate within the same step. Adjacent contact across several steps can create repeated transfers. Each request or offer is split evenly over all contacted bodies. Each payer funds competing transfers in proportion to their size from its opening energy after costs. Income and food obtained in the same step cannot be spent on those transfers. If the opening reserve fell short of the cost, the body spends incoming food and energy on that shortfall before the survival test. Even a body that obtains some food can starve. The recipient retains the configured fraction. The rest dissipates. A pump enters recovery only when it actually moves energy. A forced withdrawal counts as injury to the payer. An offer only changes its energy. Simultaneous contacts mix their material and relative velocity readings in proportion to the crossing energy.
 
 For each world, the initial body energy plus replenished stock equals the new total plus the sum of `events["lost"]` across all individuals. Loss includes actual expenditure, transfer inefficiency, overflow and residual energy discarded on death. Accepted newborns receive a transfer from their parent. The tracer field separately conserves its mass up to explicit injection and decay. See the [multibody](tests/test_basin.py) and [settlement](tests/test_exchange.py) tests, including turnover, occlusion, swept contact and independent random worlds.
+
+## Learn a policy inside one life
+
+[PrivateActorCritic](alife/neural/reinforcement.py) holds learning rates in a module. All learned quantities are explicit tensors in a controller's memory. At a decision provide one feature vector for each possible action, one feature vector for the critic, the consequence measured since the preceding decision and one uniform draw per body. The first consequence is ignored. The new private tensors can be checkpointed, transplanted or erased using the same state operations as other controller memory.
+
+[RingActions](alife/neural/ring.py) is one adapter from local receptor arrays to candidate action features. The intake learner uses it with a private motor offset sampled at birth. The following example changes the actuator after 320 decisions while keeping each body's state and environment intact.
+
+```python
+import torch
+from alife.experiments.motor_learning import GROUP, build, transplant
+from alife.neural.reinforcement import TraceRates
+
+sim = build(rates=TraceRates(retention=0.99))
+with torch.inference_mode():
+    state = sim.start(32, seed=41)
+    for _ in range(320):
+        state = sim(state).state
+    original = state.groups[GROUP]
+    turned = transplant(state, mount=(original.body["mount"] + 4) % 8)
+    for label, branch in (("stable", state), ("turned", turned)):
+        for _ in range(320):
+            branch = sim(branch).state
+        body = branch.groups[GROUP].body
+        print(label, (body["energy"] - original.body["energy"]).mean().item())
+```
+
+The controller can pass `prior` for shared action logits and `gain` or `retention` for a scalar per body. The latter two affect the current update. In the [population example](alife/experiments/learning_ecology.py) retention comes from an inherited gene. The runtime initializes each newborn's actor, critic and traces independently of its parent.
+
+[Population tracking](alife/analysis/cohorts.py) records births, deaths and generation totals alongside scalar genes. `follow` archives the last living cohort in every world. `verify` checks histories for a closed population starting at full capacity, including extinction dates and the integrated contributions of births, deaths and transmission. `sample` draws from occupied slots at supplied quantiles. The [competition assay](alife/experiments/evaluate_learning_ecology.py) uses this to seed new bodies and reverses the allocation of genomes to starting slots.
