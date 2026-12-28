@@ -31,9 +31,9 @@ class Stimuli:
         return Stimuli({k: v.to(device) for k, v in self.fields.items()})
 
 
-def batch(cfg, layout, seed, index):
+def batch(cfg, layout, seed, index, *, spectra=None):
     rng = RandomStream(seed, layout.device, "encounter", str(index))
-    data = Stimuli(plan(cfg, layout, rng.fork("surfaces")))
+    data = Stimuli(plan(cfg, layout, rng.fork("surfaces"), spectra=spectra))
     draws = rng.fork("motion").uniform(cfg.steps, *layout.shape, dtype=layout.dtype)
     return data, draws
 

@@ -132,7 +132,16 @@ def assignments(cfg, uniform):
     return order < count
 
 
-def plan(cfg: Passage, layout: Layout, rng):
+def palette(cfg: Passage, layout: Layout, rng):
+    """The physical signatures shared by repeated surfaces in each world."""
+    return normalize(
+        rng.fork("spectra").normal(
+            layout.worlds, cfg.materials, cfg.channels, dtype=layout.dtype
+        )
+    )
+
+
+def plan(cfg: Passage, layout: Layout, rng, *, spectra=None):
     """Exogenous draws. Only the actual scene can be sampled by the receptors."""
     if layout.slots != 1:
         raise ValueError("This assay uses one test subject per world")
@@ -142,9 +151,15 @@ def plan(cfg: Passage, layout: Layout, rng):
     def uniform(name, *shape):
         return rng.fork(name).uniform(w, *shape, dtype=layout.dtype)
 
-    spectra = normalize(
-        rng.fork("spectra").normal(w, cfg.materials, cfg.channels, dtype=layout.dtype)
-    )
+    if spectra is None:
+        spectra = palette(cfg, layout, rng)
+    elif (
+        spectra.shape != (w, cfg.materials, cfg.channels)
+        or spectra.device != layout.device
+        or spectra.dtype != layout.dtype
+        or not torch.allclose(spectra.norm(dim=-1), torch.ones_like(spectra[..., 0]))
+    ):
+        raise ValueError("Supply one unit signature per world and material")
     effects = assignments(cfg, uniform)
     selection = (uniform("surfaces", n) * cfg.materials).long()
     tactile = spectra.gather(1, selection[..., None].expand(w, n, cfg.channels))
