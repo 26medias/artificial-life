@@ -45,3 +45,14 @@ Extend to **1,200 batches** with the same optimizer, initialization and scene di
 Evaluate new physical trials on CUDA, with actions sampled from the policy. Use eight batches of 128 lives per fit, using its training seed plus 1,000 and batch numbers 0 through 7. The free and controlled schedules have separate random streams. Draw once per body per step and reuse those draws for all interventions and controller modes within a match. Keep the pilot and the longer fit with its seed separate. Do not pool them with independent replications.
 
 The primary estimate is the difference of differences specified above for the **buffered** controller after one remembered contact. In addition to the novelty and interruption tests, measure the change when only the visual temporal sequence is replaced by repeats of the current frame. Report each cell as well as the contrast. For free lives compare time alive, starvation, death by injury, contact and end survival. Block recall on both routes or one at a time, replace reserve readings with half capacity, remove visual history, blank the eye or silence all concentrations. The trained unfelt controller tests compensation through training, which a test-time interruption cannot capture. Use equal weights on the seven follow-up fits and 32,768 paired resamples of whole fits with seed 198201 for descriptive pointwise 95% intervals. Include the effect for every fit.
+
+### Recreate the pilot
+
+The [CPU pilot records](../results/risk/pilot-test/) also include 256 free lives. Time alive was 40.68 steps, compared with 38.44 with recall blocked, 38.04 with both readings clamped and 36.72 with the current image repeated. Removing recall only from steering reduced time to 38.21. Removing it only from the regulator gave 40.89. These are development results from one controller.
+
+```bash
+python -m alife.experiments.risk --out results/risk/pilot --modes buffered --seeds 197011 --pilot --audit
+python -m alife.experiments.evaluate_risk --policies results/risk/pilot --out results/risk/pilot-test --pilot --reproduce
+```
+
+For the training run replace `--audit` with `--device cuda --graph --reproduce`. The second command regenerates the CPU decisions. Its `--audit` option instead rebuilds balances, time alive, death and paired comparisons from stored contacts and actions.
