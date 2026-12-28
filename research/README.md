@@ -255,4 +255,6 @@ When offspring copied their parents' markings exactly, the same 16 populations o
 
 ## 39 · Does resemblance help in a crowd with no fixed order of contact?
 
-[Transfer into a field with several persistent neighbors and two frequencies of the selected appearance](crowd-design.md)
+A neighbor with a selected marking took 34.5% more energy from the navigator in free movement. When all four withdrawing neighbors wore markings from the same population, the extra payment to the first one fell by 75%. Receiving less energy from the other bodies cost the navigator more than the increase in withdrawals.
+
+[Study](crowd.md) · [Design](crowd-design.md) · [World records](../results/crowd/)
