@@ -488,3 +488,7 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 ## 79 · Does a body need a history of hunger to risk an injury?
 
 [Experiment design](need-design.md)
+
+## 80 · Will regulation learned in a current help a moving body?
+
+[Experiment design](roaming-design.md)
