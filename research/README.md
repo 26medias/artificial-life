@@ -345,7 +345,9 @@ After a single injury, a body with a four-image eye avoided 85.9% of direct repe
 
 ## 54 · Can visual experience during an approach give a lineage an advantage?
 
-[Unforced drift, inherited controllers and competition for the same surfaces](competition-design.md)
+With four founders of each type, the four-image lineage accounted for 57.3% of the time lived over 1,000 ticks. It lost in the pilot pair and won in seven follow-ups. Making movement cheaper increased its lead.
+
+[Study](competition.md) · [Design](competition-design.md) · [Measurements](../results/competition/)
 
 ## 55 · Can a familiar danger change a later decision without touching the body?
 

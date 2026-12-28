@@ -84,7 +84,7 @@ In 96-tick lives with no forced contacts or pauses, the four-image controllers g
 
 The advantage nearly vanished when the world stopped launching surfaces near the body. In ordinary lives, always resting earned .014 and random actions −1.318. Four-image controllers earned 1.128 with repeated snapshots, 1.399 without direct forecasts, 1.556 without regulation and −.036 without either association pathway. Intact regulation added .029 [.016, .048] and intact associations added 1.620 [1.519, 1.733]. These interventions can also change which encounters happen.
 
-The controlled test measures decisions about a particular surface. The free test measures income over a fixed time. [In a population](competition-design.md), residents must also stay alive and reproduce while others compete for the same resources.
+The controlled test measures decisions about a particular surface. The free test measures income over a fixed time. [In a population](competition.md), residents must also stay alive and reproduce while others compete for the same resources.
 
 ## Reproduce
 
