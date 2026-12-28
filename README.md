@@ -48,7 +48,16 @@ The engine can change bodies and worlds without changing how a step runs. A trai
 
 ## Reproduce
 
-From a clone on Linux with Python 3.12, these commands install the CPU build and run the paired population example.
+For the five examples below, a sparse checkout fetches the code and the fitted networks they use. Skip this step if you already have the repository.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/26medias/artificial-life.git
+cd artificial-life
+git sparse-checkout set alife examples results/navigation/policies results/adaptation/policies \
+  results/origin/policies results/nocturnal/policies results/coincidence/encoders
+```
+
+On Linux with Python 3.12, install the CPU build and run the paired population example.
 
 ```bash
 python3.12 -m venv .venv
@@ -65,6 +74,11 @@ python -m examples.experience                  # branch one individual's memory
 python -m examples.branch_senses               # learn a link between two senses in motion
 python -m examples.inheritance                # rebuild two lives from genes
 python -m examples.transfer --worlds 32        # switch bodies and world geometry
+```
+
+For the full test suite, data and plotting tools, run `git sparse-checkout disable` if you used the sparse checkout.
+
+```bash
 python -m unittest discover -q                 # Python suite
 node --test tests/*.cjs                       # optional browser runtime tests
 ```
