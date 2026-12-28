@@ -151,6 +151,8 @@ Can the same learning rule work in unrelated bodies? We trained a [selector in a
 
 How does a body discover an opportunity? When a previously smooth disk began exposing food, it raised the chance of trying the pushing motor within twelve decisions by [only 0.27 percentage points](research/departure.md). The simpler network tried it in nearly every case, even if the disk stayed smooth.
 
+When [the timing of change shaped inheritance](research/prospecting.md), 92.3% of descendants tried a poor filter within twelve decisions in a test where it became useful. With fixed yields during evolution, 28.8% did. The original founders tried even more often but barely responded to a good meal. [Build the circuit](FRAMEWORK.md#give-each-body-its-own-rule-for-choosing-a-motor).
+
 ## Can groups discover flocking?
 
 **Yes, under some survival pressures.** When we [combined hunger and pursuit](research/pressures.md), groups traveled close together in the same direction on **53.65%** of measured steps in a separate test without a hunter. With either pressure alone it was less than .01%. Each candidate brain steered the whole group. Only time alive counted toward selection.

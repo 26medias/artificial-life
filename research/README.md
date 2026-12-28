@@ -447,7 +447,9 @@ Families with ordinary vision took 56.85% of time lived when seven of 14 founder
 
 ## 71 · Can individual selection favor trying a costly alternative?
 
-[Experiment design](prospecting-design.md)
+In lineages where a poor filter could improve without warning, 92.30% tried it within twelve decisions. With fixed yields the figure was 28.79%. Unselected founders tried it even more often but barely changed their next choice after a rich meal.
+
+[Study](prospecting.md) · [Design](prospecting-design.md) · [Newborns and measurements](../results/prospecting/) · [Inherit a choice circuit](../FRAMEWORK.md#give-each-body-its-own-rule-for-choosing-a-motor)
 
 ## 72 · Does a family gain more from seeing peers when other families can see them too?
 
