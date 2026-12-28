@@ -42,6 +42,18 @@ class Evidence:
             raise ValueError("Invalid sensory dimensions, memory size or prior")
 
 
+@dataclass(frozen=True)
+class Event:
+    """Pre-write measurements for one outcome in each active slot."""
+
+    code: torch.Tensor
+    value: torch.Tensor
+    valid: torch.Tensor
+    prediction: torch.Tensor
+    support: torch.Tensor
+    quality: torch.Tensor
+
+
 class PredictiveMemory(nn.Module):
     """Compare a new measurement to the same events in several embeddings.
 
@@ -86,21 +98,28 @@ class PredictiveMemory(nn.Module):
         weights = scores.softmax(-1).transpose(-2, -1).unsqueeze(-1)
         return ((prediction * weights).sum(-3), (strength * weights).sum(-3))
 
+    @staticmethod
+    def availability(memory):
+        usable = memory["valid"]
+        if "strength" in memory:
+            usable = usable * memory["strength"]
+        return usable[..., None, None, :]
+
     def forward(self, signal, memory, *, fixed=False):
         """Read [world, slot, query, channel] without making a new record."""
         prediction, strength = self._recall(
             self.encode(signal),
             memory["codes"],
             memory["values"],
-            memory["valid"][..., None, None, :],
+            self.availability(memory),
         )
         scores = memory["scores"]
         if fixed:
             scores = torch.zeros_like(scores)
         return self._combine(prediction, strength, scores.unsqueeze(-2))
 
-    def write(self, memory, signal, outcome, active):
-        """Write one local event per active body using nonnegative outcome counts."""
+    def assess(self, memory, signal, outcome, active):
+        """Predict the observed outcome from older contacts only."""
         if (
             active.dtype != torch.bool
             or signal.shape != (*active.shape, self.spec.channels)
@@ -111,15 +130,22 @@ class PredictiveMemory(nn.Module):
                 "One sensory measurement, outcome and mask per individual are required"
             )
         code = self.encode(signal.unsqueeze(-2))
-        guess, _ = self._recall(
-            code, memory["codes"], memory["values"], memory["valid"][..., None, None, :]
+        guess, support = self._recall(
+            code, memory["codes"], memory["values"], self.availability(memory)
         )
         outcome = outcome.to(signal)
         norm = outcome.sum(-1, keepdim=True)
         valid = active & (norm.squeeze(-1) > 0)
         value = outcome / norm.clamp_min(torch.finfo(outcome.dtype).tiny)
         quality = (guess.squeeze(-2).log() * value.unsqueeze(-2)).sum(-1)
-        scores = memory["scores"] + quality
+        return Event(
+            code, value, valid, guess.squeeze(-2), support.squeeze(-2), quality
+        )
+
+    @staticmethod
+    def remember(memory, event):
+        code, value, valid = event.code, event.value, event.valid
+        scores = memory["scores"] + event.quality
         # The common shift leaves mixture weights unchanged.
         scores = scores - scores.amax(-1, keepdim=True)
         return {
@@ -140,6 +166,10 @@ class PredictiveMemory(nn.Module):
             ),
             "scores": select(valid, scores, memory["scores"]),
         }
+
+    def write(self, memory, signal, outcome, active):
+        """Write one local event per active body using nonnegative outcome counts."""
+        return self.remember(memory, self.assess(memory, signal, outcome, active))
 
     def predict_sequence(self, cues, contacts, effects, *, fixed=False):
         """Vectorized forecasts before each event, equivalent to read then write.
