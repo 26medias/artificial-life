@@ -1460,3 +1460,29 @@ The dimensions are world, individual and feature. Here the three codes are artif
 The memory matches codes by cosine similarity. The oldest record expires at capacity, including links pointing to it. The last observed outcome and destination overwrite each earlier observation of a given command at a record. Pass the current values of each outcome to `scores`. With nonnegative outcome values it returns one-step value and the highest discounted single payoff reachable within `depth` commands. It assumes zero payoff for unknown actions. It does not estimate uncertainty or sum rewards on repeated visits.
 
 The [example controller](alife/neural/routes.py) uses store deficits as values. It picks uniformly among the best commands. When all stores are full, all commands tie. Each newborn begins with an empty map. The memory has no knowledge of physical coordinates. If two places feel alike, the learner may overwrite the links at one with those of the other.
+
+### Choose a memory from private predictions
+
+A body can encounter two places that feel alike. [SensoryContext](alife/neural/context.py) can append specific past sensations and commands to the matching key. `Lags((1,), ())` adds only the last reading. `Lags((1, 2), (1, 2))` adds the last two readings and their commands. Missing components start at zero. Use `key` before the choice and `remember` after the chosen command is known. Changing how a body arrived can now produce a separate record for the same place.
+
+Use [ForecastChoice](alife/neural/forecast_choice.py) to compare modules that each predict the next reading. Keep the forecasts until that reading arrives. One module below makes an error, one predicts the reading, and one has no forecast. The four prediction axes are world, individual, module and sensory feature.
+
+```python
+import torch
+from alife.core import Layout
+from alife.neural.forecast_choice import ForecastChoice
+
+judge = ForecastChoice(3, threshold=0.96)
+state = judge.initial(Layout(1, 1, torch.device("cpu")))
+predictions = torch.tensor([[[[0., 1.], [1., 0.], [1., 0.]]]])
+available = torch.tensor([[[True, True, False]]])
+reading = torch.tensor([[[1., 0.]]])
+commit = torch.tensor([[True]])
+state, choice, change = judge(state, predictions, available, reading, commit)
+assert change.tolist() == [[[-1, 1, 0]]]
+assert choice.item() == 1
+```
+
+As long as `commit` stays true, the selector keeps using that choice and accumulating evidence. One false step releases the previous choice. The next rising edge chooses again. Every choice uses the individual's current cumulative evidence. Ties go to the first eligible index in the order supplied. Modules without forecasts can win when the others have negative scores. A newborn starts with no evidence and no commitment.
+
+[PredictiveRoutes](alife/neural/forecast_choice.py) connects several route controllers sharing the same encoder. Each one looks up its prediction **before** writing the consequence of the last movement. The selector compares just the current-sensation component of the predicted key. The controllers propose command scores and remember the single action actually issued by the body. A deficit in either store holds the selected readout. The [comparison protocol](research/forecast-choice-design.md) tests the value of these private scores against separate fixed readouts and controls with more slots.

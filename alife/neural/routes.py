@@ -138,6 +138,28 @@ class TransitionMemory(nn.Module):
 
         return read(immediate), read(score)
 
+    def forecast(self, state):
+        """Predict the result of the last command using only the old records.
+
+        Read before calling observe. A missing link is a withheld prediction.
+        The returned key is the destination prototype as stored by the body.
+        """
+        cursor = state["cursor"]
+        command = state["command"]
+        index = cursor * self.actions + command
+        dest = (
+            state["destinations"]
+            .flatten(-2)
+            .gather(-1, index.clamp_min(0)[..., None])
+            .squeeze(-1)
+        )
+        known = (cursor >= 0) & (command >= 0) & (dest >= 0)
+        address = dest.clamp_min(0)[..., None, None].expand(
+            *dest.shape, 1, self.spec.width
+        )
+        key = state["keys"].gather(-2, address).squeeze(-2)
+        return select(known, key), known
+
 
 POLICIES = ("plan", "immediate", "rewired", "random")
 
@@ -166,8 +188,8 @@ class RouteController(Controller):
             state.update(self.context.initial(layout))
         return state
 
-    def forward(self, observations, memory, genes, rng):
-        encoding = self.encoder.encode(observations["texture"])
+    def evaluate(self, observations, memory, encoding):
+        """Update recognition and propose scores without committing a command."""
         key = encoding if self.context is None else self.context.key(memory, encoding)
         state = self.map.observe(memory, key, observations["intake"])
         immediate, scores = self.map.scores(
@@ -178,14 +200,28 @@ class RouteController(Controller):
         )
         if self.policy == "random":
             scores = torch.zeros_like(scores)
+        return state, immediate, scores
+
+    @staticmethod
+    def choose(scores, rng):
         tie = scores == scores.amax(-1, keepdim=True)
         draw = rng.uniform(*scores.shape, dtype=scores.dtype)
-        choice = draw.masked_fill(~tie, -1).argmax(-1)
+        return draw.masked_fill(~tie, -1).argmax(-1)
+
+    def commit(self, memory, state, encoding, choice):
+        """Remember the action the body executed, including external overrides."""
+        updated = {**state, "command": choice}
         if self.context is not None:
-            state.update(self.context.remember(memory, encoding, choice))
+            updated.update(self.context.remember(memory, encoding, choice))
+        return updated
+
+    def forward(self, observations, memory, genes, rng):
+        encoding = self.encoder.encode(observations["texture"])
+        state, immediate, scores = self.evaluate(observations, memory, encoding)
+        choice = self.choose(scores, rng)
         return Decision(
             {"motor": choice},
-            {**state, "command": choice},
+            self.commit(memory, state, encoding, choice),
             {
                 "code": encoding,
                 "immediate": immediate,

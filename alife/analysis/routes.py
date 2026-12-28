@@ -103,6 +103,16 @@ def sample(
 
     engine = sim("random")
     first = engine.start(design.worlds, seed=seed)
+    rows = layout_record(first, space)
+    state, rows["explore"] = walk(engine, first, design.explore)
+    for policy in POLICIES:
+        test = sim(policy)
+        rows[policy] = [walk(test, need(state, k), design.steps)[1] for k in (0, 1)]
+    return rows
+
+
+def layout_record(first, space):
+    """Initial conditions for checking movement outside the controller."""
     body = first.groups[GROUP].body
     position = body["site"] if space.ports else space.grid.cell_index(body["position"])
     rows = {
@@ -112,10 +122,6 @@ def sample(
     }
     if space.ports:
         rows["paths"] = encode(first.fields["paths"].cpu())
-    state, rows["explore"] = walk(engine, first, design.explore)
-    for policy in POLICIES:
-        test = sim(policy)
-        rows[policy] = [walk(test, need(state, k), design.steps)[1] for k in (0, 1)]
     return rows
 
 
@@ -170,11 +176,27 @@ def distances(graph, target):
 
 def recover(encoded, start, targets, graph, steps, need_index=None):
     """Resolve physical motor wiring, each site entered and the two stores."""
-    w, n, a = graph.shape
+    w, _, a = graph.shape
     data = decode(encoded, torch.Size((steps, w, len(COLUMNS) + a)))
+    if (data[..., 7] > 1).any():
+        raise ValueError("Unknown memory event")
+    verify_movement(data[..., :6], start, targets, graph, need_index)
+    return data
+
+
+def verify_movement(data, start, targets, graph, need_index=None):
+    """Verify commands, sites, intake and reserves with no cognitive signals."""
+    w, n, a = graph.shape
+    if (
+        data.ndim != 3
+        or data.shape[1:] != (w, 6)
+        or data.shape[0] < 1
+        or (data < 0).any()
+    ):
+        raise ValueError("Expected a six-channel movement record")
     action, arrived = data[..., 0], data[..., 1]
-    if (action >= a).any() or (arrived >= n).any() or (data[..., 7] > 1).any():
-        raise ValueError("Unknown command, arrival or memory event")
+    if (action >= a).any() or (arrived >= n).any():
+        raise ValueError("Unknown command or arrival")
     prior = torch.cat((start[None], arrived[:-1]))
     expected = graph[torch.arange(w), prior, action]
     intake = (arrived[..., None] == targets).long()
@@ -188,7 +210,6 @@ def recover(encoded, start, targets, graph, steps, need_index=None):
         and data[..., 4:6].equal(stored)
     ):
         raise ValueError("Movement, contact or reserve history is inconsistent")
-    return data
 
 
 class Ledger:
