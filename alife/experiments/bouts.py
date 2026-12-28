@@ -75,7 +75,7 @@ def bank(seed, root=SOURCE):
     )
 
 
-def build(weights, track, *, cfg=Settings(), learn=True, replicas=None):
+def build(weights, track, *, cfg=Settings(), learn=True, replicas=None, selector=None):
     """Each row of the bank contains one paired set of motor weights."""
     motor = a.policy(track)
     if (
@@ -90,8 +90,9 @@ def build(weights, track, *, cfg=Settings(), learn=True, replicas=None):
         "intake",
         duration=cfg.duration,
         unit=cfg.unit,
-        rates=cfg.rates,
+        rates=cfg.rates if selector is None else None,
         learn=learn,
+        selector=selector,
     )
     organism = Organism(
         1, Senses(track, a.GROUND), controller, FedBody(track), Motors(weights)
