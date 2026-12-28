@@ -197,9 +197,9 @@ def matching(cfg, worlds, seed, *, background=True):
     }
 
 
-def ambiguous(cfg, worlds, seed):
+def ambiguous(cfg, worlds, seed, index=0):
     """Double physical size, distance and velocity with a fixed observer radius."""
-    scene = draw(cfg, worlds, seed)
+    scene = draw(cfg, worlds, seed, index)
     scene = replace(scene, active=torch.zeros_like(scene.active))
     axis = normalize(scene.position[:, :1])
     return {

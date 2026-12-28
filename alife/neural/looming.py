@@ -33,9 +33,13 @@ class TemporalRing(nn.Module):
     Angles wrap at the seam. A tick without a hit generates no skin signal.
     """
 
-    def __init__(self, spec: Outlook):
+    def __init__(self, spec: Outlook, *, touch_channels: int | None = None):
         super().__init__()
         self.spec = spec
+        if touch_channels is None:
+            touch_channels = spec.channels
+        if type(touch_channels) is not int or touch_channels < 1:
+            raise ValueError("The tactile target needs at least one channel")
         features = spec.channels * spec.frames
         h = spec.hidden
         k = spec.latent
@@ -62,7 +66,7 @@ class TemporalRing(nn.Module):
         )
         self.decoder = nn.Sequential(nn.Linear(k, h), nn.SiLU(), nn.Linear(h, features))
         self.contact = nn.Linear(k, spec.horizon)
-        self.skin = nn.Linear(k, spec.channels)
+        self.skin = nn.Linear(k, touch_channels)
 
     def encode(self, images):
         f, r, c = images.shape[-3:]
