@@ -466,3 +466,7 @@ A family gained 338 decisions across its members from seeing its peers when the 
 ## 75 · Do bodies follow others onto ground that is easier to eat from?
 
 [Experiment design](openings-design.md)
+
+## 76 · Can a body calibrate its own sense of intake?
+
+[Experiment design](relative-intake-design.md)
