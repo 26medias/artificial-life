@@ -51,11 +51,22 @@ def impulse_response(
     return torch.stack(values)
 
 
-def concentrations(kernel: Tensor, emissions: Tensor) -> Tensor:
+def concentrations(
+    kernel: Tensor,
+    emissions: Tensor,
+    *,
+    horizon: int | None = None,
+    preserve_constant: bool = False,
+) -> Tensor:
     """Superpose earlier emissions into one local concentration per tracer.
 
     Emissions are time-major [time, world, source, channel]. The result is
     [world, receiver, channel] immediately after the latest diffusion update.
+
+    A finite horizon discards older deposits. Optionally rescale the retained
+    response for every source-receiver pair to match continuous release at
+    this tick. This requires that the retained kernel can reach each affected
+    receptor. The check can synchronize accelerators. Use only for assays.
     """
     if (
         kernel.ndim != 4
@@ -65,5 +76,18 @@ def concentrations(kernel: Tensor, emissions: Tensor) -> Tensor:
         or kernel.shape[-1] != emissions.shape[-2]
     ):
         raise ValueError("Incompatible transport kernel and emission history")
-    response = kernel[: len(emissions)].flip(0)
+    response = kernel[: len(emissions)]
+    if horizon is not None:
+        if not isinstance(horizon, int) or horizon <= 0:
+            raise ValueError("Use a positive integer horizon")
+        kept = response[:horizon]
+        if preserve_constant and len(kept) != len(response):
+            mass = kept.sum(0)
+            target = response.sum(0)
+            if ((mass == 0) & (target != 0)).any():
+                raise ValueError("A missing path cannot be rescaled")
+            kept = kept * (target / mass.masked_fill(mass == 0, 1))
+        response = kept
+        emissions = emissions[-horizon:]
+    response = response.flip(0)
     return (response @ emissions).sum(0)
