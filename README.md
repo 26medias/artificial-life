@@ -76,6 +76,8 @@ What started these differences? Allowing a single early withdrawal to succeed [r
 
 [How the two actions are learned](FRAMEWORK.md#learn-more-than-one-action-at-a-time) · [Individual differences, sensory controls and the cost to a group](research/exchange.md)
 
+When two actions overlap, an organism can have trouble telling which one helped. We let a network [choose which action to reinforce](research/credit.md) each tick. It improved early net energy by 27.5% over the best fixed lottery. Always reinforcing both worked about as well early on when we lifted that restriction. [Changing one sensory frame](research/credit-memory.md) showed how long the regulator kept using it.
+
 ## What happens after an injury?
 
 [Compare two lives](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) that differ only in what happened at first contact. When the same material approached again, the trained hybrid usually moved toward it after benefit and away after injury. It even withdrew when the material was already moving away. In free movement, 41% of lives escaped injury entirely.

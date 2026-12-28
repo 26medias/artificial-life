@@ -225,7 +225,9 @@ A single successful withdrawal increased the probability of trying again in a ma
 
 ## 34 · Which action should receive credit for an experience?
 
-[Design, exploratory pilots and planned controls](credit-design.md)
+When a body could reinforce one of two policies per tick, learned timing yielded 27.5% more early net energy than the best fixed lottery. Shifting the same updates in time reduced early gain by 34.0%. Always reinforcing both policies matched the early mean when that limit was lifted. A fixed split did better over a longer life.
+
+[Study](credit.md) · [Design and pilots](credit-design.md) · [24 regulators and all evaluations](../results/credit/)
 
 ## 35 · Does the regulator use its recent sensory history?
 
