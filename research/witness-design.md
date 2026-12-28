@@ -41,3 +41,17 @@ For the two memory interventions run the original history once. Branch immediate
 With independent scenes the sampled return varies by a full unit even when the relevant visual effect is tiny. Try averaging the gradient over **matched pairs of lives**. Each of 128 fresh scenes now has a second copy in which only the assignment of injury is reversed. Both get the same sensor errors and motor draws. Keep 256 subjects per batch, the same network initialization, loss, number of batches and test scenes. Each organism still receives only its own observations and its own outcome from its chosen action.
 
 The sampling procedure uses the simulator's ability to reverse a hidden assignment. It is an experimental training aid. The two histories are never combined inside a brain. If both actors accept, their opposite outcomes can cancel updates that would indiscriminately increase or decrease opening. If both refuse neither receives any consequence. Whether useful discrimination follows is an empirical question. Repeat development on 237101 and retain both runs.
+
+## Development with paired scenes
+
+The [second fit](../results/witness/paired/policies/237101.json.gz) changed the result. The [same fresh scenes](../results/witness/paired/evaluation/237101.json.gz) gave opening probabilities of **98.16% and 5.75%**, respectively. The gap was 92.41 percentage points. The sampled net gain was .4617 per offer. Reversing which recipient appeared injured or exchanging just the matrix reversed the gap. With no visible change or with an empty matrix it nearly always opened, for either material.
+
+This result depended on how we presented the scene. Turning both feeders just after absorption left a gap of .01 percentage points. Moving the incoming paths sideways left 5.00 points. With unrelated materials it was .07 points. The eye could change to 32 rays or 128 rays and retain a gap of 87.96 or 94.28 points. Increasing the delay to fifteen frames left 46.81 points. The training and transfer checks reproduced both development fits and their paired tests on the same CUDA device.
+
+## Fixed follow-up
+
+Use the eleven new initializations 237102–237112. From each start, train once with independent scenes and once with matched pairs. Keep the numbers of individuals, actions and parameter updates equal. The paired training method sees half as many different layouts per update. The two methods therefore differ in sampling precision and diversity. Test both controllers on the same 2,048 new pairs per seed with all the interventions above. Keep every fit even if the policy stops changing. Leave 237101 out of every estimate.
+
+The primary measurement is the mean safe minus harmful probability of opening with visible consequences after paired training. Give equal weight to the fresh pairs within each fit and then to the eleven fits. Report **each training method** and the matched difference between methods. Use 32,768 resamples of whole fitted pairs with seed 238201 for descriptive pointwise 95% intervals. The comparisons of training methods, interventions and physical arrangements are secondary. A positive primary result would show that a trained network can use an optical change at another body in this arrangement. It would leave open whether the behavior could arise without experimentally matched training or could transfer to moving groups.
+
+[Pairing during training](../alife/learning/branches.py) · [Test interventions and checks](../alife/analysis/witness.py) · [Evaluation](../alife/experiments/evaluate_witness.py)
