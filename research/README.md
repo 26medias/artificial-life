@@ -174,3 +174,7 @@ Accurate injury feedback prompted withdrawal in all ten fits. Against a pursuer 
 ## 26 · Can an individual learn how to use its own body?
 
 [Private action learning, changed motors and forgetting](motor-learning-design.md)
+
+## 27 · Can selection tune how long a learned movement lasts?
+
+[Generations of private learners and a mixed-population test](learning-ecology-design.md)
