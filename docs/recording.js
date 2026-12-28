@@ -8,6 +8,44 @@ const Recording = (() => {
         "Expected a paired alife.xy.v1 recording with two synchronized timelines.",
       );
   }
+  function families(frames, property) {
+    const index = new Map();
+    for (const [t, row] of frames.entries()) {
+      for (const body of row[2]) {
+        const id = body[0],
+          parent = body[5 + property];
+        check(Number.isSafeInteger(parent) && parent >= -1 && parent !== id);
+        const current = index.get(id);
+        if (current) {
+          check(parent === current.parent);
+          current.last = t;
+        } else {
+          index.set(id, { id, parent, first: t, last: t, children: [] });
+        }
+      }
+    }
+    for (const person of index.values()) {
+      const ancestor = index.get(person.parent);
+      if (ancestor) {
+        check(ancestor.first <= person.first);
+        ancestor.children.push(person.id);
+      }
+    }
+    // A clip can start after a birth. Check ancestry even if several
+    // generations first appear on the same frame.
+    const done = new Set();
+    for (const person of index.values()) {
+      const path = new Set();
+      let cursor = person;
+      while (cursor && !done.has(cursor.id)) {
+        check(!path.has(cursor.id));
+        path.add(cursor.id);
+        cursor = index.get(cursor.parent);
+      }
+      for (const id of path) done.add(id);
+    }
+    return index;
+  }
   function validate(data) {
     check(
       data?.format === "alife.xy.v1" && label(data.name) && label(data.note),
@@ -88,6 +126,15 @@ const Recording = (() => {
           data.restProperty >= 0 &&
           data.restProperty < data.properties.length,
       );
+    if (data.parentProperty !== undefined) {
+      check(
+        Number.isInteger(data.parentProperty) &&
+          data.parentProperty >= 0 &&
+          data.parentProperty < data.properties.length,
+      );
+      for (const panel of data.panels)
+        families(panel.frames, data.parentProperty);
+    }
     if (data.landmarks !== undefined)
       check(
         Array.isArray(data.landmarks) &&
@@ -130,6 +177,6 @@ const Recording = (() => {
     }
     return best;
   }
-  return { validate, viewport, delta, closest };
+  return { validate, viewport, delta, closest, families };
 })();
 if (typeof module !== "undefined") module.exports = Recording;

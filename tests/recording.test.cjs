@@ -22,7 +22,11 @@ test("paired spatial records have synchronized times and matching initial bodies
       a.frames[0][2].map((x) => x.slice(0, 5)),
       b.frames[0][2].map((x) => x.slice(0, 5)),
     );
-    if (item.file.startsWith("encounter-")) {
+    if (
+      ["encounter-", "priors-", "motion-"].some((prefix) =>
+        item.file.startsWith(prefix),
+      )
+    ) {
       assert.equal(a.frames.length, 28);
       assert.equal(a.frames[6][1][0], 1);
       assert.equal(b.frames[6][1][0], -1);
@@ -32,6 +36,23 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("community-")) {
+      assert.equal(a.frames.length, 401);
+      for (const panel of pair.panels) {
+        const families = R.families(panel.frames, pair.parentProperty);
+        assert.ok(families.size > 9);
+        assert.equal(families.get(0).parent, -1);
+        const newborn = families.get(9);
+        assert.ok(families.get(newborn.parent).children.includes(9));
+        for (const member of families.values()) {
+          const initial = panel.frames[member.first][2].find(
+            (b) => b[0] === member.id,
+          );
+          assert.equal(initial[5 + pair.properties.indexOf("Used")], 0);
+          if (member.parent >= 0)
+            assert.ok(families.get(member.parent).first < member.first);
+        }
+      }
     } else assert.equal(a.frames.length, 193);
     if (item.file.startsWith("transparent")) {
       assert.deepEqual(a.frames, b.frames);
@@ -72,4 +93,22 @@ test("recording metadata cannot address a missing frame or property", () => {
   assert.throws(() => R.validate({ ...r, landmarks: [[999, "bad"]] }));
   assert.throws(() => R.validate({ ...r, restProperty: r.properties.length }));
   assert.throws(() => R.validate({ ...r, guide: [{}] }));
+});
+
+test("family identities cannot switch parents or form cycles", () => {
+  const a = [
+    0,
+    [],
+    [
+      [0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0],
+    ],
+    [],
+  ];
+  const b = [1, [], [[1, 0, 0, 0, 0, -1]], []];
+  assert.throws(() => R.families([a], 0));
+  a[2][0][5] = -1;
+  assert.throws(() => R.families([a, b], 0));
+  const index = R.families([a], 0);
+  assert.deepEqual(index.get(0).children, [1]);
 });

@@ -86,5 +86,29 @@ with sync_playwright() as p:
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
         if width == 420:
             page.screenshot(path=out / "mobile-contact.png", full_page=True)
+    page.set_viewport_size({"width": 1370, "height": 950})
+    page.goto(url + "?record=community-503.json", wait_until="networkidle")
+    expect(page.locator("#tick")).to_have_text("Tick 300")
+    page.select_option("#focus", "9")
+    family = page.locator(".family").first
+    family.get_by_text("First frame").click()
+    expect(page.locator("#tick")).to_have_text("Tick 25")
+    expect(page.locator(".body").first).to_contain_text("Used 0")
+    family.get_by_text("Parent #3").click()
+    expect(page.locator("#focus")).to_have_value("3")
+    page.screenshot(path=out / "ancestry.png", full_page=True)
+    family.locator("select").select_option("9")
+    expect(page.locator("#focus")).to_have_value("9")
+    expect(page.locator("#tick")).to_have_text("Tick 25")
+    for width in (360, 420, 760, 1080):
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        if width == 420:
+            page.screenshot(path=out / "mobile-ancestry.png", full_page=True)
+    for name in ("priors-clustered-503.json", "motion-fast-601.json"):
+        if any(e["file"] == name for e in catalog):
+            page.select_option("#recording", name)
+            expect(page.locator("#tick")).to_have_text("Tick 20")
+            expect(page.locator(".family").first).not_to_be_visible()
     assert not errors, errors
     b.close()

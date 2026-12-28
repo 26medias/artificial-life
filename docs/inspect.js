@@ -227,9 +227,57 @@
     frame = i;
     draw();
   }
+  function showFamilies() {
+    for (const panel of panels) {
+      const controls = panel.links;
+      const member = panel.family?.get(selected);
+      controls.hidden = !member;
+      controls.replaceChildren();
+      if (!member) continue;
+      function button(title, id, index) {
+        const b = label("button", title);
+        b.type = "button";
+        b.onclick = () => {
+          pause();
+          frame = index;
+          follow(id);
+        };
+        controls.append(b);
+      }
+      button("First frame", member.id, member.first);
+      button("Last frame", member.id, member.last);
+      const parent = panel.family.get(member.parent);
+      if (parent)
+        button(
+          "Parent #" + member.parent,
+          member.parent,
+          Math.min(member.first, parent.last),
+        );
+      if (member.children.length) {
+        const list = document.createElement("select");
+        list.setAttribute("aria-label", "Follow an offspring");
+        list.append(option("Offspring (" + member.children.length + ")", ""));
+        for (const id of member.children) {
+          const child = panel.family.get(id);
+          list.append(
+            option("#" + id + " · tick " + panel.frames[child.first][0], id),
+          );
+        }
+        list.onchange = () => {
+          if (list.value === "") return;
+          const id = Number(list.value);
+          pause();
+          frame = panel.family.get(id).first;
+          follow(id);
+        };
+        controls.append(list);
+      }
+    }
+  }
   function follow(id) {
     selected = id;
     $("focus").value = id === null ? "" : String(id);
+    showFamilies();
     draw();
   }
   function install(value, source) {
@@ -256,6 +304,8 @@
         return value;
       });
       $("panels").append(root);
+      const links = root.querySelector(".family");
+      links.setAttribute("aria-label", "Family history in " + entry.title);
       const byId = entry.frames.map(
         (row) =>
           new Map(
@@ -286,6 +336,11 @@
         values,
         byId,
         frames: entry.frames,
+        links,
+        family:
+          data.parentProperty === undefined
+            ? null
+            : Recording.families(entry.frames, data.parentProperty),
         count: root.querySelector("small"),
         status: root.querySelector(".body"),
       };
@@ -317,6 +372,7 @@
       selected = ids.values().next().value;
       $("focus").value = String(selected);
     }
+    showFamilies();
     $("rate").value = panels[0].frames.length < 60 ? "3" : "12";
     controls.forEach((id) => ($(id).disabled = false));
     $("cursor").max = panels[0].frames.length - 1;

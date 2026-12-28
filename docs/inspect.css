@@ -443,3 +443,27 @@ details p {
 #landmarks:empty {
   display: none;
 }
+
+.family:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 1px 12px 10px;
+  gap: 5px;
+}
+.family button,
+.family select {
+  font-size: 0.76rem;
+  height: 31px;
+  padding: 0 8px;
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .family:not([hidden]) {
+    padding: 4px 8px 8px;
+  }
+  .family button,
+  .family select {
+    font-size: 0.71rem;
+  }
+}

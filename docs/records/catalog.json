@@ -77,5 +77,10 @@
     "title": "Without episode recall · Fit 503",
     "file": "encounter-blocked-503.json",
     "group": "Individual learning"
+  },
+  {
+    "title": "Learning across generations · Fit 503",
+    "file": "community-503.json",
+    "group": "Competition and inheritance"
   }
 ]

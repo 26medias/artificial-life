@@ -178,3 +178,37 @@ python -m tools.audit_navigation runs/navigation-eval
 ```
 
 The inspector accepts optional record-specific reading instructions in `guide`, event links as `landmarks` containing pairs of tick and label, and `restProperty`, a zero-based index into `properties` whose value is zero when a stationary body should be drawn as a circle. All three fields are optional. A catalog can group recordings by study. Only filenames already in the catalog are eligible for direct links.
+
+## Competing populations and private movement
+
+The [shared habitat](alife/habitats/commons.py) uses the same controller and physical measurements as the [one-body encounter assay](research/approach-design.md). Moving materials and other bodies can all occlude a ray. The body translates a motor index into a velocity. A disc resolves at the first intersection of two paths, with random resolution of ties. Several contacts in one step provide separate counts of gains and injuries and one mean tactile reading.
+
+```python
+from pathlib import Path
+import torch
+from alife.experiments.capacity import MemoryGenome
+from alife.experiments.navigation import read
+from alife.habitats.commons import Commons, build
+
+brain, report = read(Path("results/navigation/policies/hybrid-503.json.gz"))
+engine = build(Commons(), brain, MemoryGenome(), capacity=18, founders=9)
+state = engine.start(worlds=4, seed=620153)
+with torch.inference_mode():
+    for _ in range(40):
+        transition = engine(state)
+        state = transition.state
+population = state.groups["residents"]
+print(population.size)
+print(population.genes["memory_capacity"][population.alive])
+print(population.memory["occupied"].sum(-1)[population.alive])
+```
+
+A modular [Navigator](alife/neural/navigation.py) receives relative motion, spectral measurements, presence and proximity for every ray. Velocity, fatigue, the previous tactile measurement and sensed effects complete the observation. A spectral projection shared by contact and vision addresses a bounded store. The private plastic layer, regulator and recurrent state give other routes from a past outcome to future motor choices. A shared decoder emits coefficients for angular harmonics across all propulsion directions. Neither steering signs nor attention targets are supplied.
+
+The optional scalar integer gene `memory_capacity` limits a store to its newest entries. Zero disables storage. An absent gene gives the full store. The [memory genome](alife/experiments/capacity.py) constrains expression to zero through eight. Its neutral marker and lineage affect neither movement nor maintenance. The habitat charges a cost per expressed entry. See the [selection protocol](research/capacity-design.md) for conditions, demography and conservation checks.
+
+```bash
+python -m examples.community --steps 400 --out runs/community.json
+```
+
+Load the file into the [inspector](https://26medias.github.io/artificial-life/inspect.html). Select a body or choose an ID. Family controls jump to its first and last recorded appearances and to the parent or a specific child in that panel. A recording can start after birth or end before death. To enable this feature include a `parentProperty` index in the paired file. It selects an integer property containing the parent's UID or −1 for a founder. Within each panel IDs must be stable across frames and never reused. After reproduction the same number on opposite sides may denote different lives. Changing measurements or looking at another individual affects only playback.

@@ -30,6 +30,16 @@ def record(root, fit, scene, *, seed=610259):
     if info["method"] != method or info["seed"] != fit:
         raise ValueError("Incorrect policy")
     probe = Probe(1, "cpu", seed=seed)
+    return encounter(
+        probe, model, Return(novel=novel), arm, f"{title} · Fit {fit}", seed
+    )
+
+
+@torch.no_grad()
+def encounter(probe, model, stimulus, arm, name, seed, *, detail="", kinetic=False):
+    """Inspect the same paired histories used for scientific measurement."""
+    if probe.worlds != 1:
+        raise ValueError("Record a single paired world")
     origin = probe.data.fields["plan.origin"][:, 0]
     extent = 2.6
     history = [[], []]
@@ -62,6 +72,17 @@ def record(root, fit, scene, *, seed=610259):
                 properties.extend(
                     [recall, signal["levels"][i, 0, 0], signal["levels"][i, 0, 1]]
                 )
+            if kinetic:
+                if not model.spec.modular or not probe.cfg.measure_speed:
+                    raise ValueError(
+                        "The kinetic readout requires a speed receptor and fast weights"
+                    )
+                estimate = signal["estimate"][i, 0]
+                response = (
+                    (estimate[:, 0] - estimate[:, 1]) * signal["attention"][i, 0]
+                ).sum()
+                v = velocity[i].norm() if fields["surfaces.active"][i, 0] else 0.0
+                properties.extend([response, v])
             actor = [
                 0,
                 *map(rounded, [*pos[i], probe.cfg.radius, heading[i], *properties]),
@@ -80,7 +101,7 @@ def record(root, fit, scene, *, seed=610259):
             frames.append(Frame(t, list(map(rounded, metrics)), [actor], marks))
 
     snapshot = probe.histories(model, (8,), intervention=arm, capture=capture)[8]
-    probe.run(model, snapshot, Return(novel=novel), intervention=arm, capture=capture)
+    probe.run(model, snapshot, stimulus, intervention=arm, capture=capture)
     props = ["Speed", "Motor"]
     guide = [
         "Each panel is a window around the same starting point. The body rests through six steps until contact. A diamond marks a moving surface. A circle indicates no current velocity. A triangle points along the previous movement.",
@@ -93,13 +114,20 @@ def record(root, fit, scene, *, seed=610259):
         guide.append(
             "Recall is attention-weighted evidence of benefit minus injury. Levels 1 and 2 are the first two regulatory concentrations at the decision. Only the hybrid has auxiliary benefit and injury targets on the associated secretions."
         )
-    cue = "a different material" if novel else "the same material"
+    if kinetic:
+        props += ["Fast estimate", "Surface speed"]
+        guide += [
+            "Fast estimate is the attention-weighted prediction of benefit minus injury from this body's private weights. Surface speed is the incoming object's actual speed. It is zero while no surface is present."
+        ]
+    cue = "a different material" if stimulus.novel else "the same material"
     note = f"At tick 14, {cue} approaches on a collision course. "
     if arm == "no_recall":
         note += "Episode retrieval is blocked for the entire life. "
+    if detail:
+        note += detail + " "
     note += f"One CPU trajectory per branch, inspection seed {seed}. The diamond color is a display convention."
     pair = comparison(
-        f"{title} · Fit {fit}",
+        name,
         ("First contact helped", history[0]),
         ("First contact hurt", history[1]),
         extent=(extent, extent),
@@ -129,9 +157,13 @@ def catalog(root, out, seed=610259, *, fits=SEEDS, scenes=SCENES):
             items.append(
                 {"title": entry["name"], "file": file, "group": "Individual learning"}
             )
+    update_catalog(out, items, "encounter-")
+
+
+def update_catalog(out, items, prefix):
     existing = out / "catalog.json"
     others = json.loads(existing.read_text()) if existing.exists() else []
-    others = [r for r in others if not r["file"].startswith("encounter-")]
+    others = [r for r in others if not r["file"].startswith(prefix)]
     existing.write_text(json.dumps(others + items, indent=2, ensure_ascii=False) + "\n")
 
 
