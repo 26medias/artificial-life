@@ -110,6 +110,7 @@ class Course:
         training=False,
         block=None,
         override=None,
+        override_mask=None,
         details=False,
         truncate=0,
         first_order=False,
@@ -152,6 +153,7 @@ class Course:
                 else None,
                 block=block,
                 override=override[i] if override is not None else None,
+                override_mask=override_mask,
             )
             body, fields, e, change = self.advance(state, choice.actions)
             pop = replace(p, age=p.age + 1, body=body, memory=choice.memory)
@@ -173,7 +175,9 @@ class Course:
                 else ("gain",)
             )
             signals.append(
-                choice.signals if details else {k: choice.signals[k] for k in keys}
+                {**choice.signals, "opening": p.body["energy"]}
+                if details
+                else {k: choice.signals[k] for k in keys}
             )
         return History(
             state, torch.stack(net), stacked(signals), stacked(actions), stacked(events)

@@ -120,6 +120,7 @@ class Adaptive(JointLearner):
         training=False,
         block=None,
         override=None,
+        override_mask=None,
         release=None,
     ):
         reserve = obs["energy"]
@@ -141,7 +142,18 @@ class Adaptive(JointLearner):
         if override is not None:
             if training or override.shape != gain.shape:
                 raise ValueError("Supply paired gains in evaluation only")
-            gain = override.clamp(0, self.gate.limit)
+            forced = override.clamp(0, self.gate.limit)
+            if override_mask is not None:
+                if (
+                    override_mask.shape != reserve.shape
+                    or override_mask.dtype != torch.bool
+                ):
+                    raise ValueError("A gain intervention needs one boolean per body")
+                gain = torch.where(override_mask[..., None], forced, gain)
+            else:
+                gain = forced
+        elif override_mask is not None:
+            raise ValueError("A mask requires replacement gains")
         signals["gain"] = gain
         acts, learned, policy = self.policy(
             memory,
