@@ -128,6 +128,8 @@ class Measurement(unittest.TestCase):
             f = d.study(**opts)[187101]
             d.study(**opts, audit=True)
             d.study(**opts, reproduce=True)
+            d.study(**opts, extend=True)
+            d.study(**opts, extend=True, audit=True)
             stats = d.summarize(dict.fromkeys(d.r.SEEDS, f), repeats=8)
             self.assertEqual(stats["units"], 6)
             self.assertEqual(
@@ -137,6 +139,8 @@ class Measurement(unittest.TestCase):
             saved = d.load(src)
             saved["records"]["flow.stride.intact.0.5"][0]["counts"][1][0] += 1
             d.save(src, saved)
+            with self.assertRaises(ValueError):
+                d.study(**opts, extend=True, audit=True)
             with self.assertRaises(ValueError):
                 d.study(**opts, audit=True)
             with self.assertRaises(ValueError):

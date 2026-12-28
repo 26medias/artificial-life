@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from time import monotonic
 
@@ -127,19 +127,19 @@ def contrasts(data):
     return result
 
 
-def summarize(fits, *, repeats=32768):
+def summarize(fits, *, repeats=32768, development=2):
     if set(fits) != set(r.SEEDS):
         raise ValueError("Need all eight sets of trained weights")
     values = {k: torch.stack([fits[s][k] for s in r.SEEDS]) for k in fits[r.SEEDS[0]]}
     estimates = {}
     keys = list(values)
     for i in range(0, len(keys), 64):
-        block = {k: values[k][2:] for k in keys[i : i + 64]}
+        block = {k: values[k][development:] for k in keys[i : i + 64]}
         summary = paired_curves(block, seed=BOOT, repeats=repeats)
         estimates.update(summary.pop("estimates"))
     return {
         "seeds": list(r.SEEDS),
-        "development": list(r.SEEDS[:2]),
+        "development": list(r.SEEDS[:development]),
         "rates": {k: list(v) for k, v in FLOWS.items()},
         "fits": {k: x.tolist() for k, x in values.items()},
         "estimates": estimates,
@@ -204,6 +204,33 @@ def trial(root, out, seed, design, *, resume=False, audit=False, reproduce=False
     return contrasts(observations)
 
 
+def check_extension(short, long, design, extended):
+    """Check the whole physical prefix, including commands for bodies now dead."""
+    if (
+        short["settings"]
+        != {
+            **long["settings"],
+            "design": asdict(design),
+            "base": {**long["settings"]["base"], "design": asdict(design)},
+        }
+        or replace(extended, steps=design.steps) != design
+        or extended.steps <= design.steps
+    ):
+        raise ValueError("Only the duration can change in the extended run")
+    if short["records"].keys() != long["records"].keys():
+        raise ValueError("Changed conditions in the extended run")
+    for name, rows in short["records"].items():
+        motor = name.split(".")[1]
+        for a, b in zip(rows, long["records"][name], strict=True):
+            x = r.decode(a["commands"], design, motor)
+            y = r.decode(b["commands"], extended, motor)
+            if (
+                not torch.equal(x, y[: design.steps])
+                or a["counts"] != b["counts"][: design.steps]
+            ):
+                raise ValueError("Extended run differs before the original endpoint")
+
+
 def study(
     out=OUT,
     *,
@@ -214,6 +241,7 @@ def study(
     resume=False,
     audit=False,
     reproduce=False,
+    extend=False,
 ):
     if (
         not seeds
@@ -222,12 +250,19 @@ def study(
         or sum((audit, resume, reproduce)) > 1
     ):
         raise ValueError("Use distinct known fits and a single archive operation")
+    original = design
+    if extend:
+        design = replace(design, steps=4 * design.steps)
+        out = out / "extended"
     fits = {}
     for seed in seeds:
         t = monotonic()
         x = trial(
             root, out, seed, design, resume=resume, audit=audit, reproduce=reproduce
         )
+        if extend:
+            name = f"{seed}.json.gz"
+            check_extension(load(out.parent / name), load(out / name), original, design)
         fits[seed] = x
         print(
             seed,
@@ -240,7 +275,7 @@ def study(
             flush=True,
         )
     if set(fits) == set(r.SEEDS):
-        result = summarize(fits, repeats=repeats)
+        result = summarize(fits, repeats=repeats, development=3 if extend else 2)
         path = out / "summary.json"
         if audit or reproduce:
             if load(path) != result:
@@ -254,6 +289,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--root", type=Path, default=r.ROOT)
+    parser.add_argument(
+        "--extend",
+        action="store_true",
+        help="Follow the same lives for four times as long",
+    )
     parser.add_argument(
         "--seeds", type=int, nargs="+", choices=r.SEEDS, default=r.SEEDS
     )

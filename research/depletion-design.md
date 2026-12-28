@@ -23,3 +23,9 @@ Time alive is the number of decisions survived, including zero for death on the 
 Count a run if a body opens a tip on at least four consecutive decisions, always contacting the same physical cell and receiving a positive, harmless meal. Count whether a body ever achieves that run and whether it dies of starvation alone at the end of such a run, including the fatal meal. Separately count runs defined by repeating a motor command in place of cell identity. Report the number of positive meals below maintenance and the number on directly repeated cells. Use all starting bodies as the denominator. A sequence before death is descriptive. The interventions on recall, supply, movement and transport establish the effects of those changes.
 
 Compute all contrasts within each fit. Give the six follow-up fits equal weight. Use 32,768 paired resamples of whole fits and seed 190201 for pointwise descriptive 95% intervals. The inference is conditional on this world sample, motor geometry, learned policy family and fixed reserve dynamics. No inherited capacity or lifelong change of synapses is being tested.
+
+## Check for survival on borrowed time
+
+We added this check after seeing the first three short runs. It leaves the 48-step test and its estimates unchanged. With .375 replenishment, a body continually feeding from one harmless cell spends .125 more energy per step than it receives after the first meal. A full reserve can hide that deficit for most of a short trial.
+
+Continue each matched trajectory to 192 decisions without changing the controller, body or settings. Verify that every action, death and balance in the first 48 steps exactly reproduces the short trial. Report changes around .375, .4 and .425. Separate the first three policies from the five later fits for this additional comparison. These are longer observations of the same bodies. They do not supply independent training runs or a second sample of worlds.
