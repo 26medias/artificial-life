@@ -71,7 +71,7 @@ Each cell below gives births per starting world followed by the fraction still o
 | Latent | Moving 30% | 1,005 / 100% | 1,007 / 99.7% | 998 / 99.7% |
 | Latent | Fixed 50% | 959 / 100% | 960 / 100% | 954 / 100% |
 
-On the same stationary ground, enabling any motor learning had a much larger association with persistence than allowing the transfer weight alone. On the moving body with immediate regulation, populations with no motor learning persisted most often. The [direct competition experiment](lineage-test-design.md) takes the surviving genomes to fresh worlds and changes just one part in a rival family.
+On the same stationary ground, enabling any motor learning had a much larger association with persistence than allowing the transfer weight alone. On the moving body with immediate regulation, populations with no motor learning persisted most often. The [direct competition experiment](lineage-test.md) takes the surviving genomes to fresh worlds and changes just one part in a rival family.
 
 ## Reproduce
 

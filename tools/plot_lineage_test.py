@@ -1,14 +1,66 @@
 """How specific components of inherited reinforcement change a competition."""
 
 import argparse
+import csv
 from pathlib import Path
 
 from alife.experiments.archive import load
 from tools.figures import BLUE, GRAY, ORANGE, TEAL, finish, paired_row, panels
 
 
+def census(root, data):
+    """Readable means at all four censuses for both samples of ground."""
+    fields = (
+        "original_living",
+        "variant_living",
+        "advantage",
+        "delta_births",
+        "delta_deaths",
+        "only_original",
+        "only_variant",
+        "both",
+        "neither",
+        "original_decisions",
+        "variant_decisions",
+        "original_intake",
+        "variant_intake",
+        "original_damage",
+        "variant_damage",
+    )
+    with (root / "census.csv").open("w", newline="") as stream:
+        out = csv.writer(stream, lineterminator="\n")
+        out.writerow(
+            (
+                "ground",
+                "controller",
+                "body",
+                "change",
+                "tick",
+                *fields,
+                "advantage_lo",
+                "advantage_hi",
+            )
+        )
+        for ground, sample in (
+            ("cuda", data),
+            ("cpu", load(root / "cpu/pair-summary.json")),
+        ):
+            stats = sample["estimates"]
+            for k in stats:
+                if not k.endswith(".advantage") or ".anchor-stride." in k:
+                    continue
+                arm = k.removesuffix(".advantage")
+                for i, tick in enumerate(sample["ticks"]):
+                    values = [stats[f"{arm}.{field}"]["mean"][i] for field in fields]
+                    values.extend(stats[k]["percentiles"][i])
+                    out.writerow(
+                        (ground, *arm.split("."), tick, *(f"{x:.6f}" for x in values))
+                    )
+
+
 def plot(root):
     data = load(root / "summary.json")
+    census(root, data)
     fig, (all_terms, credit, learn) = panels(
         "Which inherited weights help a family compete?",
         (

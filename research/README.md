@@ -561,7 +561,9 @@ Giving offspring resources depleted both of the parent's stores. In all sixteen 
 
 ## 91 · Does an inherited way of valuing an experience help a lineage compete?
 
-[Experiment design](lineage-test-design.md)
+A family with its inherited adjustment for the cost of producing offspring averaged 0.29 more living descendants than its rival. The interval included a loss. Removing energy feedback from the rival instead gave the original family an advantage of 8.92 bodies while anchored and 0.28 when able to move.
+
+[Study](lineage-test.md) · [Design](lineage-test-design.md) · [Measurements](../results/lineage-test/)
 
 ## 92 · Can an inherited circuit change what an organism learns from the same outcome?
 
