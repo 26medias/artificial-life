@@ -492,3 +492,7 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 ## 80 · Will regulation learned in a current help a moving body?
 
 [Experiment design](roaming-design.md)
+
+## 81 · When can a useful memory lead to starvation?
+
+[Experiment design](depletion-design.md)
