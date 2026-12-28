@@ -5,6 +5,7 @@ from pathlib import Path
 
 import torch
 
+from alife.analysis import travel
 from alife.analysis.movement import longest_streak, travel_conditions
 from alife.experiments import evaluate_hunt as test
 from alife.experiments import hunt
@@ -61,11 +62,11 @@ class TravelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             longest_streak(distances)
         cfg = test.Assay(steps=5, start=2, worlds=2, window=3)
-        raw = test.encode(flags)
+        raw = travel.encode(flags)
         self.assertEqual(raw[0], "0b0b07")
-        torch.testing.assert_close(test.decode(cfg, raw), flags)
+        torch.testing.assert_close(travel.decode(cfg, raw), flags)
         with self.assertRaises(ValueError):
-            test.decode(cfg, ["110000", raw[1]])
+            travel.decode(cfg, ["110000", raw[1]])
 
     def test_exclusive_marginals_cannot_count_as_simultaneous(self):
         cfg = test.Assay(steps=7, start=3, worlds=1, window=4)
@@ -80,7 +81,7 @@ class TravelTests(unittest.TestCase):
                 "overlap_1pct": [0.0],
                 "overlap_10pct": [0.0],
             },
-            "flags": test.encode(
+            "flags": travel.encode(
                 {
                     "close": values,
                     "aligned": ~values,
@@ -115,14 +116,16 @@ class TravelTests(unittest.TestCase):
             raw = test.movement(sim, cfg)
             expected = movement(sim, previous, diameter=2 * arena.radius)
             rows = test.movement_rows(cfg, arena, raw)
-            for key in (*test.METRICS, "translation"):
+            for key in (*travel.METRICS, "translation"):
                 torch.testing.assert_close(
                     rows[key], expected[key].cpu().double(), atol=1e-5, rtol=0
                 )
             fight = hunt.build(arena, c, h, eye=mode)
             times = test.survival(fight, cfg)
             a = lethal(fight, previous)
-            scores = test.survival_rows(cfg, arena, dict.fromkeys(test.OPPONENTS, times))
+            scores = test.survival_rows(
+                cfg, arena, dict.fromkeys(test.OPPONENTS, times)
+            )
             torch.testing.assert_close(
                 scores["hunter"],
                 cfg.steps * a["survival"].cpu().double(),
