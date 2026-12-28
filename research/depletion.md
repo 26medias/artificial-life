@@ -46,7 +46,7 @@ We extended the same trajectories to 192 decisions and checked the entire 48-ste
 
 Even at 40%, 3.79% starved in other circumstances. A missed meal can still be fatal. Recall remained useful on average at 37.5% despite the deaths. Increasing from 25% to 50% again improved the benefit of recall more for the anchored body than for the moving one, by 65.78 steps (41.78 to 88.99). The three development fits gave −3.73, 87.16 and 94.01.
 
-These supply and movement changes test a physical explanation for the cost of recall. They do not establish that the controller knows how much food remains or that it can learn to space out its visits. The [next experiment](motor-history-design.md) gives each body a way to adjust how often it repeats a command.
+These supply and movement changes test a physical explanation for the cost of recall. They do not establish that the controller knows how much food remains or that it can learn to space out its visits. The [next experiment](motor-history.md) gives each body a way to adjust how often it repeats a command.
 
 ## Reproduce
 

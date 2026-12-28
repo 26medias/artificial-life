@@ -519,7 +519,9 @@ Among 453 surviving families, groups using copies of one descendant’s steering
 
 ## 83 · Can a body learn whether to repeat its own actions?
 
-[Experiment design](motor-history-design.md)
+Three private weights changed how often a body repeated its own commands. On slowly replenishing ground the anchored learner lived 7.34 steps longer. Moving the body with each command reversed the effect. Learning cost 4.07 steps.
+
+[Study](motor-history.md) · [Design](motor-history-design.md) · [Measurements](../results/motor-history/)
 
 ## 84 · Can the capacity to learn arise in a reproducing population?
 
