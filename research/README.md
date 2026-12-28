@@ -213,7 +213,9 @@ Movement and pump weights learned together produced more net energy than mismatc
 
 ## 32 · Does access to a learned transfer mechanism spread?
 
-[Heritable pump access, age, energy price and rare founders](pump-access-design.md)
+Cheap pumps gave carriers a competitive advantage when they could learn both movement and pump use. With uniform pump choices, carriers lost ground at every price. Even at the lowest price, a pure population of carriers ended smaller than one without pumps.
+
+[Study](pump-access.md) · [Design and pilot](pump-access-design.md) · [Rare founders and population records](../results/pump-access/)
 
 ## 33 · Can a single early exchange change a later habit?
 
