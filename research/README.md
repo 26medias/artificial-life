@@ -235,4 +235,6 @@ A replacement frame still changed the proposed chance of reinforcing the pump by
 
 ## 36 · Can a body use what it learned about a particular neighbor?
 
-[New test with interacting bodies, appearance swaps, selective erasure and survival](markings-design.md)
+A navigator approached markings that had accompanied an energy gain and withdrew from others after a loss. Around neighbors with fixed pump directions, swapping markings across those directions dropped survival from 82.1% to 28.8% compared with a swap within each direction. Around neighbors learning their own strategies, a swap had little effect on survival.
+
+[Study](markings.md) · [Design](markings-design.md) · [Contact histories and paired continuations](../results/markings/)

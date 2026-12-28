@@ -86,6 +86,8 @@ An unfamiliar material produced a surprise. [After an injury, some organisms app
 
 [Experimental controls and failure cases](research/approach.md) · [Compare private memories](research/priors.md#swap-parts-of-two-memories) · [Reproduce the encounters](research/approach.md#reproduce)
 
+What happens in [a crowd of eight persistent neighbors](research/markings.md)? The same trained navigator learned which markings accompanied a gain or a loss. When each neighbor's behavior was predictable, 82.1% survived a swap that preserved what the markings meant. Only 28.8% survived a swap that reversed it. When neighbors learned their own behavior, the navigator still responded to the markings, with little change in final survival.
+
 [Speed can also predict injury](research/motion.md). After one fast contact, the trained body changed its response to a different surface at the same speed. [Watch a return](https://26medias.github.io/artificial-life/inspect.html?record=motion-fast-601.json). It sometimes moved away even when the surface was already receding.
 
 Facing an [active pursuer](research/pursuer.md) exposed a limit. An early injury report bought about 14 ticks of life at one speed and cost about 31 at another. [Replay an encounter](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json) to see how the same response can have different consequences.
