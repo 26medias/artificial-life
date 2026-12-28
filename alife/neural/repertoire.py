@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 import torch
+from torch import nn
 
 from alife.core import Controller, Decision, select
 from alife.neural.reinforcement import PrivateActorCritic, TraceRates
@@ -20,6 +21,32 @@ def choose(genes, index):
     return result
 
 
+class ReinforcedChoice(nn.Module):
+    """Unconditional private preference updated by a constant-feature critic."""
+
+    def __init__(self, options, rates, learn):
+        super().__init__()
+        self.learn = learn
+        self.learner = PrivateActorCritic(options, 1, rates)
+        self.register_buffer("codes", torch.eye(options))
+
+    def initial(self, layout, options):
+        if options != len(self.codes):
+            raise ValueError("Incompatible number of options")
+        return self.learner.initial(layout)
+
+    def forward(self, memory, payoff, draw):
+        candidate, updated, info = self.learner(
+            memory,
+            self.codes.expand(*payoff.shape, -1, -1),
+            torch.ones_like(payoff)[..., None],
+            payoff,
+            draw,
+            learn=self.learn,
+        )
+        return candidate, updated, {"error": info["error"]}
+
+
 class Repertoire(Controller):
     """Learn private preferences at a slower rate than sensorimotor control.
 
@@ -29,9 +56,12 @@ class Repertoire(Controller):
     gets one scalar from the body after each movement. It credits the mean
     over a completed bout to the previous index, in units set by the caller.
 
-    The private critic has a constant feature. This learns an unconditional
-    preference that can change with experience. There is no task context,
-    external synchronization signal or observation of the other outcomes.
+    The default selector learns a private unconditional preference. A custom
+    selector initializes from (layout, options). It receives its private
+    memory with the previous index, feedback and a uniform draw. Return
+    (index, updated, diagnostics), including logits under "actor" and a mask
+    for the previous decision under "experienced" in the updated memory.
+    A selector has no view of the motor weights or other options' outcomes.
     """
 
     def __init__(
@@ -44,6 +74,7 @@ class Repertoire(Controller):
         unit=1.0,
         rates=None,
         learn=True,
+        selector=None,
     ):
         super().__init__()
         if (
@@ -64,11 +95,13 @@ class Repertoire(Controller):
         self.duration = duration
         self.unit = unit
         self.feedback = feedback
-        self.learn = learn
-        self.selector = PrivateActorCritic(
-            options, 1, rates if rates is not None else TraceRates()
-        )
-        self.register_buffer("codes", torch.eye(options))
+        if selector is None:
+            selector = ReinforcedChoice(
+                options, rates if rates is not None else TraceRates(), learn
+            )
+        elif rates is not None or not learn:
+            raise ValueError("Set learning options on the custom selector")
+        self.selector = selector
 
     def initial(self, layout, genes):
         if not genes or any(
@@ -78,8 +111,18 @@ class Repertoire(Controller):
         index = layout.zeros(dtype=torch.long)
         if self.motor.initial(layout, choose(genes, index)):
             raise ValueError("The motor must have no private state")
+        private = self.selector.initial(layout, self.options)
+        if (
+            private.keys() & {"index", "phase", "total"}
+            or "actor" not in private
+            or "experienced" not in private
+            or private["actor"].shape != (*layout.shape, self.options)
+            or private["experienced"].shape != layout.shape
+            or private["experienced"].dtype != torch.bool
+        ):
+            raise ValueError("Incompatible private selector state")
         return {
-            **self.selector.initial(layout),
+            **private,
             "phase": layout.zeros(dtype=torch.long),
             "index": index,
             "total": layout.zeros(),
@@ -96,14 +139,10 @@ class Repertoire(Controller):
             boundary & memory["experienced"], total / (self.unit * self.duration)
         )
         draw = rng.fork("selection").uniform(*reading.shape, dtype=reading.dtype)
-        candidate, updated, info = self.selector(
-            memory,
-            self.codes.expand(*reading.shape, -1, -1),
-            torch.ones_like(reading)[..., None],
-            payoff,
-            draw,
-            learn=self.learn,
-        )
+        private = {k: v for k, v in memory.items() if k not in ("phase", "total")}
+        candidate, updated, info = self.selector(private, payoff, draw)
+        if updated.keys() != private.keys() - {"index"}:
+            raise ValueError("Selector changed its private channels")
         index = select(boundary, candidate, memory["index"])
         state = {
             **{k: select(boundary, x, memory[k]) for k, x in updated.items()},
@@ -119,11 +158,11 @@ class Repertoire(Controller):
             decision.actions,
             state,
             signals={
+                **{k: select(boundary, v) for k, v in info.items()},
                 **{"motor." + k: v for k, v in decision.signals.items()},
                 "boundary": boundary,
                 "index": index,
                 "probability": state["actor"].softmax(-1),
                 "payoff": payoff,
-                "error": select(boundary, info["error"]),
             },
         )

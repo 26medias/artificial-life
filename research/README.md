@@ -420,3 +420,7 @@ A controller selected for intake pushed a rough disk and fed on the trail. Scrap
 ## 67 · Can a learner change how it uses an inherited motor skill?
 
 [Experiment design](bouts-design.md)
+
+## 68 · Can a rule for choosing how to feed transfer to a different kind of body?
+
+[Experiment design](transfer-choice-design.md)
