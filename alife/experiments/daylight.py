@@ -125,6 +125,20 @@ def build(
     )
 
 
+def activity(old, record):
+    values = torch.stack(
+        (
+            old.alive,
+            record.reproduced,
+            record.died,
+            *record.events["touch"].unbind(-1),
+            record.events["effort"],
+        ),
+        -1,
+    )
+    return (c.groups(old)[..., None] * values[..., None, :]).long().sum(1)
+
+
 class Observe:
     """Measure the contribution of each living body's acquired map at dusk."""
 
@@ -137,19 +151,7 @@ class Observe:
 
     def __call__(self, tick, old, record, new):
         day = self.cycle.lit(tick)
-        values = torch.stack(
-            (
-                old.alive,
-                record.reproduced,
-                record.died,
-                *record.events["touch"].unbind(-1),
-                record.events["effort"],
-            ),
-            -1,
-        )
-        self.phase[int(not day)] += (
-            (c.groups(old)[..., None] * values[..., None, :]).long().sum(1)
-        )
+        self.phase[int(not day)] += activity(old, record)
         if tick == 0 or day or not self.cycle.lit(tick - 1):
             return
         # Only the first lineage uses this model. The replay receives local
@@ -191,12 +193,10 @@ def measure(engine, seed, design=DEFAULT):
     return {"lineages": result, **observer.results()}
 
 
-def inspect(result, trial, design=DEFAULT):
+def inspect_activity(result, design):
     stats = c.inspect(result["lineages"], design)
     counts = torch.tensor(result["lineages"]["counts"][-1], dtype=torch.float64)
     phase = torch.tensor(result["phases"], dtype=torch.float64)
-    times = range(LIGHT.day, design.schedule[-1], LIGHT.period)
-    probe = torch.tensor(result["dusk"], dtype=torch.float64)
     if (
         phase.shape != (2, design.worlds, 2, len(LIFE))
         or not torch.isfinite(phase).all()
@@ -207,6 +207,25 @@ def inspect(result, trial, design=DEFAULT):
         or (phase[..., -1] > phase[..., 0]).any()
     ):
         raise ValueError("Day and night activity must account for every life")
+    metrics = stats["means"]
+    for i, light in enumerate(("day", "night")):
+        for j, variant in enumerate(("first", "second")):
+            p = phase[i, :, j].sum(0)
+            if p[0] <= 0:
+                raise ValueError("Cannot measure an inactive phase")
+            for k, name in enumerate(LIFE):
+                metrics[f"{light}.{variant}.{name}"] = [float(p[k] / design.worlds)]
+                if name != "resident_ticks":
+                    metrics[f"{light}.{variant}.{name}_rate"] = [
+                        float(1000 * p[k] / p[0])
+                    ]
+    return stats
+
+
+def inspect(result, trial, design=DEFAULT):
+    stats = inspect_activity(result, design)
+    times = range(LIGHT.day, design.schedule[-1], LIGHT.period)
+    probe = torch.tensor(result["dusk"], dtype=torch.float64)
     if (
         probe.shape != (len(times), design.worlds, len(PROBES))
         or not torch.isfinite(probe).all()
@@ -232,25 +251,18 @@ def inspect(result, trial, design=DEFAULT):
         raise ValueError("No eligible decisions")
     for j, name in enumerate(PROBES):
         metrics["dusk." + name] = [float(total[j] if not j else total[j] / total[0])]
-    for i, light in enumerate(("day", "night")):
-        for j, variant in enumerate(("first", "second")):
-            p = phase[i, :, j].sum(0)
-            if p[0] <= 0:
-                raise ValueError("Cannot measure an inactive phase")
-            for k, name in enumerate(LIFE):
-                metrics[f"{light}.{variant}.{name}"] = [float(p[k] / design.worlds)]
-                if name != "resident_ticks":
-                    metrics[f"{light}.{variant}.{name}_rate"] = [
-                        float(1000 * p[k] / p[0])
-                    ]
     return stats
 
 
 def combine(rows, design=DEFAULT):
-    trials = comparisons()
+    return matched(rows, design, comparisons(), inspect)
+
+
+def matched(rows, design, trials, inspector):
     if set(rows) != set(trials) or design.schedule[0] != LIGHT.day:
         raise ValueError("Compare all conditions including the first daylight census")
-    first = rows["mixed"]["lineages"]
+    reference = next(k for k, trial in trials.items() if not trial.swap)
+    first = rows[reference]["lineages"]
     labels = torch.tensor(first["founders"])
     day = torch.tensor(first["counts"][0])
     info = {}
@@ -262,7 +274,7 @@ def combine(rows, design=DEFAULT):
             torch.tensor(raw["counts"][0]), day.flip(1) if trial.swap else day
         ):
             raise ValueError("Unmatched founders or a change before the first night")
-        info[arm] = inspect(rows[arm], trial, design)
+        info[arm] = inspector(rows[arm], trial, design)
     values = {}
     for arm, trial in trials.items():
         if trial.swap:
