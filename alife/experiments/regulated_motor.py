@@ -46,7 +46,7 @@ class RegulatedLearner(IntakeLearner):
     def initial(self, layout, genes):
         return {**super().initial(layout, genes), **self.gate.initial(layout)}
 
-    def step(self, obs, memory, draw, *, override=None, training=False, blind=False):
+    def step(self, obs, memory, draw, *, override=None, training=False, block=None):
         local = obs["local"]
         reserve = obs["energy"]
         choices, features = self.features(local)
@@ -62,8 +62,16 @@ class RegulatedLearner(IntakeLearner):
             ),
             -1,
         )
-        if blind:
-            frame = torch.zeros_like(frame)
+        if block is not None:
+            parts = {
+                "field": slice(0, 9),
+                "change": slice(9, 10),
+                "prediction": slice(10, 11),
+                "all": slice(None),
+            }
+            if block not in parts:
+                raise ValueError("Unrecognized sensory intervention")
+            frame[..., parts[block]] = 0
         keep, internal, report = self.gate(
             frame, memory, override=override, reconstruct=training
         )

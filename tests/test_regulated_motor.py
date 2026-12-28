@@ -1,11 +1,16 @@
+import tempfile
 import unittest
 from dataclasses import replace
+from pathlib import Path
 
 import torch
 
 from alife.core import Layout, RandomStream
+from alife.experiments import consolidation as training
+from alife.experiments import evaluate_consolidation as evaluation
 from alife.experiments import learning_ecology as ecology
 from alife.experiments import motor_learning as motor
+from alife.experiments.archive import load, save
 from alife.experiments.motor_course import Isolated, changes
 from alife.experiments.regulated_motor import RegulatedLearner, Regulation
 from alife.neural.consolidation import RetentionGate
@@ -20,8 +25,17 @@ class RegulatedMotorTests(unittest.TestCase):
         self.brain = RegulatedLearner()
         self.course = Isolated(motor.Habitat(), "cpu")
 
-    @torch.inference_mode()
     def test_isolated_rollout_matches_physical_runtime_tick_by_tick(self):
+        self.compare_physics("cpu")
+
+    @unittest.skipUnless(torch.cuda.is_available(), "Requires CUDA")
+    def test_isolated_cuda_rollout_matches_physical_runtime_tick_by_tick(self):
+        self.compare_physics("cuda")
+
+    @torch.inference_mode()
+    def compare_physics(self, device):
+        self.course = Isolated(motor.Habitat(), device)
+        self.brain.to(device)
         tape, _ = self.course.batch(12, 40, 19, 4)
         turns = torch.zeros_like(tape.turns)
         turns[8, ::2] = 4
@@ -38,7 +52,7 @@ class RegulatedMotorTests(unittest.TestCase):
             draws.append(
                 RandomStream(
                     state.seed,
-                    "cpu",
+                    state.device,
                     "step",
                     str(i),
                     "populations",
@@ -138,7 +152,7 @@ class RegulatedMotorTests(unittest.TestCase):
 
     def test_bounds_and_unfunded_lifetimes(self):
         with self.assertRaises(ValueError):
-            self.course.batch(5, 800, 1, 1)
+            self.course.batch(5, 840, 1, 1)
         with self.assertRaises(ValueError):
             RetentionGate(15, 3, 4, "leaky", maximum_decay=2)
         layout = Layout(8, 2, torch.device("cpu"))
@@ -153,3 +167,35 @@ class RegulatedMotorTests(unittest.TestCase):
                 brain.gate(
                     layout.zeros(brain.width), initial, override=torch.ones(1, 1)
                 )
+
+    def test_records_replay_and_intervention_targets(self):
+        test = evaluation.Test(worlds=8, window=3, response=4)
+        cases = evaluation.plans(test, "cpu")
+        records = evaluation.measurements(self.brain, cases, test)
+        report = evaluation.reduce(records, test, detailed=True)
+        self.assertEqual(len(report["turned"]["windows"]), 8)
+        self.assertEqual(
+            records["turned-no-all"]["retention"], records["stable-no-all"]["retention"]
+        )
+        records["wrong_turned"]["retention"][0] = 0.75
+        with self.assertRaises(ValueError):
+            evaluation.reduce(records, test, detailed=True)
+
+    def test_archived_regulator_preserves_parameters_and_constant_buffers(self):
+        cfg = training.Fit(batches=2, worlds=5, steps=10)
+        brain, info = training.train("leaky", 141, cfg, "cpu")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "weights.json.gz"
+            training.write(path, brain, info)
+            restored, meta = training.read(path, expected=("leaky", 141, cfg))
+            self.assertEqual(meta, info)
+            torch.testing.assert_close(
+                restored.state_dict(), brain.state_dict(), rtol=0, atol=0
+            )
+            with self.assertRaises(ValueError):
+                training.read(path, expected=("direct", 141, cfg))
+            data = load(path)
+            data["weights"]["gate.modulation.readout.bias"] = [1.0, 2.0]
+            save(path, data)
+            with self.assertRaises(ValueError):
+                training.read(path)

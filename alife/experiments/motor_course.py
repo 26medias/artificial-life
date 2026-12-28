@@ -117,11 +117,26 @@ class Isolated:
         energy = (energy - intent["cost"]) + amount.squeeze(-1)
         return position, stock, energy, net
 
-    def run(self, brain, life, draws, *, override=None, blind=False, training=False):
+    def run(
+        self,
+        brain,
+        life,
+        draws,
+        *,
+        override=None,
+        window=None,
+        block=None,
+        training=False,
+    ):
         if draws.shape != life.turns.shape or draws.shape[1:] != life.layout.shape:
             raise ValueError("Supply one draw per decision")
         if override is not None and override.shape != draws.shape:
             raise ValueError("Intervention must match the decision tape")
+        if window is not None and (
+            override is None or not 0 <= window[0] < window[1] <= len(draws)
+        ):
+            raise ValueError("Windowed replay requires a tape and a valid time range")
+        lo, hi = (0, len(draws)) if window is None else window
         position, stock, energy, mount = (
             life.position,
             life.stock,
@@ -138,8 +153,8 @@ class Isolated:
                 {"local": local, "energy": energy},
                 memory,
                 draws[i],
-                override=None if override is None else override[i],
-                blind=blind,
+                override=override[i] if override is not None and lo <= i < hi else None,
+                block=block,
                 training=training,
             )
             memory = response.memory
