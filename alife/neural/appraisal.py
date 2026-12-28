@@ -48,15 +48,20 @@ class Appraisal(Controller):
     Site scores are permutation equivariant. Refusal competes with every
     local intake at a fixed logit of zero. No position has a fixed valence.
     Only accepted contacts enter memory. No global cue reaches the brain.
+    An optional address encoder maps the same local readings to separate keys
+    for the associative store. It must preserve the embedding width.
     """
 
-    def __init__(self, spec=AppraisalSpec(), mode="latent", *, greedy=False):
+    def __init__(
+        self, spec=AppraisalSpec(), mode="latent", *, greedy=False, address_encoder=None
+    ):
         super().__init__()
         if mode not in MODES:
             raise ValueError("Unknown regulation mode")
         self.spec, self.mode, self.greedy = spec, mode, greedy
         z, h = spec.latent, spec.hidden
         self.codec = PointCodec(spec.channels, z, h)
+        self.address_encoder = address_encoder
         self.book = Associations(z, 2, spec.entries, match=0.88, scale=32)
         self.regulator = Regulator(
             2 * z + 3,
@@ -75,6 +80,11 @@ class Appraisal(Controller):
             **self.book.initial(layout),
             **self.regulator.initial(layout),
             "previous": layout.zeros(self.spec.latent),
+            **(
+                {"previous_key": layout.zeros(self.spec.latent)}
+                if self.address_encoder is not None
+                else {}
+            ),
             "familiar": layout.zeros(1),
         }
 
@@ -104,13 +114,19 @@ class Appraisal(Controller):
                 raise ValueError("Expected one concentration per organism and channel")
             reg["pool"] = levels
         pool = reg["pool"]
+        if self.address_encoder is None:
+            keys, last_key = z, memory["previous"]
+        else:
+            keys, last_key = self.address_encoder(x), memory["previous_key"]
+            if keys.shape != z.shape:
+                raise ValueError("Memory keys must match the site embedding shape")
         book = self.book.write(
             memory,
-            F.normalize(memory["previous"], dim=-1, eps=1e-6),
+            F.normalize(last_key, dim=-1, eps=1e-6),
             feedback,
             feedback.sum(-1) > 0,
         )
-        recall = self.book(F.normalize(z, dim=-1, eps=1e-6), book)
+        recall = self.book(F.normalize(keys, dim=-1, eps=1e-6), book)
         if block_recall:
             recall = torch.zeros_like(recall)
         logits, value = self.decide(z, recall, pool)
@@ -130,6 +146,8 @@ class Appraisal(Controller):
             "previous": at_site(z, site) * selected,
             "familiar": at_site(recall[..., -1:], site) * selected,
         }
+        if self.address_encoder is not None:
+            state["previous_key"] = at_site(keys, site) * selected
         prediction = pool if self.mode != "decoded" else self.readout(pool).sigmoid()
         signals = {
             "probability": probability,

@@ -266,3 +266,25 @@ with intercept(brain.regulator, suppress, start=state.tick), torch.inference_mod
 ```
 
 Replacements must preserve type, shape and device. Leave the original tensors untouched. A hook can affect subsequent private states through the dynamics. The context removes the hook on exit, including after exceptions. Run these interventions in eager mode with exclusive use of the module. Captured graphs do not replay Python callbacks.
+
+## Change what counts as familiar
+
+An [Appraisal controller](alife/neural/appraisal.py) can use the same embedding to recognize a mark and to choose an action. Pass an optional pointwise `address_encoder` to give the memory a separate representation. It receives the same local site readings and returns a tensor with the same leading axes and latent width as the perceptual encoder. Matching uses the normalized vector. The controller stores the selected address until feedback arrives. Closing all ports leaves no pending key. The main sensory representation still goes to the action network and regulator.
+
+```python
+from torch import nn
+from alife.neural.appraisal import Appraisal, AppraisalSpec
+from alife.experiments.foraging import Life, build, observe
+
+spec = AppraisalSpec()
+addresses = nn.Sequential(nn.Linear(spec.channels, spec.latent), nn.Tanh())
+brain = Appraisal(spec, mode="grounded", address_encoder=addresses)
+life = Life(worlds=16, steps=48)
+engine = build(brain, "walker", "usual", life)
+history = observe(engine, life)
+print(history["visited"], history["alive"])
+```
+
+These weights are random. To evaluate a trained controller, load its parameters with `alife.experiments.appraisal.read` and use the unmodified model, or [transplant](alife/experiments/addressing.py) an encoder from a matched model. The original compact `appraisal-1` weight format assumes one shared embedding. The transplant experiment stores the identities of both controllers so it can rebuild the changed network. The extra activation `previous_key` is private to an individual. Changing the address changes later recall and can affect the entire life.
+
+The [body transfer experiment](research/foraging-design.md) uses four interchangeable pairs of receptors and actuators for this brain. A rooted reach samples without moving. A planar walker or a volumetric mover lands on the addressed tip. A graph body follows an outgoing edge. Command zero declines intake and costs maintenance in every body. `Grid.cell_index(points)` gives the same flat indices used in nearest-cell sampling and deposition. The experiment uses those indices for route measurement and motor interventions. None enter the observations.

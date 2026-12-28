@@ -89,6 +89,8 @@ def train(mode, seed, cfg, fit, device, *, graph=False, report=50, verbose=False
 
 
 def export(path, model, info):
+    if model.address_encoder is not None:
+        raise ValueError("This archive format records the shared encoder only")
     save(
         path,
         {
