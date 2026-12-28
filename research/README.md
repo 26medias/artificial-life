@@ -506,3 +506,7 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 ## 83 · Can a body learn whether to repeat its own actions?
 
 [Experiment design](motor-history-design.md)
+
+## 84 · Can the capacity to learn arise in a reproducing population?
+
+[Experiment design](brood-design.md)
