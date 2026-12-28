@@ -100,6 +100,10 @@ Transfer the same weights without retraining. With 16 or 64 rays the hybrid earn
 
 Opportunity counts change with geometry. In drift, the subject has few contacts and still pays for movement. In unpredictable worlds contact cannot reliably predict the next encounter. Even in the reversal case it fails to earn a positive mean. These are material limits on using the policies in open habitats. [Competition with reproduction and mortality](capacity-design.md) tests a different setting.
 
+## Independent execution on CPU
+
+We [repeated the primary tests](../results/navigation/replication.json) on CPU using all 15 sets of weights fitted on CUDA. All 122,880 return trials matched on contact and timing (two signs × two appearances × 2,048 worlds × 15 fits). The largest discrepancy among initial rest probabilities and motor projections was .00000831. Of 30,720 free lives, one differed on an aggregate count. For the unanchored fit 541 in world index 1290, CUDA gave 79 active steps and CPU gave 77. Both gave three benefits and two injuries. This changes the account by .008 for that life. Matching aggregate counts do not imply identical trajectories.
+
 ## Reproduce
 
 The full training and evaluation commands write to `runs/`. Start with evaluation and add `--root results/navigation/policies` to use the published weights. The naive diagnostic reads those weights by default.

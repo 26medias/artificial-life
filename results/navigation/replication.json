@@ -1,0 +1,33 @@
+{
+  "fits": 15,
+  "worlds": 2048,
+  "reference": "cuda",
+  "replication": "cpu",
+  "free_total": 30720,
+  "return_total": 122880,
+  "free_differences": 1,
+  "columns": [
+    "gain",
+    "harm",
+    "moves"
+  ],
+  "examples": [
+    {
+      "method": "latent",
+      "seed": 541,
+      "world_index": 1290,
+      "reference": [
+        3,
+        2,
+        79
+      ],
+      "replication": [
+        3,
+        2,
+        77
+      ]
+    }
+  ],
+  "return_differences": 0,
+  "max_probability_or_projection_error": 8.310191333293915e-06
+}

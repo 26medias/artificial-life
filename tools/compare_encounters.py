@@ -24,7 +24,11 @@ def compare(base, other):
         "worlds": b["worlds"],
         "reference": a["device"],
         "replication": b["device"],
+        "free_total": len(pairs) * b["worlds"],
+        "return_total": 4 * len(pairs) * b["worlds"],
         "free_differences": 0,
+        "columns": a["columns"],
+        "examples": [],
         "return_differences": 0,
         "max_probability_or_projection_error": 0.0,
     }
@@ -34,7 +38,18 @@ def compare(base, other):
             with gzip.open(root / f"{tag}-{seed}.json.gz", "rt") as f:
                 records.append(json.load(f))
         x, y = [torch.tensor(t["cases"]["standard"]) for t in records]
-        stats["free_differences"] += int((x != y).any(-1).sum())
+        different = (x != y).any(-1).nonzero().flatten()
+        stats["free_differences"] += len(different)
+        for i in different[: 10 - len(stats["examples"])].tolist():
+            stats["examples"].append(
+                {
+                    "method": tag,
+                    "seed": seed,
+                    "world_index": i,
+                    "reference": x[i].tolist(),
+                    "replication": y[i].tolist(),
+                }
+            )
         for scene in ("familiar_8", "novel_8"):
             x, y = [t["probe"][scene] for t in records]
             diffs = {
