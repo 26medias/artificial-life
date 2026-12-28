@@ -502,3 +502,7 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 ## 82 · Can close relatives still coordinate when their steering differs?
 
 [Experiment design](relatives-design.md)
+
+## 83 · Can a body learn whether to repeat its own actions?
+
+[Experiment design](motor-history-design.md)
