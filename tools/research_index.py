@@ -13,7 +13,7 @@ BASE = "https://github.com/26medias/artificial-life"
 TOPICS = {
     "Bodies and senses": (1, 2, 4, 5, 21),
     "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45),
-    "Internal signals": (8, 12, 20, 28, 34, 35),
+    "Internal signals": (8, 12, 20, 28, 34, 35, 47),
     "Movement and survival": (6, 9, 13, 18, 25, 42),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41),
     "Evolution": (11, 15, 24, 27, 29, 32, 37, 38),

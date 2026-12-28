@@ -94,6 +94,8 @@ What happens in [a crowd of eight persistent neighbors](research/markings.md)? T
 
 What if speed and appearance disagree? We trained [four ways to compare a new surface with past contacts](research/evidence.md). Each individual kept its own record of which predictions came true. After six encounters it assigned the correct outcome 95.5% probability when appearance mattered and 98.7% when speed mattered. The same confidence made surprise reversals costly. [Run a paired forecast](examples/evidence.py).
 
+Can a body [learn when to forget](research/revision.md)? After the first reversal, an immediate neural response kept 5% of the influence of older records. Its twin in an unchanged world kept 77%. Keeping all available evidence still gave the lowest average forecast error in stable conditions. [Follow one lifetime](examples/revision.py).
+
 Facing an [active pursuer](research/pursuer.md) exposed a limit. An early injury report bought about 14 ticks of life at one speed and cost about 31 at another. [Replay an encounter](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json) to see how the same response can have different consequences.
 
 ## Can groups discover flocking?

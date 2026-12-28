@@ -627,3 +627,41 @@ This body has a fixed array. It can move in any direction without turning its re
 python -m examples.evidence
 python -m examples.record_anticipation --out runs/forecast-replay
 ```
+
+### Control how long evidence lasts
+
+[Retention study](research/revision.md) · [Neural component](alife/neural/revision.py) · [Try a changing world](examples/revision.py)
+
+Run `python -m examples.revision` and then `python -m examples.revision --change stable`. At contact 13 the body gives a gain probability of .285 in both runs. The world that changed delivers a gain. The other delivers an injury. After the next touch the first body retains .125 of the influence of its older records, while its twin retains .698. Use `--mode direct` to replace the concentration dynamics with immediate updates, `--change switch` to change which measurements matter and `--seed` to try a new sequence.
+
+Wrap a `PredictiveMemory` in `Revision(source)` for a new sensor. This takes a frozen copy of the projection. Train the regulator for that sensor's experiences before interpreting its outputs. The trained example below uses the eight channels calibrated in the encounter experiment.
+
+```python
+import torch
+from pathlib import Path
+from alife.core import Layout
+from alife.experiments.revision import experience, read
+
+brain = read(Path("results/revision/policies"), 155011, "leaky")
+encounters = experience(155201, 0, 1, law="material", change="reverse", when=12)
+layout = Layout(1, 1, torch.device("cpu"))
+memory = brain.initial(layout)
+with torch.inference_mode():
+    for i in range(24):
+        prediction, support = brain(encounters.cues[:, None, i:i+1], memory)
+        memory, trace = brain.step(
+            memory, encounters.touch[:, i:i+1], encounters.outcomes[:, i:i+1],
+            layout.founders(),
+        )
+        print(i + 1, float(prediction[0, 0, 0, 0]), trace["retention"][0, 0].tolist())
+```
+
+A body without a contact should pass a false active mask. Its old records, scores and internal concentrations remain intact. `step` accepts an optional `override` with two fractions per individual. Multiplying by one on both channels reproduces ordinary predictive memory. Multiplying by zero clears the influence of all old records and returns the head scores to equality. The newest experience always starts at full strength.
+
+### Inspect which experiences a mobile body made available
+
+[Mobile assembly](alife/experiments/relearning.py) · [Capture and replay](alife/analysis/contacts.py) · [Paired study design](research/sampling-design.md)
+
+A `Capture` can listen to a stream of skin measurements and feedback. Call `capture(tick, observation)` on consecutive ticks, then `history = capture.history(block=48)` when the entire run contains a whole number of these blocks. The first two axes of each tensor are world and individual. Empty slots use a tick of −1. Each yield from `history.replay(module)` gives the state after the final reading of a block. This skips ticks on which there is no contact. Use it only for modules that hold state during such gaps. Record one individual per slot throughout a segment, or split the recording at replacements so newborns start with their own memories.
+
+The experiment repeats the same independently sampled visual queries at each checkpoint to compare the same memory in two modes. Once the body can steer, it selects some of the evidence that reaches its own skin. Replaying its readings through a second memory lets an observer compare them on identical experience. Scores for these queries never enter the actor.

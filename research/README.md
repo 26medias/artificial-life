@@ -297,7 +297,9 @@ Two individuals saw the same six contacts in different orders. With four learned
 
 ## 47 · When should a body forget what it learned?
 
-[Changing outcomes, switching cues and replaying memory retention from a stable world](revision-design.md)
+After the first unexpected reversal, a trained regulator kept 5% of the previous contact weights. It normally kept 77%. Replaying the retention rates from a stable world showed that changing the influence of old contacts helped more than changing how much the body trusted each sensory comparison.
+
+[Study](revision.md) · [Design](revision-design.md) · [Fitted regulators and measurements](../results/revision/) · [Run two lives](../examples/revision.py)
 
 ## 48 · Can changing how long a memory lasts help a moving body recover?
 
