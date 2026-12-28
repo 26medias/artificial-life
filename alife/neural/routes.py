@@ -1,0 +1,182 @@
+"""Acquire a graph of sensory transitions and value it using current needs."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+from alife.core import Controller, Decision, select
+
+
+@dataclass(frozen=True)
+class MapSpec:
+    width: int = 5
+    capacity: int = 32
+    outcomes: int = 2
+    match: float = 0.96
+    discount: float = 0.8
+    depth: int = 6
+
+    def __post_init__(self):
+        if (
+            any(
+                type(n) is not int or n < 1
+                for n in (self.width, self.capacity, self.outcomes, self.depth)
+            )
+            or not -1 <= self.match <= 1
+            or not 0 <= self.discount <= 1
+        ):
+            raise ValueError("Invalid memory, matching or planning parameters")
+
+
+class TransitionMemory(nn.Module):
+    """Bounded, private sensory prototypes with one outgoing edge per action.
+
+    Only the latest outcome and destination for a known pair are retained.
+    Memory addresses refer to the individual's own records. No location
+    identifier, global structure or world object enters this module.
+    """
+
+    def __init__(self, actions, spec=MapSpec()):
+        super().__init__()
+        if type(actions) is not int or actions < 1:
+            raise ValueError("A body must have at least one motor command")
+        self.actions, self.spec = actions, spec
+
+    def initial(self, layout):
+        s = self.spec
+        return {
+            "keys": layout.zeros(s.capacity, s.width),
+            "count": layout.zeros(dtype=torch.long),
+            "next_free": layout.zeros(dtype=torch.long),
+            "destinations": layout.full(-1, s.capacity, self.actions, dtype=torch.long),
+            "consequences": layout.zeros(s.capacity, self.actions, s.outcomes),
+            "cursor": layout.full(-1, dtype=torch.long),
+            "command": layout.full(-1, dtype=torch.long),
+        }
+
+    def observe(self, state, embedding, outcomes):
+        """Close the previous transition and return the new current record."""
+        spec = self.spec
+        count = state["count"]
+        if (
+            embedding.shape != (*count.shape, spec.width)
+            or outcomes.shape != (*count.shape, spec.outcomes)
+            or state["destinations"].shape
+            != (*count.shape, spec.capacity, self.actions)
+        ):
+            raise ValueError(
+                "Use one code and one measured outcome vector per individual"
+            )
+        device = embedding.device
+        key = F.normalize(embedding, dim=-1, eps=1e-6)
+        slots = torch.arange(spec.capacity, device=device)
+        known = slots < count[..., None]
+        similarities = (state["keys"] * key.unsqueeze(-2)).sum(-1)
+        best, index = similarities.masked_fill(~known, -2).max(-1)
+        novel = best < spec.match
+        here = torch.where(novel, state["next_free"], index)
+        new = novel[..., None] & (slots == here[..., None])
+        keys = select(new, key.unsqueeze(-2).expand_as(state["keys"]), state["keys"])
+
+        # Replacing an address must not silently redirect older routes.
+        edge = state["destinations"]
+        incoming = novel[..., None, None] & (edge == here[..., None, None])
+        clear = incoming | new[..., None]
+        edge = edge.masked_fill(clear, -1)
+        pulses = select(~clear, state["consequences"])
+        starts = (slots == state["cursor"][..., None]) & ~new
+        actions = torch.arange(self.actions, device=device)
+        used = actions == state["command"][..., None]
+        write = starts.unsqueeze(-1) & used.unsqueeze(-2)
+        edge = torch.where(write, here[..., None, None], edge)
+        pulses = torch.where(write[..., None], outcomes[..., None, None, :], pulses)
+        return {
+            "keys": keys,
+            "count": (count + novel).clamp_max(spec.capacity),
+            "next_free": (state["next_free"] + novel) % spec.capacity,
+            "destinations": edge,
+            "consequences": pulses,
+            "cursor": here,
+            "command": torch.full_like(here, -1),
+        }
+
+    def scores(self, state, values, *, depth=None, rewired=False):
+        """Back up the best discounted individual outcome over known links.
+
+        The aim is a first arrival. An immediate reward competes with the
+        continuation instead of adding to it on every trip around a loop.
+        """
+        depth = self.spec.depth if depth is None else depth
+        if (
+            type(depth) is not int
+            or depth < 1
+            or values.shape != (*state["count"].shape, self.spec.outcomes)
+        ):
+            raise ValueError("Use a positive horizon and a value per outcome")
+        edge = state["destinations"]
+        linked = edge >= 0
+        target = edge.clamp_min(0)
+        if rewired:
+            target = (target + 1) % state["count"][..., None, None].clamp_min(1)
+        target = target.flatten(-2)
+        immediate = (state["consequences"] * values[..., None, None, :]).sum(-1)
+        score = immediate
+        for _ in range(depth - 1):
+            best = score.amax(-1)
+            future = best.gather(-1, target).reshape_as(edge)
+            score = torch.maximum(immediate, self.spec.discount * future * linked)
+        address = state["cursor"][..., None, None].expand(
+            *values.shape[:-1], 1, self.actions
+        )
+
+        def read(table):
+            return table.gather(-2, address.clamp_min(0)).squeeze(-2)
+
+        return read(immediate), read(score)
+
+
+POLICIES = ("plan", "immediate", "rewired", "random")
+
+
+class RouteController(Controller):
+    """Use a sensory encoder, transition memory and empty store fractions."""
+
+    def __init__(self, encoder, actions, spec=MapSpec(), *, policy="plan"):
+        super().__init__()
+        if policy not in POLICIES:
+            raise ValueError("Unknown planning intervention")
+        self.encoder = encoder
+        self.map = TransitionMemory(actions, spec)
+        self.policy = policy
+
+    def initial(self, layout, genes):
+        return self.map.initial(layout)
+
+    def forward(self, observations, memory, genes, rng):
+        encoding = self.encoder.encode(observations["texture"])
+        state = self.map.observe(memory, encoding, observations["intake"])
+        immediate, scores = self.map.scores(
+            state,
+            1 - observations["internal"],
+            depth=1 if self.policy in ("immediate", "random") else self.map.spec.depth,
+            rewired=self.policy == "rewired",
+        )
+        if self.policy == "random":
+            scores = torch.zeros_like(scores)
+        tie = scores == scores.amax(-1, keepdim=True)
+        draw = rng.uniform(*scores.shape, dtype=scores.dtype)
+        choice = draw.masked_fill(~tie, -1).argmax(-1)
+        return Decision(
+            {"motor": choice},
+            {**state, "command": choice},
+            {
+                "code": encoding,
+                "immediate": immediate,
+                "scores": scores,
+                "record": state["cursor"],
+            },
+        )

@@ -6,7 +6,7 @@
 |---|---|
 | Build an organism | [First run](#run-a-first-experiment) · [Use my own simulator](#run-a-brain-in-another-simulator) · [Component boundaries](#what-belongs-where) · [Energy](#reference-energy-accounting) · [Bodily needs](#sense-two-competing-needs) |
 | Change what it can sense | [Encoders and attention](#local-encoders-and-attention) · [Active sensing](#let-each-body-learn-which-sensory-comparisons-to-trust) · [Optical history](#transfer-a-temporal-eye-from-one-body-to-a-population) · [Smell](#put-sight-and-smell-into-a-shared-habitat) |
-| Change how it learns | [Recurrent state](#a-recurrent-brain-for-a-variable-number-of-sites) · [Lifetime learning](#learn-a-policy-inside-one-life) · [Regulation](#let-neural-signals-regulate-private-learning) · [Credit assignment](#regulate-which-private-weights-change) |
+| Change how it learns | [Recurrent state](#a-recurrent-brain-for-a-variable-number-of-sites) · [Lifetime learning](#learn-a-policy-inside-one-life) · [Routes](#learn-routes-from-sensory-changes) · [Regulation](#let-neural-signals-regulate-private-learning) · [Credit assignment](#regulate-which-private-weights-change) |
 | Change what it can do | [Movement](#competing-populations-and-private-movement) · [Contact](#put-independently-controlled-bodies-in-physical-contact) · [Steering options](#learn-when-to-use-an-inherited-motor) · [Sensitivity](#adapt-a-private-feedback-scale) |
 | Study inheritance | [Generations](#whole-generation-replacement) · [Training in a population](#learn-from-a-population-as-it-lives) · [Births and deaths](#give-a-feeding-population-a-life-cycle) · [Inherited synapses](#give-each-body-its-own-rule-for-choosing-a-motor) |
 | Test an explanation | [Interventions](#temporary-interventions-on-a-controller) · [State and replay](#inspect-replay-and-intervene) · [Spatial histories](#compare-spatial-histories) · [Movement statistics](#measure-movement-across-births-and-deaths) |
@@ -1429,3 +1429,34 @@ assert info["relative"].eq(1).all()
 ```
 
 In this habitat every meal is positive. The first completed meal sets the reference to its own magnitude. With `duration` greater than one, movements accumulate into a single measurement. Read the signals on an option boundary. The sample count in memory saturates at `window`. Calibration adds no genes. A newborn begins without a reference even when the inner selector inherits synapses. The [gain experiment](research/relative-intake.md) tests the cost of losing information about absolute intake.
+
+## Learn routes from sensory changes
+
+Use [TransitionMemory](alife/neural/routes.py) when a body can issue discrete commands and sense their consequences. The body may have several needs. A movement can matter later even if it had no value when it was made. Here a learner takes three steps around a loop. Its second step brings a unit of the first nutrient. Back where it started, the learner can choose the command that leads to the meal in two steps.
+
+```python
+import torch
+from alife.core import Layout
+from alife.neural.routes import MapSpec, TransitionMemory
+
+book = TransitionMemory(2, MapSpec(width=3, capacity=4))
+state = book.initial(Layout(1, 1, torch.device("cpu")))
+for key, received, move in [(0, 0, 1), (1, 0, 0), (2, 1, 0), (0, 0, 1)]:
+    # The intake belongs to the previous movement.
+    code = torch.eye(3)[key].view(1, 1, 3)
+    intake = torch.tensor([[[float(received), 0.0]]])
+    state = book.observe(state, code, intake)
+    state["command"] = torch.tensor([[move]])
+
+need = torch.tensor([[[1.0, 0.0]]])
+now, later = book.scores(state, need)
+assert not now.any()
+torch.testing.assert_close(later, 0.8 * need.flip(-1))
+assert not book.scores(state, need.flip(-1))[1].any()
+```
+
+The dimensions are world, individual and feature. Here the three codes are artificial orthogonal readings. In the [route experiment](research/routes-design.md), a frozen denoising encoder converts a noisy local reading to a code. The habitat supplies the consequences of the previous movement only when the next observation arrives. Binding a record to an action taken at the same instant as the intake would shift every prediction by one decision.
+
+The memory matches codes by cosine similarity. The oldest record expires at capacity, including links pointing to it. The last observed outcome and destination overwrite each earlier observation of a given command at a record. Pass the current values of each outcome to `scores`. With nonnegative outcome values it returns one-step value and the highest discounted single payoff reachable within `depth` commands. It assumes zero payoff for unknown actions. It does not estimate uncertainty or sum rewards on repeated visits.
+
+The [example controller](alife/neural/routes.py) uses store deficits as values. It picks uniformly among the best commands. When all stores are full, all commands tie. Each newborn begins with an empty map. The memory has no knowledge of physical coordinates. If two places feel alike, the learner may overwrite the links at one with those of the other.
