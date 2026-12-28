@@ -97,7 +97,9 @@ Suppressing all regulatory drive and replaying the wrong individual's experience
 
 ## 13 · Which property of a moving surface predicts injury?
 
-[Design and pilots](motion-design.md)
+A shared speed measurement at sight and contact let a body change direction after one injury. Reflecting either reading alone reversed its decisions. When the predictive property could change between lives, a positive average concealed failure under one of the two laws.
+
+[Study](motion.md) · [Design](motion-design.md) · [25 policies and tests of evidence order](../results/motion/) · [Inspect a fast return](https://26medias.github.io/artificial-life/inspect.html?record=motion-fast-601.json)
 
 ## 14 · Can reinforcement learning produce an informative scent?
 
