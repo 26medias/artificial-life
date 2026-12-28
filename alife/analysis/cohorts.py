@@ -26,8 +26,12 @@ def decompose(before, after, record, loci):
 
 
 @torch.inference_mode()
-def follow(sim, group, loci, *, worlds, seed, ticks, interval):
-    """Follow a closed population of scalar-trait carriers in independent worlds."""
+def follow(sim, group, loci, *, worlds, seed, ticks, interval, observe=None):
+    """Follow a closed population of scalar-trait carriers in independent worlds.
+
+    An optional observer receives the pre-step population, its decision record
+    and the new population. It should treat all three as read-only.
+    """
     if min(worlds, ticks, interval) < 1 or not loci or len(set(loci)) != len(loci):
         raise ValueError("Specify a positive horizon and distinct traits")
     state = sim.start(worlds, seed=seed)
@@ -57,6 +61,8 @@ def follow(sim, group, loci, *, worlds, seed, ticks, interval):
         state = step.state
         record = step.records[group]
         prior, pop = pop, state.groups[group]
+        if observe is not None:
+            observe(prior, record, pop)
         change += decompose(prior, pop, record, loci)
         births += record.reproduced.sum(1)
         deaths += record.died.sum(1)
