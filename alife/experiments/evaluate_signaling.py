@@ -97,6 +97,13 @@ def measures(raw, cfg):
             raise ValueError("Neighbor has information with no transmission")
     if x["mute_neighbor"][2][..., 1, :].any() or x["mute_exposed"][2][..., 0, :].any():
         raise ValueError("The disabled emitter released a trace")
+    p1, y1, _ = x["coupled"]
+    p2, y2, _ = x["opposite"]
+    if (
+        not (y1[..., 1] + y2.flip(0)[..., 1]).eq(1).all()
+        or not ((p1[..., 1] + p2.flip(0)[..., 1] - 1).abs() <= 1.01 / SCALE).all()
+    ):
+        raise ValueError("Receiver choices should match opposite donors")
     summary = {}
     for label, (p, y, c) in x.items():
         releases = c.ne(0).sum(-1).double()
