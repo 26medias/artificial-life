@@ -288,3 +288,7 @@ Only the first body received feedback. After 16 transfers, the final observer ga
 Two individuals saw the same six contacts in different orders. With four learned comparisons weighted by private prediction scores, the probability assigned to the correct outcome reached 95.5% under an appearance rule and 98.7% under speed. The same confidence increased errors after a sudden reversal.
 
 [Study](evidence.md) · [Design](evidence-design.md) · [Forecasts](../results/evidence/evaluation/) · [Example](../examples/evidence.py)
+
+## 46 · Do different forecasts of injury change how a body moves?
+
+[Reinforcement learning, conflicting cues and free movement](anticipation-design.md)
