@@ -590,3 +590,7 @@ Choosing a memory from its sensory predictions gave 55.51% success. Always using
 ## 97 · Can an individual learn which memory helps it stay fed?
 
 [Experiment design](sustenance-design.md)
+
+## 98 · Can a body learn when to leave a familiar route?
+
+[Experiment design](exploration-design.md)
