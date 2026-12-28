@@ -278,3 +278,7 @@ Only the first body received feedback. After 16 transfers, the final observer ga
 ## 43 · Can using the ground change which collective movement survives?
 
 [Covered and bare ground, independent selection by survival or intake, and exact replay with private access](grazing-design.md)
+
+## 44 · Can a successful group leave a lasting population?
+
+[Competing lineages, extinction and the effect of limiting how much a full body consumes](succession-design.md)
