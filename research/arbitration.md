@@ -121,3 +121,5 @@ python -m alife.experiments.evaluate_arbitration --device cuda
 python -m alife.experiments.arbitration_memory --device cuda
 python -m alife.experiments.inherited_arbitration --device cuda
 ```
+
+A CPU audit recalculated all three sets of estimates from the stored results. Replaying the frozen gates on CUDA matched the archived test trajectories, competition counts and memory interventions for every motor. These checks reuse the same fits and draws.

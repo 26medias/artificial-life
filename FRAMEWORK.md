@@ -1088,3 +1088,20 @@ print("Living", state.groups["cohort"].size.tolist())
 ```
 
 This CPU example produced 45 births across 16 worlds. Replace `"lethal"` with `"harmless"` to disable mortality from capture alone. Replace `"adapted"` with `"masked"` to make the second lineage use the same steering weights as the first with reduced optical sensitivity. Both of these comparisons keep the hunter and the feeding dynamics. A [census](alife/experiments/succession.py) can follow families despite slot reuse. Its optional `observe(tick, before, step)` callback receives a one-based count of completed movements, the state that generated the movement and the resulting transition.
+
+## Predict the first departure from a routine
+
+Run a controlled copy that must take a particular option. Let the body move, react to its own sensors and update private state after every decision. Keep all physical disturbances fixed, with independent uniform draws used only to select an option. Collect the probabilities the selector proposed **before** the intervention. The [first departure analysis](alife/analysis/departure.py) computes the chance of trying any other option while the body is still on that path.
+
+```python
+import torch
+from alife.analysis.departure import first_departure
+
+# Three decisions, one trajectory, two options. Keep taking option zero.
+p = torch.tensor([[.8, .2], [.25, .75], [.5, .5]], dtype=torch.float64)
+statistics = first_departure(p, torch.tensor(0), torch.tensor([.7, .4, .2]))
+print(statistics.survival.tolist())     # [.8, .2, .1]
+print(statistics.first.item())          # 2
+```
+
+Supply distributions shaped `[decisions, *batch, options]` and one long reference index per batch member. `mass` gives the probability of departing on each particular decision. `cumulative` measures departure by that decision. With draws, `first` uses one-based indices and returns one past the end when no departure occurs. A changed choice can affect every later measurement. Only the prefix through the first decision to leave can be predicted from the controlled path. The [paired study](research/departure.md) checks those predictions against free lives.

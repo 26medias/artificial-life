@@ -147,6 +147,8 @@ Can that habit change? With two motors and a private learner, the mean chance of
 
 Can the same learning rule work in unrelated bodies? We trained a [selector in a stationary filter feeder](research/transfer-choice.md) and transferred it to the moving body. A network reading three recent decisions beat the better fixed motor by 3.85 food units. The version with four accumulating signals per option often failed to try the newly useful skill. [Follow two copies of one body](https://26medias.github.io/artificial-life/inspect.html?record=choice-report.json) given different reports about the same meal.
 
+How does a body discover an opportunity? When a previously smooth disk began exposing food, it raised the chance of trying the pushing motor within twelve decisions by [only 0.27 percentage points](research/departure.md). The simpler network tried it in nearly every case, even if the disk stayed smooth.
+
 ## Can groups discover flocking?
 
 An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.

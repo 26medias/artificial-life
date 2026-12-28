@@ -433,7 +433,9 @@ A rule for choosing filters transferred to a body with two steering networks. Th
 
 ## 69 · Can a body detect the need to try another action before it tries one?
 
-[Experiment design](departure-design.md)
+When scraping stopped exposing food, the chance of trying a different motor within twelve decisions rose from 0.25% to nearly 100%. When scraping started, it went from 42.74% to 43.00%. A simpler selector already gave a trial 75% probability before receiving any new evidence.
+
+[Study](departure.md) · [Design](departure-design.md) · [Measurements](../results/departure/) · [Compute a first switch](../FRAMEWORK.md#predict-the-first-departure-from-a-routine)
 
 ## 70 · Does an inherited way of traveling spread when other bodies can compete?
 

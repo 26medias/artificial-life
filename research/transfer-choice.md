@@ -101,7 +101,7 @@ python -m examples.record_choice
 python -m unittest tests.test_choices tests.test_repertoire tests.test_transfer_choice tests.test_trial_choice
 ```
 
-Replace `--audit` with `--reproduce` to rerun both CPU training and the imposed trials. Use `--device cuda --capture 4 --reproduce` for the transfer evaluation. The CPU training rerun matched every saved curve and fitted network. Repeating the imposed trials matched all archived results. CPU and CUDA have different random sequences. A new set can be written separately under `runs/transfer-choice/` with these commands.
+Replace `--audit` with `--reproduce` to rerun both CPU training and the imposed trials. Use `--device cuda --capture 4 --reproduce` for the transfer evaluation. The CPU training rerun matched every saved curve and fitted network. Repeating the imposed trials matched all archived results. A second CUDA evaluation of both body types matched every stored transfer measurement and summary. CPU and CUDA have different random sequences. A new set can be written separately under `runs/transfer-choice/` with these commands.
 
 ```bash
 python -m alife.experiments.transfer_choice
