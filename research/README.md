@@ -344,3 +344,7 @@ Two surfaces can look identical until the eye moves. A controller trained with c
 ## 54 · Can visual experience during an approach give a lineage an advantage?
 
 [Unforced drift, inherited controllers and competition for the same surfaces](competition-design.md)
+
+## 55 · Can a familiar danger change a later decision without touching the body?
+
+[Matched visual histories, interrupted approaches and the replay of internal signals](aftereffect-design.md)
