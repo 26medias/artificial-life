@@ -467,3 +467,44 @@ details p {
     font-size: 0.71rem;
   }
 }
+
+#field-controls:not([hidden]) {
+  margin: -2px 0 14px;
+  display: flex;
+  gap: 8px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+#field-controls label {
+  gap: 8px;
+  font-weight: 600;
+}
+#field-title {
+  overflow-wrap: anywhere;
+}
+#field-help {
+  color: var(--faded);
+}
+#metric-range {
+  color: var(--faded);
+  font:
+    12px ui-monospace,
+    monospace;
+  margin: 5px 3px 0;
+}
+.scale:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--faded);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.ramp {
+  width: min(128px, 23vw);
+  height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0e232e, #17676b, #b6c772);
+}

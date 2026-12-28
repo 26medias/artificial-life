@@ -29,6 +29,101 @@
   };
   const option = (title, value) => new Option(title, String(value));
   const number = (n) => n.toFixed(3).replace(/\.?0+$/, "");
+  const ramp = [
+    [14, 35, 46],
+    [23, 103, 107],
+    [182, 199, 114],
+  ];
+  const palette = Array.from({ length: 256 }, (_, i) => {
+    const u = (i * 2) / 255,
+      j = Math.min(1, Math.floor(u));
+    return ramp[j].map((v, k) =>
+      Math.round(v + (ramp[j + 1][k] - v) * (u - j)),
+    );
+  });
+  function colorIndex(value) {
+    const [lo, hi] = data.field.range;
+    return Math.max(
+      0,
+      Math.min(255, Math.round((255 * (value - lo)) / (hi - lo))),
+    );
+  }
+  function background(ctx, view, panel) {
+    const [nx, ny] = data.field.cells;
+    const pixels = Recording.pixels(data.field, panel.layers[frame][0]);
+    const plane = panel.plane;
+    if (plane.width !== nx || plane.height !== ny) {
+      plane.width = nx;
+      plane.height = ny;
+    }
+    const raster = plane.getContext("2d");
+    const tile = raster.createImageData(nx, ny);
+    for (let i = 0; i < pixels.length; i++) {
+      tile.data.set(palette[pixels.charCodeAt(i)], 4 * i);
+      tile.data[4 * i + 3] = 255;
+    }
+    raster.putImageData(tile, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(plane, 0, 0, view.w, view.h);
+  }
+  function probes(ctx, w, h, readings) {
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    if (!readings) {
+      ctx.fillStyle = "#eef6ee";
+      ctx.font = "13px system-ui";
+      ctx.fillText(selected === null ? "Select a body" : "Body absent", 0, 0);
+      ctx.restore();
+      return;
+    }
+    const n = readings.length - 1;
+    const distance = Math.min(w, h) * 0.34;
+    const radius = Math.min(
+      34,
+      distance * 0.38,
+      distance * Math.sin(Math.PI / Math.max(2, n)) * 0.89,
+    );
+    const marks = readings.map((value, k) => {
+      const theta = (2 * Math.PI * (k - 1)) / n;
+      return {
+        value,
+        x: k ? distance * Math.cos(theta) : 0,
+        y: k ? distance * Math.sin(theta) : 0,
+      };
+    });
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#3a565a";
+    ctx.beginPath();
+    ctx.arc(0, 0, distance, 0, Math.PI * 2);
+    for (const { x, y } of marks) {
+      ctx.moveTo(0, 0);
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    for (const { x, y, value } of marks) {
+      const p = colorIndex(value);
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "rgb(" + palette[p].join(",") + ")";
+      ctx.fill();
+      ctx.strokeStyle = "#bed4d4";
+      ctx.stroke();
+      if (radius >= 12) {
+        ctx.font =
+          "600 " + Math.min(15, radius * 0.53) + "px ui-monospace, monospace";
+        ctx.fillStyle = p >= 164 ? "#081b24" : "#f6fafa";
+        ctx.fillText(
+          value.toFixed(3).replace(/^0\./, "."),
+          x,
+          y,
+          radius * 1.76,
+        );
+      }
+    }
+    ctx.restore();
+  }
   function pause() {
     playing = false;
     $("play").textContent = "Play";
@@ -57,112 +152,164 @@
       { scale } = view;
     ctx.fillStyle = "#0b1f23";
     ctx.fillRect(0, 0, w, h);
-    ctx.save();
-    ctx.translate(view.left, view.top);
-    ctx.beginPath();
-    ctx.rect(0, 0, view.w, view.h);
-    ctx.clip();
-    ctx.fillStyle = "#112d32";
-    ctx.fillRect(0, 0, view.w, view.h);
-    ctx.strokeStyle = "#234347";
-    ctx.lineWidth = 0.7;
-    for (let i = 0; i <= 8; i++) {
-      ctx.beginPath();
-      ctx.moveTo((view.w * i) / 8, 0);
-      ctx.lineTo((view.w * i) / 8, view.h);
-      ctx.moveTo(0, (view.h * i) / 8);
-      ctx.lineTo(view.w, (view.h * i) / 8);
-      ctx.stroke();
-    }
-    function copies(x, y, pad, draw) {
-      const xs = [x],
-        ys = [y];
-      if (data.periodic) {
-        if (x < pad) xs.push(x + view.w);
-        if (x > view.w - pad) xs.push(x - view.w);
-        if (y < pad) ys.push(y + view.h);
-        if (y > view.h - pad) ys.push(y - view.h);
-      }
-      for (const u of xs) for (const v of ys) draw(u, v);
-    }
-    if ($("trails").checked) {
-      ctx.strokeStyle = colors[index];
-      ctx.lineCap = "round";
-      for (let t = Math.max(1, frame - 22); t <= frame; t++) {
-        const prior = panel.byId[t - 1];
-        for (const [id, x, y] of frames[t][2]) {
-          const p = prior.get(id);
-          if (!p) continue;
-          const dx =
-            scale * Recording.delta(x - p[1], data.extent[0], data.periodic);
-          const dy =
-            scale * Recording.delta(y - p[2], data.extent[1], data.periodic);
-          ctx.globalAlpha =
-            (1 - (frame - t) / 24) *
-            (selected === null ? 0.45 : id === selected ? 0.85 : 0.14);
-          ctx.lineWidth = selected === id ? 2.4 : 1.35;
-          copies(x * scale, y * scale, Math.hypot(dx, dy) + 2, (a, b) => {
-            ctx.beginPath();
-            ctx.moveTo(a - dx, b - dy);
-            ctx.lineTo(a, b);
-            ctx.stroke();
-          });
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-    function glyph(x, y, r, angle, focus, marker, still = false) {
-      const radius = Math.min(Math.max(2.5, r * scale), 2 * Math.max(w, h));
-      copies(x * scale, y * scale, 2 * radius + 4, (a, b) => {
-        ctx.save();
-        ctx.translate(a, b);
-        ctx.rotate(angle);
-        if (focus) {
-          ctx.strokeStyle = "#fff";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(0, 0, radius + 4, 0, 2 * Math.PI);
-          ctx.stroke();
-        }
-        ctx.beginPath();
-        if (marker) {
-          ctx.moveTo(radius * 1.28, 0);
-          ctx.lineTo(0, radius);
-          ctx.lineTo(-radius, 0);
-          ctx.lineTo(0, -radius);
-        } else if (still) {
-          ctx.arc(0, 0, radius, 0, Math.PI * 2);
-        } else {
-          ctx.moveTo(radius * 1.32, 0);
-          ctx.lineTo(-radius * 0.87, radius * 0.84);
-          ctx.lineTo(-radius * 0.56, 0);
-          ctx.lineTo(-radius * 0.87, -radius * 0.84);
-        }
-        ctx.closePath();
-        ctx.fillStyle = marker ? "#ff6c72" : focus ? "#fff" : colors[index];
-        ctx.strokeStyle = "#0e2427";
-        ctx.lineWidth = 1.05;
-        ctx.fill();
-        ctx.stroke();
-        if (marker) {
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(radius * 0.8, 0);
-          ctx.stroke();
-        }
-        ctx.restore();
-      });
-    }
-    const still = (row) =>
-      data.restProperty !== undefined && row[5 + data.restProperty] === 0;
-    for (const body of current[2])
-      if (body[0] !== selected)
-        glyph(...body.slice(1, 5), false, false, still(body));
-    for (const [x, y, r, angle] of current[3])
-      glyph(x, y, r, angle, false, true);
+    const mode = data.field ? $("field-mode").value : "off";
     const focus = panel.byId[frame].get(selected);
-    if (focus) glyph(...focus.slice(1, 5), true, false, still(focus));
-    ctx.restore();
+    const samples =
+      data.field?.tips && focus
+        ? panel.layers[frame][1][current[2].indexOf(focus)]
+        : null;
+    const description =
+      mode === "probes"
+        ? "Local readings"
+        : mode === "map"
+          ? "Positions and " + data.field.name
+          : "Positions and headings";
+    canvas.setAttribute(
+      "aria-label",
+      panel.title +
+        " — " +
+        description +
+        (samples && mode !== "off"
+          ? ". Center then clockwise from the right, " +
+            samples.map(number).join(", ")
+          : ""),
+    );
+    canvas.style.cursor = mode === "probes" ? "default" : "crosshair";
+    if (mode === "probes") {
+      probes(ctx, w, h, samples);
+    } else {
+      ctx.save();
+      ctx.translate(view.left, view.top);
+      ctx.beginPath();
+      ctx.rect(0, 0, view.w, view.h);
+      ctx.clip();
+      ctx.fillStyle = "#112d32";
+      ctx.fillRect(0, 0, view.w, view.h);
+      if (mode === "map") {
+        background(ctx, view, panel);
+      } else {
+        ctx.strokeStyle = "#234347";
+        ctx.lineWidth = 0.7;
+        for (let i = 0; i <= 8; i++) {
+          ctx.beginPath();
+          ctx.moveTo((view.w * i) / 8, 0);
+          ctx.lineTo((view.w * i) / 8, view.h);
+          ctx.moveTo(0, (view.h * i) / 8);
+          ctx.lineTo(view.w, (view.h * i) / 8);
+          ctx.stroke();
+        }
+      }
+      function copies(x, y, pad, draw) {
+        const xs = [x],
+          ys = [y];
+        if (data.periodic) {
+          if (x < pad) xs.push(x + view.w);
+          if (x > view.w - pad) xs.push(x - view.w);
+          if (y < pad) ys.push(y + view.h);
+          if (y > view.h - pad) ys.push(y - view.h);
+        }
+        for (const u of xs) for (const v of ys) draw(u, v);
+      }
+      if ($("trails").checked) {
+        ctx.strokeStyle = colors[index];
+        ctx.lineCap = "round";
+        for (let t = Math.max(1, frame - 22); t <= frame; t++) {
+          const prior = panel.byId[t - 1];
+          for (const [id, x, y] of frames[t][2]) {
+            const p = prior.get(id);
+            if (!p) continue;
+            const dx =
+              scale * Recording.delta(x - p[1], data.extent[0], data.periodic);
+            const dy =
+              scale * Recording.delta(y - p[2], data.extent[1], data.periodic);
+            ctx.globalAlpha =
+              (1 - (frame - t) / 24) *
+              (selected === null ? 0.45 : id === selected ? 0.85 : 0.14);
+            ctx.lineWidth = selected === id ? 2.4 : 1.35;
+            copies(x * scale, y * scale, Math.hypot(dx, dy) + 2, (a, b) => {
+              ctx.beginPath();
+              ctx.moveTo(a - dx, b - dy);
+              ctx.lineTo(a, b);
+              ctx.stroke();
+            });
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+      function glyph(x, y, r, angle, focus, marker, still = false) {
+        const radius = Math.min(Math.max(2.5, r * scale), 2 * Math.max(w, h));
+        copies(x * scale, y * scale, 2 * radius + 4, (a, b) => {
+          ctx.save();
+          ctx.translate(a, b);
+          ctx.rotate(angle);
+          if (focus) {
+            ctx.strokeStyle = "#fff";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, radius + 4, 0, 2 * Math.PI);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          if (marker) {
+            ctx.moveTo(radius * 1.28, 0);
+            ctx.lineTo(0, radius);
+            ctx.lineTo(-radius, 0);
+            ctx.lineTo(0, -radius);
+          } else if (still) {
+            ctx.arc(0, 0, radius, 0, Math.PI * 2);
+          } else {
+            ctx.moveTo(radius * 1.32, 0);
+            ctx.lineTo(-radius * 0.87, radius * 0.84);
+            ctx.lineTo(-radius * 0.56, 0);
+            ctx.lineTo(-radius * 0.87, -radius * 0.84);
+          }
+          ctx.closePath();
+          ctx.fillStyle = marker ? "#ff6c72" : focus ? "#fff" : colors[index];
+          ctx.strokeStyle = "#0e2427";
+          ctx.lineWidth = 1.05;
+          ctx.fill();
+          ctx.stroke();
+          if (marker) {
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(radius * 0.8, 0);
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+      }
+      const still = (row) =>
+        data.restProperty !== undefined && row[5 + data.restProperty] === 0;
+      for (const body of current[2])
+        if (body[0] !== selected)
+          glyph(...body.slice(1, 5), false, false, still(body));
+      for (const [x, y, r, angle] of current[3])
+        glyph(x, y, r, angle, false, true);
+      if (mode === "map" && samples) {
+        const r = data.field.span * scale;
+        copies(focus[1] * scale, focus[2] * scale, r + 3, (x, y) => {
+          for (let i = 0; i < data.field.tips; i++) {
+            const a = (i * 2 * Math.PI) / data.field.tips;
+            ctx.beginPath();
+            ctx.arc(
+              x + r * Math.cos(a),
+              y + r * Math.sin(a),
+              Math.min(2.6, r * 0.12),
+              0,
+              Math.PI * 2,
+            );
+            ctx.fillStyle =
+              "rgb(" + palette[colorIndex(samples[i + 1])].join(",") + ")";
+            ctx.strokeStyle = "#ecf7ff";
+            ctx.lineWidth = 0.9;
+            ctx.fill();
+            ctx.stroke();
+          }
+        });
+      }
+      if (focus) glyph(...focus.slice(1, 5), true, false, still(focus));
+      ctx.restore();
+    }
     panel.count.textContent =
       current[2].length === 1 ? "1 body" : current[2].length + " bodies";
     panel.values.forEach(
@@ -184,15 +331,30 @@
     const { ctx, w, h } = context($("history"));
     const n = panels[0].frames.length;
     const series = Number($("metric").value);
-    let low = 0,
-      high = 0;
+    let low = Infinity,
+      high = -Infinity;
     for (const p of panels)
       for (const row of p.frames) {
         low = Math.min(low, row[1][series]);
         high = Math.max(high, row[1][series]);
       }
+    $("metric-range").textContent =
+      low === high
+        ? "Fixed at " + number(low)
+        : number(low) + " to " + number(high);
+    if (low === high) {
+      low -= 0.5;
+      high += 0.5;
+    }
     const x = (i) => 7 + ((w - 14) * i) / Math.max(1, n - 1);
     const y = (v) => h - 2 - ((h - 5) * (v - low)) / (high - low || 1);
+    if (low < 0 && high > 0) {
+      ctx.strokeStyle = "#a6bdbd";
+      ctx.beginPath();
+      ctx.moveTo(x(0), y(0));
+      ctx.lineTo(x(n - 1), y(0));
+      ctx.stroke();
+    }
     for (const [index, p] of panels.entries()) {
       ctx.beginPath();
       ctx.strokeStyle = strokes[index];
@@ -216,6 +378,16 @@
     const n = panels[0].frames.length;
     frame = Math.max(0, Math.min(n - 1, frame));
     panels.forEach(map);
+    if (data.field) {
+      const mode = $("field-mode").value;
+      $("field-help").textContent =
+        mode === "probes"
+          ? "Selected body · measured before movement"
+          : mode === "map"
+            ? "Observer view · all cells"
+            : "Field hidden";
+      document.querySelector(".scale").hidden = mode === "off";
+    }
     $("tick").textContent = "Tick " + panels[0].frames[frame][0];
     $("cursor").value = frame;
     $("previous").disabled = frame === 0;
@@ -285,6 +457,15 @@
     pause();
     data = value;
     loaded = source;
+    $("field-controls").hidden = !data.field;
+    if (data.field) {
+      $("field-mode").value = "map";
+      $("field-mode").querySelector('[value="probes"]').disabled =
+        !data.field.tips;
+      $("field-title").textContent = data.field.name;
+      $("field-low").textContent = number(data.field.range[0]);
+      $("field-high").textContent = number(data.field.range[1]);
+    }
     selected = null;
     $("panels").replaceChildren();
     const ids = new Set();
@@ -316,6 +497,7 @@
           ),
       );
       canvas.addEventListener("click", (event) => {
+        if (data.field && $("field-mode").value === "probes") return;
         const rect = canvas.getBoundingClientRect();
         const v = Recording.viewport(rect.width, rect.height, data.extent);
         const q = [
@@ -333,6 +515,9 @@
       });
       return {
         canvas,
+        title: entry.title,
+        layers: entry.layers,
+        plane: data.field ? document.createElement("canvas") : null,
         values,
         byId,
         frames: entry.frames,
@@ -417,6 +602,7 @@
   $("focus").onchange = (e) =>
     follow(e.target.value === "" ? null : Number(e.target.value));
   $("trails").onchange = draw;
+  $("field-mode").onchange = draw;
   $("previous").onclick = () => seek(frame - 1);
   $("next").onclick = () => seek(frame + 1);
   $("cursor").oninput = (e) => seek(Number(e.target.value));

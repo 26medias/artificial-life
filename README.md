@@ -54,7 +54,7 @@ Every individual gets a motor attached at a different angle. It can sense the st
 
 [![Energy and survival before and after a hidden change to the body](results/motor/learning.png)](research/motor-learning.md)
 
-[Learn an action policy from scratch](FRAMEWORK.md#learn-a-policy-inside-one-life) · [Reversal and transfer tests](research/motor-learning.md) · [What happens when the rate of forgetting is inherited?](research/learning-ecology.md)
+[Inspect the full field and local readings](https://26medias.github.io/artificial-life/inspect.html?record=motor-reversal.json) · [Learn an action policy from scratch](FRAMEWORK.md#learn-a-policy-inside-one-life) · [Reversal and transfer tests](research/motor-learning.md) · [What happens when the rate of forgetting is inherited?](research/learning-ecology.md)
 
 With births and deaths, populations in stable worlds evolved to keep more of their movement weights. When descendants of each population competed for the same resources, the stable lineage stayed ahead even in changing worlds. The [competition test](research/learning-ecology.md#do-descendants-do-best-at-home) separates a change in the inherited trait from a survival advantage.
 

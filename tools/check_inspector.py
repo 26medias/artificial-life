@@ -1,6 +1,7 @@
 """Optional browser check for playback, controls and safe local file import."""
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -126,5 +127,42 @@ with sync_playwright() as p:
     for width in (360, 420, 760, 1080):
         page.set_viewport_size({"width": width, "height": 820})
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1370, "height": 950})
+    page.select_option("#recording", "motor-reversal.json")
+    expect(page.locator("#tick")).to_have_text("Tick 352")
+    expect(page.locator("#field-mode")).to_have_value("map")
+    expect(page.locator("#field-title")).to_have_text("Available stock")
+    expect(page.locator(".body").last).to_contain_text("Mount (°) 180")
+    expect(page.locator(".scale")).to_be_visible()
+
+    def canvases():
+        return page.locator(".world").evaluate_all("xs=>xs.map(x=>x.toDataURL())")
+
+    maps = canvases()
+    assert maps[0] != maps[1]
+    page.screenshot(path=out / "field.png", full_page=True)
+    page.select_option("#field-mode", "probes")
+    expect(page.locator(".world").first).to_have_attribute(
+        "aria-label", re.compile("Center then clockwise")
+    )
+    assert canvases() != maps
+    page.locator("#landmarks").get_by_text("Motor turns").click()
+    expect(page.locator("#tick")).to_have_text("Tick 320")
+    before = canvases()
+    assert before[0] == before[1]
+    page.locator("#next").click()
+    assert len(set(canvases())) == 2
+    for width in (360, 420, 760, 1080):
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        if width == 420:
+            page.screenshot(path=out / "mobile-receptors.png", full_page=True)
+    page.select_option("#field-mode", "off")
+    expect(page.locator(".scale")).not_to_be_visible()
+    page.select_option("#recording", "motor-retention.json")
+    expect(page.locator("#field-mode")).to_have_value("map")
+    expect(page.locator(".measures").last).to_contain_text("99.000")
+    page.select_option("#recording", "free-3001.json")
+    expect(page.locator("#field-controls")).not_to_be_visible()
     assert not errors, errors
     b.close()

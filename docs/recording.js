@@ -8,6 +8,30 @@ const Recording = (() => {
         "Expected a paired alife.xy.v1 recording with two synchronized timelines.",
       );
   }
+  function pixels(field, encoded) {
+    const n = field.cells[0] * field.cells[1];
+    check(
+      typeof encoded === "string" &&
+        encoded.length === 4 * Math.ceil(n / 3) &&
+        /^[A-Za-z0-9+/]+={0,2}$/.test(encoded),
+    );
+    const row = atob(encoded);
+    check(row.length === n);
+    return row;
+  }
+  function layer(field, pair, count) {
+    check(Array.isArray(pair) && pair.length === 2);
+    pixels(field, pair[0]);
+    const samples = pair[1];
+    check(
+      Array.isArray(samples) &&
+        samples.length === (field.tips ? count : 0) &&
+        samples.every(
+          (a) =>
+            Array.isArray(a) && a.length === 1 + field.tips && a.every(numeric),
+        ),
+    );
+  }
   function families(frames, property) {
     const index = new Map();
     for (const [t, row] of frames.entries()) {
@@ -68,10 +92,39 @@ const Recording = (() => {
         data.properties.every(label),
     );
     check(Array.isArray(data.panels) && data.panels.length === 2);
+    const f = data.field;
+    if (f !== undefined) {
+      check(
+        f &&
+          label(f.name) &&
+          f.name.length &&
+          Array.isArray(f.cells) &&
+          f.cells.length === 2 &&
+          f.cells.every((x) => Number.isInteger(x) && x >= 1 && x <= 512) &&
+          Array.isArray(f.range) &&
+          f.range.length === 2 &&
+          f.range.every(numeric) &&
+          f.range[0] < f.range[1],
+      );
+      if (f.tips !== undefined || f.span !== undefined)
+        check(
+          Number.isInteger(f.tips) &&
+            f.tips > 0 &&
+            f.tips <= 64 &&
+            numeric(f.span) &&
+            f.span > 0,
+        );
+    }
     const ticks = [];
     for (const [side, panel] of data.panels.entries()) {
       check(panel && label(panel.title) && Array.isArray(panel.frames));
       check(panel.frames.length > 0 && panel.frames.length <= 50000);
+      check(
+        f
+          ? Array.isArray(panel.layers) &&
+              panel.layers.length === panel.frames.length
+          : panel.layers === undefined,
+      );
       if (side) check(panel.frames.length === ticks.length);
       for (const [index, row] of panel.frames.entries()) {
         check(Array.isArray(row) && row.length === 4);
@@ -88,6 +141,7 @@ const Recording = (() => {
             metrics.every(numeric),
         );
         check(Array.isArray(bodies) && bodies.length <= 3000);
+        if (f) layer(f, panel.layers[index], bodies.length);
         const ids = new Set();
         for (const body of bodies) {
           check(
@@ -186,6 +240,6 @@ const Recording = (() => {
     }
     return best;
   }
-  return { validate, viewport, delta, closest, families };
+  return { validate, viewport, delta, closest, families, pixels };
 })();
 if (typeof module !== "undefined") module.exports = Recording;

@@ -1,10 +1,14 @@
+import base64
 import json
 import unittest
 from pathlib import Path
 
-from alife.analysis.recording import Frame, comparison
+import torch
+
+from alife.analysis.recording import Frame, comparison, scalar_field
 from examples.record_contact import ROOT as POLICIES
 from examples.record_contact import record as contact
+from examples.record_motor import record as motor
 from examples.record_movement import ROOT, record
 from examples.record_pursuit import record as pursuit
 
@@ -47,6 +51,39 @@ class RecordingTests(unittest.TestCase):
                 for u, v in zip(x[2], y[2], strict=True):
                     for m, n in zip(u, v, strict=True):
                         self.assertAlmostEqual(m, n, places=4)
+
+    def test_field_matches_the_predecision_stock_and_receptors(self):
+        archived = json.loads(Path("docs/records/motor-reversal.json").read_text())
+        prefix = motor("reversal", ticks=4)
+        self.assertEqual(archived["field"], prefix["field"])
+        for a, b in zip(archived["panels"], prefix["panels"], strict=True):
+            self.assertEqual(a["layers"][:4], b["layers"])
+            self.assertEqual(a["frames"][:4], b["frames"])
+
+    def test_map_uses_row_major_pixels_without_changing_field(self):
+        x = torch.tensor([[0.0, 0.2, 0.4], [0.6, 0.8, 1.0]])
+        before = x.clone()
+        layer = scalar_field("Density", x, limits=(0, 1))
+        self.assertEqual(layer.spec["cells"], [2, 3])
+        self.assertEqual(
+            list(base64.b64decode(layer.pixels)), [0, 153, 51, 204, 102, 255]
+        )
+        torch.testing.assert_close(x, before)
+        with self.assertRaises(ValueError):
+            scalar_field("Bad", x, limits=(0, 0))
+        with self.assertRaises(ValueError):
+            scalar_field("Bad", x, limits=(0, 1), span=0.1)
+        a = Frame(0, [0.5], [], [], layer)
+        b = Frame(0, [0.5], [], [])
+        with self.assertRaises(ValueError):
+            comparison(
+                "different",
+                ("a", [a]),
+                ("b", [b]),
+                extent=(2, 3),
+                periodic=True,
+                metrics=["x"],
+            )
 
     def test_reject_mismatched_times_and_channels(self):
         a = Frame(0, [0.5], [], [])

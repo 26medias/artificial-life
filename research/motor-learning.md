@@ -6,6 +6,8 @@ Each organism starts with a motor mounted at an unknown angle. It can measure lo
 
 ![Net energy trajectories in stable and reversed bodies, followed by survival of fresh bodies with transplanted policies](../results/motor/learning.png)
 
+[Watch the same life branch at tick 320](https://26medias.github.io/artificial-life/inspect.html?record=motor-reversal.json). Use **Full field** for the habitat or **Receptors** for the nine readings from the body. At **Motor turns** the readings still agree. At **First feedback** they differ. The [second recording](https://26medias.github.io/artificial-life/inspect.html?record=motor-retention.json) instead reverses both motors and varies the forgetting rate from birth. Both use a separate inspection seed. In this example even the full-retention learner starts gaining energy again near the end, an uncommon outcome in the study.
+
 ## What did each individual learn?
 
 A [ring of sensors](../alife/neural/ring.py) measures the local stock around the body. A movement takes the body to a new cell where it tries to absorb part of the remaining stock. Movement costs energy and depleting one cell can make a return there less useful. Each body can rest or issue one of eight motor commands. It starts with zero action weights, zero value estimates and no information about the mounting. The first action is uniform. There is no shared training phase.

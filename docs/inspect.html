@@ -77,6 +77,22 @@
         <span id="state" role="status">Loading…</span>
       </div>
       <p id="error" role="alert" hidden></p>
+      <div id="field-controls" hidden>
+        <label>
+          View
+          <select id="field-mode" aria-label="Field view">
+            <option value="map">Full field</option>
+            <option value="probes">Receptors</option>
+            <option value="off">Positions only</option>
+          </select>
+        </label>
+        <span id="field-title"></span>
+        <span class="scale"
+          ><span id="field-low"></span><span class="ramp"></span
+          ><span id="field-high"></span
+        ></span>
+        <span id="field-help"></span>
+      </div>
       <section id="panels" aria-label="Recorded worlds"></section>
       <div class="transport">
         <button id="play" class="primary" type="button" disabled>Play</button>
@@ -127,6 +143,7 @@
             disabled
           ></select>
         </label>
+        <output id="metric-range" for="metric"></output>
         <div id="landmarks" role="group" aria-label="Jump to an event"></div>
       </div>
       <p id="note"></p>

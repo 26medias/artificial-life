@@ -146,6 +146,14 @@ The versioned format is `alife.xy.v1`. Its top-level fields are a name, a note, 
 
 By default the viewer starts paused three quarters of the way through a recording. A recording can specify an existing frame with `startTick` and a body ID with `focusBody`. The [pursuit example](examples/record_pursuit.py) uses both options to compare two individuals when energy transfer becomes possible again. Drag to the beginning to compare initial conditions. Playback advances at twelve recorded frames per second at normal speed. `python tools/check_inspector.py` runs browser checks against a locally served catalog when Playwright and Chrome are installed.
 
+### Inspect the surroundings and the receptor readings
+
+Open [the motor comparison](https://26medias.github.io/artificial-life/inspect.html?record=motor-reversal.json). Jump to **Motor turns**, then choose **Receptors**. The two arrays still agree. Advance one tick to see the first new consequences. These are recorded local measurements. The full-field view is available to an observer. The controller never has access to that map.
+
+Run `python -m examples.record_motor` and open a file from `runs/recordings/`. To add this information to a different recording, pass `layer=scalar_field(name, plane, limits=(low, high), samples=values, span=radius)` to `observe`. Supply one [x, y] field and one row per visible body in the same slot order, with the center reading first. Tips begin at +x and proceed toward +y at equal angles. Omit both `samples` and `span` for just a map.
+
+A field adds top-level `field` metadata with `name`, `cells` as [width, height], `range` and optional `span` and `tips`. A panel's `layers` list aligns with its frames. Each entry contains a base64 string followed by the array of receptor rows. The display plane stores one byte per cell in rows along x, clipped to the declared range and rounded to the nearest of 256 levels. Values at receptors are saved separately to five decimal places. Reconstruction from the displayed map has quantization error. Record the actual physical readings before any neural processing.
+
 ### Compare private memory mechanisms
 
 A site controller can retain separate events or update a bounded dictionary of normalized sensory keys. Widths, similarity, discount and write threshold are part of its specification. Keys, experienced effects, occupancy and private fast weights belong to each life. Saving a trained policy and starting it again gives a fresh state. To preserve a specific life, save the engine checkpoint instead.

@@ -417,5 +417,15 @@
     "title": "Pursuit at 0.125 · Speed fit 619",
     "file": "pursuit-fast-619.json",
     "group": "Reactive pursuit"
+  },
+  {
+    "title": "One motor changes direction",
+    "group": "Motor learning",
+    "file": "motor-reversal.json"
+  },
+  {
+    "title": "Forgetting after a motor change",
+    "group": "Motor learning",
+    "file": "motor-retention.json"
   }
 ]

@@ -51,6 +51,22 @@ test("paired spatial records have synchronized times and matching initial bodies
       const offset = 5 + pair.properties.indexOf("Feedback");
       assert.equal(a.frames[7][2][0][offset], -1);
       assert.equal(b.frames[7][2][0][offset], 1);
+    } else if (item.file.startsWith("motor-")) {
+      assert.equal(a.frames.length, 640);
+      assert.equal(pair.startTick, 352);
+      assert.equal(pair.focusBody, 0);
+      assert.deepEqual(pair.field.cells, [24, 24]);
+      assert.equal(pair.field.tips, 8);
+      assert.equal(pair.field.span, 0.16);
+      if (item.file !== "motor-retention.json") {
+        assert.deepEqual(a.frames.slice(0, 320), b.frames.slice(0, 320));
+        assert.deepEqual(a.layers.slice(0, 321), b.layers.slice(0, 321));
+        const mount = 5 + pair.properties.indexOf("Mount (°)");
+        assert.equal(
+          Math.abs(a.frames[320][2][0][mount] - b.frames[320][2][0][mount]),
+          180,
+        );
+      }
     } else if (item.file.startsWith("community-")) {
       assert.equal(a.frames.length, 401);
       for (const panel of pair.panels) {
@@ -129,4 +145,75 @@ test("family identities cannot switch parents or form cycles", () => {
   assert.throws(() => R.families([a, b], 0));
   const index = R.families([a], 0);
   assert.deepEqual(index.get(0).children, [1]);
+});
+
+test("all recorded receptor samples agree with the separately quantized field", () => {
+  for (const name of read("catalog.json").filter((x) =>
+    x.file.startsWith("motor-"),
+  )) {
+    const pair = read(name.file);
+    const {
+      cells: [nx, ny],
+      range: [low, high],
+      span,
+      tips,
+    } = pair.field;
+    for (const panel of pair.panels) {
+      for (const [tick, [layer, samples]] of panel.layers.entries()) {
+        const bytes = R.pixels(pair.field, layer);
+        const value = (x, y) =>
+          low +
+          ((high - low) *
+            bytes.charCodeAt(((y + ny) % ny) * nx + ((x + nx) % nx))) /
+            255;
+        for (const [n, [id, px, py]] of panel.frames[tick][2].entries()) {
+          for (const [k, sample] of samples[n].entries()) {
+            const a = ((k - 1) * 2 * Math.PI) / tips;
+            const x =
+              ((px + (k ? span * Math.cos(a) : 0)) * nx) / pair.extent[0] - 0.5;
+            const y =
+              ((py + (k ? span * Math.sin(a) : 0)) * ny) / pair.extent[1] - 0.5;
+            const i = Math.floor(x),
+              j = Math.floor(y),
+              dx = x - i,
+              dy = y - j;
+            const estimate =
+              (1 - dy) * ((1 - dx) * value(i, j) + dx * value(i + 1, j)) +
+              dy * ((1 - dx) * value(i, j + 1) + dx * value(i + 1, j + 1));
+            assert.ok(
+              Math.abs(estimate - sample) < 0.00026,
+              "Field differs for body " + id + " at tick " + tick,
+            );
+          }
+        }
+      }
+    }
+  }
+});
+test("local imports reject malformed maps and receptor samples", () => {
+  const pair = read("motor-reversal.json");
+  pair.panels.forEach((p) => {
+    p.frames.length = 1;
+    p.layers.length = 1;
+  });
+  pair.startTick = 0;
+  delete pair.landmarks;
+  R.validate(pair);
+  for (const damage of [
+    (p) => p.panels[0].layers.pop(),
+    (p) => (p.panels[0].layers[0][0] = "bad"),
+    (p) => (p.panels[0].layers[0][0] = "?".repeat(768)),
+    (p) => p.panels[1].layers[0][1].pop(),
+    (p) => (p.panels[1].layers[0][1][0][1] = NaN),
+    (p) => (p.field.cells = [0, 1]),
+    (p) => (p.field.cells = [24, 512]),
+    (p) => (p.field.range = [0.1, 0.1]),
+    (p) => (p.field.tips = 65),
+    (p) => delete p.field.span,
+    (p) => delete p.field,
+  ]) {
+    const bad = structuredClone(pair);
+    damage(bad);
+    assert.throws(() => R.validate(bad));
+  }
 });
