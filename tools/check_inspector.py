@@ -335,6 +335,26 @@ with sync_playwright() as p:
         page.select_option("#bearing", "59")
         assert len(set(page.locator(".reading").all_text_contents())) == 1
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    for case, outcome in (("dusk", "-1"), ("reversal", "1")):
+        page.select_option("#recording", f"nocturnal-{case}.json")
+        expect(page.locator("#tick")).to_have_text("Tick 48")
+        expect(page.locator("#field-mode")).to_have_value("map")
+        expect(page.locator("#field-title")).to_contain_text("Log total scent")
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        page.set_viewport_size({"width": 1370, "height": 950})
+        if case == "dusk":
+            page.screenshot(path=out / "nocturnal.png", full_page=True)
+        page.select_option("#field-mode", "ring-0")
+        expect(page.locator("#bearing option")).to_have_count(9)
+        page.select_option("#bearing", "6")
+        assert len(set(page.locator(".reading").all_text_contents())) == 1
+        page.locator("#landmarks").get_by_text("Contact feedback").click()
+        expect(page.locator("#tick")).to_have_text("Tick 54")
+        expect(page.locator(".body").last).to_contain_text("Last outcome " + outcome)
+        page.select_option("#field-mode", "ring-9")
+        expect(page.locator("#bearing option")).to_have_count(65)
+        page.set_viewport_size({"width": 360, "height": 820})
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.select_option("#recording", "free-3001.json")
     expect(page.locator("#optics-control")).to_be_hidden()
     expect(page.locator("#field-controls")).not_to_be_visible()

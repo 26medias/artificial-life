@@ -507,5 +507,15 @@
     "file": "passing-161061.json",
     "title": "Two passing paths · actor 161061",
     "group": "Individual learning"
+  },
+  {
+    "file": "nocturnal-dusk.json",
+    "title": "Escaping a familiar material in the dark",
+    "group": "Individual learning"
+  },
+  {
+    "file": "nocturnal-reversal.json",
+    "title": "Avoiding a material that now helps",
+    "group": "Individual learning"
   }
 ]

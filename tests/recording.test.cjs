@@ -36,6 +36,36 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("nocturnal-")) {
+      assert.equal(pair.startTick, 48);
+      assert.equal(a.frames.length, 61);
+      assert.deepEqual(a.frames.slice(0, 48), b.frames.slice(0, 48));
+      assert.deepEqual(a.rings.slice(0, 50), b.rings.slice(0, 50));
+      assert.deepEqual(a.layers.slice(0, 50), b.layers.slice(0, 50));
+      assert.equal(pair.rings.length, 15);
+      for (const panel of pair.panels) {
+        assert.equal(panel.frames[44][2][0][8], -1);
+        for (const [tick, rings] of panel.rings.entries()) {
+          const closed = tick < 48 ? rings.slice(0, 9) : rings.slice(9);
+          assert.equal(panel.frames[tick][2][0][7], Number(tick >= 48));
+          assert.ok(closed.flat(2).every((x) => x === 0));
+        }
+        assert.ok(
+          panel.rings[48]
+            .slice(0, 9)
+            .flat(2)
+            .some((x) => x > 0),
+        );
+      }
+      assert.ok(a.frames[48][1][0] < -0.8);
+      assert.ok(Math.abs(b.frames[48][1][0]) < 0.01);
+      assert.equal(a.frames[48][2][0][6], b.frames[48][2][0][6]);
+      assert.notEqual(a.frames[49][2][0][6], b.frames[49][2][0][6]);
+      assert.equal(a.frames[54][2][0][8], 0);
+      assert.equal(
+        b.frames[54][2][0][8],
+        item.file === "nocturnal-dusk.json" ? -1 : 1,
+      );
     } else if (item.file.startsWith("passing-")) {
       assert.equal(a.frames.length, 31);
       assert.equal(pair.startTick, 17);

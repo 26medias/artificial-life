@@ -39,3 +39,18 @@ For each individual, independently choose a sign for each of the 12 odor coordin
 - Report the progression after a switch. In the reversing condition contrast the first 12 dark decisions with the last 12. A drop in performance could indicate generalization from an obsolete experience.
 
 Changes after the switch include the consequences of subsequent actions and learning. The test can attribute an initial difference to which associations the other sense can read. It cannot distinguish an inherited disposition from an independently learned one, establish transfer to arbitrary senses, or show that smell and vision developed together under natural selection.
+
+## Replay supplement
+
+[Keep the effects stable](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-dusk.json) · [Reverse the effects](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-reversal.json) · [Reproduce both histories](../examples/record_nocturnal.py)
+
+After specifying the comparisons above, we chose the fifth of 256 extra CPU histories from seed 167173 and actor 167011 to illustrate a change in action and outcome. Both panels start with identical observations and actions. The right panel reflects some coordinates of its odor keys. Select a Light channel up to tick 47 and a Compound channel from tick 48 onward. The full field is available only to the observer.
+
+- **44** — The body feels an injury.
+- **48** — The lights go out. The only current surface has the same signature as the one that caused the injury. It has yet to leave a detectable trail. Releases of that material from five to eight ticks earlier supply 99.998% of the total concentration across the eight sites, measured before the logarithm. The left panel recalls −.898 and the right recalls −.004.
+- **49** — The two bodies still sense the same mixture. The left moves. The right rests.
+- **54** — The left receives no contact feedback. The right receives an injury in the stable world and a gain in the reversed world.
+
+A separate check removes the matching releases once, at tick 48, leaving the other trail and future emissions intact. This reduces the left body's probability of moving at tick 49 from 83.11% to .13%. Its first movement in darkness comes at tick 51. It still receives no contact feedback through tick 54. In this history the old trail affects timing. The change in memory coordinates has a different effect on the outcome.
+
+Run `python -m examples.record_nocturnal` from the repository root to repeat the intervention and write the two recordings to `runs/nocturnal-view`.
