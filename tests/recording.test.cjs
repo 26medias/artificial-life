@@ -122,6 +122,22 @@ test("paired spatial records have synchronized times and matching initial bodies
         injuries,
         item.file === "passing-161037.json" ? [[6, 23], [6]] : [[6], [6, 23]],
       );
+    } else if (item.file === "risk.json") {
+      assert.equal(pair.startTick, 11);
+      assert.deepEqual(a.frames.slice(0, 8), b.frames.slice(0, 8));
+      for (let t = 8; t <= 11; t++) {
+        assert.deepEqual(a.frames[t][3], b.frames[t][3]);
+        assert.deepEqual(a.rings[t].slice(3), b.rings[t].slice(3));
+        assert.deepEqual(a.rings[t][0], b.rings[t][0]);
+        const x = a.frames[t][2][0], y = b.frames[t][2][0];
+        assert.deepEqual(x.slice(0, 6), y.slice(0, 6));
+        assert.equal(x[6] === y[6], t < 11);
+      }
+      assert.ok(a.rings[11][0][0][37] > 0.89);
+      assert.deepEqual(a.frames[14][1], [2, 28, 14, 18]);
+      assert.deepEqual(b.frames[14][1], [18, 12, 0, 0]);
+      assert.deepEqual(a.frames[15][2][0].slice(-2), [14, 12]);
+      assert.deepEqual(b.frames[15][2][0].slice(-2), [16, 14]);
     } else if (item.file === "recall.json") {
       assert.equal(pair.startTick, 17);
       assert.deepEqual(a.frames.slice(0, 14), b.frames.slice(0, 14));

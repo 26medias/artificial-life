@@ -56,3 +56,28 @@ python -m alife.experiments.evaluate_risk --policies results/risk/pilot --out re
 ```
 
 For the training run replace `--audit` with `--device cuda --graph --reproduce`. The second command regenerates the CPU decisions. Its `--audit` option instead rebuilds balances, time alive, death and paired comparisons from stored contacts and actions.
+
+## Development check after longer training
+
+[Replay the split at tick 11](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11) · [Replay source](../examples/record_risk.py)
+
+One buffered controller trained for 1,200 batches behaved differently from its 400-batch pilot. On the same 256 CPU approaches and action draws, it took the damaging meal much more often when hungry. The gap after a harmless meal stayed small. Each cell counts contacts out of the number of approaches in that row. The last column subtracts the harmless gap from the injury gap in percentage points.
+
+| Buffered fit 197011 | Trials per cell | Injury, hungry | Injury, frail | Harmless, hungry | Harmless, frail | Difference of gaps |
+|---|---:|---:|---:|---:|---:|---:|
+| [400 batches](../results/risk/pilot-test/buffered-197011.json.gz), CPU | 256 | 62 | 34 | 251 | 227 | +1.56 |
+| [1,200 batches](../results/risk/extended-test/buffered-197011.json.gz), same CPU trials | 256 | 244 | 17 | 256 | 238 | +81.64 |
+| [1,200 batches](../results/risk/evaluation/buffered-197011.json.gz), new CUDA trials | 1,024 | 967 | 71 | 1,024 | 966 | +81.84 |
+
+In the new trials, changing the material reduced that difference to −0.10 points. Blocking the motor system’s access to the record gave −0.29 points. Blocking only the regulator’s access left +87.21 points. In free lives the intact individual averaged 49.45 steps, compared with 47.79 without recall and 40.03 with fixed reserve readings. These observations come from one training seed. They cannot tell us how often this behavior develops.
+
+In the replay the organism had to keep still until tick 8. The two copies then took the same first three actions. At tick 11 inspect bearing 208.125°. Both retrieve 0.89903 on the injury channel. The left copy moves down and the right moves right. At tick 14 the left copy has two energy units remaining. Contact feeds and injures it. Both copies survive the test. If we prevent the vulnerable copy from reading the record at the return, it dies at tick 15. We selected the first of 64 pairs meeting these survival conditions in a separate CPU sample, seed 198301. The replay illustrates the mechanism and does not enter the table.
+
+```bash
+python -m alife.experiments.risk --out results/risk/policies --modes buffered --seeds 197011 --audit
+python -m alife.experiments.evaluate_risk --out results/risk/extended-test --repeat-pilot-scenes --reproduce
+python -m alife.experiments.evaluate_risk --out results/risk/evaluation --modes buffered --seeds 197011 --audit
+python -m examples.record_risk
+```
+
+The second command repeats the pilot scenes with the longer fit. For the CUDA trials, replace `--audit` with `--device cuda --reproduce`. For the [policy](../results/risk/policies/buffered-197011.json.gz), also add `--graph`. Replay generation writes a local recording in `runs/risk-view`.

@@ -547,7 +547,7 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 
 ## 88 · Can an injury teach a moving body when to risk another one?
 
-[Experiment design](risk-design.md)
+[Experiment design](risk-design.md) · [Development check](risk-design.md#development-check-after-longer-training) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11)
 
 ## 89 · Does the body keep acting hungry after its reserves recover?
 

@@ -285,14 +285,20 @@ if __name__ == "__main__":
         "--seeds", nargs="+", type=int, choices=r.SEEDS, default=r.SEEDS
     )
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--pilot", action="store_true")
+    development = parser.add_mutually_exclusive_group()
+    development.add_argument("--pilot", action="store_true")
+    development.add_argument("--repeat-pilot-scenes", action="store_true")
     group = parser.add_mutually_exclusive_group()
     for flag in ("audit", "resume", "reproduce"):
         group.add_argument("--" + flag, action="store_true")
     torch.set_num_threads(2)
     args = vars(parser.parse_args())
-    if args.pop("pilot"):
+    pilot = args.pop("pilot")
+    if args.pop("repeat_pilot_scenes") or pilot:
         args.update(
-            design=DEVELOPMENT, fit=r.PILOT, seeds=r.SEEDS[:1], modes=("buffered",)
+            design=DEVELOPMENT,
+            fit=r.PILOT if pilot else r.FIT,
+            seeds=r.SEEDS[:1],
+            modes=("buffered",),
         )
     study(**args)

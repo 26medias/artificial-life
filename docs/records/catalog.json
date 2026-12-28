@@ -562,5 +562,10 @@
     "file": "roaming.json",
     "title": "When a safe meal runs low",
     "group": "Individual learning"
+  },
+  {
+    "file": "risk.json",
+    "title": "When a meal is worth the injury",
+    "group": "Individual learning"
   }
 ]
