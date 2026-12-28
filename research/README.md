@@ -467,7 +467,9 @@ A family gained 338 decisions across its members from seeing its peers when the 
 
 ## 75 · Do bodies follow others onto ground that is easier to eat from?
 
-[Experiment design](openings-design.md)
+With a lethal hunter, 40.3% of food depended on ground opened earlier by others. Accurate peer motion added 9.9 steps of life on shared ground and 7.0 when access to earlier work was restricted. Accurate motion did not raise the observed rate of arriving alone on recent tracks.
+
+[Study](openings.md) · [Design](openings-design.md) · [Measurements](../results/openings/)
 
 ## 76 · Can a body calibrate its own sense of intake?
 

@@ -81,7 +81,7 @@ A family can lose several members in one world. The next table gives deaths per 
 | Adapted | Masked | .350 | .657 | .0000 | 30.9% | 6.2% |
 | Adapted | Adapted | .520 | .538 | .0033 | 53.5% | 8.7% |
 
-The closest local travel and greatest food intake both occurred when all families could see. A [separate intervention](openings-design.md) tests how much vision depends on access to ground opened in the past by others.
+The closest local travel and greatest food intake both occurred when all families could see. In a [separate intervention](openings.md) without births, 40.3% of intake under ordinary vision depended on ground opened earlier by others.
 
 ## Reproduce
 

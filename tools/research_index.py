@@ -15,7 +15,7 @@ TOPICS = {
     "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45, 49, 60, 61, 67, 68, 69),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66),
-    "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62, 65, 72),
+    "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62, 65, 72, 75),
     "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63, 70, 71),
 }
 # Each preview opens on one documented trial. Estimates come from the report.

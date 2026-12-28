@@ -165,6 +165,8 @@ When [the timing of change shaped inheritance](research/prospecting.md), 92.3% o
 
 When we [changed one family's eyes at a time](research/companions.md), the family gained 338 decisions from seeing its peers if the others could see too. With the others' peer vision blocked, the gain fell to 55. The family's share of total time changed much less because the entire population lived longer with mutual visibility.
 
+Bodies got [40.3% of their food](research/openings.md) from ground that others had opened earlier. Blocking access to earlier work by others reduced the survival benefit of accurate motion cues from 9.88 to 7.03 steps. Seeing that motion did little to increase the rate of solitary visits to recently opened cells.
+
 ### What else can look like a flock?
 
 An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.
