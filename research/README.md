@@ -525,7 +525,9 @@ Three private weights changed how often a body repeated its own commands. On slo
 
 ## 84 · Can the capacity to learn arise in a reproducing population?
 
-[Experiment design](brood-design.md)
+All founders had a zero learning rate. When descendants could inherit changes that affected their behavior, the mean rose to .618 in anchored populations. More of these populations lasted. Among moving bodies the rate rose less and fewer populations lasted.
+
+[Study](brood.md) · [Design](brood-design.md) · [Measurements](../results/brood/)
 
 ## 85 · Does an inherited tendency to learn help a newborn on fresh ground?
 

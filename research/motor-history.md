@@ -42,7 +42,7 @@ The first weight is the contribution of an immediate repeat to its action score.
 
 With movement, a command can reach fresh food even if the body just repeated it. All five follow-up fits lost time with either moving body. The seven-tip body in a periodic cube used the same private update without adjustment. The anchored version reduced repeated meals, but the survival difference varied in sign. Changing the number and arrangement of receptors and the shape and size of the habitat together prevents attributing this difference to dimensionality alone.
 
-A short-term increase in reserves need not predict survival. For instance, a full reserve hides gains and waiting can restore integrity. Neither limit requires a bug in the gradient. The [population study](brood-design.md) asks what happens when newborns can inherit a tendency to learn while starting with empty command histories.
+A short-term increase in reserves need not predict survival. For instance, a full reserve hides gains and waiting can restore integrity. Neither limit requires a bug in the gradient. The [population study](brood.md) asks what happens when newborns can inherit a tendency to learn while starting with empty command histories.
 
 ## Reproduce
 
