@@ -41,3 +41,12 @@ This is a test of using co-occurrence to align two senses under a stable materia
 ## Pilot
 
 A CPU execution check used four updates of 12 scenes, seed 166000. A separate pilot used seed 166001 for 500 updates and 512 test individuals at 166003. Memory from light read by odor was correct 71.58% of the time, versus 47.17% with shuffled training. Removing other surfaces during the return gave 89.36% for the synchronized encoders. Replacing both returning signatures with unrelated materials gave 48.14%. The pilot used the same test structure and different weights and scenes. It is excluded from the estimates.
+
+## Follow-up controls after seeing the main results
+
+The synchronized light-to-odor result was 72.8%. The shuffled control scored 44.7%, below the 50% expected from a fair guess, and gave a signed output close to zero. A one-row shift puts the actual corresponding scene among the negative candidates. This could make the control actively misleading. Measure two other comparisons on fresh individuals from seed 166043 and report them separately.
+
+1. Retrain from the same seeds with each entire batch of odors from an independent set of worlds. No alternative in the matching loss then belongs to the same physical scene as the light. Keep the matched model from the main run as the comparison.
+2. In the matched model independently give each of the 12 odor key components a random sign with equal probability per individual. Keep those signs fixed for writing and reading. This preserves every odor-to-odor inner product and all light keys. Verify equality of the two single-sense results. It changes the relationship between the senses while retaining a trained code for each.
+
+Use the original test structure. Report uncertainty over fitted pairs and separately check variation from sampling a fresh set of sensory scenes. These are exploratory controls motivated by the first comparison.

@@ -12,11 +12,13 @@ import torch
 import torch.nn.functional as F
 
 from alife.experiments.archive import load, save
-from alife.habitats.trails import Trails, environment, sense
+from alife.habitats.optics import camera
+from alife.habitats.trails import Trails, environment, scent, sense
 from alife.neural.coincidence import Address, Concurrent, coincidence
 
 SCENE = Trails()
 MODES = ("together", "shuffled")
+AVAILABLE = (*MODES, "independent")
 SEEDS = (166011, 166017, 166029, 166037, 166049, 166061, 166071, 166079)
 METRICS = ("match", "light", "odor")
 
@@ -50,7 +52,7 @@ def create(seed, scene=SCENE):
 
 
 def objective(model, readings, mode, fit):
-    if mode not in MODES or set(readings) != set(model):
+    if mode not in AVAILABLE or set(readings) != set(model):
         raise ValueError("Expected two configured sensory arrays and a known pairing")
     keys = {}
     errors = []
@@ -61,7 +63,7 @@ def objective(model, readings, mode, fit):
         errors.append(
             F.mse_loss(stream.decode(local), x) / x.square().mean().clamp_min(1e-6)
         )
-    other = keys["odor"] if mode == "together" else keys["odor"].roll(1, 0)
+    other = keys["odor"].roll(1, 0) if mode == "shuffled" else keys["odor"]
     loss = coincidence(keys["light"], other, fit.temperature)
     return loss + fit.reconstruction * sum(errors), torch.stack(
         [loss, *errors]
@@ -79,13 +81,22 @@ def settings(seed, mode, fit, scene, model):
     }
 
 
+def readings(scene, worlds, seed, tick, mode, device):
+    state = environment(scene, worlds, seed, tick, device=device)
+    if mode == "independent":
+        # Even the alternatives in the matching loss come from unrelated scenes.
+        other = environment(scene, worlds, seed, f"other.{tick}", device=device)
+        return {"light": camera(scene.window, state), "odor": scent(scene, other)}
+    return sense(scene, state)
+
+
 def train(seed, mode, *, fit=Training(), scene=SCENE, device="cpu"):
     model = create(seed, scene).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=fit.rate)
     curve = []
     for tick in range(fit.batches):
-        state = environment(scene, fit.worlds, seed, tick, device=device)
-        loss, metrics = objective(model, sense(scene, state), mode, fit)
+        x = readings(scene, fit.worlds, seed, tick, mode, device)
+        loss, metrics = objective(model, x, mode, fit)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), fit.clip)
@@ -106,7 +117,7 @@ def validate(data, seed, mode, *, fit=Training(), scene=SCENE):
     curve = torch.tensor(data["curve"])
     weights = {k: torch.tensor(v) for k, v in data["weights"].items()}
     if (
-        mode not in MODES
+        mode not in AVAILABLE
         or any(data.get(k) != v for k, v in expected.items())
         or curve.shape != (fit.batches, len(METRICS))
         or not curve.isfinite().all()
@@ -138,7 +149,7 @@ def study(
         or len(set(seeds)) != len(seeds)
         or not modes
         or len(set(modes)) != len(modes)
-        or set(modes) - set(MODES)
+        or set(modes) - set(AVAILABLE)
     ):
         raise ValueError("Use distinct valid modes and seeds")
     for seed in seeds:
@@ -169,7 +180,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("runs/coincidence"))
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
-    parser.add_argument("--modes", nargs="+", default=MODES, choices=MODES)
+    parser.add_argument("--modes", nargs="+", default=MODES, choices=AVAILABLE)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--audit", action="store_true")
