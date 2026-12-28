@@ -136,6 +136,7 @@ def crowded(
     cycle=d.LIGHT,
     population=d.DEFAULT.population,
     emission=EMISSION,
+    genome=None,
 ):
     world = EmittingCommunity(
         cfg, {d.GROUP: population.founders}, chem, emission=emission
@@ -145,6 +146,7 @@ def crowded(
         Daylight(cfg, chem, cycle),
         brain,
         WiredMotor(cfg, chem.compounds),
+        genome,
     )
     return Engine(world, {d.GROUP: group})
 

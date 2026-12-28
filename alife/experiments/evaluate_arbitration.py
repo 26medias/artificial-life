@@ -370,6 +370,33 @@ def summarize(fits, *, repeats=32768):
     }
 
 
+def load_gates(gates, seed, root, fit, device):
+    models = {
+        mode: a.read(gates, seed, mode, root=root, device=device, fit=fit)
+        for mode in a.MODES
+    }
+    hashes = {
+        mode: hashlib.sha256(
+            (gates / f"{mode}-{seed}.json.gz").read_bytes()
+        ).hexdigest()
+        for mode in a.MODES
+    }
+    return models, hashes
+
+
+def settings(seed, case, weight, hashes, design):
+    return {
+        "seed": seed,
+        "case": case,
+        "weight": weight,
+        "gates": hashes,
+        "design": asdict(design),
+        "counts": list(COUNTS),
+        "moments": list(MOMENTS),
+        "block": BLOCK,
+    }
+
+
 def evaluate(
     gates,
     seed,
@@ -383,33 +410,13 @@ def evaluate(
     reproduce=False,
     resume=False,
 ):
-    models = {
-        mode: a.read(
-            gates, seed, mode, root=root, device="cpu" if audit else device, fit=fit
-        )
-        for mode in a.MODES
-    }
-    hashes = {
-        mode: hashlib.sha256(
-            (gates / f"{mode}-{seed}.json.gz").read_bytes()
-        ).hexdigest()
-        for mode in a.MODES
-    }
+    models, hashes = load_gates(gates, seed, root, fit, "cpu" if audit else device)
 
     def run(case, weight=None):
         start = monotonic()
         label = ("calibrate-" if weight is None else "") + case
         path = out / f"{label}-{seed}.json.gz"
-        meta = {
-            "seed": seed,
-            "case": case,
-            "weight": weight,
-            "gates": hashes,
-            "design": asdict(design),
-            "counts": list(COUNTS),
-            "moments": list(MOMENTS),
-            "block": BLOCK,
-        }
+        meta = settings(seed, case, weight, hashes, design)
         reuse = audit or reproduce or (resume and path.exists())
         if reuse:
             data = load(path)
