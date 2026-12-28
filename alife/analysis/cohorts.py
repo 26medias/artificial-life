@@ -10,6 +10,22 @@ from alife.analysis.demography import contributions
 from alife.core import gather
 
 
+def cyclic_groups(traits):
+    """Balance the same donors across mixed and uniform groups.
+
+    Input axes are world, donor, then the shape of one donor's traits.
+    Output axes are world, trial, slot, then trait axes. Both assignments
+    put each donor into each slot once. Start with a full group of donors.
+    """
+    if traits.ndim < 2 or min(traits.shape[:2]) < 1:
+        raise ValueError("Need at least one world and one donor")
+    n = traits.shape[1]
+    index = torch.arange(n, device=traits.device)
+    mixed = traits[:, (index[:, None] + index) % n]
+    uniform = traits[:, index[:, None].expand(n, n)]
+    return mixed, uniform
+
+
 def values(pop, loci):
     """Stack scalar genes for simultaneous measurement. Inactive slots are zero."""
     v = torch.stack([pop.genes[k] for k in loci], -1)

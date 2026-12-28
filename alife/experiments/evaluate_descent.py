@@ -127,6 +127,18 @@ def assay(values, active, hunter, sighted, cfg, ground, device):
     )
 
 
+def trial_means(record, cfg, populations, *, ground=d.GROUND):
+    """Reduce repeated movement and survival trials within each source world."""
+    if not isinstance(record, dict) or set(record) != {"motion", "survival"}:
+        raise ValueError("Missing trial for a surviving group")
+    if populations < 1 or cfg.worlds % populations:
+        raise ValueError("Need equal numbers of trials from each population")
+    travel, _ = e.inspect_movement(record["motion"], cfg)
+    survival, _ = e.inspect_survival(record["survival"], cfg, ground=ground)
+    raw = {**travel, **survival}
+    return {k: raw[k].reshape(populations, -1).mean(1) for k in METRICS}
+
+
 def inspect(rows, active, arm, cfg, ground=d.GROUND):
     if (
         set(rows) != set(CASES)
@@ -147,13 +159,9 @@ def inspect(rows, active, arm, cfg, ground=d.GROUND):
                 raise ValueError("No measurements are possible after total extinction")
             vals = dict.fromkeys(METRICS, 0.0)
         else:
-            if not isinstance(record, dict) or set(record) != {"motion", "survival"}:
-                raise ValueError("Missing trial for a surviving group")
             matched = replace(cfg, worlds=n * (cfg.worlds // len(active)))
-            travel, _ = e.inspect_movement(record["motion"], matched)
-            survival, _ = e.inspect_survival(record["survival"], matched, ground=ground)
-            raw = {**travel, **survival}
-            vals = {k: raw[k].reshape(n, -1).mean(1).mean().item() for k in METRICS}
+            means = trial_means(record, matched, n, ground=ground)
+            vals = {k: v.mean().item() for k, v in means.items()}
         for metric, v in vals.items():
             records[name + "." + metric] = v
     for name in CASES[1:]:
