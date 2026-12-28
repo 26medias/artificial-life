@@ -54,6 +54,11 @@ class Grid:
             coords = torch.minimum(coords.clamp_min(0), shape - 1)
         return (coords * strides).sum(-1), weights
 
+    def cell_index(self, points: Tensor) -> Tensor:
+        """Linear index of each containing cell in a batch of locations."""
+        addresses, _ = self._addresses(points, linear=False)
+        return addresses.reshape(*points.shape[:-1])
+
     def _flat(self, field):
         if field.shape[1:-1] != self.shape:
             raise ValueError(

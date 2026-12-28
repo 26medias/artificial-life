@@ -85,16 +85,21 @@ class Mosaic(Landscape):
         ).squeeze(-1)
         if self.reversal is not None and (state.tick // self.reversal) % 2:
             yield_fraction = 1 - yield_fraction
-        gain = amount * yield_fraction
-        damage = amount - gain
-        denominator = intent["demand"].clamp_min(1e-8)
-        feedback = torch.stack([gain, damage], -1) / denominator[..., None]
-        return Assimilation(
-            gain,
-            intent["cost"] + damage,
-            {"feedback": feedback},
-            {"net": feedback[..., 0] - feedback[..., 1], "harm": damage, "gain": gain},
-        )
+        return digest(yield_fraction, amount, intent)
+
+
+def digest(yield_fraction, amount, intent):
+    """Convert local mass into physiological change on a grid or a graph."""
+    gain = amount * yield_fraction
+    damage = amount - gain
+    denominator = intent["demand"].clamp_min(1e-8)
+    feedback = torch.stack([gain, damage], -1) / denominator[..., None]
+    return Assimilation(
+        gain,
+        intent["cost"] + damage,
+        {"feedback": feedback},
+        {"net": feedback[..., 0] - feedback[..., 1], "harm": damage, "gain": gain},
+    )
 
 
 def probes(body):
