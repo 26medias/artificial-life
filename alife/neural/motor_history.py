@@ -54,16 +54,22 @@ class MotorHistory(nn.Module):
             "baseline": layout.zeros(),
         }
 
-    def adapt(self, state, measurement, actions, *, gain=None, late=False):
+    def adapt(
+        self, state, measurement, actions, *, gain=None, late=False, outflow=None
+    ):
         old = state["commands"]
         if (
             measurement.shape != old.shape[:-1]
             or actions < 1
             or (gain is not None and gain.shape != measurement.shape)
+            or (outflow is not None and outflow.shape != measurement.shape)
         ):
             raise ValueError("Expected a private scalar and a nonempty action space")
         valid = old[..., 0] >= 0
-        change = measurement - state["measurement"]
+        # An optional measured outflow adjusts this update alone. Keep the
+        # actual reading as the reference for the next choice.
+        adjusted = measurement if outflow is None else measurement + outflow
+        change = adjusted - state["measurement"]
         error = torch.where(valid, change - state["baseline"], 0.0)
         baseline = state["baseline"] + self.rule.baseline * error
         gradient = state["earlier_score" if late else "score"]
@@ -118,7 +124,15 @@ class Practice(Controller):
     """
 
     def __init__(
-        self, model, scale, rule=HistoryRule(), *, late=False, learn=True, gain_gene=None
+        self,
+        model,
+        scale,
+        rule=HistoryRule(),
+        *,
+        late=False,
+        learn=True,
+        gain_gene=None,
+        outflow_key=None,
     ):
         super().__init__()
         scale = torch.as_tensor(scale, dtype=torch.float32)
@@ -133,6 +147,7 @@ class Practice(Controller):
         self.motor = MotorHistory(rule)
         self.late, self.learn = late, learn
         self.gain_gene = gain_gene
+        self.outflow_key = outflow_key
 
     def initial(self, layout, genes):
         base = self.model.initial(layout, genes)
@@ -147,12 +162,20 @@ class Practice(Controller):
         gain = None if self.gain_gene is None else genes[self.gain_gene]
         if not self.learn:
             gain = torch.zeros_like(measurement)
+        outflow = None
+        if self.outflow_key is not None:
+            observations = dict(observations)
+            exported = observations.pop(self.outflow_key)
+            if exported.shape != observations["internal"].shape:
+                raise ValueError("Report outflow in the same channels as reserves")
+            outflow = (exported * self.scale).sum(-1)
         bias, features, updated = self.motor.adapt(
             memory,
             measurement,
             sites.shape[-2] + 1,
             gain=gain,
             late=self.late,
+            outflow=outflow,
         )
         draw = rng.uniform(*sites.shape[:2], dtype=sites.dtype)
         response = self.model.step(observations, memory, draw=draw, motor_bias=bias)

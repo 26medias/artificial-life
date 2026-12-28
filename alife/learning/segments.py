@@ -112,19 +112,17 @@ class Segment:
         return replace(state, tick=tick + steps, seed=seed), trace
 
 
-def rollout(sim, state, schedule, measure, *, block=32, capture=0):
-    """Yield a state and cumulative world-level measurements at each checkpoint.
+def trace_blocks(sim, state, end, measure, *, block=32, capture=0):
+    """Yield each state and within-block measurements on a matched stream.
 
     Roll out a closed history in blocks while replacing only its random draws.
     The named streams are keyed by the initial seed and the absolute block
     start. Supply a stationary engine, as required by Segment.
     """
     if (
-        not schedule
-        or schedule[0] <= state.tick
-        or tuple(sorted(set(schedule))) != tuple(schedule)
+        end <= state.tick
         or block < 1
-        or any((t - state.tick) % block for t in schedule)
+        or (end - state.tick) % block
         or capture
         and block % capture
     ):
@@ -133,13 +131,29 @@ def rollout(sim, state, schedule, measure, *, block=32, capture=0):
         )
     requests = signature(sim, state)
     segment = Segment(sim, measure, capture=capture)
-    totals = None
-    while state.tick < schedule[-1]:
+    while state.tick < end:
         draws = DrawTable(
             block, state.device, (state.seed << 32) + state.tick, requests
         )
         state, trace = segment(state, draws, block, offset=0)
+        yield state, trace
+
+
+def rollout(sim, state, schedule, measure, *, block=32, capture=0):
+    """Yield a state and cumulative world-level measurements at each checkpoint."""
+    if (
+        not schedule
+        or schedule[0] <= state.tick
+        or tuple(sorted(set(schedule))) != tuple(schedule)
+        or block < 1
+        or any((t - state.tick) % block for t in schedule)
+    ):
+        raise ValueError("Align increasing checkpoints and random blocks")
+    totals = None
+    for after, trace in trace_blocks(
+        sim, state, schedule[-1], measure, block=block, capture=capture
+    ):
         part = trace.sum(0, dtype=torch.float64)
         totals = part if totals is None else totals + part
-        if state.tick in schedule:
-            yield state, totals
+        if after.tick in schedule:
+            yield after, totals

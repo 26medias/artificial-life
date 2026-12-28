@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 
 import torch
 
-from alife.core import Births, Engine, Founders, Organism
+from alife.core import Births, Engine, Founders, Organism, select
 from alife.habitats.roaming import DEFAULT_MEAL, Meadow, Reach, Tips, stores
 from alife.spatial import Box, Grid, circle
 
@@ -122,6 +122,46 @@ class Nursery(Meadow):
             events={**raw.events, "eligible": request, "expired": expired},
         )
         return replace(resolution, groups={"bodies": outcome})
+
+
+class Provisioning(Nursery):
+    """Settle endowments that leave immediately, without a nursery slot.
+
+    When disabled, record eligibility but keep every unit in the parent.
+    Both treatments have the same aging, settlement and physical surface.
+    """
+
+    def __init__(self, *args, pay=True, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.pay = pay
+
+    def forward(self, state, intents, rng):
+        resolution = super().forward(state, intents, rng)
+        outcome = resolution.groups["bodies"]
+        body = dict(outcome.body)
+        if self.pay:
+            offer = outcome.births
+            for key, value in offer.debited.items():
+                body[key] = select(offer.request, value, body[key])
+        return replace(
+            resolution, groups={"bodies": replace(outcome, body=body, births=None)}
+        )
+
+
+class Outflow(Tips):
+    """Additional internal receptor for the last physical resource export."""
+
+    def __init__(self, grid, law, amount):
+        super().__init__(grid, law)
+        self.amount = amount
+
+    def forward(self, state, group, rng):
+        data = super().forward(state, group, rng)
+        amount = (
+            state.groups[group].body["paid"].to(data["internal"].dtype) * self.amount
+        )
+        data["outflow"] = self.law.sense(torch.stack((amount, amount), -1))
+        return data
 
 
 def build(
