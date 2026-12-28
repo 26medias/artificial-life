@@ -8,7 +8,6 @@ from pathlib import Path
 from time import monotonic
 
 import torch
-from torch import nn
 
 from alife.analysis.departure import first_departure
 from alife.analysis.estimates import paired_curves
@@ -19,6 +18,7 @@ from alife.experiments.archive import load, save
 from alife.habitats.inlets import Inlets, rooted
 from alife.learning.segments import Segment, signature
 from alife.learning.windows import DrawTable
+from alife.neural.repertoire import Hold
 from alife.neural.sites import categorical
 
 FLOW = replace(t.FLOW, hazard=0.0)
@@ -56,22 +56,6 @@ class Design:
 
 
 DEFAULT = Design()
-
-
-class Hold(nn.Module):
-    """Use the original neural update but override the executed option."""
-
-    def __init__(self, rule, option):
-        super().__init__()
-        self.rule = rule
-        self.register_buffer("option", option)
-
-    def initial(self, layout, options):
-        return self.rule.initial(layout, options)
-
-    def forward(self, memory, payoff, draw):
-        _, updated, signals = self.rule(memory, payoff, draw)
-        return self.option, updated, signals
 
 
 def conditions(case, design):

@@ -57,6 +57,25 @@ class RepertoireGenome(Genome):
         return self.combine(bank, self.selector.inherit(shared, rng.fork("selector")))
 
 
+class Hold(nn.Module):
+    """Experimental intervention on the executed option, after updating activity."""
+
+    def __init__(self, rule, option):
+        super().__init__()
+        self.rule = rule
+        self.gene_shapes = getattr(rule, "gene_shapes", {})
+        self.register_buffer("option", option)
+
+    def initial(self, layout, options):
+        return self.rule.initial(layout, options)
+
+    def forward(self, memory, payoff, draw, *genes):
+        _, updated, signals = self.rule(memory, payoff, draw, *genes)
+        if self.option.shape != draw.shape or self.option.dtype != torch.long:
+            raise ValueError("Use one forced index per body")
+        return self.option, updated, signals
+
+
 class ReinforcedChoice(nn.Module):
     """Unconditional private preference updated by a constant-feature critic."""
 

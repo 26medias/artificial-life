@@ -1105,3 +1105,31 @@ print(statistics.first.item())          # 2
 ```
 
 Supply distributions shaped `[decisions, *batch, options]` and one long reference index per batch member. `mass` gives the probability of departing on each particular decision. `cumulative` measures departure by that decision. With draws, `first` uses one-based indices and returns one past the end when no departure occurs. A changed choice can affect every later measurement. Only the prefix through the first decision to leave can be predicted from the controlled path. The [paired study](research/departure.md) checks those predictions against free lives.
+
+## Give each body its own rule for choosing a motor
+
+[RepertoireGenome](alife/neural/repertoire.py) keeps a bank of motor parameters and a separate set of synapses. The bank is copied at inheritance. The selector's genome sets the mutation law for the synapses. Each option uses the same weights within an individual. The working activity for one option can differ from the others. The number and meaning of options can change without resizing the circuit.
+
+```python
+import torch
+from alife.core import Engine, Organism
+from alife.habitats.extraction import Assembly, Extraction
+from alife.habitats.inlets import Filters, Taps
+from alife.neural.choices import InheritedChoice
+from alife.neural.repertoire import Repertoire, RepertoireGenome
+
+choice = InheritedChoice(hidden=4, retention=0.3)
+genome = RepertoireGenome(Filters(2), choice.spec.genome())
+controller = Repertoire(Assembly(), 2, "intake", selector=choice)
+body = Organism(8, Taps(), controller, genome=genome)
+engine = Engine(Extraction(), {"filter": body})
+state = engine.start(2, seed=180001)
+first = engine(state)
+second = engine(first.state)
+assert torch.all(first.records["filter"].signals["probability"] == 0.5)
+assert second.state.groups["filter"].memory["activity"].shape == (2, 8, 2, 4)
+```
+
+Each filter sees every port. The selector receives only its previous use and the meal. Its `gene_shapes` declare the per-body channels needed as the fourth argument to its forward method. Selector genes have a `selector.` prefix in the population and lose that prefix inside the selector. A motor never receives them. A newborn has zero activity. The first decision is symmetric, including when the two assemblies would obtain very different meals.
+
+[Replacement generations](alife/experiments/prospecting.py) run the same engine and sample parents by lifetime intake. The [branch test](alife/experiments/evaluate_prospecting.py) shows how to insert one trial with `Hold`. It overrides the selected index at one decision in an experimental copy. The original rule updates its activity normally and then receives the outcome of the executed command.
