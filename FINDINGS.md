@@ -152,6 +152,8 @@ Bodies got [40.3% of their food](research/openings.md) from ground that others h
 
 **What if no one ranks the groups?** In [8,192 steps of births and deaths](research/turnover.md), 479 of 896 populations survived with inherited, mutable steering. Almost all surviving worlds had just one family left. On fresh ground, their descendants traveled together on 2.96% of steps, compared with 10.68% for random families of the same sizes and zero for the original mix of unrelated founders. The descendants survived 10.4 steps longer than random families. The test used a lower energy cost so enough founders could reproduce.
 
+We then gave [the same relatives different companions](research/relatives.md). Groups using a single descendant's steering rule traveled together on 4.61% of steps. Mixing descendants from the same family reduced this to 2.81% and cost .93 steps of life in a separate test under pursuit. Both assignments outlived groups using their original founder's steering rule.
+
 ### What else can look like a flock?
 
 An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.

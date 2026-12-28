@@ -64,6 +64,8 @@ These changes include extinctions and use the same viewing conditions on both si
 
 In the lethal condition, replacing descendant weights by the actual founding weights of the same families reduced survival by 1.06 steps (.41 to 1.66) and increased close travel by 2.83 points (2.03 to 3.66). With exact copying, descendants and the ancestral replacements had identical measurements in every paired trial. With mutations, members of one family can differ. The random and ancestral controls each use a single network per family. This leaves open whether variation within families disrupts coordination or individual networks themselves have become less likely to form a flock.
 
+In a [follow-up with 453 of these populations](relatives.md), groups of copies traveled together less often than their founder. Mixing relatives reduced travel further. The two changes had opposite effects on survival.
+
 ### Every hunter block
 
 | Hunter pairing | Occupied out of 128 | Travel difference, points | Steps alive difference |

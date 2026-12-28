@@ -503,7 +503,9 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 
 ## 82 · Can close relatives still coordinate when their steering differs?
 
-[Experiment design](relatives-design.md)
+Among 453 surviving families, groups using copies of one descendant’s steering network traveled together on 4.61% of steps. Mixing the same descendants reduced this to 2.81%. The groups of copies also survived .93 steps longer in a separate test with a hunter.
+
+[Study](relatives.md) · [Design](relatives-design.md) · [Measurements](../results/relatives/) · [Source populations](turnover.md)
 
 ## 83 · Can a body learn whether to repeat its own actions?
 
