@@ -93,3 +93,53 @@ def over_time(samples, travel: Tensor):
         result[out] = totals.pop(key) / pairs.clamp_min(1)
     result.update({k: t / len(samples) for k, t in totals.items()})
     return result
+
+
+def travel_conditions(
+    headings: Tensor,
+    nearest: Tensor,
+    components: Tensor,
+    *,
+    window: int,
+    agreement: float,
+    separation: float,
+    progress: float,
+    coverage: float,
+):
+    """Simultaneous criteria on the same tick and in the same world.
+
+    Supply the mean unit heading [time, world, dimension]. Nearest distance
+    and largest component fraction can cover a shorter final interval. Include
+    at least window - 1 prior headings to avoid truncating the first window.
+    """
+    if (
+        headings.ndim != 3
+        or nearest.ndim != 2
+        or nearest.shape != components.shape
+        or headings.shape[1] != nearest.shape[1]
+        or not nearest.numel()
+        or window < 1
+        or headings.shape[0] < len(nearest) + window - 1
+        or not 0 <= agreement <= 1
+        or not 0 <= progress <= 1
+        or not 0 <= coverage <= 1
+        or separation <= 0
+    ):
+        raise ValueError("Provide compatible histories and valid movement thresholds")
+    rolling = headings.unfold(0, window, 1)[-len(nearest) :].mean(-1).norm(dim=-1)
+    return {
+        "aligned": headings[-len(nearest) :].norm(dim=-1) > agreement,
+        "close": nearest < separation,
+        "moving": rolling > progress,
+        "connected": components >= coverage,
+    }
+
+
+def longest_streak(indicator: Tensor):
+    """Longest consecutive run along the first (time) axis of a boolean mask."""
+    if indicator.ndim < 1 or indicator.dtype != torch.bool or not len(indicator):
+        raise ValueError("Supply at least one boolean observation")
+    index = torch.arange(1, len(indicator) + 1, device=indicator.device)
+    index = index.view(-1, *([1] * (indicator.ndim - 1)))
+    last_false = index.masked_fill(indicator, 0).cummax(0).values
+    return (index - last_false).amax(0)
