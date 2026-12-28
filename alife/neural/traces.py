@@ -9,8 +9,25 @@ from torch import nn
 
 from alife.core import Controller, Decision
 from alife.neural.encoding import PointCodec
+from alife.neural.heredity import CircuitSpec, InheritedCell
 from alife.neural.regulation import Regulator, reservoirs
 from alife.neural.sites import categorical
+
+
+def surface_readings(obs):
+    """The same eight physical readings in learned and inherited controllers."""
+    sites = obs["sites"]
+    return torch.cat(
+        (
+            obs["center"].unsqueeze(-1),
+            sites.mean(-1, keepdim=True),
+            sites.abs().mean(-1, keepdim=True),
+            obs["scent"],
+            obs["feedback"],
+            obs["last_touch"].unsqueeze(-1),
+        ),
+        -1,
+    )
 
 
 @dataclass(frozen=True)
@@ -54,17 +71,7 @@ class TraceBrain(Controller):
         self, obs, memory, draws=None, *, block_regulation=False, block_working=False
     ):
         sites = obs["sites"]
-        x = torch.cat(
-            (
-                obs["center"].unsqueeze(-1),
-                sites.mean(-1, keepdim=True),
-                sites.abs().mean(-1, keepdim=True),
-                obs["scent"],
-                obs["feedback"],
-                obs["last_touch"].unsqueeze(-1),
-            ),
-            -1,
-        )
+        x = surface_readings(obs)
         z = self.sense.encode(x)
         state = self.regulation(z, memory)
         if block_regulation:
@@ -104,3 +111,25 @@ class TraceBrain(Controller):
             None if self.greedy else rng.uniform(*sites.shape[:2], 2, dtype=sites.dtype)
         )
         return self.step(observations, memory, draws)
+
+
+class HeritableTraceBrain(Controller):
+    """Use inherited motor and recurrent synapses, with deterministic actions."""
+
+    def __init__(self, hidden=8, retention=0.7):
+        super().__init__()
+        self.spec = CircuitSpec(8, hidden, 3, retention)
+        self.cell = InheritedCell(self.spec)
+
+    def initial(self, layout, genes):
+        return self.cell.initial(layout)
+
+    def forward(self, observations, memory, genes, rng):
+        out, state = self.cell(surface_readings(observations), memory, genes)
+        ports = out[..., :1] * observations["sites"]
+        releases = torch.cat([torch.zeros_like(out[..., :1]), out[..., 1:]], -1)
+        return Decision(
+            {"port": ports.argmax(-1), "emit": releases.argmax(-1)},
+            state,
+            {"drive": out, "activity": state["activity"]},
+        )

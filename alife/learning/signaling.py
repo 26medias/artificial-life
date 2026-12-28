@@ -83,8 +83,10 @@ class ClearingCourse:
         draws,
         *,
         partner=None,
+        inherited=None,
         emit=None,
         isolated=None,
+        sense_own=True,
         donors=None,
         block_regulation=False,
         block_working=False,
@@ -92,7 +94,16 @@ class ClearingCourse:
     ):
         cfg = self.cfg
         layout = plan.layout
-        private = model.initial(layout, {})
+        if inherited is not None and (
+            partner is not None
+            or draws is not None
+            or block_regulation
+            or block_working
+        ):
+            raise ValueError(
+                "Inherited individuals supply their own deterministic policies"
+            )
+        private = model.initial(layout, {} if inherited is None else inherited)
         body = {
             "feedback": layout.zeros(2),
             "last_touch": layout.zeros(),
@@ -111,7 +122,7 @@ class ClearingCourse:
         for t in range(cfg.steps):
             if t:
                 past = torch.stack([e["release"] for e in events])
-                scent = concentrations(self.internal, past)
+                scent = concentrations(self.internal, past) if sense_own else empty
                 if not quiet:
                     supplied = past if donors is None else donors[:t]
                     scent = scent + concentrations(self.external, supplied)
@@ -121,12 +132,16 @@ class ClearingCourse:
             center = plan.first if t == 0 else blank
             obs = measurements(cfg, body, sites, scent, center)
             draw = None if draws is None else draws[t]
-            choice = model.step(
-                obs,
-                private,
-                draw,
-                block_regulation=block_regulation,
-                block_working=block_working,
+            choice = (
+                model(obs, private, inherited, None)
+                if inherited is not None
+                else model.step(
+                    obs,
+                    private,
+                    draw,
+                    block_regulation=block_regulation,
+                    block_working=block_working,
+                )
             )
             if partner is not None:
                 other = partner.step(
