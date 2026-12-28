@@ -440,3 +440,7 @@ When scraping stopped exposing food, the chance of trying a different motor with
 ## 70 · Does an inherited way of traveling spread when other bodies can compete?
 
 [Experiment design](mixed-travel-design.md)
+
+## 71 · Can individual selection favor trying a costly alternative?
+
+[Experiment design](prospecting-design.md)
