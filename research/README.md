@@ -283,7 +283,9 @@ Peer vision added 6.8 ticks of life against a pursuer with short reach. Heading 
 
 ## 44 · Can a successful group leave a lasting population?
 
-[Competing lineages, extinction and the effect of limiting how much a full body consumes](succession-design.md)
+Starting with two inherited controller types added 135 occupied ticks over the average of the single-type starts. At tick 2,304 only 146 of 896 mixed worlds still held any bodies. Every surviving world had lost one of the two types.
+
+[Study](succession.md) · [Design](succession-design.md) · [Measurements](../results/succession/) · [Inspect a mixed population](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json)
 
 ## 45 · Can a body learn what predicts injury in its own lifetime?
 

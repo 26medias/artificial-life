@@ -110,7 +110,7 @@ In [320 populations selected through individual reproduction](research/dispersal
 
 With [neural steering on both sides](research/hunt.md), vision still helped. Against a short-sighted pursuer it added 6.8 ticks of life. Groups traveled in the same direction at wide spacing. A controller selected with random ranks met the close-travel test on 99.5% of ticks and died much earlier. [Inspect the rays behind a turn](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json).
 
-What if both sides must see to steer? In the [two-sided pursuit experiment](research/hunt-design.md), each body gets its own panoramic image. [Inspect a pursuit](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json) and [reconstruct a turn](FRAMEWORK.md#inspect-the-rays-that-affected-a-turn) from the measurements on its 24 rays.
+How long can two strategies persist together? On [a surface that bodies can open and deplete](research/succession.md), a mixed population lasted 135 ticks longer than the average of the two single-type starts. Every surviving mixed world lost one of the two types by tick 2,304. [Follow a family](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json).
 
 ## Learning within one life
 
