@@ -161,6 +161,8 @@ How does a body discover an opportunity? When a previously smooth disk began exp
 
 **Could one founder spread this behavior?** In [mixed populations](research/mixed-travel.md), families with ordinary vision took 56.85% of time lived when they began with half the founders. When they began with only one of 14, their share fell from 7.14% to 5.80%. [Follow founder 5 and its descendants](https://26medias.github.io/artificial-life/inspect.html?record=mixed-travel.json) as we change the consequence of a single kind of encounter.
 
+When we [changed one family's eyes at a time](research/companions.md), the family gained 338 decisions from seeing its peers if the others could see too. With the others' peer vision blocked, the gain fell to 55. The family's share of total time changed much less because the entire population lived longer with mutual visibility.
+
 ### What else can look like a flock?
 
 An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.

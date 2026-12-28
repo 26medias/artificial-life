@@ -451,7 +451,9 @@ Families with ordinary vision took 56.85% of time lived when seven of 14 founder
 
 ## 72 · Does a family gain more from seeing peers when other families can see them too?
 
-[Experiment design](companions-design.md)
+A family gained 338 decisions across its members from seeing its peers when the other families could see too. When the others had peer vision blocked, the gain fell to 55 decisions. The whole population lived longer with mutual visibility.
+
+[Study](companions.md) · [Design](companions-design.md) · [Measurements](../results/companions/)
 
 ## 73 · Does inherited sampling help in a new body?
 
