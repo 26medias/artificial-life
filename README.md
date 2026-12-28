@@ -38,6 +38,7 @@ When [families started with independent random brains](research/turnover.md) and
 
 | Question | Reusable components | Evidence |
 |---|---|---|
+| Can I use a brain in my own simulator? | [External interface](FRAMEWORK.md#run-a-brain-in-another-simulator) | [Python example](examples/hosted.py) · [Equivalence tests](tests/test_host.py) |
 | Can the same brain work in a different body? | [Runtime and component boundaries](FRAMEWORK.md#what-belongs-where) | [2D, 3D and graph worlds](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds) |
 | Can smell retrieve a visual memory? | [Private sensory projection](FRAMEWORK.md#learn-a-sensory-association-inside-one-life) | [Change the wiring](research/rewiring.md) |
 | Which action should a body reinforce? | [Neural control of learning](FRAMEWORK.md#regulate-which-private-weights-change) | [Movement and exchange](research/credit.md) |
@@ -48,7 +49,7 @@ The engine can change bodies and worlds without changing how a step runs. A trai
 
 ## Reproduce
 
-For the five examples below, a sparse checkout fetches the code and the fitted networks they use. Skip this step if you already have the repository.
+For the examples below, a sparse checkout fetches the code and the fitted networks they use. Skip this step if you already have the repository.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/26medias/artificial-life.git
@@ -71,6 +72,7 @@ Open `runs/community.json` in the [trajectory inspector](https://26medias.github
 
 ```bash
 python -m examples.experience                  # branch one individual's memory
+python -m examples.hosted                      # run a trained brain in an external world
 python -m examples.branch_senses               # learn a link between two senses in motion
 python -m examples.inheritance                # rebuild two lives from genes
 python -m examples.transfer --worlds 32        # switch bodies and world geometry

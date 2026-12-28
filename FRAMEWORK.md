@@ -4,7 +4,7 @@
 
 | I want to… | Start with |
 |---|---|
-| Build an organism | [First run](#run-a-first-experiment) · [Component boundaries](#what-belongs-where) · [Energy](#reference-energy-accounting) · [Bodily needs](#sense-two-competing-needs) |
+| Build an organism | [First run](#run-a-first-experiment) · [Use my own simulator](#run-a-brain-in-another-simulator) · [Component boundaries](#what-belongs-where) · [Energy](#reference-energy-accounting) · [Bodily needs](#sense-two-competing-needs) |
 | Change what it can sense | [Encoders and attention](#local-encoders-and-attention) · [Active sensing](#let-each-body-learn-which-sensory-comparisons-to-trust) · [Optical history](#transfer-a-temporal-eye-from-one-body-to-a-population) · [Smell](#put-sight-and-smell-into-a-shared-habitat) |
 | Change how it learns | [Recurrent state](#a-recurrent-brain-for-a-variable-number-of-sites) · [Lifetime learning](#learn-a-policy-inside-one-life) · [Regulation](#let-neural-signals-regulate-private-learning) · [Credit assignment](#regulate-which-private-weights-change) |
 | Change what it can do | [Movement](#competing-populations-and-private-movement) · [Contact](#put-independently-controlled-bodies-in-physical-contact) · [Steering options](#learn-when-to-use-an-inherited-motor) · [Sensitivity](#adapt-a-private-feedback-scale) |
@@ -44,6 +44,39 @@ print(step.state.groups["population"].size)
 ```
 
 Run a set of worlds together by increasing `worlds`. Set `engine.to("cuda")` **before** calling `start` for GPU execution. The runtime does not need a graphical display, browser or game loop.
+
+## Run a brain in another simulator
+
+Use [BrainBatch](alife/core/host.py) if your host already owns the scene, physics and life cycle. Send one frame of sensory measurements per individual. Receive motor requests in the same row order. Keep the returned state for the next frame.
+
+The [working example](examples/hosted.py) connects a [trained controller](research/adaptation.md) to a circular track. Try `python -m examples.hosted`. Each body measures three surfaces with six channels each. It picks a site, moves there and feels the result at the next decision. The host reverses surface effects at tick 11. Both bodies sample the old location once more and change position at tick 12. This is one trace. The example verifies the wiring and does not estimate how often that behavior occurs.
+
+```python
+from pathlib import Path
+import torch
+from alife.core import BrainBatch
+from alife.experiments.adaptation import restore
+
+model, _ = restore(Path("results/adaptation/policies/hybrid-401.json.gz"))
+brains = BrainBatch(model, capacity=4)
+state = brains.start(worlds=1, seed=319)
+ids = torch.tensor([[21, 52]])
+senses = {"sites": torch.zeros(1, 2, 3, 6), "feedback": torch.zeros(1, 2, 2)}
+with torch.inference_mode():
+    step = brains(state, ids, senses)
+    state = step.state
+    print(step.actions["site"])    # zero-based, ordered like ids
+    print(step.signals["levels"])  # four concentrations per body
+```
+
+Replace the zeros with measurements from your environment. This policy expects a one-hot contact result in the order gain, injury, or two zeros before its first contact. Other controllers define their own channels and motors. Route only information each body can sense. In particular keep the effect of an untried site out of its observations. Use one batch per controller and update the world after all bodies have proposed their actions.
+
+- **Identity.** Submit the complete roster as `torch.long` IDs of shape `[world, row]`. Rows can change order or count up to capacity. Each living ID must be unique within its world. Use −1 for padding, including an empty world. A missing ID ends a life. A later return starts fresh. Give a direct replacement a new ID. An ID reused without an intervening absence looks like the same life.
+- **State.** Each tensor in `senses` starts with the same two axes. Actions and signals are zero on padding. Private state uses stable internal slots. For an occupied input row `r` of world `w`, `step.slots[w, r]` indexes `state.memory` and `state.genes` in that world. The controller sees receptor channels, genes, private memory and a random stream. Host IDs and the roster remain outside it.
+- **Birth.** Pass a `Genome` when constructing the batch. For an arrival, optionally give `parent=` a tensor shaped like the IDs, containing a parent ID from the previous frame. Give other entries −1. A parent may leave in the same transition. Only inherited genes pass to a child. The controller initializes all private state anew.
+- **Execution.** Move the batch to the desired device before `start`. Keep the tensors there. ID validation synchronizes the device once per call. Use `torch.inference_mode()` during ordinary simulation. Retain the last state as read-only to branch a decision. Full replay also requires matching the host's world and randomness.
+
+The [tests](tests/test_host.py) compare the host with the native engine using identical observations and matching slots. They follow a private learner with four probes in a plane and seven in a volume, including deaths and row permutations. The two simulators must implement compatible sensory and action semantics. Changing the number of worlds, slot capacity, roster or device can change random samples.
 
 ## What belongs where
 

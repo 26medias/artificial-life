@@ -2,6 +2,7 @@
 
 from .components import Body, Controller, Habitat, Sensor, SensorArray
 from .genetics import FounderGenome, Genome, Trait
+from .host import BrainBatch, BrainState, BrainStep
 from .runtime import Engine, Organism
 from .state import (
     Births,
@@ -20,6 +21,9 @@ from .tensors import Channels, Layout, RandomStream, expand_to, gather, masked, 
 __all__ = [
     "Births",
     "Body",
+    "BrainBatch",
+    "BrainState",
+    "BrainStep",
     "Channels",
     "Controller",
     "Decision",
