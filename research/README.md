@@ -406,3 +406,7 @@ After one day, individuals recalled whether a material helped or hurt with 79% a
 ## 64 · Can a body learn when to use an acquired sensory link?
 
 [Training and test design](arbitration-design.md) · [Competition design](inherited-arbitration-design.md)
+
+## 65 · Can two survival pressures favor sustained travel together?
+
+[Experiment design](pressures-design.md)

@@ -9,21 +9,27 @@ from __future__ import annotations
 
 import torch
 
-from alife.core import Engine, RandomStream
+from alife.core import Engine, Habitat, RandomStream
+from alife.habitats.foraging import Foraging
+from alife.habitats.grazing import Grazer, SurfaceArray
 from alife.habitats.predation import Predation
 from alife.habitats.pursuit import AngularEye, HeadingBody
 from alife.neural.steering import AngularPolicy
 from alife.spatial.sensors import Panorama
 
 
-class Driven(Predation):
+class Driven(Habitat):
     def __init__(self, source, layout):
-        super().__init__(source.cfg, replicas=source.replicas)
+        super().__init__()
+        self.source = source
         self.register_buffer("motor", layout.zeros())
         self.register_buffer("pursuit", layout.zeros()[:, :1].contiguous())
 
+    def start(self, layouts, rng):
+        return self.source.start(layouts, rng)
+
     def forward(self, state, intents, rng):
-        return self.advance(state, intents, self.motor, self.pursuit)
+        return self.source.advance(state, intents, self.motor, self.pursuit)
 
 
 def copy_state(dst, src):
@@ -47,16 +53,19 @@ class Capture:
 
     def __init__(self, sim, worlds):
         cohort, hunter = sim.groups["cohort"], sim.groups["hunter"]
+        feeding = type(sim.habitat) is Foraging
+        eye = (
+            cohort.sensor.eye if type(cohort.sensor) is SurfaceArray else cohort.sensor
+        )
         if (
-            type(sim.habitat) is not Predation
-            or type(cohort.sensor) is not AngularEye
-            or cohort.sensor.mode == "scrambled"
+            type(sim.habitat) not in (Predation, Foraging)
+            or type(cohort.sensor) is not (SurfaceArray if feeding else AngularEye)
+            or type(eye) is not AngularEye
+            or eye.mode == "scrambled"
             or type(hunter.sensor) is not Panorama
-            or any(
-                type(g.controller) is not AngularPolicy
-                or type(g.body) is not HeadingBody
-                for g in (cohort, hunter)
-            )
+            or type(hunter.body) is not HeadingBody
+            or type(cohort.body) is not (Grazer if feeding else HeadingBody)
+            or any(type(g.controller) is not AngularPolicy for g in (cohort, hunter))
         ):
             raise ValueError("Capture only supports the deterministic optical policies")
         self.layout = sim.layouts(worlds)["cohort"]

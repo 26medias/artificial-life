@@ -74,6 +74,19 @@ class SurfaceArray(Sensor):
         return {**rays, "samples": near}
 
 
+def harvest(ground, cover, grid, surface, body, active, eligible, *, lethal):
+    """A body active at contact can feed even if another event ends its life."""
+    surface, received = cover.contact(grid, surface, body["position"], active)
+    available = body["energy"] + received
+    balance = (available - ground.cost).clamp(0, ground.capacity)
+    live = eligible & (balance > 0) if lethal else eligible
+    # Includes the actual expenditure and any discarded excess or terminal reserve.
+    loss = available - select(live, balance)
+    return surface, Outcome(
+        {**body, "energy": balance}, live, events={"received": received, "loss": loss}
+    )
+
+
 class Grazing(Pursuit):
     """Contact and energy settlement after motion across a periodic surface."""
 
@@ -111,20 +124,14 @@ class Grazing(Pursuit):
             a.speed,
             corrections=a.projection_steps if a.collisions else 0,
         )
-        surface, received = self.cover.contact(
-            self.grid, state.fields["surface"], moved["position"], p.alive
+        surface, outcome = harvest(
+            self.ground,
+            self.cover,
+            self.grid,
+            state.fields["surface"],
+            moved,
+            p.alive,
+            p.alive,
+            lethal=a.lethal,
         )
-        available = moved["energy"] + received
-        balance = (available - self.ground.cost).clamp(0, self.ground.capacity)
-        live = p.alive & (balance > 0) if a.lethal else p.alive
-        # Includes the actual expenditure and any discarded excess.
-        loss = available - select(live, balance)
-        moved["energy"] = balance
-        return Resolution(
-            {"surface": surface},
-            {
-                self.name: Outcome(
-                    moved, live, events={"received": received, "loss": loss}
-                )
-            },
-        )
+        return Resolution({"surface": surface}, {self.name: outcome})
