@@ -167,4 +167,6 @@ Selection changed how sensory measurements were used to retrieve memories. In fr
 
 ## 25 · Does withdrawing after injury keep an organism alive?
 
-[Transfer to a reactive partner](pursuer-design.md)
+Accurate injury feedback prompted withdrawal in all ten fits. Against a pursuer that could change direction, the feedback prolonged life at one speed and shortened it at another. Replaying the same early movements showed that the first report also affected subsequent decisions.
+
+[Study](pursuer.md) · [Design](pursuer-design.md) · [Recorded worlds and playback](../results/pursuer/) · [Watch one pursuit](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json)
