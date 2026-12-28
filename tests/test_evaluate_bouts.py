@@ -6,6 +6,7 @@ from pathlib import Path
 
 import torch
 
+from alife.experiments import bout_updates
 from alife.experiments import evaluate_bouts as e
 
 
@@ -74,6 +75,24 @@ class SwitchingTests(unittest.TestCase):
                 rows["switch"]["history"][1][1][0] += 0.1
             with self.assertRaises(ValueError):
                 e.inspect(data, self.cfg)
+
+    def test_signed_log_odds_explanation_reconstructs_the_lived_path(self):
+        for k in e.TYPES:
+            history = self.data["paths"][k]
+            pre, after = [
+                torch.tensor(history[part]["history"], dtype=torch.float64)
+                for part in ("pre", "switch")
+            ]
+            terms = bout_updates.explain(pre, after, self.cfg.settings)
+            self.assertLess(terms["maximum_error"], 1e-5)
+            for i, value in enumerate(terms["log_odds"]):
+                accounted = sum(
+                    terms[key][i] for key in ("rough", "smooth", "decay", "clip")
+                )
+                self.assertAlmostEqual(value - terms["log_odds"][0], accounted)
+            after[1, 0, 0] = 0.123
+            with self.assertRaises(ValueError):
+                bout_updates.explain(pre, after, self.cfg.settings)
 
     def test_paired_contrast_orients_both_histories_and_omits_pilot(self):
         records = {seed: deepcopy(self.row) for seed in e.SEEDS}

@@ -141,6 +141,8 @@ The body took 13.02 units on average. Replaying its paths without the disk scrap
 
 [![Measured intake and food made available by pushing before and after selection](results/abrasion/abrasion.png)](research/abrasion.md)
 
+Can that habit change? With a second motor and a private learner, the average organism [began favoring the pushing motor after two feeding intervals](research/bouts.md) when scraping became useful. It took 34 intervals to give up that preference when scraping stopped. Learning beat random choice, while always using the pushing motor yielded more food over the whole life. [Run both futures from one checkpoint](FRAMEWORK.md#learn-when-to-use-an-inherited-motor).
+
 ## Can groups discover flocking?
 
 An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.

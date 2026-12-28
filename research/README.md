@@ -419,7 +419,9 @@ A controller selected for intake pushed a rough disk and fed on the trail. Scrap
 
 ## 67 · Can a learner change how it uses an inherited motor skill?
 
-[Experiment design](bouts-design.md)
+A body chose between two fixed steering networks using its own intake. When scraping began to expose food the mean preference shifted toward pushing after two feeding intervals. When scraping stopped, the reverse took 34. Learning gained 36.7 food units over random choice and lost 6.1 to the better constant.
+
+[Study](bouts.md) · [Design](bouts-design.md) · [Measurements](../results/bouts/) · [Run a branch](../FRAMEWORK.md#learn-when-to-use-an-inherited-motor)
 
 ## 68 · Can a rule for choosing how to feed transfer to a different kind of body?
 
