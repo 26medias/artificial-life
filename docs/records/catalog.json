@@ -64,8 +64,83 @@
     "file": "transparent-3001.json"
   },
   {
+    "title": "Learning across generations · Fit 503",
+    "file": "community-503.json",
+    "group": "Competition and inheritance"
+  },
+  {
+    "title": "New cue, independent · Fit 503",
+    "file": "priors-independent-503.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, independent · Fit 509",
+    "file": "priors-independent-509.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, independent · Fit 521",
+    "file": "priors-independent-521.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, independent · Fit 523",
+    "file": "priors-independent-523.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, independent · Fit 541",
+    "file": "priors-independent-541.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, clustered · Fit 503",
+    "file": "priors-clustered-503.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, clustered · Fit 509",
+    "file": "priors-clustered-509.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, clustered · Fit 521",
+    "file": "priors-clustered-521.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, clustered · Fit 523",
+    "file": "priors-clustered-523.json",
+    "group": "Training environments"
+  },
+  {
+    "title": "New cue, clustered · Fit 541",
+    "file": "priors-clustered-541.json",
+    "group": "Training environments"
+  },
+  {
     "title": "Familiar cue · Fit 503",
     "file": "encounter-contact-503.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Familiar cue · Fit 509",
+    "file": "encounter-contact-509.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Familiar cue · Fit 521",
+    "file": "encounter-contact-521.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Familiar cue · Fit 523",
+    "file": "encounter-contact-523.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Familiar cue · Fit 541",
+    "file": "encounter-contact-541.json",
     "group": "Individual learning"
   },
   {
@@ -74,13 +149,98 @@
     "group": "Individual learning"
   },
   {
+    "title": "New cue · Fit 509",
+    "file": "encounter-novel-509.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "New cue · Fit 521",
+    "file": "encounter-novel-521.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "New cue · Fit 523",
+    "file": "encounter-novel-523.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "New cue · Fit 541",
+    "file": "encounter-novel-541.json",
+    "group": "Individual learning"
+  },
+  {
     "title": "Without episode recall · Fit 503",
     "file": "encounter-blocked-503.json",
     "group": "Individual learning"
   },
   {
-    "title": "Learning across generations · Fit 503",
-    "file": "community-503.json",
-    "group": "Competition and inheritance"
+    "title": "Without episode recall · Fit 509",
+    "file": "encounter-blocked-509.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Without episode recall · Fit 521",
+    "file": "encounter-blocked-521.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Without episode recall · Fit 523",
+    "file": "encounter-blocked-523.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Without episode recall · Fit 541",
+    "file": "encounter-blocked-541.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Unanchored regulation · Fit 503",
+    "file": "encounter-latent-503.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Unanchored regulation · Fit 509",
+    "file": "encounter-latent-509.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Unanchored regulation · Fit 521",
+    "file": "encounter-latent-521.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Unanchored regulation · Fit 523",
+    "file": "encounter-latent-523.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Unanchored regulation · Fit 541",
+    "file": "encounter-latent-541.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Recurrent reference · Fit 503",
+    "file": "encounter-recurrent-503.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Recurrent reference · Fit 509",
+    "file": "encounter-recurrent-509.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Recurrent reference · Fit 521",
+    "file": "encounter-recurrent-521.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Recurrent reference · Fit 523",
+    "file": "encounter-recurrent-523.json",
+    "group": "Individual learning"
+  },
+  {
+    "title": "Recurrent reference · Fit 541",
+    "file": "encounter-recurrent-541.json",
+    "group": "Individual learning"
   }
 ]
