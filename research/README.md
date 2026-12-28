@@ -582,3 +582,7 @@ On a plane with distinct textures, a body that explored with full stores could r
 ## 96 · Can a body learn which memory to trust before it needs a route?
 
 [Experiment design](forecast-choice-design.md)
+
+## 97 · Can an individual learn which memory helps it stay fed?
+
+[Experiment design](sustenance-design.md)
