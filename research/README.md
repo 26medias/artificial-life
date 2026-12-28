@@ -577,7 +577,9 @@ On a plane with distinct textures, a body that explored with full stores could r
 
 ## 95 · Can the last movement distinguish places that feel alike?
 
-[Experiment design](context-design.md)
+With four repeating textures, remembering the last command and sensation raised success from 26.11% to 42.42% on a network. On a plane with distinct textures, the same change cut success from 98.96% to 31.25%. The detailed memory often split experience of one place among several records.
+
+[Study](context.md) · [Design](context-design.md) · [Measurements](../results/context/)
 
 ## 96 · Can a body learn which memory to trust before it needs a route?
 

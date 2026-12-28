@@ -82,3 +82,5 @@ python -m tools.plot_routes
 Use the [installation instructions](../README.md#reproduce) with the matching CUDA build for the repeat, and `requirements-figures.txt` for the figure. For a fresh CPU run in `runs/routes` omit the options. Different devices can change decisions near a matching threshold.
 
 [Habitat and receptors](../alife/habitats/routes.py) · [Denoising fit](../alife/learning/routes.py) · [Memory and planning](../alife/neural/routes.py) · [Experiment](../alife/experiments/routes.py)
+
+[Next study](context.md) · Does remembering how a body arrived help it tell similar places apart?

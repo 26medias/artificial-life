@@ -190,6 +190,8 @@ An individual explores for 192 movements with both stores full. Empty either one
 
 We supplied a planning algorithm. Each body learned which sensory changes and intake followed its own commands. The learner never saw a map. [Look at the first movement and the errors](research/routes.md) · [Build a private memory](FRAMEWORK.md#learn-routes-from-sensory-changes)
 
+Can the preceding sensation and movement help it recognize a place? With four textures, adding that history improved success by **16.31 percentage points** in a network, 5.84 on a plane and 0.07 in a volume. On a plane with distinct textures, success fell by 67.71 points. Arriving by a new route often left the body unable to recall what it had done there before. [See the cost of a more specific memory](research/context.md).
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.
