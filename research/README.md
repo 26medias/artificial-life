@@ -294,3 +294,7 @@ Two individuals saw the same six contacts in different orders. With four learned
 ## 46 · Do different forecasts of injury change how a body moves?
 
 [Reinforcement learning, conflicting cues and free movement](anticipation-design.md)
+
+## 47 · When should a body forget what it learned?
+
+[Changing outcomes, switching cues and replaying memory retention from a stable world](revision-design.md)
