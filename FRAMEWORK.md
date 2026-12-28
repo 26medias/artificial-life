@@ -659,6 +659,29 @@ for level, command in [(8, 2), (8, 2), (7, 1)]:
 
 The example supplies a short sequence by hand. The first two choices have equal probabilities across the three actions. The third motor has lower probability after a decrease following its repetition. In a live policy, sample from the adjusted probabilities and pass the actual command to `remember`. Keep the action indices stable over time. Give each newborn a new state. The [Practice adapter](alife/neural/motor_history.py) does this with the learned intake policy, including the option to wait. Its [experiment design](research/motor-history-design.md) specifies the private measurement and the controls for timing.
 
+### Inherit the measurement used for reinforcement
+
+Changing an internal level and exporting part of a reserve are different signals. `InheritedMeasure` applies a signed scalar gene to each internal level. Its optional offset gene weights the current outward flow. The motor learner stores the weighted level for comparison at the next decision. The offset enters only the current update. This distinction prevents a fictitious loss one decision after a payment.
+
+```python
+import torch
+from alife.neural.motor_history import InheritedMeasure
+
+read = InheritedMeasure(("fuel", "integrity"), "export")
+genes = {
+    "fuel": torch.ones(1, 2),
+    "integrity": torch.ones(1, 2),
+    "export": torch.tensor([[0., 1.]]),
+}
+levels = torch.tensor([[[6., 5.], [6., 5.]]])
+paid = torch.full_like(levels, 5.)
+current, offset = read(levels, paid, genes)
+previous = torch.tensor([[19., 19.]])
+print((current - previous + offset).tolist())  # [[-8.0, 2.0]]
+```
+
+Both bodies now have eleven units total. For the second body, including the ten exported units changes which sign of feedback the preceding command receives before subtracting its baseline. In a simulation use `Practice(model, (12., 12.), measure=read, outflow_key="outflow")` for two fractional sensors with capacities of twelve. The adapter converts fractions to units and removes the outflow channel before invoking the shared model. Omitting the offset gene suppresses this input to the learner as well. The [two-reserve habitat](alife/habitats/brood.py) supplies it with `sense_outflow=True`. The [selection protocol](research/valuation-design.md) starts every coefficient at zero and changes them at birth.
+
 ### Compare different individuals with copies of themselves
 
 Use `mixed, copies = cyclic_groups(traits)` from [alife.analysis.cohorts](alife/analysis/cohorts.py) with a tensor of shape `[world, donor, ...]`. Each output has axes `[world, trial, slot, ...]`. In one trial of `mixed`, each slot uses a different donor. In one trial of `copies`, every slot uses the same donor. Over all trials each donor appears in each slot exactly once in both designs. Use `flatten(0, 1)` to make a batch of worlds with matched starts. Keep private memories separate. [Comparing relatives](research/relatives-design.md) uses this arrangement to test collective movement with the same set of inherited steering weights.

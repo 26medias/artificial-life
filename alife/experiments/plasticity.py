@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from time import monotonic
 
@@ -49,20 +49,45 @@ COUNTS = (
 CONTINUOUS = ("intake", "damage", "out_energy", "out_tissue", "refill")
 CREDIT = ("receipts", "negative", "restored_negative", "repeat_delta", "variation")
 PARTS = ("birth", "death", "transmission", "extinct")
-GENES = tuple(f"{k}_{j}" for j in PARTS for k in b.TRAITS)
-CURRENT = (
-    "size",
-    "max_gen",
-    "energy",
-    "tissue",
-    "stock",
-    "plasticity",
-    "marker",
-    "spread_plasticity",
-    "spread_marker",
-    "parents",
-)
-COLUMNS = (*COUNTS, *CONTINUOUS, *CREDIT, *GENES, *CURRENT)
+
+
+@dataclass(frozen=True)
+class Survey:
+    """A census of bounded scalar loci and optional parental interventions."""
+
+    traits: tuple[str, ...]
+    debit: bool = False
+
+    @property
+    def columns(self):
+        effects = CREDIT if self.debit else ("receipts",)
+        return (
+            *COUNTS,
+            *CONTINUOUS,
+            *effects,
+            *(f"{k}_{j}" for j in PARTS for k in self.traits),
+            "size",
+            "max_gen",
+            "energy",
+            "tissue",
+            "stock",
+            *self.traits,
+            *("spread_" + k for k in self.traits),
+            "parents",
+        )
+
+    @property
+    def integers(self):
+        effects = CREDIT[:3] if self.debit else ("receipts",)
+        return (*COUNTS, *effects, "size", "max_gen", "parents")
+
+    def __post_init__(self):
+        if not self.traits or len(set(self.columns)) != len(self.columns):
+            raise ValueError("Use distinct trait and accounting field names")
+
+
+SURVEY = Survey(b.TRAITS, debit=True)
+COLUMNS = SURVEY.columns
 
 
 def newborn_check(pop, newborn, life):
@@ -73,14 +98,17 @@ def newborn_check(pop, newborn, life):
         & ~pop.memory["occupied"].any(-1)
         & pop.memory["commands"].eq(-1).all(-1)
         & pop.memory["score"].eq(0).all(-1)
+        & pop.memory["earlier_score"].eq(0).all(-1)
+        & pop.memory["measurement"].eq(0)
         & pop.memory["baseline"].eq(0)
+        & ~pop.body["paid"]
         & pop.age.eq(0)
         & stores(pop.body).eq(life.transfer).all(-1)
     )
     return (~zero & newborn).any(1)
 
 
-def measure(sim):
+def measure(sim, survey=SURVEY):
     life = sim.habitat.life
     controller = sim.groups[b.GROUP].controller
     regrowth = sim.habitat.regrowth
@@ -128,15 +156,18 @@ def measure(sim):
         invalid |= (refill - nominal).abs() > 5e-5
         invalid |= (costs < -2e-5).any(1)
         flows = torch.stack((food, damage, *costs.unbind(-1), refill), -1)
-        old = values(parent, b.TRAITS).double()
-        now = values(pop, b.TRAITS).double()
+        old = values(parent, survey.traits).double()
+        now = values(pop, survey.traits).double()
         terms = contributions(parent, pop, record, old, now)
         # Each world goes extinct at most once. Save the preceding living mean.
         prior_mean = mean_living(old, parent)
         endpoint = prior_mean * ((parent.size > 0) & (pop.size == 0))[:, None]
-        credit = debit_effect(
-            controller, parent, record, life.transfer, sim.habitat.meal.stores
-        )
+        if survey.debit:
+            credit = debit_effect(
+                controller, parent, record, life.transfer, sim.habitat.meal.stores
+            )
+        else:
+            credit = (parent.body["paid"] & alive).sum(1, keepdim=True)
         return torch.cat(
             (
                 counts,
@@ -154,9 +185,9 @@ def measure(sim):
     return sample
 
 
-def census(state):
+def census(state, survey=SURVEY):
     pop = state.groups[b.GROUP]
-    traits = values(pop, b.TRAITS).double()
+    traits = values(pop, survey.traits).double()
     avg = mean_living(traits, pop)
     sd = mean_living((traits - avg[:, None]).square(), pop).sqrt()
     return torch.cat(
@@ -174,47 +205,50 @@ def census(state):
 
 
 @torch.inference_mode()
-def run(sim, seed, design=DESIGN, *, capture=0, block=b.BLOCK):
+def run(sim, seed, design=DESIGN, *, capture=0, block=b.BLOCK, survey=SURVEY):
     start = sim.start(design.worlds, seed=seed)
     records = []
     for state, totals in rollout(
-        sim, start, design.ticks, measure(sim), block=block, capture=capture
+        sim, start, design.ticks, measure(sim, survey), block=block, capture=capture
     ):
         if totals[:, -1].any():
             raise ValueError("Birth, reset, survival or physical balance failed")
-        records.append(torch.cat((totals[:, :-1], census(state)), -1))
+        records.append(torch.cat((totals[:, :-1], census(state, survey)), -1))
     pop = state.groups[b.GROUP]
     if not torch.equal(pop.next_id, sim.habitat.life.founders + totals[:, 0].long()):
         raise ValueError("Number of identities disagrees with total births")
     table = torch.stack(records).cpu()
-    integers = (*COUNTS, *CREDIT[:3], "size", "max_gen", "parents")
+    integers = survey.integers
     return {
         "history": {
             k: (v.long() if k in integers else v).tolist()
-            for k, v in zip(COLUMNS, table.unbind(-1), strict=True)
+            for k, v in zip(survey.columns, table.unbind(-1), strict=True)
         },
-        "endpoint": values(pop, b.TRAITS)[pop.alive].tolist(),
+        "endpoint": values(pop, survey.traits)[pop.alive].tolist(),
     }
 
 
-def endpoints(raw, size, life):
+def endpoints(raw, size, life, survey=SURVEY):
     """Recover final genes. Empty worlds have no transferable sample."""
     data = torch.tensor(raw, dtype=torch.float32)
-    flat = data.reshape(0, 2) if not raw else data
+    width = len(survey.traits)
+    flat = data.reshape(0, width) if not raw else data
     occupied = torch.arange(life.slots)[None, :] < size[:, None]
     if (
-        flat.shape != (int(occupied.sum()), 2)
+        flat.shape != (int(occupied.sum()), width)
         or not flat.isfinite().all()
         or (flat.abs() > 1.5).any()
     ):
-        raise ValueError("Expected two bounded inherited traits per living body")
-    genes = torch.zeros((*occupied.shape, 2), dtype=torch.double)
+        raise ValueError("Expected the bounded inherited traits of each living body")
+    genes = torch.zeros((*occupied.shape, width), dtype=torch.double)
     genes[occupied] = flat.double()
     return occupied, genes
 
 
-def inspect(row, express, design=DESIGN, life=b.LIFE):
-    if set(row) != {"history", "endpoint"} or set(row["history"]) != set(COLUMNS):
+def validate_history(row, express, design, life, survey):
+    if set(row) != {"history", "endpoint"} or set(row["history"]) != set(
+        survey.columns
+    ):
         raise ValueError("Missing history or group")
     h = {k: torch.tensor(v, dtype=torch.double) for k, v in row["history"].items()}
     if any(
@@ -228,13 +262,11 @@ def inspect(row, express, design=DESIGN, life=b.LIFE):
     if (
         any(
             (x != x.round()).any() or (x < 0).any()
-            for x in (
-                h[k] for k in (*COUNTS, *CREDIT[:3], "size", "parents", "max_gen")
-            )
+            for x in (h[k] for k in survey.integers)
         )
         or any(
             (h[k].diff(dim=0) < 0).any() or h[k].diff(dim=0)[~live[:-1]].any()
-            for k in (*COUNTS, *CREDIT[:3], "intake", "damage", "variation")
+            for k in (*COUNTS, "receipts", "intake", "damage")
         )
         or (n > life.slots).any()
         or (h["parents"] > n).any()
@@ -250,12 +282,22 @@ def inspect(row, express, design=DESIGN, life=b.LIFE):
         or (h["max_gen"] > t // life.mature).any()
         or (h["adapted"] > h["decisions"]).any()
         or (h["receipts"] != h["births"] - h["parents"]).any()
-        or (h["negative"] > h["receipts"]).any()
-        or (h["restored_negative"] > h["negative"]).any()
-        or (h["repeat_delta"].abs() > h["variation"] + 1e-5).any()
-        or (h["variation"] > h["receipts"] + 1e-5).any()
-        or not express
-        and any(h[k].any() for k in ("adapted", "variation", "repeat_delta"))
+        or (not express and h["adapted"].any())
+        or (
+            survey.debit
+            and (
+                any(
+                    (h[k].diff(dim=0) < 0).any() or h[k].diff(dim=0)[~live[:-1]].any()
+                    for k in ("negative", "restored_negative", "variation")
+                )
+                or (h["negative"] > h["receipts"]).any()
+                or (h["restored_negative"] > h["negative"]).any()
+                or (h["repeat_delta"].abs() > h["variation"] + 1e-5).any()
+                or (h["variation"] > h["receipts"] + 1e-5).any()
+                or not express
+                and (h["variation"].any() or h["repeat_delta"].any())
+            )
+        )
     ):
         raise ValueError(
             "Inconsistent population, private state or parental observations"
@@ -272,8 +314,8 @@ def inspect(row, express, design=DESIGN, life=b.LIFE):
         expected = life.initial * life.founders + h[inflow] - h["out_" + k]
         if (h[k] > 12 * n).any() or (expected - h[k]).abs().max() > 0.002:
             raise ValueError("Storage or debit balance failed")
-    mask, genes = endpoints(row["endpoint"], n[-1], life)
-    for i, k in enumerate(b.TRAITS):
+    mask, genes = endpoints(row["endpoint"], n[-1], life, survey)
+    for i, k in enumerate(survey.traits):
         selected = h[k + "_birth"] + h[k + "_death"]
         last = h[k] + h[k + "_extinct"]
         mean = genes[..., i].sum(1) / n[-1].clamp_min(1)
@@ -296,6 +338,12 @@ def inspect(row, express, design=DESIGN, life=b.LIFE):
         h["selection_" + k] = selected
     h["occupied"] = live.double()
     h["fraction_adapted"] = h["adapted"] / h["decisions"]
+    return h
+
+
+def inspect(row, express, design=DESIGN, life=b.LIFE):
+    h = validate_history(row, express, design, life, SURVEY)
+    live = h["occupied"].bool()
     h["last_difference"] = h["last_plasticity"] - h["last_marker"]
     summary = {k: v.mean(1) for k, v in h.items()}
     for label, keep in (("occupied", live[-1]), ("extinct", ~live[-1])):

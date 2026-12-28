@@ -175,6 +175,7 @@ def build(
     grid=None,
     offsets=None,
     stock_shift=(),
+    sense_outflow=False,
     debug=False,
 ):
     if grid is None:
@@ -184,7 +185,11 @@ def build(
     if offsets.shape[-1] != grid.box.dim:
         raise ValueError("Use one tip offset coordinate per axis")
     habitat = Nursery(grid, life, meal, regrowth=regrowth, stock_shift=stock_shift)
-    sensor = Tips(grid, meal.stores)
+    sensor = (
+        Outflow(grid, meal.stores, life.transfer)
+        if sense_outflow
+        else Tips(grid, meal.stores)
+    )
     body = Growth(offsets, meal.food, life, anchored=anchored)
     return Engine(
         habitat,

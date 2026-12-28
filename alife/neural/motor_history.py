@@ -114,6 +114,34 @@ class MotorHistory(nn.Module):
         }
 
 
+class InheritedMeasure(nn.Module):
+    """Read a private scalar and optional one-step offset using fixed loci.
+
+    Inputs are receptor readings converted to physical units. The offset
+    contributes once, unlike the levels, whose changes drive reinforcement.
+    Nothing here changes the input to the shared controller.
+    """
+
+    def __init__(self, levels, offset=None):
+        super().__init__()
+        self.levels = tuple(levels)
+        self.offset = offset
+        names = self.levels if offset is None else (*self.levels, offset)
+        if not self.levels or not all(isinstance(k, str) and k for k in names):
+            raise ValueError("Provide one gene name per internal channel")
+
+    def forward(self, levels, exported, genes):
+        weights = torch.stack([genes[k] for k in self.levels], -1)
+        if weights.shape != levels.shape:
+            raise ValueError("Each private level needs a scalar coefficient")
+        reading = (levels * weights).sum(-1)
+        if self.offset is None:
+            return reading, None
+        if exported is None or genes[self.offset].shape != reading.shape:
+            raise ValueError("Expected measured outflow and a scalar offset gene")
+        return reading, exported.sum(-1) * genes[self.offset]
+
+
 class Practice(Controller):
     """Pair an intake controller with a private memory of outgoing commands.
 
@@ -133,6 +161,7 @@ class Practice(Controller):
         learn=True,
         gain_gene=None,
         outflow_key=None,
+        measure=None,
     ):
         super().__init__()
         scale = torch.as_tensor(scale, dtype=torch.float32)
@@ -148,6 +177,7 @@ class Practice(Controller):
         self.late, self.learn = late, learn
         self.gain_gene = gain_gene
         self.outflow_key = outflow_key
+        self.measure = measure
 
     def initial(self, layout, genes):
         base = self.model.initial(layout, genes)
@@ -158,17 +188,22 @@ class Practice(Controller):
 
     def forward(self, observations, memory, genes, rng):
         sites = observations["sites"]
-        measurement = (observations["internal"] * self.scale).sum(-1)
-        gain = None if self.gain_gene is None else genes[self.gain_gene]
-        if not self.learn:
-            gain = torch.zeros_like(measurement)
-        outflow = None
+        levels = observations["internal"] * self.scale
+        exported = None
         if self.outflow_key is not None:
             observations = dict(observations)
             exported = observations.pop(self.outflow_key)
             if exported.shape != observations["internal"].shape:
                 raise ValueError("Report outflow in the same channels as reserves")
-            outflow = (exported * self.scale).sum(-1)
+            exported = exported * self.scale
+        if self.measure is None:
+            measurement = levels.sum(-1)
+            outflow = None if exported is None else exported.sum(-1)
+        else:
+            measurement, outflow = self.measure(levels, exported, genes)
+        gain = None if self.gain_gene is None else genes[self.gain_gene]
+        if not self.learn:
+            gain = torch.zeros_like(measurement)
         bias, features, updated = self.motor.adapt(
             memory,
             measurement,
