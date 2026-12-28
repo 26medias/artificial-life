@@ -117,7 +117,9 @@ After 3,000 generations of selection on individual energy, unexposed neighbors c
 
 In 48 populations raised in isolation, substituting the final scent from a life with the opposite outcome reduced successful intake from .846 to .731. Replacing the full history of scent readings gave .404. In some populations, changing the last reading had almost no effect even when the earlier ones mattered a great deal.
 
-[Private memory tests](field-memory.md) · [Intervention and factorial design](field-memory-design.md) · [Per-trial data](../results/field-memory/)
+In 512 new populations, previous access to one's own scent increased the neighbor's success by 15.63 percentage points when a link first opened. No individual in that contrast had sensed a neighbor during evolution.
+
+[Pathway comparison](field-memory.md#does-a-private-trace-become-useful-to-a-neighbor) · [Private memory tests](field-memory.md) · [Intervention and factorial design](field-memory-design.md) · [Per-trial data](../results/field-memory/)
 
 ## 18 · Does individual survival favor coordination?
 
@@ -136,3 +138,7 @@ In 128 populations, exchanging deposits older than a tick with a twin that had t
 ## 21 · Can the same intake policy survive in a mobile body?
 
 [Transfer design](foraging-design.md)
+
+## 22 · Can a partner carry an experience back to its source?
+
+[Directed transmission and selection design](return-design.md)

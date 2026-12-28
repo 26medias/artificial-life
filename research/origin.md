@@ -64,7 +64,7 @@ The previously exposed body in the sibling condition scored .859 under normal ch
 
 The results support experience-dependent transfer through a local field. They leave open how often selection directly favored the effect on a neighbor. In the independent treatment only .42% of final-generation pairs on average shared an immediate parent over the last 100 generations. By generation 500, however, 58 of 64 populations in that treatment and 63 of 64 sibling populations had just one surviving founding line. All had a single founder by the end. Descendants could still differ through mutation. Forcing a common parent changes the number of parent draws as well as relatedness. These data cannot separate those effects or establish intentional communication.
 
-[The next design](field-memory-design.md) separates selection on access to one's own scent from selection on access to a partner. [A second intervention](persistence-design.md) follows old deposits after a one-time exchange, allowing subsequent emissions to change.
+[The next study](field-memory.md#does-a-private-trace-become-useful-to-a-neighbor) separates selection on access to one's own scent from selection on access to a partner. [A second intervention](persistence.md) follows old deposits after a one-time exchange, allowing subsequent emissions to change.
 
 ## Reproduce
 
