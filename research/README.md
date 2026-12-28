@@ -226,3 +226,7 @@ A single successful withdrawal increased the probability of trying again in a ma
 ## 34 · Which action should receive credit for an experience?
 
 [Design, exploratory pilots and planned controls](credit-design.md)
+
+## 35 · Does the regulator use its recent sensory history?
+
+[Design for single-frame interventions and simple replacement rules](credit-memory-design.md)
