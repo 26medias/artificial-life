@@ -252,3 +252,7 @@ When contact raised reproductive weight, some populations evolved markings that 
 When offspring copied their parents' markings exactly, the same 16 populations out of 160 achieved frequent contact after 128 and 512 generations. With the original mutation size, 54 rose to 88. With a larger mutation, 101 rose to 151. Removing the first reproductive advantage mattered more for ancestry than for later behavior.
 
 [Study](discovery.md) · [Design](discovery-design.md) · [Ancestry and contact records](../results/discovery/)
+
+## 39 · Does resemblance help in a crowd with no fixed order of contact?
+
+[Transfer into a field with several persistent neighbors and two frequencies of the selected appearance](crowd-design.md)
