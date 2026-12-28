@@ -30,3 +30,16 @@ Measure which of the four true spectra is closest to the acquired prediction by 
 The primary comparisons are the changes in sign accuracy when supplying the correct visual query alone or the correct records alone. Report both together, controls and motor consequences separately. Average materials within each body and bodies within an actor, keeping the development actor separate. Use 32,768 matched resamples of seven starting actors with seed 173251 for descriptive pointwise 95% intervals.
 
 This is a test of recognition and of one decision in isolation. It cannot establish that fixing a particular component will improve survival in a crowd.
+
+## Follow-up on the same lives
+
+The first probes gave 53.9% recall accuracy with the body's own records and 65.1% with a perfect library. A complete library changes both the quality of a record and whether an individual can consult outcomes it never experienced. We specified this diagnostic after seeing that difference.
+
+Replay the same daylight lives. Track the actual contacts of each current occupant, dropping history on a birth. Compare four memory conditions at dusk.
+
+1. Replay the body's original record of the preceding visual scene and the contact outcome. Require exact agreement with the real store after any pending write.
+2. Keep the same write times and outcomes, substituting the normalized texture measured at contact for the pooled visual scene. The body receives the mixture at its skin when it touches more than one surface. This is an idealized tactile signal with a designed correspondence to vision.
+3. Supply one exact record for each distinct material the body actually contacted. This removes mixing, missed writes, duplicates and forgetting. The observer resolves the materials and uses their real effects.
+4. Supply all four exact records. The only difference from the preceding condition is inclusion of unexperienced materials.
+
+Score recall with the learned query and with the ideal query. Also report how many of the four materials each body contacted and accuracy on contacted versus uncontacted materials. Keep the same actors, weights, worlds and probe geometry. This retrospective comparison tests possible limits of the original memory. It does not add a new sense to the live population.
