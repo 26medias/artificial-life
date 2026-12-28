@@ -12,7 +12,7 @@ import torch
 
 from alife.analysis.cohorts import values
 from alife.analysis.demography import contributions, mean_living
-from alife.analysis.estimates import paired_curves
+from alife.analysis.estimates import paired_blocks
 from alife.analysis.parenthood import debit_effect
 from alife.experiments import brood as b
 from alife.experiments.archive import load, save
@@ -365,26 +365,8 @@ def contrasts(rows):
 
 
 def summarize(fits, design=DESIGN, *, repeats=32768):
-    if set(fits) != set(SEEDS):
-        raise ValueError("Need all paired training blocks")
-    full = {
-        k: [None if fits[s][k] is None else fits[s][k].tolist() for s in SEEDS]
-        for k in fits[SEEDS[0]]
-    }
-    keys = [k for k, v in full.items() if all(y is not None for y in v[4:])]
-    estimates = {}
-    for start in range(0, len(keys), 48):
-        batch = {k: full[k][4:] for k in keys[start : start + 48]}
-        reduced = paired_curves(batch, seed=BOOT, repeats=repeats)
-        estimates.update(reduced.pop("estimates"))
-    return {
-        "fits": full,
-        "seeds": list(SEEDS),
-        "development": list(SEEDS[:4]),
-        "ticks": list(design.ticks),
-        "estimates": estimates,
-        **reduced,
-    }
+    summary = paired_blocks(fits, SEEDS, development=4, seed=BOOT, repeats=repeats)
+    return {**summary, "ticks": list(design.ticks)}
 
 
 def trial(

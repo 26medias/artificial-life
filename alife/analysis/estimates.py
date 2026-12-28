@@ -83,6 +83,61 @@ def paired_curves(differences, *, seed, repeats=8192):
     }
 
 
+def paired_blocks(fits, order, *, development, seed, repeats=32768, chunk=48):
+    """Report every fit but resample only complete follow-up contrasts.
+
+    Inputs map fit IDs to matching dictionaries of vectors. None denotes an
+    undefined measure, e.g. when no descendants survived. Never change the
+    set of follow-up blocks by dropping individual missing measurements.
+    """
+    if (
+        not order
+        or len(set(order)) != len(order)
+        or set(fits) != set(order)
+        or not 0 <= development < len(order)
+        or chunk < 1
+        or repeats < 1
+    ):
+        raise ValueError("Use all independent fits and at least one follow-up")
+    first = fits[order[0]]
+    if not first or any(row.keys() != first.keys() for row in fits.values()):
+        raise ValueError("Include the same measurements in every block")
+    full = {}
+    for name in first:
+        column, width = [], None
+        for key in order:
+            value = fits[key][name]
+            if value is None:
+                column.append(None)
+                continue
+            x = torch.as_tensor(value, dtype=torch.float64, device="cpu")
+            if (
+                x.ndim != 1
+                or not x.numel()
+                or width not in (None, x.numel())
+                or not x.isfinite().all()
+            ):
+                raise ValueError("Use finite vectors of equal length within a measure")
+            column.append(x.tolist())
+            width = x.numel()
+        full[name] = column
+    keys = [k for k, v in full.items() if all(x is not None for x in v[development:])]
+    estimates = {}
+    for start in range(0, len(keys), chunk):
+        batch = {k: full[k][development:] for k in keys[start : start + chunk]}
+        result = paired_curves(batch, seed=seed, repeats=repeats)
+        estimates.update(result["estimates"])
+    return {
+        "fits": full,
+        "seeds": list(order),
+        "development": list(order[:development]),
+        "estimates": estimates,
+        "units": len(order) - development,
+        "bootstrap_seed": seed,
+        "repeats": repeats,
+    }
+
+
 def label_flips(values, *, seed, repeats=65536):
     """Randomize interchangeable label orientations, keeping paired outcomes together.
 

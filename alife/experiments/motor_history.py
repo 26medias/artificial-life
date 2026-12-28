@@ -49,18 +49,24 @@ BODIES = {
 }
 
 
-def engine(model, arm, body):
+def engine(model, arm, body, *, genome=None, gain_gene=None):
     if arm not in ARMS or body.dim not in (2, 3):
         raise ValueError("Unknown learning rule or body")
     grid = Grid(Box((8.0,) * body.dim, True), (8,) * body.dim)
     offsets = 1.2 * (circle if body.dim == 2 else sphere)(body.tips)
     scale = -12.0 if arm == "reverse" else 12.0
     controller = Practice(
-        model, (scale, scale), RULE, late=arm == "late", learn=arm != "frozen"
+        model,
+        (scale, scale),
+        RULE,
+        late=arm == "late",
+        learn=arm != "frozen",
+        gain_gene=gain_gene,
     )
     shift = (1,) + (0,) * (body.dim - 1) if body.transport else ()
     return r.r.build(
         controller,
+        genome=genome,
         grid=grid,
         offsets=offsets,
         meal=r.h.MEAL,

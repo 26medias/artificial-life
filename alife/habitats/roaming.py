@@ -155,6 +155,7 @@ class Meadow(Mosaic):
 def build(
     brain,
     *,
+    genome=None,
     grid=None,
     offsets=None,
     meal=DEFAULT_MEAL,
@@ -182,5 +183,5 @@ def build(
     )
     reach = Reach(offsets, meal.food, anchored=anchored)
     return Engine(
-        field, {"bodies": Organism(slots, receptor, brain, reach)}, debug=debug
+        field, {"bodies": Organism(slots, receptor, brain, reach, genome)}, debug=debug
     )
