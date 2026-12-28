@@ -410,3 +410,7 @@ After one day, individuals recalled whether a material helped or hurt with 79% a
 ## 65 · Can two survival pressures favor sustained travel together?
 
 [Experiment design](pressures-design.md)
+
+## 66 · Will selection for feeding favor moving a loose object?
+
+[Experiment design](abrasion-design.md)

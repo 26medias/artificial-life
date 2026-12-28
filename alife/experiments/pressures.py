@@ -5,20 +5,19 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict, replace
 from pathlib import Path
-from time import monotonic
 
 import torch
 
-from alife.core import Engine, Organism, RandomStream
+from alife.core import Engine, Organism
 from alife.experiments import grazing as g
 from alife.experiments import hunt as h
 from alife.experiments.archive import load, save
 from alife.experiments.collective import CohortGenome, survival
+from alife.experiments.selection import select_weights
 from alife.habitats.foraging import Foraging, Risks
 from alife.habitats.grazing import Grazer, SurfaceArray
 from alife.habitats.predation import hunter_body
 from alife.habitats.pursuit import HeadingBody
-from alife.learning.evolution import Distribution
 from alife.neural.steering import AngularPolicy
 from alife.spatial import circle
 from alife.spatial.sensors import Panorama
@@ -111,7 +110,6 @@ def settings(seed, key, target, search=SEARCH):
 @torch.inference_mode()
 def optimize(seed, key, target, device="cpu", *, search=SEARCH, graph=False, every=10):
     width = g.policy(ARENA, search.hidden).dimensions
-    dist = Distribution.start(width, search.spread, device)
     weights = torch.zeros(search.candidates, width, device=device)
     n = search.candidates * search.replicates
     sim = build(
@@ -130,37 +128,10 @@ def optimize(seed, key, target, device="cpu", *, search=SEARCH, graph=False, eve
         def evaluate(start, steps):
             return survival(sim, start, n, steps)
 
-    trace = []
-    start = monotonic()
-    for step in range(search.generations):
-        rng = RandomStream(seed, device, "search", str(step))
-        weights.copy_(dist.sample(search.candidates, rng.fork("mutation")))
-        x = evaluate(10000 * seed + step, search.steps)
-        fitness = x.reshape(search.candidates, search.replicates).mean(-1)
-        dist = dist.select(
-            weights, fitness, search.elite, rate=search.rate, floor=search.floor
-        )
-        trace.append(
-            torch.stack(
-                [fitness.mean(), fitness.max(), fitness.std(), dist.scale.mean()]
-            )
-        )
-        if (step + 1) % every == 0 or step + 1 == search.generations:
-            print(
-                seed,
-                key,
-                step + 1,
-                *(round(v, 5) for v in trace[-1].tolist()),
-                "seconds",
-                round(monotonic() - start, 1),
-                flush=True,
-            )
     return {
         "settings": settings(seed, key, target, search),
         "columns": list(COLUMNS),
-        "weights": dist.center.tolist(),
-        "scale": dist.scale.tolist(),
-        "trace": torch.stack(trace).tolist(),
+        **select_weights(weights, evaluate, search, seed, key, every=every),
         "graph": graph,
         "device": str(device),
         "torch": str(torch.__version__),

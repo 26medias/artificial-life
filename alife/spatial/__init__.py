@@ -12,14 +12,18 @@ from .geometry import (
     normalize,
     sphere,
 )
+from .impact import Impact, Motion, collide
 
 __all__ = [
     "Box",
     "Grid",
     "Image",
+    "Impact",
+    "Motion",
     "Surfaces",
     "cast",
     "circle",
+    "collide",
     "entry_time",
     "frame2d",
     "normalize",
