@@ -357,9 +357,9 @@ After a familiar surface disappeared and its image cleared, an earlier approach 
 
 ## 56 · Does seeing other bodies during learning help a lineage compete?
 
-Against the same actor trained only in isolation, a policy given additional training in a living population took 58.7% of time lived. Seeing the neighbors' coating during training gave a less certain result. Four of seven comparisons favored visible training.
+An actor given additional training in a population took 58.7% of time lived against its earlier version. In 21 new comparisons between actors trained with visible and dark peers, changing the test from dark to visible peers shifted the outcome toward the visible-trained lineage every time.
 
-[Study](residents.md) · [Design](residents-design.md) · [Measurements](../results/residents/) · [Test the effect of familiar optics](specialization-design.md)
+[Study](residents.md) · [Design](residents-design.md) · [Measurements](../results/residents/) · [Repeated training and both test conditions](specialization.md) · [Follow-up design](specialization-design.md) · [Follow-up measurements](../results/specialization/)
 
 ## 57 · Can a learned dodge turn a near miss into an injury?
 

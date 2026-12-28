@@ -85,7 +85,7 @@ Positive values favor the visible-trained motor. The first starting actor was us
 | 164071 | −.037 | +.033 | +.438 | +.192 |
 | 164079 | +.064 | −.071 | +.016 | +.137 |
 
-All competitors saw other bodies during evaluation. That could favor the controller trained with the same optics. A [follow-up design](specialization-design.md) repeats population training three times per starting actor and tests both optical conditions in matched competitions.
+All competitors saw other bodies during evaluation. That could favor the controller trained with the same optics. A [follow-up](specialization.md) repeated population training three times per starting actor and tested both optical conditions. All 21 follow-up pairs shifted in favor of the visible-trained lineage when the test changed from dark to visible neighbors. The original runs remain separate.
 
 ## Reproduce
 

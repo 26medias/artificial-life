@@ -113,6 +113,8 @@ In [competition for drifting resources](research/competition.md), the four-image
 
 When we [continued motor training inside living populations](research/residents.md), the resulting lineages accounted for 58.7% of time lived against their earlier versions. Was seeing other residents during training responsible? Against controllers trained with neighbors blocking light but reflecting none, they took 52.3%. The uncertainty interval includes an even split.
 
+In [21 new paired comparisons](research/specialization.md), we tested the same competitors under both optical conditions. The lineage trained with visible neighbors took **53.8%** of time lived with visible neighbors and **48.5%** with dark ones. Every pair shifted in the same direction.
+
 ### Earlier experiments with direct measurements of motion
 
 [Compare two lives](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) that differ only in what happened at first contact. When the same material approached again, the trained hybrid usually moved toward it after benefit and away after injury. It even withdrew when the material was already moving away. In free movement, 41% of lives escaped injury entirely.
