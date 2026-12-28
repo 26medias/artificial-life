@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import gzip
-import json
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -12,6 +10,7 @@ import torch
 
 from alife.core import Layout
 from alife.experiments.approach import PROBE_SEED, Probe, suite
+from alife.experiments.archive import save as save
 from alife.experiments.evaluate_adaptation import describe
 from alife.experiments.navigation import METHODS, SEEDS, read
 from alife.habitats.encounters import Passage
@@ -132,16 +131,6 @@ def aggregate(rows):
         }
         result[method] = metrics
     return result
-
-
-def save(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = (json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n").encode()
-    if path.suffix == ".gz":
-        text = gzip.compress(text, mtime=0)
-    pending = path.with_suffix(".pending")
-    pending.write_bytes(text)
-    pending.replace(path)
 
 
 def evaluate(path, device, configs, batches, probe, *, diagnostics=True):
