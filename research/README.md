@@ -297,7 +297,9 @@ Two individuals saw the same six contacts in different orders. With four learned
 
 ## 46 · Do different forecasts of injury change how a body moves?
 
-[Reinforcement learning, conflicting cues and free movement](anticipation-design.md)
+Swapping only four private prediction scores between individuals reversed their choices when speed and appearance disagreed. In stable worlds, adaptive scores increased average net gain by .415 compared with fixed weights. The advantage disappeared with drift and reversed when effects suddenly changed.
+
+[Study](anticipation.md) · [Design](anticipation-design.md) · [Measurements](../results/anticipation/) · [Inspect a score exchange](https://26medias.github.io/artificial-life/inspect.html?record=anticipation-swap.json)
 
 ## 47 · When should a body forget what it learned?
 
@@ -307,15 +309,21 @@ After the first unexpected reversal, a trained regulator kept 5% of the previous
 
 ## 48 · Can changing how long a memory lasts help a moving body recover?
 
-[Matching pre-change lives and measuring both free movement and forecasts on common queries](relearning-design.md)
+Reducing the influence of old evidence after new contacts cut injuries from 3.76 to 2.19 over 192 ticks after a change. It cost a little return when the environment stayed the same. A simple pair of fixed rates gave the largest average return after a change.
+
+[Study](relearning.md) · [Design](relearning-design.md) · [Measurements](../results/relearning/)
 
 ## 49 · Does an organism gather the evidence its memory needs?
 
-[Replay exact experiences through three different memories in fresh worlds](sampling-design.md)
+A gradual memory update led to more informative encounters. An immediate updater made better predictions given the same evidence. Both effects appeared in all seven follow-up fits, and they nearly canceled when each moving body relied on its own history.
+
+[Study](sampling.md) · [Design](sampling-design.md) · [Measurements](../results/sampling/)
 
 ## 50 · Can the timing of change select for forgetting?
 
-[Heritable retention, shared moving surfaces and a neutral expression control](seasons-design.md)
+Newborns inherited how much to keep from earlier contacts. The population mean rose from .50 to .596 in stable worlds and fell to .436 where outcomes reversed every 128 ticks. A control population inherited the same traits but expressed constant rates.
+
+[Study](seasons.md) · [Design](seasons-design.md) · [Measurements](../results/seasons/)
 
 ## 51 · Can a body foresee contact from images alone?
 

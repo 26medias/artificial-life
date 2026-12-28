@@ -12,11 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/26medias/artificial-life"
 TOPICS = {
     "Bodies and senses": (1, 2, 4, 5, 21, 51),
-    "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45),
+    "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45, 49),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47),
-    "Movement and survival": (6, 9, 13, 18, 25, 42, 43),
+    "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41),
-    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44),
+    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50),
 }
 # Each preview opens on one documented trial. Estimates come from the report.
 REPLAYS = {
@@ -33,6 +33,7 @@ REPLAYS = {
     42: "optics-short",
     43: "grazing-transfer",
     44: "succession-mixed",
+    46: "anticipation-swap",
 }
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 HEADING = re.compile(r"^## (\d+) · (.+)$", re.M)
