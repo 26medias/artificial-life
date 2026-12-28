@@ -531,7 +531,9 @@ All founders had a zero learning rate. When descendants could inherit changes th
 
 ## 85 · Does an inherited tendency to learn help a newborn on fresh ground?
 
-[Experiment design](offspring-design.md)
+Giving the same 6,918 inherited samples to solitary bodies shortened life by 6.89 steps relative to switching the motor update off. The same inherited rates beat the neutral markers by 21.76 steps.
+
+[Study](offspring.md) · [Design](offspring-design.md) · [Measurements](../results/offspring/)
 
 ## 86 · Can learning help a parent provide for more offspring even when it shortens life?
 

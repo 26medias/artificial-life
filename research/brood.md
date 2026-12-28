@@ -42,7 +42,7 @@ Each pair of numbers gives the expressed and silent populations in that order. B
 
 For moving bodies the coefficient difference was positive in 11 of 12 pairs (.059 to .145), yet the occupied fraction fell by 3.5 percentage points (−5.5 to −1.7). A trait can spread among competing individuals even when fewer populations last. With the alternative latent regulator the corresponding coefficient differences in table order were +.521, +.208, +.574 and +.118.
 
-In the main setting, each starting world with the gene expressed averaged 19,567 individual decisions and 586 deaths. About 446 deaths were from energy depletion, 74 from injury and 65 from aging. Silent worlds averaged 15,028 decisions and 390 deaths. More births and more time occupied change the number of opportunities for death. These counts cannot determine how the same newborn would fare alone. We test that [separately](offspring-design.md).
+In the main setting, each starting world with the gene expressed averaged 19,567 individual decisions and 586 deaths. About 446 deaths were from energy depletion, 74 from injury and 65 from aging. Silent worlds averaged 15,028 decisions and 390 deaths. More births and more time occupied change the number of opportunities for death. These counts cannot determine how the same newborn would fare alone. We test that [separately](offspring.md).
 
 ## What a parent learns after paying
 
