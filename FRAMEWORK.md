@@ -288,3 +288,21 @@ print(history["visited"], history["alive"])
 These weights are random. To evaluate a trained controller, load its parameters with `alife.experiments.appraisal.read` and use the unmodified model, or [transplant](alife/experiments/addressing.py) an encoder from a matched model. The original compact `appraisal-1` weight format assumes one shared embedding. The transplant experiment stores the identities of both controllers so it can rebuild the changed network. The extra activation `previous_key` is private to an individual. Changing the address changes later recall and can affect the entire life.
 
 The [body transfer experiment](research/foraging-design.md) uses four interchangeable pairs of receptors and actuators for this brain. A rooted reach samples without moving. A planar walker or a volumetric mover lands on the addressed tip. A graph body follows an outgoing edge. Command zero declines intake and costs maintenance in every body. `Grid.cell_index(points)` gives the same flat indices used in nearest-cell sampling and deposition. The experiment uses those indices for route measurement and motor interventions. None enter the observations.
+
+## Put independently controlled bodies in physical contact
+
+The [open field](alife/habitats/basin.py) uses a continuous periodic plane. Each group needs a `Membrane` body or an adapter with matching fields and intents. Its [surroundings receptor](alife/habitats/basin.py) casts rays against **every** body with positive radius, before attention. It measures the nearest physical surface on each ray. Further readings cover a central point and a ring of probes into the local resource and chemical fields. Contact, fatigue, stored energy and the pump's recovery time are private to the body. No target table, affiliation, planned movement or assigned consequence reaches the controller.
+
+| Action | Effect if the body supports it |
+|---|---|
+| `thrust` | Planar vector limited to unit magnitude, scaled by speed and fatigue. Inertia acts on the resulting velocity. |
+| `motor` | Alternative to the vector, with zero for rest and eight discrete directions in the same frame as the optical ring. |
+| `open` | Fraction of the local uptake capacity requested from the destination cell. |
+| `pump` | A positive fraction requests energy from bodies in contact. A negative fraction offers energy to them. The two limits are separate. |
+| `emit` | One fraction per chemical, added to any continuous release produced by the body. |
+
+Omitted commands default to zero. The choice of available actuators and the energetic cost of using them are part of the experiment. A body can also have an inherited `material` array or passive `trace`. The field has no predator or prey membership test.
+
+[Contact settlement](alife/spatial/exchange.py) uses the swept paths over a whole tick. The boundaries are permeable, so a fast pass can create contact and the bodies can separate within the same step. Adjacent contact across several steps can create repeated transfers. Each request or offer is split evenly over all contacted bodies. Each payer funds competing transfers in proportion to their size from its opening energy after costs. Income and food obtained in the same step cannot be spent on those transfers. The recipient retains the configured fraction. The rest dissipates. A pump enters recovery only when it actually moves energy. A forced withdrawal counts as injury to the payer. An offer only changes its energy. Simultaneous contacts mix their material and relative velocity readings in proportion to the crossing energy.
+
+For each world, the initial body energy plus replenished stock equals the new total plus the sum of `events["lost"]` across all individuals. Loss includes actual expenditure, transfer inefficiency, overflow and residual energy discarded on death. Accepted newborns receive a transfer from their parent. The tracer field separately conserves its mass up to explicit injection and decay. See the [multibody](tests/test_basin.py) and [settlement](tests/test_exchange.py) tests, including turnover, occlusion, swept contact and independent random worlds.
