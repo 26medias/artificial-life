@@ -26,4 +26,6 @@ A novel surface can be physically similar to an earlier one yet distinguishable 
 
 The primary functional prediction is a larger stable-minus-neutral contact advantage at the original marking than at the exchanged marking. Report each fit and descriptive 95% percentile intervals over 32,768 paired resamples of the five fit indices with seed 137039. Treat transfer as a test of these particular populations. It reuses the five observers, and the rotated observer comparison makes those rows interdependent.
 
+Implementation detail recorded after selection started and before transfer. For the speed test, draw all three surface speeds uniformly from .110 to .145 per tick in place of .075 to .135. Measure expected approach at the first decision of the third release, along the initial bearing. The final contact measurement covers all 14 ticks.
+
 This study can illustrate selection on observable traits mediated by another individual's private experience. The movement and reproductive rules are supplied. The navigator is trained offline and changes during life. Only the approaching population evolves, under whole-generation replacement. The test cannot establish an intent to deceive, mutual adaptation of both populations or persistence in a freely reproducing community.
