@@ -444,3 +444,7 @@ When scraping stopped exposing food, the chance of trying a different motor with
 ## 71 · Can individual selection favor trying a costly alternative?
 
 [Experiment design](prospecting-design.md)
+
+## 72 · Does a family gain more from seeing peers when other families can see them too?
+
+[Experiment design](companions-design.md)
