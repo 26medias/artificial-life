@@ -717,3 +717,24 @@ Each row gives the current number of temporal and snapshot controllers in one wo
 For a different habitat, wrap two slot-local controllers in `InheritedPair(first, second, trait="variant")`. Supply a boolean gene per slot with the same name. True selects the first controller. The wrapper removes that field from the genes sent to each brain. Both candidates run on the same inputs with matching random streams. Only the selected outputs enter the simulation. Both must accept each other's memory layouts and values, use the same action and signal keys, and avoid side effects. Inference cost includes both forward passes. A single controller passed to `InheritedPair` keeps the random stream identical while ignoring the selector.
 
 Births and deaths still use the engine's shared allocation. A newborn inherits its selector through the genome. Each controller constructs fresh private state. The current example uses clonal inheritance with no mutation. The [retention experiment](research/seasons.md) instead lets inherited numerical traits mutate.
+
+### Replay internal signals under another sensory history
+
+The [crossover utilities](alife/analysis/crossover.py) separate two presentations from the module outputs observed under each. For an example, run a matched approach and retreat and cross their secretory histories.
+
+```python
+from alife.experiments import aftereffect as test
+from alife.analysis.crossover import effects
+
+subject = test.escape.read(test.ROOT, "history", 161011)
+trial = test.Presentation(subject, test.Design(pairs=16, delays=(0, 3)))
+cells, suppressed = trial.cross()
+change = effects(*(cells[view, donor].probability["new", 3]
+                   for view in test.PATHS for donor in test.PATHS))
+print(change.total.shape)  # [32, 1, 9]
+print(test.statistics(trial, cells, suppressed)["new.regulation.interaction.magnitude"])
+```
+
+The first 16 rows had an earlier gain and the remaining rows an injury. Each row contains probabilities for rest and eight possible movements. The two signed changes `change.replay` and `change.presentation` sum to `change.total`. Their absolute sizes can cancel or reinforce each other. The example reports the average size of the difference between the two outcome groups, matched by trial, at each delay.
+
+To use this with another recurrent module, record its named outputs in a mapping keyed by invocation. Supply those keys in the order the intervention will call the module. Wrap the test with `intercept(module, tape(record, order, ("pool", "drive")))`. The [scoped hook](alife/analysis/interventions.py) replaces only the requested outputs and removes itself when the context ends. Recompute downstream decisions normally. Include a check that replaying the original outputs into their own presentation reproduces the decisions.
