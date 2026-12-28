@@ -15,13 +15,15 @@ NEEDS = {"hungry": (8, 28), "frail": (24, 6)}
 RECALL = ("intact", "no_recall", "no_motor_recall", "no_gland_recall", "no_need")
 
 
-def arena(scene):
-    return replace(scene, steps=16, surfaces=1, period=8, offset=0.08)
+def arena(scene, *, wait=8):
+    if type(wait) is not int or wait < 8:
+        raise ValueError("Leave room for a second eight-step approach")
+    return replace(scene, steps=wait + 8, surfaces=1, period=wait, offset=0.08)
 
 
 def scheduled(scene, law, layout, seed, index, *, injured, novel):
     """One forced meeting, then a visually matched, direct approach."""
-    if scene.surfaces != 1 or scene.period != 8 or scene.steps != 16:
+    if scene.surfaces != 1 or scene.period < 8 or scene.steps != scene.period + 8:
         raise ValueError("Use the two-encounter arena")
     rng = RandomStream(seed, layout.device, "return", str(index))
     data = risk.plan(scene, law, layout, rng)
@@ -55,6 +57,8 @@ def with_stores(state, amounts):
 
 
 def condition(course, brain, layout, seed, index, *, injured=True, novel=False):
+    if course.cfg.period != 8:
+        raise ValueError("This preparation uses an eight-step wait")
     law = course.law
     data, draws = scheduled(
         course.cfg, law, layout, seed, index, injured=injured, novel=novel
