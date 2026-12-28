@@ -556,3 +556,7 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 ## 90 · Can a body find food when nothing aims at it?
 
 [Experiment design](scatter-design.md)
+
+## 91 · Does an inherited way of valuing an experience help a lineage compete?
+
+[Experiment design](lineage-test-design.md)
