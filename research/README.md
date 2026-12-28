@@ -186,3 +186,7 @@ Each body started with zero movement weights and an unknown motor mounting. Afte
 After 4,608 ticks, populations with stable motors retained 99.694% of their action and value weights per update. With a 1/128 chance of reversal each tick, they retained 99.185%. In direct competition the stable lineage stayed ahead under both hazards. Giving parents a reading of their reproductive expenditure raised persistence in changing worlds from 182 to 216 of 256.
 
 [Study](learning-ecology.md) · [Design](learning-ecology-design.md) · [3,072 source populations and fresh competitions](../results/learning-ecology/)
+
+## 28 · Can an internal signal regulate when a body should forget?
+
+[Neural regulation of private action learning and replay tests](consolidation-design.md)
