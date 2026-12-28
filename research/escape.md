@@ -58,7 +58,7 @@ The channel trained to report injury was *lower* on approach. Clearing the conce
 
 The first, second and fourth rows allow four ticks to contact from rest. Speed .18 exceeds the .15 training maximum. Removing the three early images at ordinary speed increased contact by 11.5 points [3.3, 20.9] for four-image controllers. The two fast conditions also differ in initial distance.
 
-One body avoided every ordinary direct impact yet steered into 97.7% of passes that would have missed. We measured misses on just one side in this test. [Reflecting the path](passing-design.md) revealed another controller with the opposite habit.
+One body avoided every ordinary direct impact yet steered into 97.7% of passes that would have missed. We measured misses on just one side in this test. [Reflecting the path](passing.md) revealed another controller with the opposite habit.
 
 | Actor seed | Direct hit, four / single | Fast hit, four / single | Near miss becomes hit, four / single | Free net, four / single |
 |---|---:|---:|---:|---:|

@@ -359,4 +359,6 @@ With four founders of each type, the four-image lineage accounted for 57.3% of t
 
 ## 57 · Can a learned dodge turn a near miss into an injury?
 
-[Reflected paths, an independent estimate of preferred direction and swapped previews](passing-design.md)
+Two selected actors dodged every direct return yet steered into near misses on opposite sides. The other six avoided all 6,144 passes at the test distance. Reversing the earlier images caused injuries on 4.5% of their passes.
+
+[Study](passing.md) · [Design](passing-design.md) · [Measurements](../results/passing/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=passing-161037.json)
