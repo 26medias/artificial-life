@@ -156,3 +156,7 @@ In populations of siblings that evolved with two-way transmission, replacing the
 ## 24 · Can selection change what an organism treats as familiar?
 
 [Heritable recognition and competition design](recognition-design.md)
+
+## 25 · Does withdrawing after injury keep an organism alive?
+
+[Transfer to a reactive partner](pursuer-design.md)
