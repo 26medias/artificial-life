@@ -70,7 +70,7 @@ class Conflict(Probe):
             k: torch.full_like(self.bank[:worlds, :1, :1], v) for k, v in SPEEDS.items()
         }
 
-    def release_event(self, history, index, polarity):
+    def event(self, index, polarity):
         if polarity not in SIGNS or not 0 <= index < len(POSITIVE):
             raise ValueError("Invalid experimental branch")
         (a, s), (b, t) = MATERIAL[index], MOTION[index]
@@ -78,13 +78,17 @@ class Conflict(Probe):
         i, j = "ABCD".index(a), "ABCD".index(b)
         cue = torch.cat([self.bank[:n, i : i + 1], self.bank[n:, j : j + 1]])
         speed = torch.cat([self.speeds[s], self.speeds[t]])
+        good = POSITIVE[index] == (polarity == "positive")
+        return cue, speed, torch.full_like(self.data.fields["plan.good"], good)
+
+    def release_event(self, history, index, polarity):
+        cue, speed, good = self.event(index, polarity)
         bearing = self.directions[:, index : index + 1]
         # Keep contact on tick six in both histories, even at different speeds.
         shift = (
             self.cfg.radius + self.cfg.disc + (self.conditioning - 0.5) * speed
         ) * bearing
         material = cue + self.noises[:, index : index + 1]
-        good = POSITIVE[index] == (polarity == "positive")
         f = {
             **history.fields,
             "surfaces.position": self.cfg.box.move(history.body["position"], shift)[0],
@@ -92,7 +96,7 @@ class Conflict(Probe):
             "surfaces.active": torch.ones_like(history.fields["surfaces.active"]),
             "surfaces.material": material,
             "contact_spectrum": cue,
-            "positive": torch.full_like(history.fields["positive"], good),
+            "positive": good,
         }
         return History(history.tick, f, history.body, history.memory)
 
