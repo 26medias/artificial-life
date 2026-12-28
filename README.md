@@ -92,6 +92,8 @@ What happens in [a crowd of eight persistent neighbors](research/markings.md)? T
 
 [Speed can also predict injury](research/motion.md). After one fast contact, the trained body changed its response to a different surface at the same speed. [Watch a return](https://26medias.github.io/artificial-life/inspect.html?record=motion-fast-601.json). It sometimes moved away even when the surface was already receding.
 
+What if speed and appearance disagree? We trained [four ways to compare a new surface with past contacts](research/evidence.md). Each individual kept its own record of which predictions came true. After six encounters it assigned the correct outcome 95.5% probability when appearance mattered and 98.7% when speed mattered. The same confidence made surprise reversals costly. [Run a paired forecast](examples/evidence.py).
+
 Facing an [active pursuer](research/pursuer.md) exposed a limit. An early injury report bought about 14 ticks of life at one speed and cost about 31 at another. [Replay an encounter](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json) to see how the same response can have different consequences.
 
 ## Can groups discover flocking?

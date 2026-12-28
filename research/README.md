@@ -285,4 +285,6 @@ Only the first body received feedback. After 16 transfers, the final observer ga
 
 ## 45 · Can a body learn what predicts injury in its own lifetime?
 
-[Learned sensory comparisons, individual prediction errors and a test with conflicting histories](evidence-design.md)
+Two individuals saw the same six contacts in different orders. With four learned comparisons weighted by private prediction scores, the probability assigned to the correct outcome reached 95.5% under an appearance rule and 98.7% under speed. The same confidence increased errors after a sudden reversal.
+
+[Study](evidence.md) · [Design](evidence-design.md) · [Forecasts](../results/evidence/evaluation/) · [Example](../examples/evidence.py)
