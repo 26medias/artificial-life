@@ -302,3 +302,7 @@ Two individuals saw the same six contacts in different orders. With four learned
 ## 48 · Can changing how long a memory lasts help a moving body recover?
 
 [Matching pre-change lives and measuring both free movement and forecasts on common queries](relearning-design.md)
+
+## 49 · Does an organism gather the evidence its memory needs?
+
+[Replay exact experiences through three different memories in fresh worlds](sampling-design.md)
