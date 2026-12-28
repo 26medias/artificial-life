@@ -368,15 +368,18 @@
         return b;
       }),
     );
-    if (ids.size === 1) {
-      selected = ids.values().next().value;
+    if (data.focusBody !== undefined || ids.size === 1) {
+      selected = data.focusBody ?? ids.values().next().value;
       $("focus").value = String(selected);
     }
     showFamilies();
     $("rate").value = panels[0].frames.length < 60 ? "3" : "12";
     controls.forEach((id) => ($(id).disabled = false));
     $("cursor").max = panels[0].frames.length - 1;
-    frame = Math.floor((panels[0].frames.length - 1) * 0.75);
+    frame =
+      data.startTick === undefined
+        ? Math.floor((panels[0].frames.length - 1) * 0.75)
+        : panels[0].frames.findIndex((row) => row[0] === data.startTick);
     draw();
   }
   function error(message) {

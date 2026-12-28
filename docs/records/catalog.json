@@ -242,5 +242,180 @@
     "title": "Recurrent reference · Fit 541",
     "file": "encounter-recurrent-541.json",
     "group": "Individual learning"
+  },
+  {
+    "title": "Fast after fast · Fit 601",
+    "file": "motion-fast-601.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast · Fit 607",
+    "file": "motion-fast-607.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast · Fit 613",
+    "file": "motion-fast-613.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast · Fit 617",
+    "file": "motion-fast-617.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast · Fit 619",
+    "file": "motion-fast-619.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Slow after fast · Fit 601",
+    "file": "motion-slow-601.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Slow after fast · Fit 607",
+    "file": "motion-slow-607.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Slow after fast · Fit 613",
+    "file": "motion-slow-613.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Slow after fast · Fit 617",
+    "file": "motion-slow-617.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Slow after fast · Fit 619",
+    "file": "motion-slow-619.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast, original scale · Fit 601",
+    "file": "motion-scale-601.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast, original scale · Fit 607",
+    "file": "motion-scale-607.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast, original scale · Fit 613",
+    "file": "motion-scale-613.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast, original scale · Fit 617",
+    "file": "motion-scale-617.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Fast after fast, original scale · Fit 619",
+    "file": "motion-scale-619.json",
+    "group": "Speed and experience"
+  },
+  {
+    "title": "Pursuit at 0.085 · Appearance fit 503",
+    "file": "pursuit-medium-503.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Appearance fit 509",
+    "file": "pursuit-medium-509.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Appearance fit 521",
+    "file": "pursuit-medium-521.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Appearance fit 523",
+    "file": "pursuit-medium-523.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Appearance fit 541",
+    "file": "pursuit-medium-541.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Speed fit 601",
+    "file": "pursuit-medium-601.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Speed fit 607",
+    "file": "pursuit-medium-607.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Speed fit 613",
+    "file": "pursuit-medium-613.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Speed fit 617",
+    "file": "pursuit-medium-617.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.085 · Speed fit 619",
+    "file": "pursuit-medium-619.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Appearance fit 503",
+    "file": "pursuit-fast-503.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Appearance fit 509",
+    "file": "pursuit-fast-509.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Appearance fit 521",
+    "file": "pursuit-fast-521.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Appearance fit 523",
+    "file": "pursuit-fast-523.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Appearance fit 541",
+    "file": "pursuit-fast-541.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Speed fit 601",
+    "file": "pursuit-fast-601.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Speed fit 607",
+    "file": "pursuit-fast-607.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Speed fit 613",
+    "file": "pursuit-fast-613.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Speed fit 617",
+    "file": "pursuit-fast-617.json",
+    "group": "Reactive pursuit"
+  },
+  {
+    "title": "Pursuit at 0.125 · Speed fit 619",
+    "file": "pursuit-fast-619.json",
+    "group": "Reactive pursuit"
   }
 ]

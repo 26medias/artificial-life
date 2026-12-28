@@ -36,6 +36,21 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("pursuit-")) {
+      assert.equal(a.frames.length, 96);
+      assert.equal(pair.focusBody, 0);
+      assert.equal(pair.startTick, 19);
+      assert.deepEqual(a.frames.slice(0, 7), b.frames.slice(0, 7));
+      for (const panel of pair.panels) {
+        assert.equal(panel.frames[6][1][0], 3.5);
+        assert.equal(panel.frames[7][1][0], 2.5);
+        assert.equal(panel.frames[7][1][3], 12);
+        assert.equal(panel.frames[19][1][3], 0);
+        assert.equal(panel.frames[7][2][1][6], 4.5);
+      }
+      const offset = 5 + pair.properties.indexOf("Feedback");
+      assert.equal(a.frames[7][2][0][offset], -1);
+      assert.equal(b.frames[7][2][0][offset], 1);
     } else if (item.file.startsWith("community-")) {
       assert.equal(a.frames.length, 401);
       for (const panel of pair.panels) {
@@ -93,6 +108,9 @@ test("recording metadata cannot address a missing frame or property", () => {
   assert.throws(() => R.validate({ ...r, landmarks: [[999, "bad"]] }));
   assert.throws(() => R.validate({ ...r, restProperty: r.properties.length }));
   assert.throws(() => R.validate({ ...r, guide: [{}] }));
+  assert.throws(() => R.validate({ ...r, startTick: -2 }));
+  assert.throws(() => R.validate({ ...r, focusBody: 76 }));
+  R.validate({ ...r, startTick: 0, focusBody: 0 });
 });
 
 test("family identities cannot switch parents or form cycles", () => {

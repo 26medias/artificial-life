@@ -6,6 +6,7 @@ from alife.analysis.recording import Frame, comparison
 from examples.record_contact import ROOT as POLICIES
 from examples.record_contact import record as contact
 from examples.record_movement import ROOT, record
+from examples.record_pursuit import record as pursuit
 
 
 class RecordingTests(unittest.TestCase):
@@ -32,6 +33,20 @@ class RecordingTests(unittest.TestCase):
         self.assertEqual(left["frames"][14][3], right["frames"][14][3])
         self.assertEqual(left["frames"][6][1][0], 1)
         self.assertEqual(right["frames"][6][1][0], -1)
+
+    def test_recorded_pursuit_follows_both_lives(self):
+        path = Path("docs/records/pursuit-fast-503.json")
+        archived = json.loads(path.read_text())
+        recorded = pursuit(Path("results"), "appearance", 503, "fast")
+        for a, b in zip(recorded["panels"], archived["panels"], strict=True):
+            for x, y in zip(a["frames"], b["frames"], strict=True):
+                self.assertEqual(x[0], y[0])
+                self.assertEqual([v[0] for v in x[2]], [v[0] for v in y[2]])
+                for m, n in zip(x[1], y[1], strict=True):
+                    self.assertAlmostEqual(m, n, places=4)
+                for u, v in zip(x[2], y[2], strict=True):
+                    for m, n in zip(u, v, strict=True):
+                        self.assertAlmostEqual(m, n, places=4)
 
     def test_reject_mismatched_times_and_channels(self):
         a = Frame(0, [0.5], [], [])

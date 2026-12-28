@@ -114,6 +114,15 @@ const Recording = (() => {
         );
       }
     }
+    if (data.startTick !== undefined) check(ticks.includes(data.startTick));
+    if (data.focusBody !== undefined)
+      check(
+        data.panels.some((panel) =>
+          panel.frames.some((row) =>
+            row[2].some((b) => b[0] === data.focusBody),
+          ),
+        ),
+      );
     if (data.guide !== undefined)
       check(
         Array.isArray(data.guide) &&

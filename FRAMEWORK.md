@@ -144,7 +144,7 @@ To adapt the instrument, use `alife.analysis.recording.observe` on a pre-decisio
 
 The versioned format is `alife.xy.v1`. Its top-level fields are a name, a note, a two-element extent, a periodic flag, metric and property names and two panels. Each panel contains a title and frames. Each frame is an array of the tick, scalar metrics, bodies and markers. A body row holds UID, x, y, radius, heading in radians and the optional properties in order. A marker holds x, y, radius and heading. Coordinates increase rightward and downward. Historical tracks use the shortest wrapped displacement in periodic worlds. Capture frequently enough to avoid ambiguity after half-box crossings. Floating values round to five decimal places.
 
-The viewer starts paused three quarters of the way through a recording. Drag to the beginning to compare initial conditions. Playback advances at twelve recorded frames per second at normal speed. `python tools/check_inspector.py` runs browser checks against a locally served catalog when Playwright and Chrome are installed.
+By default the viewer starts paused three quarters of the way through a recording. A recording can specify an existing frame with `startTick` and a body ID with `focusBody`. The [pursuit example](examples/record_pursuit.py) uses both options to compare two individuals when energy transfer becomes possible again. Drag to the beginning to compare initial conditions. Playback advances at twelve recorded frames per second at normal speed. `python tools/check_inspector.py` runs browser checks against a locally served catalog when Playwright and Chrome are installed.
 
 ### Compare private memory mechanisms
 
