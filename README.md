@@ -78,6 +78,8 @@ We selected 40 neural weights for time alive under pursuit. There was no reward 
 
 [Inspect paired worlds](https://26medias.github.io/artificial-life/inspect.html) · [Read the evidence and limitations](research/coordination.md) · [Reproduce the experiments](research/collective.md)
 
+In [320 populations selected through individual reproduction](research/dispersal.md), the effect of seeing peers depended on who else could see them. Under interference, individuals raised with siblings lived **7.4 ticks longer** with peer vision when their companions also had it. When the companions’ peer signals were blocked, the focal individual lost **2.9 ticks** by seeing peers. [Test one body at a time](research/dispersal.md#what-if-only-one-individuals-vision-changes).
+
 ## Learning within one life
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.

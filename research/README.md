@@ -127,7 +127,9 @@ In 512 new populations, previous access to one's own scent increased the neighbo
 
 ## 18 · Does individual survival favor coordination?
 
-[Fixed litter and dispersal experiment](dispersal-design.md)
+When each individual's time alive determined its chance to reproduce, intact litters evolved more coordinated travel under direct pursuit and closer spacing under interference. In the latter case seeing peers gained a focal individual 7.40 ticks if its companions could also see them and cost 2.90 if its companions could not.
+
+[Study and collision follow-up](dispersal.md) · [Design](dispersal-design.md) · [320 populations](../results/dispersal/policies/) · [Individual sensory interventions](../results/dispersal/focal/)
 
 ## 19 · Which deposits can carry a memory?
 
