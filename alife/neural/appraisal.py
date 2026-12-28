@@ -50,21 +50,32 @@ class Appraisal(Controller):
     Only accepted contacts enter memory. No global cue reaches the brain.
     An optional address encoder maps the same local readings to separate keys
     for the associative store. It must preserve the embedding width.
+    Optional private body readings enter the regulator's recent history.
+    Only its two concentrations reach the motor alongside the site cues.
     """
 
     def __init__(
-        self, spec=AppraisalSpec(), mode="latent", *, greedy=False, address_encoder=None
+        self,
+        spec=AppraisalSpec(),
+        mode="latent",
+        *,
+        greedy=False,
+        address_encoder=None,
+        internal=0,
     ):
         super().__init__()
         if mode not in MODES:
             raise ValueError("Unknown regulation mode")
+        if type(internal) is not int or internal < 0:
+            raise ValueError("Use a nonnegative number of internal measurements")
+        self.internal = internal
         self.spec, self.mode, self.greedy = spec, mode, greedy
         z, h = spec.latent, spec.hidden
         self.codec = PointCodec(spec.channels, z, h)
         self.address_encoder = address_encoder
         self.book = Associations(z, 2, spec.entries, match=0.88, scale=32)
         self.regulator = Regulator(
-            2 * z + 3,
+            2 * z + 3 + internal,
             h,
             kinetics(spec, mode == "immediate"),
             frames=spec.frames,
@@ -113,6 +124,12 @@ class Appraisal(Controller):
         frame = torch.cat(
             [z.mean(-2), memory["previous"], feedback, memory["familiar"]], -1
         )
+        if self.internal:
+            reading = obs.get("internal")
+            if reading is None or reading.shape != (*frame.shape[:-1], self.internal):
+                raise ValueError("Supply the body's internal measurements")
+            # Internal readings reach the motor only through regulation.
+            frame = torch.cat((frame, reading), -1)
         reg = self.regulator(frame, memory)
         if self.mode == "fixed":
             reg["drive"] = torch.zeros_like(reg["drive"])

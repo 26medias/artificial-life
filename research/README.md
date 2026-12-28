@@ -478,3 +478,7 @@ With a lethal hunter, 40.3% of food depended on ground opened earlier by others.
 ## 77 · Which private memory carries a learned escape?
 
 [Experiment design](recall-design.md)
+
+## 78 · Can a hungry body learn to risk a familiar injury?
+
+[Experiment design](hunger-design.md)

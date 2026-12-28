@@ -132,6 +132,8 @@ class Sampler(Body):
 
 class SurfaceArray(Sensor):
     def forward(self, state, group, rng):
+        if not 0 <= state.tick < state.fields["surfaces"].shape[1]:
+            raise ValueError("No surface observations left in this sequence")
         return {
             "sites": state.fields["surfaces"][:, state.tick],
             "feedback": state.groups[group].body["feedback"],
