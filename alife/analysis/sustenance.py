@@ -240,7 +240,7 @@ def choice_record(raw, arm, design, prior, lower):
     return actual.repeat_interleave(d, 0)
 
 
-def acquisition(intake, interval):
+def acquisition(intake, interval, *, exclusive=True):
     """Cumulative encounters at each census, including every starting individual."""
     if (
         intake.ndim != 3
@@ -253,9 +253,10 @@ def acquisition(intake, interval):
         or (intake < 0).any()
         or (intake > 1).any()
         or not intake.equal(intake.bool())
-        or (intake.sum(-1) > 1).any()
+        or exclusive
+        and (intake.sum(-1) > 1).any()
     ):
-        raise ValueError("Use two mutually exclusive encounter indicators per movement")
+        raise ValueError("Invalid pair of encounter indicators")
     counts = intake.long().cumsum(0)[interval - 1 :: interval]
     kinds = counts.gt(0).sum(-1)
     return {

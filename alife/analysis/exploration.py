@@ -46,6 +46,10 @@ DESIGN = Design()
 
 def measure(before, step):
     row = step.records[GROUP]
+    return decision_columns(row, row.events["arrival"])
+
+
+def decision_columns(row, marker):
     q = row.signals["scores"]
     best = q == q.amax(-1, keepdim=True)
     bits = 1 << torch.arange(q.shape[-1], device=q.device)
@@ -54,7 +58,7 @@ def measure(before, step):
     return torch.stack(
         (
             row.actions["motor"],
-            row.events["arrival"],
+            marker,
             *row.events["absorbed"].unbind(-1),
             *(s.LEVELS * levels).unbind(-1),
             mask,
@@ -128,8 +132,25 @@ def sample(
         layout = view
         starts.append(first)
     initial = stack_worlds(starts)
-    n = initial.worlds
     records = {name: {} for name in f.TEXTURES}
+
+    def record(arm, trace):
+        for name, x in zip(records, trace.split(w, dim=1), strict=True):
+            records[name][arm] = pack(x)
+            if arm in ("own", "masked"):
+                # Quantization here is for inspection only. Actions and flags
+                # are recorded exactly and use full precision in the engine.
+                records[name][arm]["rate"] = r.encode((255 * x[..., 9]).round().T.cpu())
+
+    compare_schedules(initial, simulation, measure, record, design, capture)
+    return {"layout": layout, "records": records}
+
+
+def compare_schedules(
+    initial, simulation, measure, record, design, capture, *, include_mask=True
+):
+    """Run observed, exact replay, reassigned and fixed override schedules."""
+    n, w = initial.worlds, design.worlds
 
     def run(state, *, intervene=None, **options):
         sim = PairedSegment(
@@ -141,17 +162,9 @@ def sample(
         )
         return sim(state, design.end, intervene=intervene)[1]
 
-    def record(arm, trace):
-        for name, x in zip(records, trace.split(w, dim=1), strict=True):
-            records[name][arm] = pack(x)
-            if arm in ("own", "masked"):
-                # Quantization here is for inspection only. Actions and flags
-                # are recorded exactly and use full precision in the engine.
-                records[name][arm]["rate"] = r.encode((255 * x[..., 9]).round().T.cpu())
-
     own = run(initial)
     record("own", own)
-    timing = own[..., 7].bool().unflatten(1, (len(starts), w))
+    timing = own[..., 7].bool().unflatten(1, (n // w, w))
     schedule = run(
         stack_worlds([initial, initial]), fixed=0.5, intervene=replay_draws(timing)
     )
@@ -159,12 +172,12 @@ def sample(
     if not same[..., :9].equal(own[..., :9]):
         raise ValueError("Replaying own schedule changed choices or consequences")
     record("shift", shift)
-    record("masked", run(initial, mask_stores=True))
+    if include_mask:
+        record("masked", run(initial, mask_stores=True))
     rates = torch.tensor(list(FIXED.values())).repeat_interleave(n).view(-1, 1)
     constant = run(stack_worlds([initial] * len(FIXED)), fixed=rates)
     for arm, part in zip(FIXED, constant.split(n, dim=1), strict=True):
         record(arm, part)
-    return {"layout": layout, "records": records}
 
 
 def summarize(raw, layout, space, design, arm):
@@ -172,11 +185,17 @@ def summarize(raw, layout, space, design, arm):
     n, length = design.worlds, design.end
     full = torch.full((n, 2), s.LEVELS, dtype=torch.long)
     motor, effects = s.recover(raw, start, graph, targets, full, length, design)
+    return decision_stats(
+        raw, motor, effects, space, design, has_rate=arm in ("own", "masked")
+    )
+
+
+def decision_stats(raw, motor, effects, space, design, *, has_rate, exclusive=True):
+    """Recover realized decisions after an independent replay of the habitat."""
     fields = {"motor", "effects", "mask_and_draw"}
-    has_rate = arm in ("own", "masked")
     if raw.keys() != fields | ({"rate"} if has_rate else set()):
         raise ValueError("Incomplete movement or exploration record")
-    shape = torch.Size((n, length))
+    shape = torch.Size((design.worlds, design.end))
     coded = r.decode(raw["mask_and_draw"], shape).T
     mask, uniform = coded >> 1, (coded % 2).bool()
     departure = (mask & (1 << motor)) == 0
@@ -195,7 +214,7 @@ def summarize(raw, layout, space, design, arm):
     row["uniform"] = blocks(uniform)
     row["departure"] = blocks(departure)
     intake = effects[..., 1:3]
-    row["found"] = s.acquisition(intake, design.period)["both"]
+    row["found"] = s.acquisition(intake, design.period, exclusive=exclusive)["both"]
     if has_rate:
         rate = r.decode(raw["rate"], shape).T.double() / 255
         row["rate"] = blocks(rate)
@@ -223,36 +242,47 @@ def inspect(data, space, design=DESIGN):
                 arms[arm], layout, space, design, arm
             )
             rows.update({arm + "." + k: v for k, v in report.items()})
-        if not uniform["shift"].equal(uniform["own"].roll(1, dims=1)):
-            raise ValueError("Reassigned schedule differs from the paired draw record")
-        if uniform["p0"].any() or not uniform["p32"].all():
-            raise ValueError("Incorrect fixed extreme")
-        ordered = list(FIXED)
-        for a, b in zip(ordered[:-1], ordered[1:], strict=True):
-            if (uniform[a] & ~uniform[b]).any():
-                raise ValueError("Fixed schedules violate common draw order")
-        # A uniform command must be identical across arms. So must the
-        # best command when the overall draw maximum is in the tied set.
-        for key in ARMS:
-            winner = motor["p32"]
-            required = uniform[key] | ((mask[key] & (1 << winner)) != 0)
-            if (required & (motor[key] != winner)).any():
-                raise ValueError("Movement changed under a shared motor draw")
+        verify_draws(motor, mask, uniform)
         comparisons[name] = rows
     return comparisons
 
 
+def verify_draws(motor, mask, uniform):
+    if not uniform["shift"].equal(uniform["own"].roll(1, dims=1)):
+        raise ValueError("Reassigned schedule differs from the paired draw record")
+    if uniform["p0"].any() or not uniform["p32"].all():
+        raise ValueError("Incorrect fixed extreme")
+    ordered = list(FIXED)
+    for a, b in zip(ordered[:-1], ordered[1:], strict=True):
+        if (uniform[a] & ~uniform[b]).any():
+            raise ValueError("Fixed schedules violate common draw order")
+    # A uniform command must be identical across arms. So must the
+    # best command when the overall draw maximum is in the tied set.
+    for key in motor:
+        winner = motor["p32"]
+        required = uniform[key] | ((mask[key] & (1 << winner)) != 0)
+        if (required & (motor[key] != winner)).any():
+            raise ValueError("Movement changed under a shared motor draw")
+
+
 def contrasts(records):
+    return paired_settings(
+        records, h.SPACES, f.TEXTURES, ("shift", "masked", "p0", "p32")
+    )
+
+
+def paired_settings(records, bodies, conditions, alternatives):
+    """Take equal means over the two crossed factors before choosing a fixed rate."""
     groups = dict(records)
     groups["all"] = f.average(list(records.values()))
-    for name in h.SPACES:
-        groups[name] = f.average([records[name + "." + t] for t in f.TEXTURES])
-    for t in f.TEXTURES:
-        groups[t] = f.average([records[name + "." + t] for name in h.SPACES])
+    for name in bodies:
+        groups[name] = f.average([records[name + "." + t] for t in conditions])
+    for t in conditions:
+        groups[t] = f.average([records[name + "." + t] for name in bodies])
     results = {}
     for name, row in groups.items():
         out = dict(row)
-        for alt in ("shift", "masked", "p0", "p32"):
+        for alt in alternatives:
             for k in ("reserve", "found", "late_reserve", "late_supplied", "departure"):
                 out[f"own-{alt}.{k}"] = row["own." + k] - row[alt + "." + k]
         values = torch.stack([row[k + ".late_reserve"] for k in FIXED])
