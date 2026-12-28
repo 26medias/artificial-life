@@ -165,9 +165,15 @@ def census(counts, n):
 
 
 @torch.no_grad()
-def selection(table, design, device="cpu"):
+def selection(table, design, device="cpu", *, treatments=None):
     """Each generation samples full paired histories, then individual parents."""
     cases, banks = setup(table, design)
+    if treatments is not None:
+        order = {(row["treatment"], row["r"]): i for i, row in enumerate(cases)}
+        if not treatments or any(label not in order for label in treatments):
+            raise ValueError("Unknown or empty reproductive condition")
+        keep = [order[t] for t in treatments]
+        cases, banks = [cases[i] for i in keep], banks[keep]
     k = len(cases)
     w, n = design.replicates, design.population
     r = torch.tensor([x["r"] for x in cases], device=device, dtype=torch.float64)[

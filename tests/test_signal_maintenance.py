@@ -67,6 +67,16 @@ class SelectionTests(unittest.TestCase):
         _, again = selection(self.bank, self.design)
         torch.testing.assert_close(history, again)
 
+    def test_subset_retains_exact_draws(self):
+        labels = (("paid", 0.1), ("neutral", 0.0), ("free", 0.1))
+        cases, history = selection(self.bank, self.design)
+        partial, counts = selection(self.bank, self.design, treatments=labels)
+        for row, label, actual in zip(partial, labels, counts, strict=True):
+            self.assertEqual((row["treatment"], row["r"]), label)
+            self.assertTrue(torch.equal(actual, history[cases.index(row)]))
+        with self.assertRaises(ValueError):
+            selection(self.bank, self.design, treatments=[("unknown", 0.1)])
+
     def test_joint_payoff_and_sibling_criterion(self):
         # Each carrier pays .1. Every exposed carrier gives its partner 1.
         payoffs = torch.tensor([[[3.0, 3.0]], [[3.0, 2.9]], [[2.9, 4.0]], [[2.9, 3.9]]])

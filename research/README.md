@@ -105,7 +105,9 @@ Suppressing all regulatory drive and replaying the wrong individual's experience
 
 ## 15 · Would a costly release persist under individual selection?
 
-[Design and demographic controls](signal-maintenance-design.md)
+At the trained price and with independent parent draws, 41.3% retained the ability to emit after 384 generations. With 10% forced same-parent placement, 96.2% did. All eight controllers started with the behavior already trained.
+
+[Study](signal-maintenance.md) · [Design and demographic controls](signal-maintenance-design.md) · [Population histories](../results/maintenance/)
 
 ## 16 · Can a useful chemical cue arise from random synapses?
 
