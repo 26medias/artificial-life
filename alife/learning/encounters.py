@@ -90,7 +90,9 @@ class Course:
                 memory,
                 {},
                 draw=None if draws is None else draws[i],
-                intervention=intervention,
+                intervention=intervention(i)
+                if callable(intervention)
+                else intervention,
             )
             fields, body, events = self.advance(fields, body, response.actions, i)
             memory = response.memory

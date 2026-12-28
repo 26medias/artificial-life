@@ -135,7 +135,13 @@ class RecallNavigator(Controller):
     def step(
         self, obs, memory, genes, *, draw=None, forced=None, intervention="intact"
     ):
-        if intervention not in ("intact", "no_recall", "no_regulation", "no_direction"):
+        if intervention not in (
+            "intact",
+            "no_recall",
+            "clear_records",
+            "no_regulation",
+            "no_direction",
+        ):
             raise ValueError("Unsupported recall intervention")
         state, key, direction, level = self.perceive(obs, memory)
         feedback = obs["feedback"]
@@ -147,6 +153,9 @@ class RecallNavigator(Controller):
             effect.unsqueeze(-1),
             contacted & memory["measured"],
         )
+        if intervention == "clear_records":
+            # This also removes a pending association from the last decision.
+            records = {k: torch.zeros_like(v) for k, v in records.items()}
         measured = level > 0
         recall = self.store(key.unsqueeze(-2), records).squeeze(-2)
         recall = select(measured, recall)
