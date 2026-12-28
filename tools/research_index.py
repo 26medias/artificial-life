@@ -36,6 +36,11 @@ PATHS = {
         (78, 79, 80, 81, 83, 84, 85, 86),
         "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
+    "routes": (
+        "Route memory",
+        (94, 95, 96),
+        "Explore with full stores. Then empty one and see which experiences help a body find its way. Test when a more detailed memory leads it astray.",
+    ),
     "senses": (
         "Sight and smell",
         (58, 59, 60, 61, 63, 64),
@@ -65,6 +70,7 @@ TOPICS = {
         83,
         94,
         95,
+        96,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66, 80),

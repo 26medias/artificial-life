@@ -41,7 +41,7 @@
           <h1 id="title">How does behavior <em>emerge?</em></h1>
           <p>Give an organism a body, senses and a way to learn. Which behaviors can it discover in a lifetime? Which traits survive across generations?</p>
           <div class="actions">
-            <a class="primary" href="#studies">Explore <!-- count -->88<!-- /count --> studies ↓</a>
+            <a class="primary" href="#studies">Explore <!-- count -->89<!-- /count --> studies ↓</a>
             <a href="https://github.com/26medias/artificial-life/blob/main/MISSION.md">Research mission ↗</a>
           </div>
         </div>
@@ -94,16 +94,30 @@
           <button type="button" data-path="flocking" data-studies="6 18 42 65 70 72 75 74 82" data-note="Distinguish alignment from staying together. Compare a search over whole groups with generations of births and deaths in competing families." aria-pressed="false">Flocking</button>
           <button type="button" data-path="inheritance" data-studies="11 24 37 38 39 84 85" data-note="See how selection changes memory capacity, recognition and even the appearance of organisms that others learn to recognize." aria-pressed="false">Inheritance</button>
           <button type="button" data-path="hunger" data-studies="78 79 80 81 83 84 85 86" data-note="Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life." aria-pressed="false">Hunger and injury</button>
+          <button type="button" data-path="routes" data-studies="94 95 96" data-note="Explore with full stores. Then empty one and see which experiences help a body find its way. Test when a more detailed memory leads it astray." aria-pressed="false">Route memory</button>
           <button type="button" data-path="senses" data-studies="58 59 60 61 63 64" data-note="Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage." aria-pressed="false">Sight and smell</button>
           <!-- /paths -->
         </div>
         <p id="path-note" hidden></p>
         <div class="instructions">
-          <span id="count" role="status"><!-- count -->88<!-- /count --> studies</span>
+          <span id="count" role="status"><!-- count -->89<!-- /count --> studies</span>
           <button type="button" id="clear" hidden>Clear filters</button>
           <span>Open a question to see the evidence.</span>
         </div>
         <!-- studies -->
+        <details class="study" id="study-96">
+          <summary>
+            <span class="number">96</span>
+            <span class="question">Can a body learn which memory to trust before it needs a route?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>Choosing a memory from its sensory predictions gave 55.51% success. Always using the current sensation gave 56.85% and won on all twelve fits. For bodies with the same number of textures available, using the individual&#x27;s own predictions gained only 0.07 points over assigning the same mix of choices independently.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/forecast-choice.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/forecast-choice-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/forecast-choice">Data ↗</a>
+          </div>
+        </details>
         <details class="study" id="study-95">
           <summary>
             <span class="number">95</span>

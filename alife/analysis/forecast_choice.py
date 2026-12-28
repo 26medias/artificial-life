@@ -220,7 +220,14 @@ def contrasts(results):
         pooled = average(series)
         for appearance, row in zip(TEXTURES, series, strict=True):
             independent = sum(pooled["selected.use." + k] * row[k] for k in NAMES)
-            groups[kind + "." + appearance] = {**row, "independent": independent}
+            # Exploratory control after inspecting the pooled comparison.
+            # Preserve the mix of readouts even within a texture condition.
+            within = sum(row["selected.use." + k] * row[k] for k in NAMES)
+            groups[kind + "." + appearance] = {
+                **row,
+                "independent": independent,
+                "within": within,
+            }
     groups["all"] = average(list(groups.values()))
     for body in bodies:
         groups[body] = average(
@@ -240,6 +247,7 @@ def contrasts(results):
             "early16",
             "early64",
             "independent",
+            "within",
         ):
             row["selected-" + key] = row["selected"] - row[key]
         merged.update({name + "." + k: v for k, v in row.items()})

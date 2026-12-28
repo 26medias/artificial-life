@@ -192,6 +192,8 @@ We supplied a planning algorithm. Each body learned which sensory changes and in
 
 Can the preceding sensation and movement help it recognize a place? With four textures, adding that history improved success by **16.31 percentage points** in a network, 5.84 on a plane and 0.07 in a volume. On a plane with distinct textures, success fell by 67.71 points. Arriving by a new route often left the body unable to recall what it had done there before. [See the cost of a more specific memory](research/context.md).
 
+Choosing a memory by how well it predicted the next sensation led to a meal in **55.51%** of tests. A single memory keyed by the current sensation reached 56.85%. The choice tracked how often textures repeated. Within a body type and texture setting, we found little evidence that each individual had found a better match for its particular surroundings. [Compare the three memories](research/forecast-choice.md).
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.

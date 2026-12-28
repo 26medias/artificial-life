@@ -583,7 +583,9 @@ With four repeating textures, remembering the last command and sensation raised 
 
 ## 96 · Can a body learn which memory to trust before it needs a route?
 
-[Experiment design](forecast-choice-design.md)
+Choosing a memory from its sensory predictions gave 55.51% success. Always using the current sensation gave 56.85% and won on all twelve fits. For bodies with the same number of textures available, using the individual's own predictions gained only 0.07 points over assigning the same mix of choices independently.
+
+[Study](forecast-choice.md) · [Design](forecast-choice-design.md) · [Measurements](../results/forecast-choice/)
 
 ## 97 · Can an individual learn which memory helps it stay fed?
 

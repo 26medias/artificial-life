@@ -78,4 +78,4 @@ python -m alife.experiments.context --out results/context --device cuda --reprod
 python -m tools.plot_context
 ```
 
-Use [the repository environment](../README.md#reproduce) with `results/routes` and `results/context` present. The [next experiment](forecast-choice-design.md) asks whether a body can choose how much history to use from the accuracy of its own sensory forecasts.
+Use [the repository environment](../README.md#reproduce) with `results/routes` and `results/context` present. The [next experiment](forecast-choice.md) asks whether a body can choose how much history to use from the accuracy of its own sensory forecasts.

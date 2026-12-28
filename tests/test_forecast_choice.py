@@ -139,9 +139,22 @@ class Comparisons(unittest.TestCase):
                 reports[body + "." + texture] = row
         metrics = a.contrasts(reports)
         self.assertAlmostEqual(float(metrics["plane.independent"][-1]), 5 / 9)
+        self.assertAlmostEqual(float(metrics["all.within"][-1]), 1.0)
+        self.assertAlmostEqual(float(metrics["all.selected-within"][-1]), 0.0)
         self.assertAlmostEqual(float(metrics["plane.best32"][-1]), 2 / 3)
         self.assertAlmostEqual(float(metrics["all.best32"][-1]), 5 / 9)
         self.assertAlmostEqual(float(metrics[e.PRIMARY][-1]), 4 / 9)
+
+        # If half the individuals need each memory in one setting, an
+        # assignment made without their experience gets half right.
+        for k in a.NAMES[:2]:
+            report = reports["plane.repeated"]
+            report["selected.use." + k] = torch.tensor([0.5])
+            report[k] = torch.full((2,), 0.5)
+        metrics = a.contrasts(reports)
+        self.assertAlmostEqual(
+            float(metrics["plane.repeated.selected-within"][-1]), 0.5
+        )
 
     def test_forecast_encoding_and_noncausal_report(self):
         values = torch.cartesian_prod(*[torch.arange(-1, 2) for _ in range(3)]).view(
