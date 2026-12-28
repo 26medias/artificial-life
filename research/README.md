@@ -396,3 +396,7 @@ Each moving body learned a link between its own senses over 48 ticks. Keeping it
 Traveling trios appeared in 2.7% of worlds with visible bodies and 30.5% with transparent bodies. Even bodies in separate worlds could appear to flock when the same materials drifted past. Regrouping their paths across unrelated environments brought alignment back to chance.
 
 [Study](neighbors.md) · [Design](neighbors-design.md) · [Independent-world control](overlays-design.md) · [Measurements](../results/neighbors/) · [Inspect a trio](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json)
+
+## 63 · Does the ability to learn a link between senses help a lineage persist?
+
+[Compete across repeated days and nights](daylight-design.md)
