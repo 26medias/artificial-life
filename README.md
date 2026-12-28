@@ -56,6 +56,8 @@ Two sensory encoders learn from simultaneous scenes before any contact has conse
 
 [Sample a chemical trail](FRAMEWORK.md#read-a-moving-chemical-trail) · [Train shared memory keys](FRAMEWORK.md#share-memory-keys-between-senses) · [Compare controls](research/coincidence.md#test-the-link-separately)
 
+Can that link form inside one life? Give every body a different order of smell channels and 54 zero synapses. After 64 simultaneous scenes, [recall on new materials reached 67.5%](research/rewiring.md). Changing the connections reduced recall to chance. Further experience restored it. [Build a private sensory projection](FRAMEWORK.md#learn-a-sensory-association-inside-one-life).
+
 ## Can a body teach itself how to move?
 
 Every individual gets a motor attached at a different angle. It can sense the stock around it and its own energy. All action weights start at zero. After 320 ticks of practice we turn the motor halfway around without warning. In the last 80 ticks of the test, **12 of 1,024** full-retention learners gained energy. With 1% decay per update, **1,017** did. Keeping a memory also had a benefit. The full-retention learners gained more energy when the motor stayed put.

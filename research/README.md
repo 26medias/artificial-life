@@ -377,4 +377,6 @@ A body stored the effects of two contacts through sight. It recalled the right o
 
 ## 60 · Can an individual learn the link between its own senses?
 
-[Private synapses, swapped observations and a change of receptor wiring](calibration-design.md)
+Each body started with 54 zero synapses and a different order of smell channels. Recall of visual experiences through smell reached 67.5% after 64 simultaneous scenes. Swapping when the smells arrived gave 50.4%. After a change in wiring, bodies could learn again.
+
+[Study](rewiring.md) · [Design](calibration-design.md) · [Measurements](../results/rewiring/)
