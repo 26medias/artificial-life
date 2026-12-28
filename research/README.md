@@ -264,3 +264,7 @@ A neighbor with a selected marking took 34.5% more energy from the navigator in 
 Before ever sampling a material, an observer used changes in supply left by another body. Its probability of choosing a helpful material rose from 49.99% to 99.72%. A simple programmed rule reached 99.94%. When the two bodies had opposite needs, the new memory slowed recovery from injury.
 
 [Study](observation.md) · [Design and follow-up](observation-design.md) · [Trained policies and paired observations](../results/observation/) · [Run a comparison](../examples/observation.py)
+
+## 41 · Can a preference pass through 16 individuals without further feedback?
+
+[Paired transmission chains, an interrupted link and the role of seeing one's own consumption](chains-design.md)
