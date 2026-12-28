@@ -42,3 +42,34 @@ class TrajectoryOptimizer:
         )
         self.optimizer.step()
         return {**stats, "gradient": norm.detach()}
+
+
+def fit_batches(trainer, batch, *, every=20, callback=None):
+    """Optimize one trajectory per batch and aggregate diagnostic means.
+
+    Keep scalar diagnostics on device between reports. The final partial
+    interval is always included. Each call to batch takes a zero-based index
+    and returns a fresh schedule and a draw tensor for the training graph.
+    """
+    if not isinstance(every, int) or every < 1 or trainer.config.batches < 1:
+        raise ValueError("Need a positive count of batches per diagnostic")
+    names = None
+    points = []
+    rows = []
+    for i in range(trainer.config.batches):
+        stats = trainer.update(*batch(i), i)
+        if names is None:
+            names = tuple(stats)
+        if tuple(stats) != names:
+            raise ValueError("Diagnostic names must stay fixed during fitting")
+        rows.append(torch.stack(list(stats.values())).detach())
+        if (i + 1) % every == 0 or i + 1 == trainer.config.batches:
+            values = torch.stack(rows).mean(0).cpu()
+            if not values.isfinite().all():
+                raise FloatingPointError("Nonfinite optimization report")
+            point = {"batch": i + 1, **dict(zip(names, values.tolist(), strict=True))}
+            points.append(point)
+            if callback is not None:
+                callback(point)
+            rows.clear()
+    return points

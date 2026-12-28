@@ -117,6 +117,10 @@ class JointLearner(Controller):
         return {**self.policy.initial(layout), "previous": layout.zeros()}
 
     def features(self, obs):
+        return self.inputs(obs)[0]
+
+    def inputs(self, obs):
+        """Return the action basis, each scaled site and the two central readings."""
         stock = obs["local"][..., 0] / 0.05
         tracer = torch.tanh(obs["odor"][..., 0] / 0.05)
         seen = obs["present"].to(stock.dtype)
@@ -164,7 +168,8 @@ class JointLearner(Controller):
             -1,
         )
         pump = (context[..., None, None, :] * self.identity[..., None]).flatten(-2)
-        return {"motor": motor, "pump": pump * 0.75}, context / 3
+        basis = {"motor": motor, "pump": pump * 0.75}, context / 3
+        return basis, readings, torch.stack((stock[..., 0], tracer[..., 0]), -1)
 
     def forward(self, obs, memory, genes, rng):
         reserve = obs["energy"]

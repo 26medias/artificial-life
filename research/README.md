@@ -222,3 +222,7 @@ Cheap pumps gave carriers a competitive advantage when they could learn both mov
 A single successful withdrawal increased the probability of trying again in a matched scene by 8.9 percentage points after 1,024 further decisions. Changing only the perceived outcome reproduced most of the effect. The final window showed little difference in net energy. A loss during idleness changed both movement and pump choice, with no clear lasting avoidance.
 
 [Study](first-exchange.md) · [Design](first-exchange-design.md) · [All four continuations](../results/first-exchange/)
+
+## 34 · Which action should receive credit for an experience?
+
+[Design, exploratory pilots and planned controls](credit-design.md)

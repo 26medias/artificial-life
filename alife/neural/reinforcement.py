@@ -108,6 +108,7 @@ class PrivateActorCritic(nn.Module):
         *,
         prior=None,
         gain=None,
+        actor_gain=None,
         retention=None,
         learn=True,
     ):
@@ -115,7 +116,9 @@ class PrivateActorCritic(nn.Module):
 
         choices has shape [world, slot, action, policy_width]. features is
         [world, slot, value_width]. gain optionally scales learning per body.
-        retention can vary per body and decision, clipped to [0, 1].
+        actor_gain optionally scales the actor update per coefficient,
+        after any common gain, leaving the critic unchanged. Retention
+        can vary per body and decision, clipped to [0, 1].
         A frozen readout clears eligibility, so resuming cannot assign a
         later change in reserve to an old decision.
         """
@@ -135,6 +138,7 @@ class PrivateActorCritic(nn.Module):
             theta.shape != (*shape, self.width)
             or w.shape != features.shape
             or trace_a.shape != theta.shape
+            or (actor_gain is not None and actor_gain.shape != theta.shape)
             or trace_v.shape != w.shape
             or valid.shape != shape
             or valid.dtype != torch.bool
@@ -148,9 +152,10 @@ class PrivateActorCritic(nn.Module):
             change = error if gain is None else error * gain
             factor = h.retention if retention is None else retention.clamp(0, 1)
             keep = 1 - valid.to(features.dtype) * (1 - factor)
-            theta = self._limit(
-                keep[..., None] * theta + (h.actor * change)[..., None] * trace_a
-            )
+            update = (h.actor * change)[..., None] * trace_a
+            if actor_gain is not None:
+                update = update * actor_gain
+            theta = self._limit(keep[..., None] * theta + update)
             w = self._limit(
                 keep[..., None] * w + (h.critic * change)[..., None] * trace_v
             )
@@ -210,6 +215,20 @@ class FactoredActorCritic(PrivateActorCritic):
         """Return views of private weights or traces, one per actuator."""
         return dict(
             zip(self.widths, vector.split(tuple(self.widths.values()), -1), strict=True)
+        )
+
+    def expand_gains(self, gains):
+        """Expand one scalar per actuator to its own block of coefficients."""
+        if gains.ndim != 3 or gains.shape[-1] != len(self.widths):
+            raise ValueError("Expected [world, slot, actuator] gains in policy order")
+        return torch.cat(
+            [
+                v.expand(-1, -1, width)
+                for v, width in zip(
+                    gains.split(1, -1), self.widths.values(), strict=True
+                )
+            ],
+            -1,
         )
 
     def _actions(self, theta, choices, draw, prior, learn):
