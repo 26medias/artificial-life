@@ -244,3 +244,7 @@ A navigator approached markings that had accompanied an energy gain and withdrew
 ## 37 · Can one population's experience shape another's appearance?
 
 [Design for selection through contact, invisible markers and transfer to new observers](resemblance-design.md)
+
+## 38 · Why did only some populations evolve a lookalike?
+
+[Design for removing the first reproductive advantage, tracking descent and changing mutation](discovery-design.md)
