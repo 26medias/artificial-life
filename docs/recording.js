@@ -281,6 +281,14 @@ const Recording = (() => {
     }
     return best;
   }
-  return { validate, viewport, delta, closest, families, pixels };
+  // Number bearings clockwise in screen coordinates. The center has no bearing.
+  function probeAt(dx, dy, ringRadius, spec) {
+    const d = Math.hypot(dx, dy) / ringRadius;
+    if (d < 0.44 && (spec.center ?? true)) return -1;
+    if (!(d >= 0.56 && d <= 1.44)) return null;
+    const index = Math.round((Math.atan2(dy, dx) * spec.tips) / (2 * Math.PI));
+    return (index + spec.tips) % spec.tips;
+  }
+  return { validate, viewport, delta, closest, families, pixels, probeAt };
 })();
 if (typeof module !== "undefined") module.exports = Recording;

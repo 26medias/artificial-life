@@ -86,6 +86,10 @@
             <option value="off">Positions only</option>
           </select>
         </label>
+        <label id="bearing-control" hidden>
+          Bearing
+          <select id="bearing" aria-label="Bearing clockwise from right"></select>
+        </label>
         <span id="field-title"></span>
         <span class="scale"
           ><span id="field-low"></span><span class="ramp"></span
@@ -191,6 +195,7 @@
           <small></small>
         </div>
         <canvas class="world" role="img"></canvas>
+        <div class="reading" hidden></div>
         <dl class="measures"></dl>
         <div class="body"></div>
         <div class="family" role="group" hidden></div>

@@ -133,6 +133,8 @@ Can an organism's private memory shape what another population looks like? When 
 
 [![Inherited markings, contacts in 160 populations and transfer to a different navigator](results/resemblance/selection.png)](research/resemblance.md)
 
+[Watch the navigator respond to a lookalike](https://26medias.github.io/artificial-life/inspect.html?record=resemblance-frequent.json) · [See what it remembered at each bearing](research/resemblance.md#follow-one-individual)
+
 ## Can a neighbor benefit from another's experience?
 
 Starting with random neural weights, populations evolved for 3,000 generations on the energy retained by each individual. After one body made contact, its unexposed neighbor chose the beneficial material 82% of the time in sibling pairs. The same test with partners from different populations gave 50%. Even populations raised with only their own scent reached 63% when allowed to smell one another for the first time.

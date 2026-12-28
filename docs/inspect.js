@@ -66,7 +66,8 @@
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(plane, 0, 0, view.w, view.h);
   }
-  function probes(ctx, w, h, readings, spec) {
+  const ringRadius = (w, h) => Math.min(w, h) * 0.34;
+  function probes(ctx, w, h, readings, spec, highlighted) {
     ctx.save();
     ctx.translate(w / 2, h / 2);
     ctx.textAlign = "center";
@@ -80,7 +81,7 @@
     }
     const n = spec.tips;
     const center = spec.center ?? true;
-    const distance = Math.min(w, h) * 0.34;
+    const distance = ringRadius(w, h);
     const radius = Math.min(
       34,
       distance * 0.38,
@@ -112,7 +113,7 @@
       ctx.fill();
       ctx.strokeStyle = "#bed4d4";
       ctx.stroke();
-      if (radius >= 12) {
+      if (radius >= 18) {
         ctx.font =
           "600 " + Math.min(15, radius * 0.53) + "px ui-monospace, monospace";
         ctx.fillStyle = p >= 164 ? "#081b24" : "#f6fafa";
@@ -123,6 +124,14 @@
           radius * 1.76,
         );
       }
+    }
+    if (highlighted !== null) {
+      const { x, y } = marks[highlighted];
+      ctx.beginPath();
+      ctx.arc(x, y, radius + 3, 0, 2 * Math.PI);
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
     }
     ctx.restore();
   }
@@ -152,6 +161,26 @@
     const local = channel !== null || mode === "probes";
     const spec = channel === null ? data.field : data.rings[channel];
     return { mode, channel, local, spec };
+  }
+  function bearings() {
+    const { local, spec } = viewMode();
+    const control = $("bearing");
+    $("bearing-control").hidden = !local;
+    if (!local) {
+      control.replaceChildren();
+      return;
+    }
+    const prior = control.value,
+      sameSize = control.dataset.tips === String(spec.tips);
+    const items = [option("All", "")];
+    if (spec.center ?? true) items.push(option("Center", -1));
+    for (let i = 0; i < spec.tips; ++i) {
+      items.push(option(number((360 * i) / spec.tips) + "°", i));
+    }
+    control.dataset.tips = String(spec.tips);
+    control.replaceChildren(...items);
+    if (sameSize && items.some((item) => item.value === prior))
+      control.value = prior;
   }
   function map(panel, index) {
     const { canvas, frames } = panel;
@@ -186,9 +215,23 @@
             samples.map(number).join(", ")
           : ""),
     );
-    canvas.style.cursor = local ? "default" : "crosshair";
+    canvas.style.cursor = local && !samples ? "default" : "crosshair";
+    const bearing = $("bearing");
+    const highlighted =
+      local && samples && bearing.value !== ""
+        ? Number(bearing.value) + Number(spec.center ?? true)
+        : null;
+    panel.reading.hidden = highlighted === null;
+    panel.reading.textContent =
+      highlighted === null
+        ? ""
+        : [
+            bearing.selectedOptions[0].text,
+            spec.name,
+            samples[highlighted].toFixed(5),
+          ].join(" · ");
     if (local) {
-      probes(ctx, w, h, samples, spec);
+      probes(ctx, w, h, samples, spec, highlighted);
     } else {
       ctx.save();
       ctx.translate(view.left, view.top);
@@ -398,7 +441,7 @@
         $("field-high").textContent = number(spec.range[1]);
       }
       $("field-help").textContent = local
-        ? "Selected body · measured before movement"
+        ? "Select a reading · clockwise from right"
         : mode === "map"
           ? "Observer view · all cells"
           : "Field hidden";
@@ -488,6 +531,7 @@
     choices.push(option("Positions only", "off"));
     $("field-mode").replaceChildren(...choices);
     $("field-mode").value = data.field ? "map" : "off";
+    bearings();
     selected = null;
     $("panels").replaceChildren();
     const ids = new Set();
@@ -524,8 +568,19 @@
           ),
       );
       canvas.addEventListener("click", (event) => {
-        if (viewMode().local) return;
         const rect = canvas.getBoundingClientRect();
+        const { local, spec } = viewMode();
+        if (local) {
+          const index = Recording.probeAt(
+            event.clientX - rect.left - rect.width / 2,
+            event.clientY - rect.top - rect.height / 2,
+            ringRadius(rect.width, rect.height),
+            spec,
+          );
+          $("bearing").value = index === null ? "" : String(index);
+          draw();
+          return;
+        }
         const v = Recording.viewport(rect.width, rect.height, data.extent);
         const q = [
           (event.clientX - rect.left - v.left) / v.scale,
@@ -555,6 +610,7 @@
             ? null
             : Recording.families(entry.frames, data.parentProperty),
         count: root.querySelector("small"),
+        reading: root.querySelector(".reading"),
         status: root.querySelector(".body"),
       };
     });
@@ -630,7 +686,11 @@
   $("focus").onchange = (e) =>
     follow(e.target.value === "" ? null : Number(e.target.value));
   $("trails").onchange = draw;
-  $("field-mode").onchange = draw;
+  $("field-mode").onchange = () => {
+    bearings();
+    draw();
+  };
+  $("bearing").onchange = draw;
   $("previous").onclick = () => seek(frame - 1);
   $("next").onclick = () => seek(frame + 1);
   $("cursor").oninput = (e) => seek(Number(e.target.value));

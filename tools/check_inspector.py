@@ -206,6 +206,38 @@ with sync_playwright() as p:
     page.select_option("#recording", "motor-regulated.json")
     expect(page.locator("#field-mode option")).to_have_count(3)
     expect(page.locator("#field-mode")).to_have_value("map")
+    page.select_option("#recording", "resemblance-frequent.json")
+    expect(page.locator("#tick")).to_have_text("Tick 32")
+    expect(page.locator("#field-mode option")).to_have_count(10)
+    page.locator("#landmarks").get_by_text("Third surface").click()
+    expect(page.locator("#tick")).to_have_text("Tick 28")
+    page.select_option("#field-mode", label="Recall by bearing")
+    assert len(set(canvases())) == 2
+    expect(page.locator("#bearing option")).to_have_count(33)
+    scene = page.locator(".world").first
+    rect = scene.bounding_box()
+    radius = min(rect["width"], rect["height"]) * 0.34
+    scene.click(position={"x": rect["width"] / 2 + radius, "y": rect["height"] / 2})
+    expect(page.locator("#bearing")).to_have_value("0")
+    expect(page.locator(".reading").first).to_contain_text("0.81169")
+    expect(page.locator(".reading").last).to_contain_text("0.00000")
+    page.screenshot(path=out / "resemblance.png", full_page=True)
+    page.select_option("#field-mode", label="Surface 6")
+    expect(page.locator("#bearing")).to_have_value("0")
+    page.select_option("#bearing", "8")
+    expect(page.locator(".reading").last).to_contain_text("90°")
+    expect(page.locator(".world").first).to_have_attribute(
+        "aria-label", re.compile("Surface 6. Clockwise")
+    )
+    assert len(set(canvases())) == 2
+    page.set_viewport_size({"width": 360, "height": 820})
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.select_option("#recording", "resemblance-rare.json")
+    expect(page.locator("#tick")).to_have_text("Tick 32")
+    expect(page.locator("#bearing-control")).to_be_hidden()
+    page.select_option("#field-mode", label="Surface 6")
+    expect(page.locator("#bearing")).to_have_value("")
+    assert len(set(canvases())) == 1
     page.select_option("#recording", "free-3001.json")
     expect(page.locator("#field-controls")).not_to_be_visible()
     assert not errors, errors

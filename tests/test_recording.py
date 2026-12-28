@@ -11,9 +11,28 @@ from examples.record_contact import record as contact
 from examples.record_motor import record as motor
 from examples.record_movement import ROOT, record
 from examples.record_pursuit import record as pursuit
+from examples.record_resemblance import record as resemblance
 
 
 class RecordingTests(unittest.TestCase):
+    def test_recording_preserves_the_matched_encounters(self):
+        for case in ("frequent", "rare"):
+            pair = resemblance(case)
+            saved = json.loads(
+                Path(f"docs/records/resemblance-{case}.json").read_text()
+            )
+            self.assertEqual(saved, pair)
+            a, b = pair["panels"]
+            self.assertEqual(a["frames"][:28], b["frames"][:28])
+            self.assertEqual(a["rings"][:28], b["rings"][:28])
+            self.assertEqual(a["frames"][28][3], b["frames"][28][3])
+            if case == "rare":
+                self.assertEqual(a["frames"], b["frames"])
+                self.assertEqual(a["rings"], b["rings"])
+            else:
+                self.assertGreater(a["rings"][28][0][0][0], 0.8)
+                self.assertEqual(b["rings"][28][0][0][0], 0)
+
     def test_short_record_matches_packaged_history(self):
         short = record(ROOT, 3001, "free", steps=10)
         archived = json.loads(Path("docs/records/free-3001.json").read_text())

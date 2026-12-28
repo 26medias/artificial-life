@@ -447,5 +447,15 @@
     "title": "One early loss",
     "group": "Individual experience",
     "file": "exchange-loss.json"
+  },
+  {
+    "file": "resemblance-frequent.json",
+    "title": "Inherited markings · Frequent contact",
+    "group": "Inherited markings"
+  },
+  {
+    "file": "resemblance-rare.json",
+    "title": "Inherited markings · Rare contact",
+    "group": "Inherited markings"
   }
 ]

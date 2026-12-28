@@ -489,6 +489,16 @@ details p {
   gap: 8px;
   font-weight: 600;
 }
+#bearing-control[hidden] {
+  display: none;
+}
+.reading:not([hidden]) {
+  background: #112d32;
+  color: #f6fafa;
+  padding: 10px 16px;
+  overflow-wrap: anywhere;
+  font: 0.86rem ui-monospace, monospace;
+}
 #field-title {
   overflow-wrap: anywhere;
 }

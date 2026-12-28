@@ -16,6 +16,12 @@ Each dot in the center panel is a population of 32. For each individual of gener
 
 The 54 populations with mean physical similarity above .8 accounted for 99.8% of successful contacts. The cutoff describes the separation in these observations. It was chosen after seeing the distribution. Such populations occurred with all five trained observers, in 16, 12, 9, 5 and 12 of their 32 populations respectively. A strong response within a successful population is compatible with a modest average change in appearance.
 
+## Follow one individual
+
+[Inspect a high-contact population](https://26medias.github.io/artificial-life/inspect.html?record=resemblance-frequent.json). Choose **Third surface**, then **Recall by bearing** and **0°**. At tick 28 the two navigators have identical histories. Each sees a surface approaching from the right. Recall at that bearing is +.812 for the selected marking and zero for the neutral marking. Step forward to watch the first navigator approach and the second turn away.
+
+[Compare a population without a single contact during selection](https://26medias.github.io/artificial-life/inspect.html?record=resemblance-rare.json). All parent weights were equal throughout, so these matching draws produced identical lives. Both examples use the first eligible population on each side of the 50% threshold for fit 503, member zero and a separate CPU seed. The [recording code](../examples/record_resemblance.py) makes both pairs with `python -m examples.record_resemblance`.
+
 ## How one lifetime affects another population
 
 Every navigator starts life with empty private memory. Its shared weights come from [earlier training](approach.md) on moving surfaces. Each one has three chances to make contact, 14 ticks apart. Each surface approaches on a randomly offset path and can disappear without touching. Two surfaces carry the same reference marking. The third carries an individual's inherited marking. Optical measurements are noisy and a contact provides a tactile measurement.

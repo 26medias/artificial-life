@@ -36,6 +36,23 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("resemblance-")) {
+      assert.equal(a.frames.length, 42);
+      assert.equal(pair.startTick, 32);
+      assert.deepEqual(a.frames.slice(0, 28), b.frames.slice(0, 28));
+      assert.deepEqual(a.rings.slice(0, 28), b.rings.slice(0, 28));
+      assert.equal(pair.rings.length, 9);
+      assert.equal(pair.rings[0].tips, 32);
+      assert.deepEqual(a.frames[28][3], b.frames[28][3]);
+      if (item.file === "resemblance-frequent.json") {
+        assert.ok(a.frames[28][1][3] > 0);
+        assert.ok(b.frames[28][1][3] < 0);
+        assert.equal(a.frames.at(-1)[1][1], 1);
+        assert.equal(b.frames.at(-1)[1][1], 0);
+      } else {
+        assert.deepEqual(a.frames, b.frames);
+        assert.deepEqual(a.rings, b.rings);
+      }
     } else if (item.file.startsWith("pursuit-")) {
       assert.equal(a.frames.length, 96);
       assert.equal(pair.focusBody, 0);
@@ -277,5 +294,20 @@ test("directional readings can stand alone and must match visible bodies", () =>
     const copy = structuredClone(pair);
     change(copy);
     assert.throws(() => R.validate(copy));
+  }
+});
+
+test("probe selection follows bearing and an optional center", () => {
+  const spec = { tips: 32, center: false };
+  assert.equal(R.probeAt(0, 0, 100, spec), null);
+  assert.equal(R.probeAt(0, 0, 100, { tips: 32 }), -1);
+  assert.equal(R.probeAt(0, 22, 100, { tips: 32, center: true }), -1);
+  assert.equal(R.probeAt(0, 200, 100, spec), null);
+  for (let i = 0; i < 32; ++i) {
+    const angle = (2 * Math.PI * i) / 32;
+    assert.equal(
+      R.probeAt(Math.cos(angle) * 98, Math.sin(angle) * 98, 100, spec),
+      i,
+    );
   }
 });
