@@ -204,3 +204,7 @@ After 1,024 private learning steps, the mean probability of trying to take energ
 ## 31 · Do acquired differences survive a change of neighbors?
 
 [Independent replication, all pairings of private skills and continued learning](individuality-design.md)
+
+## 32 · Does access to a learned transfer mechanism spread?
+
+[Heritable pump access, age, energy price and rare founders](pump-access-design.md)
