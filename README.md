@@ -8,7 +8,7 @@
 
 Nine founders enter a world of moving materials. Each sees nearby surfaces and other bodies through an occluded optical image. There are no labels for food, threats or neighbors. Contact changes the body. A neural controller uses what happened to choose its next movement. Individuals compete for limited resources, reproduce, age and die.
 
-[**Inspect two populations**](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) · [Run the example](examples/community.py) · [Study design](research/capacity-design.md)
+[**Inspect two populations**](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) · [Run the example](examples/community.py) · [Selection and replication](research/capacity.md)
 
 Both panels start with the same founders. On the left, a material's effect stays constant. On the right, each surface gets an independent effect. Select body 9, jump to its first frame and follow its parent. The newborn inherits a limit on how many associations it can store. It starts with an empty memory.
 
@@ -18,7 +18,7 @@ Both panels start with the same founders. On the left, a material's effect stays
 | A lifetime | The organism stores sensory associations and updates a private set of neural weights after contact. |
 | Generations | Inherited capacity varies through mutation. Survival and successful reproduction change its distribution. |
 
-The body, metabolism, inheritance and memory update rules are designed. The shared neural weights were trained before these populations started. A single trajectory illustrates the mechanisms. Measuring selection requires independent replicate populations and interventions.
+The body, metabolism, inheritance and memory update rules are designed. The shared neural weights were trained before these populations started. After 2,100 ticks, mean inherited capacity rose from four to **4.63 entries** with predictable materials and fell to **2.76** when outcomes were random. [A repeat with four times as many worlds](research/capacity.md#a-surprising-neutral-result-led-to-a-replication) found a similar gap. Blocking retrieval nearly removed the difference in the original experiment.
 
 ## Reproduce
 
@@ -81,6 +81,8 @@ python -m alife.experiments.evaluate_adaptation --root results/adaptation/polici
 [Methods and limitations](research/adaptation.md) · [Sensory transfer](research/perception.md) · [Replay one life](FRAMEWORK.md#inspect-replay-and-intervene)
 
 [How long should a memory last?](research/retention.md) Updating similar cues in the same five entries preserved a strong response through 64 contacts with three recurring materials. With 64 distinct materials it failed. Larger stores helped in stable environments but could keep an organism acting on obsolete information.
+
+[When do internal signals matter?](research/regulation.md) In some movement controllers, swapping endocrine activity during the first experience changed what they did at a later encounter. Transferring only the resulting recurrent state carried much of that effect. Other fits reached similar behavior with little dependence on the swapped signals.
 
 ## From personal memory to inheritance
 

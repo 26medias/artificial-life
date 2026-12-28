@@ -98,7 +98,7 @@ Transfer the same weights without retraining. With 16 or 64 rays the hybrid earn
 | Reverse effects halfway through life | −.132 | 1.897 |
 | Independent consequences per surface | −.338 | 1.970 |
 
-Opportunity counts change with geometry. In drift, the subject has few contacts and still pays for movement. In unpredictable worlds contact cannot reliably predict the next encounter. Even in the reversal case it fails to earn a positive mean. These are material limits on using the policies in open habitats. [Competition with reproduction and mortality](capacity-design.md) tests a different setting.
+Opportunity counts change with geometry. In drift, the subject has few contacts and still pays for movement. In unpredictable worlds contact cannot reliably predict the next encounter. Even in the reversal case it fails to earn a positive mean. These are material limits on using the policies in open habitats. [Competition with reproduction and mortality](capacity.md) tests a different setting.
 
 ## Independent execution on CPU
 

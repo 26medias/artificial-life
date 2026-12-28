@@ -82,3 +82,15 @@ In an identical scene with a familiar moving surface, the hybrid made contact in
 A single injury made an unfamiliar surface attractive when exactly two of four materials helped. Training with independently assigned effects almost eliminated the contrast. Training with effects that tended to agree reversed it. Crossing individual memory components between two histories showed distinct contributions from recurrent and associative state. When we held the order of outcomes fixed and varied how many distinct materials produced them, the responses were inconsistent across orders.
 
 [Study](priors.md) · [Predictions](environment-priors.md) · [State interventions](../alife/experiments/transplants.py) · [All 16 combinations](../results/priors/transplants/)
+
+## 11 · Can competition select for memory capacity?
+
+With a fee per available entry, inherited memory capacity rose from four to 4.63 in worlds with reliable consequences and fell to 2.76 with independent consequences. The paired difference was 1.88 entries and fell to .02 with retrieval disabled. A neutral marker shifted unexpectedly in the first experiment. In 512 fresh worlds per policy the memory gap replicated at 1.87 and the marker difference fell from .36 to .04. A separate focal intervention found larger surviving families with four entries than with zero only in the predictable habitat, on average.
+
+[Results, replication and controls](capacity.md) · [Design](capacity-design.md) · [Inspect a family](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) · [Repeat diagnostics](../results/capacity/replication/founders.json)
+
+## 12 · Does a regulatory signal carry a memory or help form it?
+
+Suppressing all regulatory drive and replaying the wrong individual's experience had very different consequences. Among balanced hybrid fits the average change in response to a novel material was .615 under continuous suppression and .203 under opposite replay. Most of the latter effect came from one fit. Transferring only the recurrent state formed under the wrong signals largely reproduced that change.
+
+[Study and individual effects](regulation.md) · [Design](regulation-design.md) · [Timed interventions](../alife/analysis/interventions.py) · [Paired results](../results/regulation/summary.json)

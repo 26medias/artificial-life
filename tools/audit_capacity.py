@@ -232,7 +232,8 @@ def paired(stable, random):
     }
 
 
-def audit(root, seeds=SEEDS):
+def audit(root, seeds=SEEDS, *, inherited_only=False):
+    modes = ("inherited",) if inherited_only else MODES
     reports, gardens, pairs = [], [], []
     for seed in seeds:
         rows = {}
@@ -246,13 +247,13 @@ def audit(root, seeds=SEEDS):
                 )
                 return raw
 
-            g = dosages(fetch("garden"))
-            gardens.append(g)
-            for mode in MODES:
+            if not inherited_only:
+                gardens.append(dosages(fetch("garden")))
+            for mode in modes:
                 r, vec = summarize(fetch(mode))
                 rows[law, mode] = vec
                 reports.append(r)
-        for mode in MODES:
+        for mode in modes:
             comp = paired(rows["stable", mode], rows["random", mode])
             pairs.append({"policy": seed, "mode": mode, **comp})
     require(
@@ -260,7 +261,8 @@ def audit(root, seeds=SEEDS):
         "Mismatched simulation designs",
     )
     require(
-        len({(r["worlds"], r["seed"], r["steps"]) for r in gardens}) == 1,
+        inherited_only
+        or len({(r["worlds"], r["seed"], r["steps"]) for r in gardens}) == 1,
         "Mismatched dosage designs",
     )
     return {"populations": reports, "gardens": gardens, "paired": pairs}
@@ -271,8 +273,9 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path("results/capacity/raw"))
     p.add_argument("--out", type=Path)
     p.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
+    p.add_argument("--inherited-only", action="store_true")
     args = p.parse_args()
-    result = audit(args.root, args.seeds)
+    result = audit(args.root, args.seeds, inherited_only=args.inherited_only)
     if args.out:
         save(args.out, result)
     elif (args.root.parent / "summary.json").exists():

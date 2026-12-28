@@ -246,8 +246,10 @@ def suppress(tick, output):
         return {name: output[name] * 0 for name in ("pool", "drive")}
 
 # Given a modular Navigator and a simulation that uses it
-with intercept(brain.regulator, suppress, start=state.tick):
-    step = engine(state)
+state = engine.start(worlds=4, seed=620153)
+with intercept(brain.regulator, suppress, start=state.tick), torch.inference_mode():
+    for _ in range(14):
+        state = engine(state).state
 ```
 
 Replacements must preserve type, shape and device. Leave the original tensors untouched. A hook can affect subsequent private states through the dynamics. The context removes the hook on exit, including after exceptions. Run these interventions in eager mode with exclusive use of the module. Captured graphs do not replay Python callbacks.
