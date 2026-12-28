@@ -51,27 +51,38 @@ class Deposits:
         self.cfg = cfg
         self.chemistry = chemistry
 
-    def empty(self, fields):
+    def empty(self, fields, *, extra=0):
         p = fields["surfaces.position"]
-        shape = (len(p), self.chemistry.releases, p.shape[1])
+        if type(extra) is not int or extra < 0:
+            raise ValueError("Use a nonnegative number of additional emission sites")
+        shape = (len(p), self.chemistry.releases, p.shape[1] + extra)
         return {
             **fields,
             "pulse.position": p.new_zeros(*shape, 2),
             "pulse.amount": p.new_zeros(*shape, self.chemistry.compounds),
         }
 
-    def update(self, fields, advanced):
+    def update(self, fields, advanced, *, extra=None):
         c = self.chemistry
         quantity = material_emission(
             fields["contact_spectrum"], c.compounds, c.contrast
         )
         quantity = quantity * fields["surfaces.active"].unsqueeze(-1)
+        position = fields["surfaces.position"]
+        if extra is not None:
+            sites, emissions = extra
+            position = torch.cat((position, sites), 1)
+            quantity = torch.cat((quantity, emissions), 1)
         output = {**advanced}
         for name, new in (
-            ("pulse.position", fields["surfaces.position"]),
+            ("pulse.position", position),
             ("pulse.amount", quantity),
         ):
             # The source slot can have been removed or replaced in advanced.
+            if new.shape != fields[name][:, 0].shape:
+                raise ValueError(
+                    "Emission site count changed within the release history"
+                )
             output[name] = torch.cat((new[:, None], fields[name][:, :-1]), 1)
         return output
 
@@ -90,6 +101,22 @@ class TrailsHabitat(Encounters):
         return replace(
             advanced, fields=self.deposits.update(state.fields, advanced.fields)
         )
+
+
+def sample_odor(fields, body, plume, directions, sensitivity, order=None):
+    """Sample the mixed field with a private ring of chemical receptors."""
+    sites = (
+        body["position"].unsqueeze(-2) + body["radius"][..., None, None] * directions
+    )
+    concentration = plume.sample(
+        fields["pulse.position"], fields["pulse.amount"], sites.flatten(1, 2)
+    )
+    x = torch.log1p(sensitivity * concentration).unflatten(1, sites.shape[1:3])
+    if order is not None:
+        if order.shape != (*x.shape[:-2], x.shape[-1]):
+            raise ValueError("Receptor order does not match the body")
+        x = x.gather(-1, order.unsqueeze(-2).expand_as(x))
+    return x
 
 
 class Alternating(Sensor):
@@ -127,21 +154,14 @@ class Alternating(Sensor):
         if mode in ("light", "both"):
             readings["light"] = self.eye.observe(fields, body)["spectrum"]
         if mode in ("odor", "both"):
-            sites = (
-                body["position"].unsqueeze(-2)
-                + body["radius"][..., None, None] * self.directions
+            readings["odor"] = sample_odor(
+                fields,
+                body,
+                self.plume,
+                self.directions,
+                self.sensitivity,
+                self.odor_order,
             )
-            concentration = self.plume.sample(
-                fields["pulse.position"], fields["pulse.amount"], sites.flatten(1, 2)
-            )
-            x = torch.log1p(self.sensitivity * concentration).unflatten(
-                1, sites.shape[1:3]
-            )
-            if self.odor_order is not None:
-                if self.odor_order.shape != (*x.shape[:-2], x.shape[-1]):
-                    raise ValueError("Receptor order does not match the body")
-                x = x.gather(-1, self.odor_order.unsqueeze(-2).expand_as(x))
-            readings["odor"] = x
         return {**readings, **{k: body[k] for k in ("feedback", "velocity", "fatigue")}}
 
     def forward(self, state, group, rng):

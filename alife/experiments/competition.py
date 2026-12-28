@@ -141,7 +141,15 @@ def groups(pop):
 
 
 @torch.inference_mode()
-def measure(sim, seed, design):
+def measure(
+    sim,
+    seed,
+    design,
+    *,
+    empty_at_birth=("occupied", "pool", "working", "weights", "panoramas"),
+    observe=None,
+):
+    """Audit competing lineages, with optional read-only transition measurements."""
     state = sim.start(design.worlds, seed=seed)
     layout = (design.worlds, 2)
     census = []
@@ -192,14 +200,12 @@ def measure(sim, seed, design):
         )
         invalid |= (rec.newborn & ~same.any(-1)).any(-1)
         invalid |= rec.newborn.sum(1) != rec.reproduced.sum(1)
-        carried = (
-            new.memory["occupied"].any(-1)
-            | new.memory["pool"].ne(0).any(-1)
-            | new.memory["working"].ne(0).any(-1)
-            | new.memory["weights"].flatten(2).ne(0).any(-1)
-            | new.memory["panoramas"].flatten(2).ne(0).any(-1)
-        )
+        carried = torch.zeros_like(rec.newborn)
+        for name in empty_at_birth:
+            carried |= new.memory[name].reshape(*rec.newborn.shape, -1).ne(0).any(-1)
         invalid |= (carried & rec.newborn).any(-1)
+        if observe is not None:
+            observe(tick - 1, old, rec, new)
         if tick in design.schedule:
             census.append(
                 {

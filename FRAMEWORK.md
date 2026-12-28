@@ -877,3 +877,31 @@ if pairs > 0:
 Set unoccupied IDs to a negative number. Assign each life a distinct ID within its world. The same slot must represent a body continuously throughout each window. A birth in that slot interrupts the window. The local alignment control uses the same set of moving adults at each instant. Joint travel also requires proximity at every observation and sufficient net displacement by each individual. These are separate measures. See [the full collection loop](alife/experiments/neighbors.py) for an example.
 
 To change one surface for one observer, [`recast_material`](alife/analysis/optics.py) returns spectra after a new intersection test on a private copy of each scene. Its integer target refers to a scene index at that instant. Check identity across frames before reusing the index. The spectra include the effect of occlusion. The actor receives only the new image and its ordinary body inputs. Run such probes on a copy of the controller inputs, outside the original population step.
+
+## Put sight and smell into a shared habitat
+
+[EmittingCommunity](alife/habitats/daylight.py) adds a history of chemical releases to the competitive habitat. `WiredMotor` creates a private receptor order at birth. `Daylight` samples a ring of sites around each body. When light is available, it also returns the complete spectral panorama. Both the chemical mixture and the optical image include other residents. A body can smell its own trail. Nothing in the observation identifies a source.
+
+```python
+import torch
+from alife.experiments import daylight as d
+
+motor = d.t.n.read(d.t.ROOT, d.SEEDS[0])
+engine = d.build(d.actors(motor), d.Trial("learn", "absent"))
+with torch.inference_mode():
+    state = engine.start(worlds=2, seed=712)
+    for _ in range(49):
+        before = state.groups[d.GROUP]
+        step = engine(state)
+        if state.tick in (47, 48):
+            obs = step.records[d.GROUP].observations
+            print(state.tick, "light" in obs, obs["odor"].shape,
+                  before.memory["association"].norm().item())
+        state = step.state
+```
+
+The first lineage can update 54 private weights during the day. The second has the same motor and episodic store with the learning rate set to zero. A body receives the consequence of contact at its next decision. During the night a chemical impression can query previous chemical impressions directly. Only the learner can also predict a visual query. Both pathways use a shared motor trained in a different habitat.
+
+Each tick contributes one release per source at its position **before movement**. The first reading of that release is one tick later. An old release persists after the source disappears. Odors have finite support. The maximum diffusion distance across the stored pulses must fit within half the shortest periodic side. For a new habitat choose `chemistry.releases` and `chemistry.diffusivity` accordingly.
+
+The inherited selector belongs to `InheritedPair`. It never reaches the motor. `Cycle(day=48, night=48)` controls which measurements are available to that motor. Changing `Cycle` does not reset the individual or the chemical field. [The population experiment](research/daylight-design.md) records which lineage lived, predicted actions at dusk with and without an acquired map, and checks that newborns start with empty private state.
