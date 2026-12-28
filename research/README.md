@@ -578,3 +578,7 @@ On a plane with distinct textures, a body that explored with full stores could r
 ## 95 · Can the last movement distinguish places that feel alike?
 
 [Experiment design](context-design.md)
+
+## 96 · Can a body learn which memory to trust before it needs a route?
+
+[Experiment design](forecast-choice-design.md)
