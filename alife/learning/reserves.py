@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import torch
 
 from alife.core import RandomStream, select
-from alife.habitats.current import Flow, stream
+from alife.habitats.current import Flow, traced_stream
 from alife.learning.optimization import TrajectoryOptimizer
 from alife.learning.returns import actor_critic
 
@@ -23,11 +23,17 @@ class Life:
 
 
 def batch(cfg, meal, layout, seed, index):
+    life, draws, _ = traced_batch(cfg, meal, layout, seed, index)
+    return life, draws
+
+
+def traced_batch(cfg, meal, layout, seed, index):
+    """Preserve source lanes for analysis without adding them to Life."""
     rng = RandomStream(seed, layout.device, "reserves", str(index))
-    flow = stream(cfg, layout, rng.fork("stream"))
+    flow, lanes = traced_stream(cfg, layout, rng.fork("stream"))
     levels = meal.stores.start(layout, rng.fork("reserves"))
     draws = rng.fork("choice").uniform(cfg.steps, *layout.shape, dtype=layout.dtype)
-    return Life(flow, levels), draws
+    return Life(flow, levels), draws, lanes
 
 
 def rollout(

@@ -69,6 +69,16 @@ def stream(cfg, layout, rng):
     original mark and consequence. The ordering of lanes at the intake changes
     independently, so an old location need not still indicate the same surface.
     """
+    flow, _ = traced_stream(cfg, layout, rng)
+    return flow
+
+
+def traced_stream(cfg, layout, rng):
+    """Also return the source lane at each port for an independent observer.
+
+    The pair (source lane, birth tick) identifies an uninterrupted surface.
+    Keep the lane outside Flow and the data supplied to receptors.
+    """
     base = (cfg.steps, *layout.shape)
     shape = (*base, cfg.sites)
 
@@ -92,7 +102,7 @@ def stream(cfg, layout, rng):
     surfaces = surfaces + cfg.noise * variation
     good = new_good.gather(0, born).gather(-1, order)
     effect = torch.stack((good, ~good), -1).to(layout.dtype)
-    return Flow(surfaces, effect, born.gather(-1, order), regime)
+    return Flow(surfaces, effect, born.gather(-1, order), regime), order
 
 
 def contact(effects, command):

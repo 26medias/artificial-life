@@ -136,6 +136,27 @@ with torch.inference_mode():
 
 Each row is one body in the first world. Action zero waits. Other actions open the corresponding inlet, starting at one. The observer can read the final amounts even on a fatal step. A survivor senses the result on its next decision. To keep the physical consequences while withholding the readings, pass `internal=False` to `build`. This feeds .5 for both readings throughout the life. The [experiment](research/hunger-design.md) also trains a controller under that restriction. [Tests](tests/test_hunger.py) compare the general engine with the faster training path through death.
 
+### Bound the time lost to decisions
+
+For a finite set of living states and a fixed external schedule, [hindsight](alife/analysis/survival.py) computes the greatest achievable survival at each decision on a recorded path. A transition table maps each state and action to the next state, using −1 for death. The action mask lists the opportunities at each time. It must remain valid even if earlier actions change. Each surviving step counts once.
+
+```python
+import torch
+from alife.analysis.survival import hindsight
+
+# State zero can rest safely. Action one takes it to state one.
+# In state one a body must take action one to survive.
+table = torch.tensor([[0, 1], [-1, 0]])
+menu = torch.tensor([[True, True], [True, False]])
+path = torch.tensor([0, 1, -1])
+taken = torch.tensor([1, 0])
+audit = hindsight(table, menu, path, taken)
+assert audit.lost.tolist() == [1, 0]
+assert not audit.avoidable.any()
+```
+
+The body survives its first decision. That decision leaves no way to survive the second one. The only lost step is assigned to the earlier action. The calculation sees the entire schedule. The organism does not. The [meal ledger](alife/analysis/meals.py) builds this table for two reserves and checks the total against measured survival. For a mobile body whose actions change the next scene, a schedule replay alone cannot establish this bound.
+
 ## Local encoders and attention
 
 `alife.neural.encoding.PointCodec(channels, latent, hidden)` applies one shared function to all sensory sites. `code = codec.encode(samples)` preserves the site axis. Use `codec.decode(code)` for a reconstruction loss. `AttentionPool` computes location weights from a private context and local features. Include coordinates in those features when location matters. The optional `moments` reduction projects a field onto body directions. It discards angular detail, so it is an explicit architectural choice.
