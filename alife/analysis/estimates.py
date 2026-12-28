@@ -81,3 +81,43 @@ def paired_curves(differences, *, seed, repeats=8192):
         "repeats": repeats,
         "estimates": result,
     }
+
+
+def label_flips(values, *, seed, repeats=65536):
+    """Randomize interchangeable label orientations, keeping paired outcomes together.
+
+    Each row is a unit with an independent random assignment of the two
+    labels. All columns share that assignment. Under the label-only null,
+    swapping the labels negates all differences in a row. This conditional
+    check requires that labels cannot affect any outcome.
+    """
+    x = torch.as_tensor(values, dtype=torch.float64, device="cpu")
+    if x.ndim != 2 or min(x.shape) < 1 or not x.isfinite().all() or repeats < 1:
+        raise ValueError(
+            "Use a finite matrix of units by outcomes and positive repeats"
+        )
+    generator = torch.Generator().manual_seed(seed)
+    obs = x.mean(0)
+    target = obs.abs()
+    null = []
+    for i in range(0, repeats, 1024):
+        count = min(1024, repeats - i)
+        signs = 2 * torch.randint(2, (count, len(x)), generator=generator) - 1
+        null.append((signs.double() @ x / len(x)).abs())
+    magnitude = torch.cat(null)
+    largest = magnitude.amax(-1)
+
+    def tail(samples):
+        # Include ties up to summation error and the observed orientation.
+        limit = target - 32 * torch.finfo(x.dtype).eps * x.abs().amax(0)
+        return (((samples >= limit).sum(0).double() + 1) / (repeats + 1)).tolist()
+
+    return {
+        "seed": seed,
+        "repeats": repeats,
+        "units": len(x),
+        "observed": obs.tolist(),
+        "two_sided": tail(magnitude),
+        "maximum_adjusted": tail(largest[:, None]),
+        "maximum_95": float(largest.quantile(0.95)),
+    }

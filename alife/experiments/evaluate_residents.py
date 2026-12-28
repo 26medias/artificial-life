@@ -83,14 +83,21 @@ def treatments(actors=ALL):
 def assemble(brains, treatment, design=DEFAULT, *, debug=False):
     first = brains[treatment.first]
     second = None if treatment.second is None else brains[treatment.second]
+    return community(
+        first, second, design, bodies=treatment.optics, swap=treatment.swap, debug=debug
+    )
+
+
+def community(first, second, design, *, bodies, swap=False, debug=False):
+    """One physical population with identical optics for both inherited actors."""
     brain = InheritedPair(first, second)
     pop = design.population
     group = Organism(
         pop.capacity,
-        CommunityEye(c.BASE, bodies=treatment.optics),
+        CommunityEye(c.BASE, bodies=bodies),
         brain,
         LivingMotor(c.BASE),
-        c.Clones(pop.founders, complement=treatment.swap),
+        c.Clones(pop.founders, complement=swap),
     )
     return Engine(
         Community(c.BASE, {r.GROUP: pop.founders}), {r.GROUP: group}, debug=debug
