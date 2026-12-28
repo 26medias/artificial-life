@@ -981,3 +981,39 @@ Open either recording from `runs/surface-view` in the [inspector](https://26medi
 - [Seeing other bodies](https://26medias.github.io/artificial-life/inspect.html?record=surface-peers.json) follows the first [controller trained with both risks](results/pressures/policies/both-175101.json) in another CPU world. Visibility changes while collisions and local surface sensing remain active. From ticks 97 through 192 the visible group meets the three [travel criteria](research/pressures-design.md) on 90 frames. The largest connected component never reaches 11 bodies on those frames. On the right no frames meet the three criteria.
 
 The two examples were recorded separately from the evaluation worlds. They illustrate the measurement procedures. Each uses one fit and one start.
+
+## Learn when to use an inherited motor
+
+A [Repertoire](alife/neural/repertoire.py) lets an organism choose among several parameter sets for a stateless motor. Give every gene tensor an extra option axis after world and slot. Each individual starts with equal preferences. Every `duration` ticks, its private [actor and critic](alife/neural/reinforcement.py) update from the mean of one bodily reading over the previous interval, then sample a new index. The selected network still responds to its surroundings every tick. A newborn has no preceding action to credit. With `learn=False`, the individual continues sampling with its current preferences.
+
+This [body](alife/experiments/bouts.py) has two fixed steering networks, learned on different surfaces. Its selector gets only the amount the body ate. The motor sees the surrounding ground and optical panorama. This example runs a common past, then changes whether pushing a disk opens stock. Both copies start the second period with the same private memory, position, motion, disk and depleted ground.
+
+```python
+import torch
+from alife.experiments import bouts
+from alife.learning.segments import Segment, signature
+from alife.learning.windows import DrawTable
+
+def sample(before, step):
+    r = step.records[bouts.GROUP]
+    return torch.stack((r.signals["probability"][..., 0], r.events["received"]), -1)
+
+bank = bouts.bank(176101)[None]  # one pair of steering networks
+rough = bouts.build(bank, bouts.a.TRACKS["rough"])
+smooth = bouts.build(bank, bouts.a.TRACKS["smooth"])
+state = rough.start(32, seed=177021)
+draws = DrawTable(640, state.device, 177021, signature(rough, state))
+stay, change = Segment(rough, sample), Segment(smooth, sample)
+past, _ = stay(state, draws, 320)
+a, left = stay(past, draws, 320)
+b, right = change(past, draws, 320)
+
+assert past.tick == 320 and a.tick == b.tick == 640
+assert torch.equal(left[0, ..., 0], right[0, ..., 0])
+for branch in (left, right):
+    print(branch[-1, ..., 0].mean().item(), branch[..., 1].sum(0).mean().item())
+```
+
+The first number is the average probability of using network zero at the last decision. The second is the mean intake since the branch. On CPU these 32 starts gave .944 and 27.95 with continued scraping, .826 and 6.49 after the change. An old preference can persist during a fall in intake. The [controlled experiment](research/bouts-design.md) also tests erasing and freezing that preference.
+
+A [Segment](alife/learning/segments.py) advances a copy and stacks one observer tensor per tick. The default starting offset into the [draw table](alife/learning/windows.py) is the snapshot tick. A named request gets identical draws on both branches, even when the actions diverge. A dry step discovers the requests. Use only fixed layouts and pure modules with the same request shapes throughout. The segment holds Python seed and tick at zero inside every step. Put any changing clock in a tensor. The returned state still has the correct elapsed time. On CUDA, `Segment(engine, sample, capture=4)` replays groups of four steps when the length is a multiple of four. Keep the engine and tensor layout fixed between calls. A draw table uses a different random sequence from individual engine calls with the same seed.
