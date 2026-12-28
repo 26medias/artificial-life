@@ -905,3 +905,30 @@ The first lineage can update 54 private weights during the day. The second has t
 Each tick contributes one release per source at its position **before movement**. The first reading of that release is one tick later. An old release persists after the source disappears. Odors have finite support. The maximum diffusion distance across the stored pulses must fit within half the shortest periodic side. For a new habitat choose `chemistry.releases` and `chemistry.diffusivity` accordingly.
 
 The inherited selector belongs to `InheritedPair`. It never reaches the motor. `Cycle(day=48, night=48)` controls which measurements are available to that motor. Changing `Cycle` does not reset the individual or the chemical field. [The population experiment](research/daylight-design.md) records which lineage lived, predicted actions at dusk with and without an acquired map, and checks that newborns start with empty private state.
+
+## Regulate the use of two policies
+
+[Arbitration](alife/neural/arbitration.py) combines two frozen categorical policies. The proposals must use the same action ordering. A third module receives the body's measurements and each policy's diagnostic signals. It emits one feature vector per body. A trainable gate maps this local history to a mixing weight. Setting the weight to zero always takes the second proposal. Setting it to one always takes the first. An intermediate weight blends the **action probabilities** before drawing a single choice.
+
+Both policies experience the outcome of the chosen action. Use policies whose private state changes on observations. A policy that records its own sampled choice for future updates will incorrectly remember actions the body never took. When action feedback is needed, return the executed action through the body and its sensors.
+
+```python
+import torch
+from alife.experiments import arbitration as a
+
+brain = a.create(a.SEEDS[0], "pool")
+engine = a.sparse(brain)
+with torch.inference_mode():
+    state = engine.start(worlds=4, seed=712)
+    for _ in range(49):
+        step = engine(state)
+        state = step.state
+    signals = step.records[a.SINGLE].signals
+    print(signals["weight"][:, 0])
+    print(signals["levels"][:, 0])
+    print(signals["features"][:, 0, a.LABELS.index("disagreement")])
+```
+
+This example starts with two trained motors and a new gate. Its initial weight is .5 for every body. Internal concentrations can differ before any training because the sensory histories differ. A weight of .5 has no effect when the proposals agree. In this example, multiplying the weight by the total variation distance between the proposals gives the distance of the mixture from the second proposal.
+
+Use [JointTrainer](alife/learning/paired.py) to train the same gate on lives drawn from two engines. A `Cohort` specifies an engine's [sampling schedule](alife/learning/windows.py) and its population name. The objective receives a batch of [lives](alife/learning/populations.py) for one cohort and returns a scalar loss and statistics. The two losses receive equal weight even if the cohorts have different sizes. Each reward belongs to the body that acted, with credit stopped at death. Both engines must share the same trainable module. See the [training recipe](alife/experiments/arbitration.py) and [matched tests](research/arbitration-design.md).
