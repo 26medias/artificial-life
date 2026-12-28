@@ -110,3 +110,37 @@ def binary_offspring(carrier_share: Tensor, draws: Tensor, co_parent: Tensor) ->
     ):
         raise ValueError("One shared-parent draw per pair required")
     return pair(draws < carrier_share.unsqueeze(-1), co_parent)
+
+
+def litters(
+    genes: Channels,
+    genome: Genome,
+    weights: Tensor,
+    *,
+    rng: RandomStream,
+    size: int,
+    disperse: bool,
+):
+    """Choose one parent per litter and independently mutate all offspring.
+
+    Optionally scatter the newborns *after* inheritance. With the same draws,
+    a placement treatment changes neither the parents nor any newborn gene
+    during this generation. The last return value maps placed slots to the
+    original birth order.
+    """
+    if weights.ndim != 2 or size <= 0 or weights.shape[-1] % size:
+        raise ValueError("Use a whole number of equal-sized litters per world")
+    w, n = weights.shape
+    quantiles = rng.fork("parent").uniform(w, n // size, dtype=weights.dtype)
+    index = choose_parents(weights, quantiles).repeat_interleave(size, dim=1)
+    fresh = genome.inherit(
+        {k: gather(v, index) for k, v in genes.items()}, rng.fork("genes")
+    )
+    if disperse:
+        order = rng.fork("placement").uniform(w, n).argsort(-1)
+        return (
+            {k: gather(v, order) for k, v in fresh.items()},
+            gather(index, order),
+            order,
+        )
+    return fresh, index, torch.arange(n, device=weights.device).expand(w, n)
