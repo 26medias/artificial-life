@@ -77,17 +77,18 @@ def sensed(arm):
     return arm != "unfelt" and not arm.endswith(("_fixed", "_neither"))
 
 
-def engine(model, setting, arm):
+def engine(model, setting, arm, *, regrowth=None, transport=False):
     if arm not in ARMS or setting not in SETTINGS:
         raise ValueError("Unknown condition")
-    anchored, regrowth, slots = SETTINGS[setting]
+    anchored, default, slots = SETTINGS[setting]
     brain = Blocked(model) if arm.endswith(("_blocked", "_neither")) else model
     return r.build(
         brain,
         slots=slots,
         meal=h.MEAL,
         anchored=anchored,
-        regrowth=regrowth,
+        regrowth=default if regrowth is None else regrowth,
+        stock_shift=(1, 0) if transport else (),
         scramble=arm.endswith("_scrambled"),
         internal=sensed(arm),
     )
@@ -113,8 +114,11 @@ def decode(text, design, setting):
 class Observer:
     """Rebuild motion, stock and both stores from actions without calling the habitat."""
 
-    def __init__(self, state, setting, arm):
+    def __init__(self, state, setting, arm, *, regrowth=None, transport=False):
         self.anchored, self.regrowth, _ = SETTINGS[setting]
+        if regrowth is not None:
+            self.regrowth = regrowth
+        self.transport = transport
         self.arm = arm
         self.seed = state.seed
         self.t = 0
@@ -179,6 +183,9 @@ class Observer:
         ) * demand
         remaining = (self.stock - wanted).clamp_min(0.0)
         stock = remaining + self.regrowth * (5 - remaining)
+        if self.transport:
+            # In the flat address system, one step along x advances eight cells.
+            stock = stock[:, (torch.arange(64) - 8).remainder(64)]
         if not torch.allclose(
             (self.stock - remaining).double().sum(1),
             amount.double().sum(1),
@@ -234,24 +241,40 @@ class Observer:
         self.position, self.stock = position, stock
         self.active, self.before, self.feedback = alive, after, feedback
         self.t += 1
+        return site, amount, damage, starved & ~injured
 
 
 @torch.inference_mode()
-def sample(sim, setting, arm, seed, design, *, saved=None):
+def sample(
+    sim,
+    setting,
+    arm,
+    seed,
+    design,
+    *,
+    saved=None,
+    regrowth=None,
+    transport=False,
+    trace=None,
+):
     state = sim.start(design.worlds, seed=seed)
-    observer = Observer(state, setting, arm)
+    observer = Observer(state, setting, arm, regrowth=regrowth, transport=transport)
     if saved is not None:
         commands = decode(saved["commands"], design, setting)
-        for act in commands:
-            observer.step(act)
     else:
         actions = []
-        for _ in range(design.steps):
+    for t in range(design.steps):
+        if saved is None:
             step = sim(state)
             act = step.records["bodies"].actions["intake"]
-            observer.step(act, step)
             actions.append(act)
             state = step.state
+        else:
+            step, act = None, commands[t]
+        frame = observer.step(act, step)
+        if trace is not None:
+            trace.append(frame)
+    if saved is None:
         commands = torch.stack(actions)
     row = {"commands": encode(commands), "counts": torch.stack(observer.log).tolist()}
     if saved is not None and row != saved:

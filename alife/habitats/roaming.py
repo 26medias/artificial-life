@@ -61,10 +61,24 @@ class Meadow(Mosaic):
     """Deplete food together, apply both reserve changes, then replenish the field."""
 
     def __init__(
-        self, grid, founders, meal=DEFAULT_MEAL, *, types=6, features=6, regrowth=0.25
+        self,
+        grid,
+        founders,
+        meal=DEFAULT_MEAL,
+        *,
+        types=6,
+        features=6,
+        regrowth=0.25,
+        stock_shift=(),
     ):
         if meal.food <= 0:
             raise ValueError("A full cell must contain food")
+        if stock_shift and (
+            not grid.box.periodic
+            or len(stock_shift) != grid.box.dim
+            or any(type(i) is not int for i in stock_shift)
+        ):
+            raise ValueError("Use one integer shift per axis on a periodic grid")
         super().__init__(
             grid,
             founders,
@@ -75,6 +89,15 @@ class Meadow(Mosaic):
             regrowth=regrowth,
         )
         self.meal = meal
+        self.stock_shift = tuple(stock_shift)
+
+    def replenish(self, fields):
+        """Regrow on site before transporting stock. Material stays on the ground."""
+        stock = super().replenish(fields)
+        if self.stock_shift:
+            axes = tuple(range(1, 1 + self.grid.box.dim))
+            stock = torch.roll(stock, self.stock_shift, axes)
+        return stock
 
     def place(self, layout, count, rng):
         start = super().place(layout, count, rng)
@@ -138,6 +161,7 @@ def build(
     slots=1,
     anchored=False,
     regrowth=0.25,
+    stock_shift=(),
     internal=True,
     scramble=False,
     noise=0.025,
@@ -150,7 +174,9 @@ def build(
         offsets = 1.2 * circle(4)
     if offsets.shape[-1] != grid.box.dim:
         raise ValueError("Use one offset component per spatial axis")
-    field = Meadow(grid, {"bodies": slots}, meal, regrowth=regrowth)
+    field = Meadow(
+        grid, {"bodies": slots}, meal, regrowth=regrowth, stock_shift=stock_shift
+    )
     receptor = Tips(
         grid, meal.stores, noise=noise, internal=internal, scramble=scramble
     )
