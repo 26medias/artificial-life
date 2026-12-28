@@ -424,3 +424,51 @@ with torch.inference_mode():
 In this [experiment](research/exchange.md), pump probabilities are in the order idle, take, give. The body converts the last two requests to positive and negative flow. Each row of the probe gives the probability of taking, the probability of giving and the expected movement toward the other body at one distance. The probe copies an individual's learned weights into a standardized scene. There is no subsequent learning or change to the original world.
 
 The factorization avoids enumerating all combinations. It assumes that seeing a sampled choice from one head is unnecessary for choosing the other. If the permitted combinations themselves matter, treat legal joint commands as a single categorical action or supply an adapter for conditional choices.
+
+## Regulate which private weights change
+
+[SynapticGain](alife/neural/plasticity.py) accepts an array of local measurements with shape [world, slot, site, channel] and a context vector per body. All sites pass through the same point encoder. Attention pools them before the controller processes several recent frames and the current internal concentrations. The decoder is an optional training aid. The output width is the number of actor blocks you want to regulate. There is no assumption about the shape of a site or the meaning of an action.
+
+Call `gate(local, context, state)` to get the proposed gains, new private state and signals. Pass the proposals directly to the learner or use `gate.sample(proposed, draws)` to enable whole updates at random. In budgeted mode the proposals share a fixed total and a single uniform draw selects one block. Otherwise each actuator has an independent gain and requires a separate draw. `policy.expand_gains(gains)` repeats these scalars across the corresponding coefficients of a `FactoredActorCritic`. Pass that tensor as `actor_gain`. The two eligibility traces still advance. Only the amount of reinforcement reaching each actor block changes. The actor's overall norm bound can rescale all blocks.
+
+The [credit experiment](research/credit-design.md) wires this into a six-body field. Every newborn gets its own actuator connections. An active pump command can mean either take or offer. The shared regulator was fitted across many lives. Movement and pump logits start at zero for each new body.
+
+```python
+from pathlib import Path
+import torch
+from alife.experiments.credit import GROUP, experiment
+from alife.experiments.train_credit import read
+
+brain, report = read(Path("results/credit/policies/leaky-131101.json.gz"))
+sim = experiment(brain)
+with torch.inference_mode():
+    state = sim.start(8, seed=117)
+    initial = brain.gate.initial(sim.layouts(state.worlds)[GROUP])
+    frames = []
+    for _ in range(40):
+        step = sim(state)
+        signals = step.records[GROUP].signals
+        frames.append(signals["embedding"])
+        state = step.state
+    print(signals["attention"][0, 0])
+    print(signals["proposed"][0, 0], signals["gain"][0, 0])
+```
+
+### Follow a single change through a recurrent module
+
+[Input replay](alife/analysis/impulses.py) tests the persistence of a particular reading. A module must be functional, return its next named state and support an additional leading batch dimension. In this example each origin gets its own separate intervention. Only that frame comes from another world. All later frames follow the recorded sequence.
+
+```python
+from alife.analysis.impulses import record, replace_once
+
+with torch.inference_mode():
+    system = brain.gate.regulator
+    tape = record(system, initial, torch.stack(frames))
+    other = tape.frames.roll(-1, 1)
+    for response in replace_once(system, tape, other, start=1, horizon=8):
+        a = brain.gate.propose(response.reference["pool"])
+        b = brain.gate.propose(response.changed["pool"])
+        print(response.lag, (a - b).abs().mean().item())
+```
+
+Each output has a leading axis of intervention times, followed by the original world and slot axes. Lag zero measures the update that received the replacement. To restore a particular pathway, add `restore={3: ("pool",)}` to `replace_once`. This restores the reference concentrations just before processing the fourth frame. For a module with slower secretion, its stored drive may also carry information. The [follow-up protocol](research/credit-memory-design.md) separates the isolated signal test from experiments where changes in actions can alter future encounters.

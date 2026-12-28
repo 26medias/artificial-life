@@ -95,14 +95,13 @@ class SynapticGain(nn.Module):
         entropy = -(p * log_yes + (1 - p) * log_no).sum(-1)
         return applied, log_prob, entropy
 
-    def forward(self, local, context, state, *, reconstruct=False, uniform=False):
-        """Local readings have axes [world, slot, site, channel]."""
+    def encode(self, local, context, *, uniform=False):
+        """Pool the current sites before applying any persistent dynamics."""
         if (
-            local.ndim != 4
-            or local.shape[2] < 1
-            or local.shape[3] != self.channels
-            or context.shape != (*local.shape[:2], self.context)
-            or state["phase"].shape != context.shape[:2]
+            local.ndim < 3
+            or local.shape[-2] < 1
+            or local.shape[-1] != self.channels
+            or context.shape != (*local.shape[:-2], self.context)
         ):
             raise ValueError("Supply local sites and a private context for every body")
         z = self.codec.encode(local)
@@ -110,12 +109,21 @@ class SynapticGain(nn.Module):
         if uniform:
             weight = torch.full_like(weight, 1 / weight.shape[-1])
             pooled = self.attend.value(z).mean(-2)
-        frame = torch.cat((pooled, context), -1)
-        new = self.regulator(frame, state)
-        raw = self.readout(new["pool"])
+        return torch.cat((pooled, context), -1), z, weight
+
+    def propose(self, pool):
+        raw = self.readout(pool)
         if self.tied:
             raw = raw.mean(-1, keepdim=True).expand_as(raw)
-        gain = self.limit * (raw.softmax(-1) if self.budgeted else raw.sigmoid())
+        return self.limit * (raw.softmax(-1) if self.budgeted else raw.sigmoid())
+
+    def forward(self, local, context, state, *, reconstruct=False, uniform=False):
+        """Local readings have axes [world, slot, site, channel]."""
+        if local.ndim != 4 or state["phase"].shape != local.shape[:2]:
+            raise ValueError("Supply one sensory field per body")
+        frame, z, weight = self.encode(local, context, uniform=uniform)
+        new = self.regulator(frame, state)
+        gain = self.propose(new["pool"])
         signals = {
             "proposed": gain,
             "attention": weight,
