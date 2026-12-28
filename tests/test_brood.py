@@ -7,6 +7,7 @@ from unittest.mock import patch
 import torch
 
 from alife.experiments import brood as b
+from alife.experiments import provision
 from alife.habitats.brood import Brood, build
 from alife.habitats.roaming import stores
 from tests.test_roaming import Open
@@ -126,6 +127,27 @@ class Births(unittest.TestCase):
 
 
 class Calibration(unittest.TestCase):
+    def test_all_rates_checked_and_only_the_lowest_viable_rate_transfers(self):
+        sampled = []
+
+        def answer(mode, body, rate, **kwargs):
+            sampled.append((mode, body, rate))
+            return {
+                "occupied": 31 if rate <= 0.30 else 33,
+                "median": 22 if rate == 0.35 else 25,
+            }
+
+        with (
+            TemporaryDirectory() as folder,
+            patch.object(provision, "case", side_effect=answer),
+        ):
+            cfg = provision.study(out=Path(folder))
+            self.assertEqual(cfg["chosen"], 0.375)
+            self.assertEqual([x[2] for x in sampled[:7]], list(provision.RATES))
+            self.assertEqual(len(sampled), 12)
+            self.assertEqual({x[2] for x in sampled[7:]}, {0.375})
+            self.assertEqual(cfg, provision.study(out=Path(folder), audit=True))
+
     def test_median_includes_empty_worlds_and_rule_can_fail(self):
         design = b.Design(worlds=2, ticks=(32,))
         rows = {

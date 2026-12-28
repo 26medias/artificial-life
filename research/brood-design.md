@@ -29,3 +29,29 @@ Among the 64 anchored populations with the immediate controller, the counts stil
 Keep the most demanding threshold of ten. Change only the fraction of missing stock that returns. Test .30, .35, .375, .40, .425, .45 and .50 in the anchored setting with the two immediate policies and the same calibration starts. Measure all seven. Select the **lowest** rate meeting the same occupancy and median birth criteria. At that rate check mobility and transport, then measure the three settings with the two latent controllers. Keep these calibration cases outside the evolution estimates.
 
 Also keep .25 as an adverse environment. There may be few descendants, including none in some blocks. An extinct world supplies information about persistence even if it can supply no new individuals for a transfer test.
+
+## The calibrated comparison
+
+The slowest additional rate, **.30**, sustained 51 of 64 anchored populations with a median of 122.5 births. At this rate 58 mobile and 64 transported populations survived. For the latent controllers the three counts were 53, 64 and 64. The two calibration archives are [thresholds](../results/brood/calibration/) and [replenishment](../results/brood/provision/).
+
+We specified the following comparison after calibration, before any world with nonzero mutations. The first four training seeds informed earlier work, including the individual learning test. Show them separately. Reuse the remaining four fits of the [original training protocol](hunger-design.md) and train eight additional paired immediate and latent controllers exactly as before, seeds 187109–187116. Keep the original training study unchanged. The new data increase the number of independent follow-up pairs to **12**. Reuse no learned motor coefficients across lives.
+
+For each fit run 64 fresh worlds for 2,048 decisions. Use seeds 193101–193116 in training order, paired across all conditions. Draw random numbers in 32-step blocks keyed by the world seed times 2³² plus elapsed steps. Do not reset either body or habitat at a block boundary. Record counts at 64, 128, 256, 512, 1,024 and 2,048 decisions. Each fit has 16 conditions.
+
+- Use either the immediate or latent controller, both sensing their actual reserves. The latter trained with the specified passive retention, uptake and mutual inhibition. Both have three frames and recurrent neural regulation.
+- Use the anchored, mobile and stock transport settings at .30, and the anchored setting at .25. Keep the birth threshold at ten for both reserves.
+- Either express the mutable learning coefficient or silence it. In both cases make independent mutations of both genes at each birth. Check that the unexpressed worlds never change any private motor weight. Associative memory and regulation still function.
+
+### Measure selection separately from mutation
+
+The **main comparison** uses anchored bodies, .30 renewal and the immediate controller. Within each world, follow the mean first gene in the population up to step 2,048 or the last occupied step if it goes extinct. Compare that last mean with its paired value in the unexpressed condition. A positive difference would support a shift toward reinforcing commands associated with a rise in reserves. A negative difference would favor the opposite sign. An inherited value of one gives the nominal learning rate in the individual experiment.
+
+Decompose the change at each decision into contributions from parents, deaths and mutation. Express each successful parent's deviation from the old mean as a positive contribution and each death's deviation as a negative contribution. Divide each total by the new population size. For transmission, take the sum of newborn values minus the sum of contributing parents' values divided by that same new size. At extinction stop the sum, since no next mean exists. Require this accounting to reproduce the last living mean for both genes, including the neutral marker. Check individual births, resetting of learned state and the total balances of both reserves.
+
+Also report occupancy, births, cause of death, variation in inherited values and the endpoint mean multiplied by occupancy. Extinct populations can have recorded a genetic change and still leave no living descendants. Compare across motors, stock movement, supply and passive regulation. Check that weight changes have actually occurred in the living organisms. A selection difference alone does not establish an advantage for a new individual on fresh ground.
+
+### What does a birth cost the private learner?
+
+At the first decision after a successful birth, measure how much losing five units from each reserve changes the motor update. For this observer calculation alone, add ten back to the scalar measurement used for credit. Keep the true body, internal readings used by the regulator, incoming images, controller state and all other terms fixed. Evaluate the alternate adjustment without executing the action. Report the fraction of changes below the running baseline with and without the debit, the mean change in probability of repeating the parent's last command and the total variation distance between the two action distributions. Do not treat that difference as a survival effect.
+
+Use equal weights on starting worlds within each fit. For the conditional measurements after a birth, divide by the number of those opportunities within each fit and report it. Omit the pooled conditional estimate if a block has no such opportunities. Use equal weights on the 12 matched follow-up blocks. Use 32,768 resamples of whole blocks, seed 193201, for descriptive pointwise 95% intervals. All primary and control comparisons include extinct worlds. This study tests selection on the strength of a designed plasticity rule in a trained architecture. It cannot establish that learning itself arose without any prior learning mechanism.

@@ -113,7 +113,6 @@ class Segment:
 
 
 def rollout(sim, state, schedule, measure, *, block=32, capture=0):
-    """Keep individual histories continuous, renewing only the table of draws."""
     """Yield a state and cumulative world-level measurements at each checkpoint.
 
     Roll out a closed history in blocks while replacing only its random draws.

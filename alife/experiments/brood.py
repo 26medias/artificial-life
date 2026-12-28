@@ -67,6 +67,7 @@ def engine(
     late=False,
     debug=False,
     genome=None,
+    regrowth=0.25,
 ):
     if body not in BODIES:
         raise ValueError("Unknown motion or supply")
@@ -78,6 +79,7 @@ def engine(
         genes(mutation) if genome is None else genome,
         life,
         anchored=body != "stride",
+        regrowth=regrowth,
         stock_shift=(1, 0) if body == "flow" else (),
         debug=debug,
     )

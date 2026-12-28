@@ -19,6 +19,8 @@ from alife.neural.appraisal import Appraisal, AppraisalSpec
 
 MODES = ("latent", "unfelt", "grounded", "immediate")
 SEEDS = tuple(range(187101, 187109))
+# Additional, independent fits for the population experiment only.
+EXTRA = tuple(range(187109, 187117))
 OUT = Path("runs/hunger")
 FIT = Fit(batches=1200, worlds=384, gamma=0.97, trace=0.9, entropy=0.02)
 MEAL = Meal()
@@ -156,7 +158,7 @@ def study(
     if (
         not seeds
         or not modes
-        or set(seeds) - set(SEEDS)
+        or set(seeds) - set(SEEDS + EXTRA)
         or set(modes) - set(MODES)
         or len(set(seeds)) != len(seeds)
         or len(set(modes)) != len(modes)
@@ -194,7 +196,9 @@ def study(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=OUT)
-    parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
+    parser.add_argument(
+        "--seeds", type=int, nargs="+", choices=SEEDS + EXTRA, default=SEEDS
+    )
     parser.add_argument("--modes", nargs="+", choices=MODES, default=MODES)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--graph", action="store_true")
