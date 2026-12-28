@@ -312,3 +312,7 @@ After the first unexpected reversal, a trained regulator kept 5% of the previous
 ## 50 · Can the timing of change select for forgetting?
 
 [Heritable retention, shared moving surfaces and a neutral expression control](seasons-design.md)
+
+## 51 · Can a body foresee contact from images alone?
+
+[Learning future skin signals, matched approaches, near misses and optically identical worlds](looming-design.md)
