@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choosing a viewpoint · Artificial Life</title>
+    <meta
+      name="description"
+      content="Let a trained neural controller choose a view, change its price and compare the predictions with what the skin would feel."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="research.css" />
+    <link rel="stylesheet" href="vision.css" />
+    <link rel="stylesheet" href="aperture.css" />
+    <script defer src="eye.js"></script>
+    <script defer src="aperture.js"></script>
+    <script defer src="viewpoint.js"></script>
+  </head>
+  <body>
+    <a href="#controls" class="skip">Skip to controls</a>
+    <header>
+      <div class="mast wrap">
+        <a href="index.html" class="brand"
+          ><img src="mark.svg" width="32" height="32" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Main">
+          <a href="index.html#studies">Studies</a
+          ><a href="vision.html">Fixed eye</a>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/aperture.md"
+            >Results ↗</a
+          >
+          <a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="opening">
+        <div class="eyebrow">
+          Experiment 52 &nbsp; / &nbsp; Active perception
+        </div>
+        <h1>A second <em>look</em></h1>
+        <p>
+          Two scenes give the eye four identical images. Only one surface will
+          touch the body within five ticks. Can the controller find a better
+          view?
+        </p>
+      </div>
+      <div role="status" id="loading">
+        Loading the trained eyes and controllers…
+      </div>
+      <noscript
+        >This experiment needs JavaScript.
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/aperture.md"
+          >Read the study.</a
+        ></noscript
+      >
+      <section id="bench" aria-label="Active vision experiment" hidden>
+        <div class="bar" id="controls">
+          <div class="options" role="group" aria-label="Training scenes">
+            <button data-mode="enriched" aria-pressed="true">
+              With close calls
+            </button>
+            <button data-mode="ordinary" aria-pressed="false">
+              Ordinary scenes
+            </button>
+          </div>
+          <label
+            >Angle
+            <input
+              id="angle"
+              type="range"
+              min="0"
+              max="359"
+              step="1"
+              value="74"
+            /><output for="angle" id="degrees">74°</output></label
+          >
+          <label
+            >Cost
+            <input
+              id="price"
+              type="range"
+              min="0"
+              max="0.65"
+              step="0.01"
+              value="0.03"
+            /><output id="amount" for="price">0.03</output></label
+          >
+          <button id="reset">Reset</button>
+        </div>
+        <div class="comparison">
+          <div class="actions">
+            <div class="label">
+              <h2>Choose a view</h2>
+              <span>8 directions</span>
+            </div>
+            <p>
+              Each number is the predicted reduction in error before paying the
+              cost. Select a position to try it.
+            </p>
+            <div
+              class="directions"
+              role="group"
+              aria-label="Override receptor position"
+              id="directions"
+            ></div>
+            <button id="auto" aria-pressed="true">Use learned choice</button>
+            <p id="decision" role="status"></p>
+          </div>
+          <div class="views">
+            <div class="world">
+              <div class="label">
+                <h2>Near surface</h2>
+                <span>Scale ×1</span>
+              </div>
+              <canvas
+                id="near"
+                width="720"
+                height="616"
+                role="img"
+                aria-label="Near surface and optical rays"
+              ></canvas>
+              <div class="actual">
+                <span>Actual touch</span><strong id="near-time"></strong>
+              </div>
+              <div class="bars" id="near-bars"></div>
+            </div>
+            <div class="world">
+              <div class="label">
+                <h2>Far surface</h2>
+                <span>Scale ×2</span>
+              </div>
+              <canvas
+                id="far"
+                width="720"
+                height="616"
+                role="img"
+                aria-label="Larger surface and optical rays"
+              ></canvas>
+              <div class="actual">
+                <span>Actual touch</span><strong id="far-time"></strong>
+              </div>
+              <div class="bars" id="far-bars"></div>
+            </div>
+            <p class="legend">
+              <span>Body</span><span>Eye position</span><span>Surface</span
+              ><span>Rays with a reading</span>
+            </p>
+          </div>
+        </div>
+        <section class="signals">
+          <div class="label">
+            <h2>What changed on the retina?</h2>
+            <span>64 rays · 360°</span>
+          </div>
+          <div class="pixels" id="strips"></div>
+          <p id="effect"></p>
+        </section>
+        <div class="explain">
+          <div>
+            <h2>Try the other eye</h2>
+            <p>
+              One controller practiced with ordinary scenes. The other also
+              encountered cases where the size and distance of a surface were
+              ambiguous. Switch training to see what each learned to measure.
+            </p>
+          </div>
+          <div>
+            <h2>Raise the cost</h2>
+            <p>
+              The body can stay at the center for free. It shifts the receptor
+              if the highest predicted improvement exceeds the price. Both use
+              units of binary log loss. Cost affects the learned choice. You can
+              still force any direction.
+            </p>
+          </div>
+          <div>
+            <h2>Check the outcome</h2>
+            <p>
+              Doubling size, speed and distance keeps all four centered images
+              identical. The skin stays the same size. Only the nearer surface
+              reaches it within the five-tick forecast. Moving the eye leaves
+              the body in place.
+            </p>
+          </div>
+        </div>
+        <p class="method">
+          Both eyes run locally using training seed 160011. The controller sees
+          only measurements made before it commits to a view. The overhead
+          diagrams use the same physical scale. Angles run counterclockwise from
+          east. A forecast is the estimated probability of any touch within five
+          ticks. Try several angles to find a tie.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>Artificial Life · Active perception</p>
+        <nav aria-label="Further reading">
+          <a href="vision.html">Try a fixed eye</a>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/alife/neural/viewpoint.py"
+            >Controller ↗</a
+          >
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/tests/aperture.test.cjs"
+            >Parity tests ↗</a
+          >
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

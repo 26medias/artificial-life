@@ -173,6 +173,10 @@ A different path to the behavior uses [reinforcement learning](research/signalin
 
 Change a trajectory. The final image can stay the same while an approaching surface starts moving away. Compare two neural forecasts against the actual time of contact. Try doubling the size, distance and speed of a surface to see how the same four images can lead to different outcomes.
 
+[**Move one receptor**](https://26medias.github.io/artificial-life/aperture.html) · [Study and measurements](research/aperture.md) · [Python example](examples/viewpoint.py)
+
+Let the organism choose a fifth view, then override it. Which rays change? Raise the price of looking or switch to an eye trained with fewer close calls. Both models run in your browser.
+
 [Original colony](https://26medias.github.io/artificial-life/colony.html) · [Conditioning](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal](https://26medias.github.io/artificial-life/reversal.html) · [Prototype guide](PROTOTYPES.md) · [Game integration](ECOSYSTEM.md#embed-a-single-forager)
 
 The earlier browser simulator runs interactive experiments with its own policies. The [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html) instead plays measurements from the headless research framework.

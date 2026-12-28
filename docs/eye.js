@@ -8,10 +8,12 @@ const Eye = (() => {
   const at = (ob, t) => [ob.p[0] + t * ob.v[0], ob.p[1] + t * ob.v[1]];
   const wrap = (i, n) => ((i % n) + n) % n;
 
-  function camera(cfg, objects) {
+  function camera(cfg, objects, origin = [0, 0]) {
     const frames = [];
     for (let t = 1 - cfg.frames; t <= 0; t++) {
-      const centers = objects.map((ob) => at(ob, t));
+      const centers = objects.map((ob) =>
+        at(ob, t).map((x, j) => x - origin[j]),
+      );
       const pixels = [];
       for (let i = 0; i < cfg.rays; i++) {
         const [dx, dy] = xy((tau * i) / cfg.rays);
@@ -185,6 +187,6 @@ const Eye = (() => {
     }
     return objects;
   }
-  return { camera, touch, forecast, scene, xy, at, tau, wrap };
+  return { camera, touch, forecast, scene, xy, at, tau, wrap, convolve };
 })();
 if (typeof module !== "undefined") module.exports = Eye;

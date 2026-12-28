@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/26medias/artificial-life"
 TOPICS = {
-    "Bodies and senses": (1, 2, 4, 5, 21, 51),
+    "Bodies and senses": (1, 2, 4, 5, 21, 51, 52),
     "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45, 49),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48),
@@ -104,6 +104,8 @@ def render(root=ROOT):
         links["Data ↗"] = resource(results, root)
         if n == 51:
             links["Test the eye →"] = "vision.html"
+        if n == 52:
+            links["Move the eye →"] = "aperture.html"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

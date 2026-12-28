@@ -333,7 +333,9 @@ Four panoramic images cut contact prediction loss by 37% compared with a single 
 
 ## 52 · Can an organism learn when and where to take a second look?
 
-[One movable receptor, an action cost and two distributions of visual experience](aperture-design.md)
+Two surfaces can look identical until the eye moves. A controller trained with close calls chose a view that ranked the coming contact higher on 96% of clear pairs. Random movement reached 70%. In ordinary scenes, the controller trained on those scenes alone made better predictions and moved less.
+
+[Study](aperture.md) · [Design](aperture-design.md) · [Measurements](../results/aperture/) · [Choose a view](https://26medias.github.io/artificial-life/aperture.html)
 
 ## 53 · Can a body learn to escape an approach using images and a single past injury?
 
