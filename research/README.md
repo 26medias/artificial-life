@@ -498,3 +498,7 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 ## 81 · When can a useful memory lead to starvation?
 
 [Experiment design](depletion-design.md)
+
+## 82 · Can close relatives still coordinate when their steering differs?
+
+[Experiment design](relatives-design.md)
