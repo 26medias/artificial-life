@@ -182,7 +182,9 @@ class Sites(Habitat):
         stores = (available + intake).clamp_max(1)
         changed = {**body, **location, "intake": intake, "stores": stores}
         outcome = Outcome(
-            changed, pop.alive, events={"arrival": site, "absorbed": intake}
+            changed,
+            pop.alive,
+            events={"arrival": site, "absorbed": intake, "stores": stores},
         )
         return Resolution(state.fields, {GROUP: outcome})
 
