@@ -28,16 +28,50 @@ with sync_playwright() as driver:
     page.locator("#search").fill("Flocking")
     expect(page.locator("#study-6")).to_be_visible()
     expect(page.locator("#study-18")).to_be_visible()
+    expect(page.locator("#study-65")).to_be_visible()
+    expect(page.locator("#study-75")).to_be_visible()
     expect(page.locator("#study-12")).to_be_hidden()
     page.locator("#topic").select_option(label="Internal signals")
     expect(page.locator("#study-6")).to_be_hidden()
     page.locator("#clear").click()
     page.locator("#search").fill("fear")
+    expect(page.locator("#study-77")).to_be_visible()
     page.locator("#study-9 summary").click()
     expect(page.locator("#study-9 .sources")).to_be_visible()
     page.locator("#search").fill("xyznoresults")
     expect(page.locator("#count")).to_have_text("No matching studies")
     page.locator("#clear").click()
+    for button in page.locator("[data-path]").all():
+        ids = button.get_attribute("data-studies").split()
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#path-note")).to_be_visible()
+        expect(page.locator("#count")).to_have_text(f"{len(ids)} studies")
+        shown = page.locator(".study:not([hidden])")
+        assert shown.evaluate_all("rows => rows.map(e => e.id.slice(6))") == ids
+        expect(page.locator(".study[open]")).to_have_count(len(ids))
+    page.reload()
+    expect(page.locator('[data-path="senses"]')).to_have_attribute(
+        "aria-pressed", "true"
+    )
+    page.locator("#search").fill("injury")
+    expect(page.locator("#path-note")).to_be_hidden()
+    expect(page.locator("#study-9")).to_be_visible()
+    assert "path=" not in page.url
+    page.locator("#clear").click()
+    expect(page.locator(".study").first).to_have_id(
+        max(
+            page.locator(".study").evaluate_all("rows => rows.map(e => e.id)"),
+            key=lambda item: int(item[6:]),
+        )
+    )
+    page.goto(url + "?path=flocking#studies")
+    page.set_viewport_size({"width": 320, "height": 850})
+    expect(page.locator("#study-65 .sources")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 320
+    page.screenshot(path=out / "path.png")
+    page.locator("#clear").click()
+    expect(page.locator("#count")).to_have_text(f"{studies} studies")
     for width, key, file, tick in (
         (1340, "contact", "encounter-contact-503", 14),
         (390, "memory", "community-503", 279),

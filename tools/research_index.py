@@ -10,6 +10,33 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/26medias/artificial-life"
+PATHS = {
+    "injury": (
+        "Learning from harm",
+        (9, 51, 53, 77, 57, 55),
+        "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
+    ),
+    "movement": (
+        "Learning to move",
+        (26, 27, 28, 29, 34, 35),
+        "Follow an unfamiliar motor through a reversal, then ask whether a body can learn when to forget and which action to reinforce.",
+    ),
+    "flocking": (
+        "Flocking",
+        (6, 18, 42, 65, 70, 72, 75),
+        "Distinguish alignment from staying together. Compare survival in groups with competition between families and the food left by other bodies.",
+    ),
+    "inheritance": (
+        "Inheritance",
+        (11, 24, 37, 38, 39),
+        "See how selection changes memory capacity, recognition and even the appearance of organisms that others learn to recognize.",
+    ),
+    "senses": (
+        "Sight and smell",
+        (58, 59, 60, 61, 63, 64),
+        "Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage.",
+    ),
+}
 TOPICS = {
     "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58),
     "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45, 49, 60, 61, 67, 68, 69, 77),
@@ -142,9 +169,23 @@ def render(root=ROOT):
 
 def build(page, root=ROOT):
     count, options, studies = render(root)
+    paths = []
+    for slug, (title, sequence, note) in PATHS.items():
+        if (
+            not sequence
+            or len(set(sequence)) != len(sequence)
+            or any(f'id="study-{n}"' not in studies for n in sequence)
+        ):
+            raise ValueError(f"Invalid study list in {slug}")
+        keys = " ".join(map(str, sequence))
+        paths.append(
+            f'<button type="button" data-path="{escape(slug)}" data-studies="{keys}" '
+            f'data-note="{escape(note)}" aria-pressed="false">{escape(title)}</button>'
+        )
     for key, content in (
         ("count", str(count)),
         ("topics", options),
+        ("paths", "\n          " + "\n          ".join(paths) + "\n          "),
         ("studies", "\n" + studies + "\n        "),
     ):
         pattern = re.compile(rf"(<!-- {key} -->).*?(<!-- /{key} -->)", re.S)

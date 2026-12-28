@@ -1,0 +1,234 @@
+# Findings by question
+
+[Project overview](README.md) · [Research log](research/README.md) · [Search all studies](https://26medias.github.io/artificial-life/#studies) · [Framework guide](FRAMEWORK.md)
+
+Experiments use different bodies, sensors, policies and objectives. Each link points to the controls and measurements for that setting. The [project mission](MISSION.md) describes the capabilities under investigation.
+
+- **Perception and memory** · [Link sight and smell](#can-smell-retrieve-a-memory-formed-through-sight) · [Avoid a familiar injury](#what-happens-after-an-injury) · [Learn inside one life](#learning-within-one-life)
+- **Action** · [Learn to move](#can-a-body-teach-itself-how-to-move) · [Use a loose object](#can-a-body-discover-a-use-for-a-loose-object)
+- **Social behavior** · [Individual differences](#can-identical-bodies-learn-different-ways-to-interact) · [Flocking](#can-groups-discover-flocking) · [Learn from a neighbor](#can-a-neighbor-benefit-from-anothers-experience)
+- **Evolution** · [Follow a population](#follow-a-population) · [What offspring inherit](#from-personal-memory-to-inheritance)
+- **Experiments to try** · [Browser experiments](#browser-experiments) · [Run locally](README.md#reproduce)
+
+## Follow a population
+
+Nine founders enter a world of moving materials. Each sees nearby surfaces and other bodies through an occluded optical image. There are no labels for food, threats or neighbors. Contact changes the body. A neural controller uses what happened to choose its next movement. Individuals compete for limited resources, reproduce, age and die.
+
+[**Inspect two populations**](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) · [Run the example](examples/community.py) · [Selection and replication](research/capacity.md)
+
+Both panels start with the same founders. On the left, a material's effect stays constant. On the right, each surface gets an independent effect. Select body 9, jump to its first frame and follow its parent. The newborn inherits a limit on how many associations it can store. It starts with an empty memory.
+
+| Timescale | What changes in this experiment |
+|---|---|
+| A decision | The body samples the current scene. Attention, recurrent state and internal concentrations influence motor requests. |
+| A lifetime | The organism stores sensory associations and updates a private set of neural weights after contact. |
+| Generations | Inherited capacity varies through mutation. Survival and successful reproduction change its distribution. |
+
+The body, metabolism, inheritance and memory update rules are designed. The shared neural weights were trained before these populations started. After 2,100 ticks, mean inherited capacity rose from four to **4.63 entries** with predictable materials and fell to **2.76** when outcomes were random. [A repeat with four times as many worlds](research/capacity.md#a-surprising-neutral-result-led-to-a-replication) found a similar gap. Blocking retrieval nearly removed the difference in the original experiment.
+
+## How general is the framework?
+
+The runtime separates the habitat, body, receptors, controller and inheritance. A single designed response can operate a rooted body, two different mobile bodies in 2D, an inertial body in 3D and a graph hopper. Learned controllers are tested on narrower sets of compatible sensors and actions. Changing a motor or receptor can break a learned strategy even when the software interfaces still work.
+
+## Can smell retrieve a memory formed through sight?
+
+Two sensory encoders learn from simultaneous scenes before any contact has consequences. An individual then sees two new materials. One helps it and the other hurts it. In a fresh scene, [smell alone retrieves the right outcome 72.8% of the time](research/coincidence.md). In a repeat, breaking the link between the senses drops accuracy to 49.7% while preserving every same-sense score.
+
+[![Recall through a second sense across different bodies and scenes](results/coincidence/evaluation/coincidence.png)](research/coincidence.md)
+
+[Sample a chemical trail](FRAMEWORK.md#read-a-moving-chemical-trail) · [Train shared memory keys](FRAMEWORK.md#share-memory-keys-between-senses) · [Compare controls](research/coincidence.md#test-the-link-separately)
+
+What happens when the body can move? A motor trained only in light [used those memories to avoid injuries in the dark](research/nocturnal.md). Open [a familiar danger](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-dusk.json) and [a change of consequences](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-reversal.json). At tick 49 the same choice protects the body in one world and costs it a gain in the other.
+
+Can that link form inside one life? Give every body a different order of smell channels and 54 zero synapses. After 64 simultaneous scenes, [recall on new materials reached 67.5%](research/rewiring.md). Changing the connections reduced recall to chance. Further experience restored it. [Build a private sensory projection](FRAMEWORK.md#learn-a-sensory-association-inside-one-life).
+
+During continuous movement, [all seven follow-up motors benefited from the connection they acquired](research/twilight.md). Multiplying the learning rate by five reversed the result for every motor. [Branch a life at nightfall](examples/branch_senses.py) to compare two different ways of remembering the day.
+
+What if the ability to form this connection is inherited? In a crowded world of drifting materials, the learning lineage moved more at night and took [46.5% of the time lived](research/daylight.md) against a lineage without the connection. At first dusk, bodies recalled outcomes with 79% accuracy for materials they had touched and 37% for those they had never touched. In fresh populations, [making night movement free for everyone](research/night-cost.md) raised the learners’ share from 46.7% to 50.6%. [Run a population through nightfall](FRAMEWORK.md#put-sight-and-smell-into-a-shared-habitat).
+
+Can the body learn when to use the link? A [trained gate](research/arbitration.md) gave it 60% weight during aimed approaches and 14% in a crowd. It beat every fixed mixture across those settings combined. Reversing material effects at dusk made the gate costly. In a separate test, exchanging four internal concentrations changed a movement to rest. Moving [prevented an injury](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-injury.json) in one encounter and [missed a gain](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-gain.json) in the other. [Test the command independently](FRAMEWORK.md#trace-a-single-change-in-action).
+
+## Can a body teach itself how to move?
+
+Every individual gets a motor attached at a different angle. It can sense the stock around it and its own energy. All action weights start at zero. After 320 ticks of practice we turn the motor halfway around without warning. In the last 80 ticks of the test, **12 of 1,024** full-retention learners gained energy. With 1% decay per update, **1,017** did. Keeping a memory also had a benefit. The full-retention learners gained more energy when the motor stayed put.
+
+[![Energy and survival before and after a hidden change to the body](results/motor/learning.png)](research/motor-learning.md)
+
+[Inspect the full field and local readings](https://26medias.github.io/artificial-life/inspect.html?record=motor-reversal.json) · [Learn an action policy from scratch](FRAMEWORK.md#learn-a-policy-inside-one-life) · [Reversal and transfer tests](research/motor-learning.md) · [What happens when the rate of forgetting is inherited?](research/learning-ecology.md)
+
+With births and deaths, populations in stable worlds evolved to keep more of their movement weights. When descendants of each population competed for the same resources, the stable lineage stayed ahead even in changing worlds. The [competition test](research/learning-ecology.md#do-descendants-do-best-at-home) separates a change in the inherited trait from a survival advantage.
+
+Can the body decide when to forget? We trained a second network on short lives. Its only output to the learner is how much of its old policy to keep. In a mixture of stable and reversed motors, [learned timing improved net energy by 58.7%](research/consolidation.md) over the best of eleven fixed rates. A direct recurrent network slightly outperformed the version with two decaying concentrations.
+
+[Watch the internal signals change](https://26medias.github.io/artificial-life/inspect.html?record=motor-regulated.json) · [Does the regulator spread when it can be inherited?](research/gate-selection.md)
+
+## Can identical bodies learn different ways to interact?
+
+Six bodies each learn two actions at once. They can move and use a pump to take or offer energy during contact. They all start with the same empty policy. In an identical scene after learning, a quarter of the individuals tried to take energy with a probability below 3.3%. Another quarter did so with a probability above 88.6%.
+
+[![Movement and pump choices for 1,536 individuals in the same two physical scenes](results/exchange/individuals.png)](research/exchange.md)
+
+We moved copies of each individual into two new groups of strangers and let them keep learning. After 512 decisions, [their tendency to take energy was still recognizable](research/individuality.md). Erasing their learned weights removed that consistency. Success at gaining energy was much less predictable.
+
+What started these differences? Allowing a single early withdrawal to succeed [raised the probability of trying again by 8.9 percentage points](research/first-exchange.md) over a thousand decisions later. Giving the learner the same reserve reading after a failed attempt produced a similar effect. The extra attempts had little effect on final net energy per tick.
+
+[Compare the two lives and their senses](https://26medias.github.io/artificial-life/inspect.html?record=exchange-sensing.json) · [When does the ability to take or offer energy spread through a population?](research/pump-access.md)
+
+[How the two actions are learned](FRAMEWORK.md#learn-more-than-one-action-at-a-time) · [Individual differences, sensory controls and the cost to a group](research/exchange.md)
+
+When two actions overlap, an organism can have trouble telling which one helped. We let a network [choose which action to reinforce](research/credit.md) each tick. It improved early net energy by 27.5% over the best fixed lottery. Always reinforcing both worked about as well early on when we lifted that restriction. [Changing one sensory frame](research/credit-memory.md) showed how long the regulator kept using it.
+
+## What happens after an injury?
+
+An approaching surface hurts the body once. When the same material returns, [a body with a four-image eye avoids 85.9% of direct impacts](research/escape.md). With a single image at a time it avoids 24.0%. Both can remember the past and neither receives the surface's speed or distance. Suppressing two private forms of associative memory erases avoidance. Silencing the hormone system after the injury leaves avoidance intact.
+
+[Watch a gain and an injury change the next choice](https://26medias.github.io/artificial-life/inspect.html?record=escape-conditioning.json) · [Remove three images before the choice](https://26medias.github.io/artificial-life/inspect.html?record=escape-preview.json)
+
+In a [new test on the same controllers](research/recall.md), injured bodies with four-image eyes escaped 89.0% of repeat approaches. [Replace just their contact record](https://26medias.github.io/artificial-life/inspect.html?record=recall.json) with one from a twin that benefited and none escaped. Their other memories stayed in place.
+
+Two controllers avoided every direct return but [steered into near misses on opposite sides](research/passing.md). Watch [one turn](https://26medias.github.io/artificial-life/inspect.html?record=passing-161037.json) and [its opposite](https://26medias.github.io/artificial-life/inspect.html?record=passing-161061.json) at tick 17. Six other controllers avoided all 6,144 passes in the same test.
+
+If the surface vanishes before a second impact, [the encounter can still change a later choice](research/aftereffect.md). Some controllers became more willing to approach an unfamiliar surface. Others became less willing. Switching the recorded hormone signals had a much smaller average effect than changing the earlier scene.
+
+In [competition for drifting resources](research/competition.md), the four-image lineage accounted for 57.3% of time lived across seven follow-up comparisons. It lost in the pilot pair. The four-image residents took more injuries per tick in the follow-ups. They also moved more, found more resources and had more offspring.
+
+When we [continued motor training inside living populations](research/residents.md), the resulting lineages accounted for 58.7% of time lived against their earlier versions. Was seeing other residents during training responsible? Against controllers trained with neighbors blocking light but reflecting none, they took 52.3%. The uncertainty interval includes an even split.
+
+In [21 new paired comparisons](research/specialization.md), we tested the same competitors under both optical conditions. The lineage trained with visible neighbors took **53.8%** of time lived with visible neighbors and **48.5%** with dark ones. Every pair shifted in the same direction.
+
+### Earlier experiments with direct measurements of motion
+
+[Compare two lives](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) that differ only in what happened at first contact. When the same material approached again, the trained hybrid usually moved toward it after benefit and away after injury. It even withdrew when the material was already moving away. In free movement, 41% of lives escaped injury entirely.
+
+[![Contact probability, propulsion and free outcomes across matched controllers](results/navigation/approach.png)](research/approach.md)
+
+An unfamiliar material produced a surprise. [After an injury, some organisms approached a new material more readily](research/priors.md). Changing how good and bad encounters were correlated during training reversed that behavior. Swapping parts of two individuals’ memories helped distinguish what they remembered about a particular surface from what they expected of a new one.
+
+[Experimental controls and failure cases](research/approach.md) · [Compare private memories](research/priors.md#swap-parts-of-two-memories) · [Reproduce the encounters](research/approach.md#reproduce)
+
+What happens in [a crowd of eight persistent neighbors](research/markings.md)? The same trained navigator learned which markings accompanied a gain or a loss. When each neighbor's behavior was predictable, 82.1% survived a swap that preserved what the markings meant. Only 28.8% survived a swap that reversed it. When neighbors learned their own behavior, the navigator still responded to the markings, with little change in final survival.
+
+[Speed can also predict injury](research/motion.md). After one fast contact, the trained body changed its response to a different surface at the same speed. [Watch a return](https://26medias.github.io/artificial-life/inspect.html?record=motion-fast-601.json). It sometimes moved away even when the surface was already receding.
+
+What if speed and appearance disagree? We trained [four ways to compare a new surface with past contacts](research/evidence.md). Each individual kept its own record of which predictions came true. After six encounters it assigned the correct outcome 95.5% probability when appearance mattered and 98.7% when speed mattered. The same confidence made surprise reversals costly. [Run a paired forecast](examples/evidence.py).
+
+In a [moving body](research/anticipation.md), [swapping just four private scores](https://26medias.github.io/artificial-life/inspect.html?record=anticipation-swap.json) reversed its choices on unfamiliar combinations. Can a body [learn when to forget](research/revision.md)? After the first reversal, an immediate neural response kept 5% of the influence of older records. Its twin in an unchanged world kept 77%. [Follow one lifetime](examples/revision.py).
+
+When the world changed, [gradual forgetting](research/relearning.md) cut injuries from 3.76 to 2.19. It also changed [which experiences a body collected](research/sampling.md). In a [reproducing community](research/seasons.md), newborns inherited a retention rate and started with empty records. After 2,048 ticks the mean rate reached .596 in stable worlds and .436 where outcomes reversed repeatedly.
+
+Facing an [active pursuer](research/pursuer.md) exposed a limit. An early injury report bought about 14 ticks of life at one speed and cost about 31 at another. [Replay an encounter](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json) to see how the same response can have different consequences.
+
+## Can a body discover a use for a loose object?
+
+A body could steer, see nearby surfaces and feel the ground. The only score was food eaten. All eight searches selected controllers that pushed a disk and fed on the trail. [Watch the disk move at tick 11](https://26medias.github.io/artificial-life/inspect.html?record=surface-disk.json). The first extra food arrives at tick 19.
+
+The body took 13.02 units on average. Replaying its paths without the disk scraping the ground left 2.88. Some random networks were already effective. [Picking the best starting candidate](research/abrasion.md) gave most of the benefit. Continued selection made useful pushing more common. The controller kept pushing a fixed disk, even when it gained nothing from doing so.
+
+[![Measured intake and food made available by pushing before and after selection](results/abrasion/abrasion.png)](research/abrasion.md)
+
+Can that habit change? With two motors and a private learner, the mean chance of choosing the pushing motor [passed 50% after two feeding intervals](research/bouts.md) when scraping became useful. It took 34 intervals to fall below 50% when scraping stopped. Learning beat random choice, while always using the pushing motor yielded more food over the whole life. [Run both futures from one checkpoint](FRAMEWORK.md#learn-when-to-use-an-inherited-motor).
+
+Can the same learning rule work in unrelated bodies? We trained a [selector in a stationary filter feeder](research/transfer-choice.md) and transferred it to the moving body. A network reading three recent decisions beat the better fixed motor by 3.85 food units. The version with four accumulating signals per option often failed to try the newly useful skill. [Follow two copies of one body](https://26medias.github.io/artificial-life/inspect.html?record=choice-report.json) given different reports about the same meal.
+
+How does a body discover an opportunity? When a previously smooth disk began exposing food, it raised the chance of trying the pushing motor within twelve decisions by [only 0.27 percentage points](research/departure.md). The simpler network tried it in nearly every case, even if the disk stayed smooth.
+
+When [the timing of change shaped inheritance](research/prospecting.md), 92.3% of descendants tried a poor filter within twelve decisions in a test where it became useful. With fixed yields during evolution, 28.8% did. The original founders tried even more often but barely responded to a good meal. [Build the circuit](FRAMEWORK.md#give-each-body-its-own-rule-for-choosing-a-motor).
+
+## Can groups discover flocking?
+
+**Yes, under some survival pressures.** When we [combined hunger and pursuit](research/pressures.md), groups traveled close together in the same direction on **53.65%** of measured steps in a separate test without a hunter. With either pressure alone it was less than .01%. Each candidate brain steered the whole group. Only time alive counted toward selection.
+
+[![How the two pressures affected alignment, group travel and survival](results/pressures/pressures.png)](research/pressures.md)
+
+[Hide the neighbors](https://26medias.github.io/artificial-life/inspect.html?record=surface-peers.json) and the same brain stops producing flocks. Even [a single false turn](research/pressures.md#can-one-apparent-turn-spread-through-the-group) influenced bodies outside the original line of sight one decision later. A different controller selected without images of its peers survived about as long without flocking.
+
+**Could one founder spread this behavior?** In [mixed populations](research/mixed-travel.md), families with ordinary vision took 56.85% of time lived when they began with half the founders. When they began with only one of 14, their share fell from 7.14% to 5.80%. [Follow founder 5 and its descendants](https://26medias.github.io/artificial-life/inspect.html?record=mixed-travel.json) as we change the consequence of a single kind of encounter.
+
+When we [changed one family's eyes at a time](research/companions.md), the family gained 338 decisions from seeing its peers if the others could see too. With the others' peer vision blocked, the gain fell to 55. The family's share of total time changed much less because the entire population lived longer with mutual visibility.
+
+Bodies got [40.3% of their food](research/openings.md) from ground that others had opened earlier. Blocking access to earlier work by others reduced the survival benefit of accurate motion cues from 9.88 to 7.03 steps. Seeing that motion did little to increase the rate of solitary visits to recently opened cells.
+
+### What else can look like a flock?
+
+An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.
+
+When real populations shared resources, seeing other bodies increased time lived. Traveling trios appeared in **2.7%** of worlds with visible neighbors and **30.5%** with transparent neighbors. Every follow-up controller aligned less with neighbors it could see.
+
+We selected 40 neural weights for time alive under pursuit. There was no reward for alignment or proximity. With direct strikes, selection favored groups traveling in the same direction while **increasing** the distance between neighbors. When nearby bodies could interfere with targeting, groups clustered tightly and traveled in different directions.
+
+[![Agreement and spacing of selected and unselected groups, with survival controls](results/collective/alignment.png)](research/coordination.md)
+
+[Inspect paired worlds](https://26medias.github.io/artificial-life/inspect.html) · [Read the evidence and limitations](research/coordination.md) · [Reproduce the experiments](research/collective.md)
+
+In [320 populations selected through individual reproduction](research/dispersal.md), the effect of seeing peers depended on who else could see them. Under interference, individuals raised with siblings lived **7.4 ticks longer** with peer vision when their companions also had it. When the companions’ peer signals were blocked, the focal individual lost **2.9 ticks** by seeing peers. [Test one body at a time](research/dispersal.md#what-if-only-one-individuals-vision-changes).
+
+With [neural steering on both sides](research/hunt.md), vision still helped. Against a short-sighted pursuer it added 6.8 ticks of life. Groups traveled in the same direction at wide spacing. A controller selected with random ranks met the close-travel test on 99.5% of ticks and died much earlier. [Inspect the rays behind a turn](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json).
+
+On [a surface that bodies can open and deplete](research/grazing.md), survival selection favored close spacing. The groups met the full collective travel test on only 5 of 196,608 measured ticks. Making each body rely on its own openings reduced intake on those same paths by 42%. [Watch the same controller on two surfaces](https://26medias.github.io/artificial-life/inspect.html?record=grazing-transfer.json).
+
+How long can two strategies persist together? With [birth, aging and inheritance](research/succession.md), a mixed population lasted 135 ticks longer than the average of the two single-type starts. Every surviving mixed world lost one of the two types by tick 2,304. [Follow a family](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json).
+
+## Learning within one life
+
+A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.
+
+[![A reversal exposes the cost of a previous preference and shows how quickly a single experience fades](results/adaptation/learning.png)](research/adaptation.md)
+
+Across five training seeds, the hybrid averaged **0.591 net benefit per decision**. A recurrent baseline with nearly the same parameter count averaged 0.478. A much larger recurrent model with comparable private storage reached 0.535. Resetting all private state brought scores near chance. Removing endocrine signaling barely changed this task's score. The study separates those findings from claims about emotion or survival.
+
+```bash
+python -m examples.experience
+python -m alife.experiments.evaluate_adaptation --root results/adaptation/policies
+```
+
+[Methods and limitations](research/adaptation.md) · [Sensory transfer](research/perception.md) · [Replay one life](FRAMEWORK.md#inspect-replay-and-intervene)
+
+[How long should a memory last?](research/retention.md) Updating similar cues in the same five entries preserved a strong response through 64 contacts with three recurring materials. With 64 distinct materials it failed. Larger stores helped in stable environments but could keep an organism acting on obsolete information.
+
+[When do internal signals matter?](research/regulation.md) In some movement controllers, swapping endocrine activity during the first experience changed what they did at a later encounter. Transferring only the resulting recurrent state carried much of that effect. Other fits reached similar behavior with little dependence on the swapped signals.
+
+## From personal memory to inheritance
+
+The same frozen controller can operate in a spatial habitat with limited local stores, births and deaths. [Changing the body](research/mosaic.md) reveals a failure mode. Momentum can carry an organism past the material it sensed. Moving its receptor tips to the possible landing points more than doubled mean net benefit in the tested body.
+
+[Can selection find a useful placement?](research/inheritance.md) After roughly 19 generations, descendants with inherited receptor traits outperformed founders in fresh worlds with empty memories. The advantage depended on the motor they evolved with. A control that redraws each newborn's traits and a neutral genetic marker help isolate what inheritance contributed.
+
+Can an organism's private memory shape what another population looks like? When a navigator learned to approach a beneficial surface, some harmful surfaces [evolved a similar marking](research/resemblance.md). They had a better chance to reproduce if they made contact. No one rewarded resemblance. After 128 generations, 54 of 160 populations accounted for nearly all successful contacts in a fresh test.
+
+[![Inherited markings, contacts in 160 populations and transfer to a different navigator](results/resemblance/selection.png)](research/resemblance.md)
+
+[Watch the navigator respond to a lookalike](https://26medias.github.io/artificial-life/inspect.html?record=resemblance-frequent.json) · [See what it remembered at each bearing](research/resemblance.md#follow-one-individual)
+
+By [generation 512](research/discovery.md), 88 of 160 populations made contact in over half of new trials. When we moved those markings into [a crowd with no fixed order of encounters](research/crowd.md), a neighbor with a selected marking took 34.5% more energy on average than one with a neutrally inherited marking. The advantage shrank when four neighbors wore related markings.
+
+## Can a neighbor benefit from another's experience?
+
+One body ate while a second could only observe the local stores. We refilled every store and shuffled their positions before the second body's first meal. [Watching the supply change](research/observation.md) raised the probability of a helpful choice from **49.99% to 99.72%**. A one-frame rule did just as well. When the first body had opposite needs, a strong acquired preference made recovery difficult.
+
+[![Memory updates during a delay and recovery after a misleading observation](results/observation/memory.png)](research/observation.md#why-did-the-preference-disappear-during-the-wait)
+
+[Try four conditions on CPU](examples/observation.py) · [Remember a site before acting on it](FRAMEWORK.md#remember-a-site-before-acting-on-it) · [Inspect all six fits](results/observation/evaluation/)
+
+What if only the first body gets feedback? After [16 transfers to new observers](research/chains.md), the final observer gave the founder's beneficial materials a **98.98%** chance of being chosen. Blocking one transfer brought this back to 50%. The last two individuals still agreed on the exact material 99.70% of the time.
+
+Starting with random neural weights, populations evolved for 3,000 generations on the energy retained by each individual. After one body made contact, its unexposed neighbor chose the beneficial material 82% of the time in sibling pairs. The same test with partners from different populations gave 50%. Even populations raised with only their own scent reached 63% when allowed to smell one another for the first time.
+
+[Follow a single release](research/origin.md#from-a-local-measurement-to-a-different-decision) · [Compare all 384 populations](research/origin.md) · [Rebuild two lives from inherited synapses](examples/inheritance.py)
+
+A chemical trace can also serve as [private memory](research/field-memory.md). Swapping [only the older deposits](research/persistence.md) between opposite experiences changed later choices. In another experiment, individuals unable to sense their own releases could [use a partner’s response](research/return.md). Replacing the scent sent to a sibling cut the original sender’s success from 85.5% to 31.6%.
+
+A different path to the behavior uses [reinforcement learning](research/signaling.md). Partners with the same trained weights nearly always agreed on which material would help. Changing partners often reversed the result. Whether individuals [retained the ability to emit](research/signal-maintenance.md) depended on the cost of emission and which individuals grew up together.
+
+## Browser experiments
+
+[**Test a trained eye**](https://26medias.github.io/artificial-life/vision.html) · [Prediction accuracy and limits](research/looming.md) · [Browser checks](tests/eye.test.cjs)
+
+Change a trajectory. The final image can stay the same while an approaching surface starts moving away. Compare two neural forecasts against the actual time of contact. Try doubling the size, distance and speed of a surface to see how the same four images can lead to different outcomes.
+
+[**Move one receptor**](https://26medias.github.io/artificial-life/aperture.html) · [Study and measurements](research/aperture.md) · [Python example](examples/viewpoint.py)
+
+Let the organism choose a fifth view, then override it. Which rays change? Raise the price of looking or switch to an eye trained with fewer close calls. Both models run in your browser.
+
+[Original colony](https://26medias.github.io/artificial-life/colony.html) · [Conditioning](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal](https://26medias.github.io/artificial-life/reversal.html) · [Prototype guide](PROTOTYPES.md) · [Game integration](ECOSYSTEM.md#embed-a-single-forager)
+
+The earlier browser simulator runs interactive experiments with its own policies. The [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html) instead plays measurements from the headless research framework.

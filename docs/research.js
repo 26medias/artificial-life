@@ -10,18 +10,43 @@
     topic = $("topic"),
     clear = $("clear");
   const url = new URL(location.href);
+  const flocking = "6 18 42 43 44 62 65 70 72 75";
+  const endocrine = "8 12 20 23 28 29 34 35 47 53 55 64 77";
   const terms = {
-    flocking: "6 18",
-    flock: "6 18",
-    fear: "9 10 13 20 25",
-    endocrine: "8 12 20 23 28 29 34 35",
-    hormones: "8 12 20 23 28 29 34 35",
+    flocking,
+    flock: flocking,
+    fear: "9 10 13 20 25 46 53 55 57 59 77",
+    endocrine,
+    hormones: endocrine,
+    hormone: endocrine,
     mimicry: "37 38 39",
-    communication: "14 15 16 17 19 22",
-    rl: "14 26 27 28 29 30 34",
-    vision: "2 6 9 13 18 25 36 37 38 39",
+    communication: "14 15 16 17 19 22 40 41",
+    rl: "14 26 27 28 29 30 34 35 46 53 67 68",
+    vision: "2 6 9 13 18 25 36 37 38 39 42 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 70 72 75 77",
+    smell: "14 15 16 17 19 22 58 59 60 61 63 64",
   };
-  function update() {
+  const paths = [...document.querySelectorAll("[data-path]")];
+  const pathNote = $("path-note");
+  const hint = document.querySelector(".instructions span:last-child");
+  const initialHint = hint.textContent;
+  let path,
+    sequence = [];
+  function choosePath(next) {
+    if (next === path) return;
+    path = next;
+    sequence = path ? path.dataset.studies.split(" ") : [];
+    for (const button of paths)
+      button.setAttribute("aria-pressed", String(button === path));
+    pathNote.hidden = !path;
+    pathNote.textContent = path ? path.dataset.note : "";
+    hint.textContent = path ? "Shown in reading order." : initialHint;
+    const ordered = path
+      ? sequence.map((id) => $("study-" + id))
+      : rows.map((entry) => entry.row);
+    for (const { row } of rows) row.open = !!path && ordered.includes(row);
+    $("studies").append(...ordered);
+  }
+  function update(resetAnchor = false) {
     const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     let count = 0;
     for (const item of rows) {
@@ -33,11 +58,12 @@
       );
       item.row.hidden = !(
         matched &&
+        (!path || sequence.includes(id)) &&
         (!topic.value || item.topic === topic.value)
       );
       count += Number(!item.row.hidden);
     }
-    clear.hidden = !words.length && !topic.value;
+    clear.hidden = !words.length && !topic.value && !path;
     $("count").textContent =
       count === 0
         ? "No matching studies"
@@ -45,21 +71,40 @@
     for (const [key, value] of [
       ["topic", topic.value],
       ["q", query.value.trim()],
+      ["path", path ? path.dataset.path : ""],
     ]) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    url.hash = location.hash;
+    url.hash =
+      resetAnchor && location.hash.startsWith("#study-")
+        ? "#studies"
+        : location.hash;
     if (location.protocol !== "file:") history.replaceState(null, "", url);
   }
   topic.value = url.searchParams.get("topic") || "";
   if (topic.selectedIndex < 0) topic.selectedIndex = 0;
   query.value = url.searchParams.get("q") || "";
-  query.oninput = topic.onchange = update;
+  if (!query.value && !topic.value)
+    choosePath(
+      paths.find((b) => b.dataset.path === url.searchParams.get("path")),
+    );
+  query.oninput = topic.onchange = () => {
+    choosePath(undefined);
+    update(true);
+  };
+  $("paths").hidden = false;
+  for (const button of paths)
+    button.onclick = () => {
+      query.value = topic.value = "";
+      choosePath(button === path ? undefined : button);
+      update(true);
+    };
   clear.onclick = () => {
     topic.value = "";
     query.value = "";
-    update();
+    choosePath(undefined);
+    update(true);
     query.focus();
   };
   update();
@@ -69,6 +114,7 @@
     if (item.row.hidden) {
       topic.value = "";
       query.value = "";
+      choosePath(undefined);
       update();
     }
     item.row.open = true;
