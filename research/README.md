@@ -274,3 +274,7 @@ Only the first body received feedback. After 16 transfers, the final observer ga
 ## 42 · Do groups travel together when both sides have to see to steer?
 
 [Two neural policies, joint movement criteria and survival against an unfamiliar opponent](hunt-design.md)
+
+## 43 · Can using the ground change which collective movement survives?
+
+[Covered and bare ground, independent selection by survival or intake, and exact replay with private access](grazing-design.md)
