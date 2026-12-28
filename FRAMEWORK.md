@@ -2,6 +2,15 @@
 
 [Mission](MISSION.md) · [Engine source](alife/core) · [Runnable example](examples/transfer.py) · [Research log](research/README.md)
 
+| I want to… | Start with |
+|---|---|
+| Build an organism | [First run](#run-a-first-experiment) · [Component boundaries](#what-belongs-where) · [Energy](#reference-energy-accounting) · [Bodily needs](#sense-two-competing-needs) |
+| Change what it can sense | [Encoders and attention](#local-encoders-and-attention) · [Active sensing](#let-each-body-learn-which-sensory-comparisons-to-trust) · [Optical history](#transfer-a-temporal-eye-from-one-body-to-a-population) · [Smell](#put-sight-and-smell-into-a-shared-habitat) |
+| Change how it learns | [Recurrent state](#a-recurrent-brain-for-a-variable-number-of-sites) · [Lifetime learning](#learn-a-policy-inside-one-life) · [Regulation](#let-neural-signals-regulate-private-learning) · [Credit assignment](#regulate-which-private-weights-change) |
+| Change what it can do | [Movement](#competing-populations-and-private-movement) · [Contact](#put-independently-controlled-bodies-in-physical-contact) · [Steering options](#learn-when-to-use-an-inherited-motor) · [Sensitivity](#adapt-a-private-feedback-scale) |
+| Study inheritance | [Generations](#whole-generation-replacement) · [Training in a population](#learn-from-a-population-as-it-lives) · [Births and deaths](#give-a-feeding-population-a-life-cycle) · [Inherited synapses](#give-each-body-its-own-rule-for-choosing-a-motor) |
+| Test an explanation | [Interventions](#temporary-interventions-on-a-controller) · [State and replay](#inspect-replay-and-intervene) · [Spatial histories](#compare-spatial-histories) · [Movement statistics](#measure-movement-across-births-and-deaths) |
+
 ## Run a first experiment
 
 Use Python 3.12 and the pinned PyTorch version for the recorded runs. From the repository root on Linux, a CPU installation is sufficient for these examples.
@@ -85,6 +94,47 @@ The runtime gives each phase a named random stream derived from the seed and tic
 [ResourceWorld](alife/habitats/resource.py) replenishes a scalar stock, moves all participants and distributes available resources to competing bodies in proportion to requests at each site. Intake, metabolic loss, overflow and death are recorded separately from the allocation of offspring. An accepted birth transfers stores between bodies. The accounting test compares initial field plus body energy with final field plus body energy, adding external replenishment and subtracting losses. It exercises births, deaths, empty rows and full populations.
 
 These rules are replaceable modeling choices. They are intentionally simpler than the conditions needed to infer natural evolution or animal physiology.
+
+## Sense two competing needs
+
+[Reserves](alife/physiology.py) carries energy and integrity in the last dimension of a tensor. Food, damage, effort and passive changes all take effect together. The body dies if either store runs out. A contact can save a hungry individual while killing a well-fed one that is close to losing its remaining integrity.
+
+```python
+import torch
+from alife.physiology import Reserves
+
+law = Reserves()
+stores = torch.tensor([[2., 8.], [8., 2.]])
+active = torch.ones(2, dtype=torch.bool)
+for amount in (0., 5.):
+    both = torch.full((2,), amount)
+    after, alive = law.settle(stores, active, food=both, damage=both)
+    print(after.tolist(), alive.tolist())
+```
+
+The first branch waits. Only the second individual survives. In the second branch both take the same risky meal. Only the first survives. Use `law.sense(stores)` for the fractions visible to an internal receptor. The simulator can keep physical quantities in other units.
+
+The [feeding adapter](alife/habitats/reserves.py) couples this physiology to a stream of changing surfaces. The [controller](alife/neural/appraisal.py) puts the readings into the regulator's recent history. The motor can see its two concentrations alongside the embedded surface measurements and private recall. This example uses an untrained controller to trace a single step.
+
+```python
+import torch
+from alife.habitats.reserves import build
+from alife.neural.appraisal import Appraisal
+
+torch.manual_seed(7)
+brain = Appraisal(internal=2)
+engine = build(brain, slots=2, debug=True)
+with torch.inference_mode():
+    state = engine.start(8, seed=187003)
+    step = engine(state)
+    record = step.records["bodies"]
+    print(record.observations["internal"][0])
+    print(record.signals["levels"][0])
+    print(record.actions["intake"][0])
+    print(record.events["after"][0])
+```
+
+Each row is one body in the first world. Action zero waits. Other actions open the corresponding inlet, starting at one. The observer can read the final amounts even on a fatal step. A survivor senses the result on its next decision. To keep the physical consequences while withholding the readings, pass `internal=False` to `build`. This feeds .5 for both readings throughout the life. The [experiment](research/hunger-design.md) also trains a controller under that restriction. [Tests](tests/test_hunger.py) compare the general engine with the faster training path through death.
 
 ## Local encoders and attention
 
