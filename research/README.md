@@ -320,3 +320,7 @@ After the first unexpected reversal, a trained regulator kept 5% of the previous
 Four panoramic images cut contact prediction loss by 37% compared with a single image. When the last panorama was identical, the history model ranked a direct approach above a retreat in 94% of pairs. Doubling the surface’s size, distance and speed made it possible to change the outcome without changing a single pixel.
 
 [Study](looming.md) · [Design](looming-design.md) · [Measurements](../results/looming/) · [Test the two eyes](https://26medias.github.io/artificial-life/vision.html)
+
+## 52 · Can an organism learn when and where to take a second look?
+
+[One movable receptor, an action cost and two distributions of visual experience](aperture-design.md)
