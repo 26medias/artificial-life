@@ -9,11 +9,29 @@ from alife.core import RandomStream
 from alife.experiments import grazing as exp
 from alife.experiments.archive import load, save
 from alife.experiments.collective import Search
+from alife.experiments.grazing_pilot import calibrate
 from alife.spatial import Box, Grid
 from alife.spatial.cover import Cover
 
 
 class CoveredSurface(unittest.TestCase):
+    def test_calibration_separates_controller_and_start(self):
+        pilot = calibrate(candidates=3, trials=2, steps=9)
+        self.assertEqual(pilot["arena"]["projection_steps"], 4)
+        self.assertEqual(pilot["ground"]["cost"], 0.04)
+        self.assertEqual(len(pilot["weights"]), 3)
+        data = pilot["results"]
+        self.assertEqual(set(data), {"covered", "bare", "no-persistence"})
+        for trial in data.values():
+            self.assertEqual(torch.tensor(trial["motion"]).shape, (3, 2, 4))
+            self.assertEqual(torch.tensor(trial["income"]).shape, (3, 2))
+            self.assertEqual(
+                torch.tensor(trial["minimum_cumulative_net"]).shape, (3, 2, 14)
+            )
+        self.assertGreater(torch.tensor(data["bare"]["income"]).mean(), 0.1)
+        with self.assertRaises(ValueError):
+            calibrate(trials=0)
+
     def test_cell_update(self):
         layer = Cover()
         grid = Grid(Box((4.0,), True), (4,))
