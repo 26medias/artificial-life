@@ -1,7 +1,7 @@
 """Batched, headless organism runtime."""
 
 from .components import Body, Controller, Habitat, Sensor, SensorArray
-from .genetics import Genome, Trait
+from .genetics import FounderGenome, Genome, Trait
 from .runtime import Engine, Organism
 from .state import (
     Births,
@@ -24,6 +24,7 @@ __all__ = [
     "Controller",
     "Decision",
     "Engine",
+    "FounderGenome",
     "Founders",
     "Genome",
     "Habitat",

@@ -59,3 +59,53 @@ class Genome(nn.Module):
                 delta = delta * (stream.uniform(*parent.shape) < trait.probability)
             children[key] = (parent + delta).clamp(trait.low, trait.high)
         return children
+
+
+class FounderGenome(Genome):
+    """Initialize from a measured cohort and keep the original mutation law.
+
+    Supply one tensor per inherited trait, with [world, slot, ...] dimensions.
+    One world can be replicated for paired interventions. Private memories,
+    physiological values, ages and identifiers are initialized by the runtime.
+    """
+
+    def __init__(self, genome: Genome, genes: Channels):
+        super().__init__(**genome.traits)
+        if not genes or (self.traits and genes.keys() != self.traits.keys()):
+            raise ValueError("Supply all inherited traits")
+        self.base = genome
+        self._keys = tuple(sorted(genes))
+        for i, (key, value) in enumerate(genes.items()):
+            if (
+                value.ndim < 2
+                or value.shape[:2] != genes[self._keys[0]].shape[:2]
+                or not value.isfinite().all()
+            ):
+                raise ValueError("Expected finite [world, slot, ...] arrays")
+            if key in self.traits:
+                trait = self.traits[key]
+                if (
+                    value.shape[2:] != trait.shape
+                    or (value < trait.low).any()
+                    or (value > trait.high).any()
+                ):
+                    raise ValueError(f"Invalid founder values for {key}")
+            self.register_buffer(f"trait_{i}", value.detach().clone())
+
+    def founders(self, layout, rng):
+        result = {}
+        for i, key in enumerate(self._keys):
+            value = getattr(self, f"trait_{i}")
+            if (
+                value.shape[0] not in (1, layout.worlds)
+                or value.shape[1] != layout.slots
+                or value.device != layout.device
+                or value.is_floating_point()
+                and value.dtype != layout.dtype
+            ):
+                raise ValueError("Founder cohort incompatible with the target layout")
+            result[key] = value.expand(layout.worlds, *value.shape[1:]).clone()
+        return result
+
+    def inherit(self, parents, rng):
+        return self.base.inherit(parents, rng)

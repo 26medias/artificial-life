@@ -94,3 +94,33 @@ With a fee per available entry, inherited memory capacity rose from four to 4.63
 Suppressing all regulatory drive and replaying the wrong individual's experience had very different consequences. Among balanced hybrid fits the average change in response to a novel material was .615 under continuous suppression and .203 under opposite replay. Most of the latter effect came from one fit. Transferring only the recurrent state formed under the wrong signals largely reproduced that change.
 
 [Study and individual effects](regulation.md) · [Design](regulation-design.md) · [Timed interventions](../alife/analysis/interventions.py) · [Paired results](../results/regulation/summary.json)
+
+## 13 · Which property of a moving surface predicts injury?
+
+[Design and pilots](motion-design.md)
+
+## 14 · Can reinforcement learning produce an informative scent?
+
+[Design and interventions](signaling-design.md)
+
+## 15 · Would a costly release persist under individual selection?
+
+[Design and demographic controls](signal-maintenance-design.md)
+
+## 16 · Can a useful chemical cue arise from random synapses?
+
+After 3,000 generations of selection on individual energy, unexposed neighbors chose the beneficial material in 82.0% of encounters with siblings and 75.2% with independently sampled parents. Between populations the corresponding scores were 49.9% and 50.4%. When individuals raised in chemical isolation first gained access to each other's traces, neighbors achieved 63.0%. The exposed individuals themselves became less successful on average when this link opened.
+
+[Study](origin.md) · [Design](origin-design.md) · [Rebuild individuals](../examples/inheritance.py) · [Genomes](../results/origin/policies/) · [Choices and releases](../results/origin/evaluation/)
+
+## 17 · Can the environment hold a private memory?
+
+[Intervention and factorial design](field-memory-design.md)
+
+## 18 · Does individual survival favor coordination?
+
+[Fixed litter and dispersal experiment](dispersal-design.md)
+
+## 19 · Which deposits can carry a memory?
+
+[One-time exchanges during ongoing feedback](persistence-design.md)

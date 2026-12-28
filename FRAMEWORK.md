@@ -234,6 +234,19 @@ print(children["radius"], sources)
 
 With `shared_parent=.1`, one in ten adjacent offspring pairs on average receives a second child of the first parent. Otherwise sampling is independent with replacement. Mutations remain independent after a shared draw. A zero total weight is undefined and requires a decision about extinction in the habitat. The faster binary implementation integrates over parent identities. It is valid only with one inherited binary trait, no mutation and no other family effect. The [signal maintenance experiment](research/signal-maintenance-design.md) uses it under exactly those restrictions.
 
+For fixed-size broods, `litters(genes, genome, weights, rng=rng, size=14, disperse=True)` draws one parent per brood and mutates the offspring individually. With a matched random stream, dispersal changes only the assignment of newborns to slots. Its three outputs are the genes, parent slots, and a map back to birth order. The [pursuit design](research/dispersal-design.md) tests the survival consequences of this placement.
+
+### Start a new life from archived genes
+
+Pass `FounderGenome(genome, genes)` in place of the original genome to an `Organism`. Each inherited tensor has leading world and slot axes. Supply one world to place the same cohort in multiple experimental worlds, or match the whole layout. The wrapper copies the values, then delegates future inheritance to the original genome. Body development and controller initialization run as for any newborn. The [inherited recurrent cell](alife/neural/heredity.py) accepts arbitrary input and output widths, with its own synapses and activity per slot.
+
+```bash
+python -m examples.inheritance
+python -m examples.inheritance --condition isolation --population 8 --pair 26 --out runs/isolated
+```
+
+[The example](examples/inheritance.py) loads two archived individuals, starts them in 32 environments and reruns them on the full diffusion grid. Compare `shared-0.jsonl` with `shared-16.jsonl` for a reversal of consequences. Compare `shared-0.jsonl` with `private-0.jsonl` for a switch in what reaches the receptors. Each file gives both individuals' observations, actions, neural activity and realized events at each tick. The first pair demonstrates one outcome. The [population design](research/origin-design.md) specifies how to evaluate all of them.
+
 ## Temporary interventions on a controller
 
 [Intercept](alife/analysis/interventions.py) is a scoped PyTorch forward hook for modules that produce a dictionary of tensors. A callback can observe the outputs or supply replacements for selected keys. The first argument counts invocations. In the [regulation experiment](research/regulation.md) the module runs once on each tick. A new context starts at zero by default. Use `start=state.tick` if resuming a life.
