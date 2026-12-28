@@ -4,6 +4,7 @@ from dataclasses import replace
 import torch
 
 from alife.analysis import cohorts
+from alife.experiments import evaluate_learning_ecology as ev
 from alife.experiments import learning_ecology as exp
 from alife.experiments.motor_learning import GROUP
 
@@ -101,6 +102,34 @@ class LearningEcologyTests(unittest.TestCase):
         data["history"][-1]["deaths"][2] -= 1
         with self.assertRaises(ValueError):
             exp.audit(data, setting, cfg)
+
+    def test_competitors_start_fresh_and_silent_origin_counts_reverse(self):
+        cfg = replace(
+            self.cfg, lifetime=12, jitter=4, initial=3.8, maturity=1, mutation=0
+        )
+        banks = {}
+        for gap in ev.HAZARDS.values():
+            setting = exp.Condition(gap)
+            run = exp.evolve(cfg, setting, "cpu")
+            banks[setting] = exp.audit(run, setting, cfg)
+        case = exp.Condition(128, express=False)
+        scores = []
+        first = ev.assign(banks, cfg.slots, False)
+        for reverse in (False, True):
+            genes = ev.assign(banks, cfg.slots, reverse)
+            torch.testing.assert_close(
+                genes, first.roll(cfg.slots // 2 if reverse else 0, 1)
+            )
+            raw = ev.compete(cfg, genes, case, "cpu", reverse)
+            census, score = ev.verify(raw, cfg, genes, case, reverse)
+            self.assertFalse(census.change[..., 2].any())
+            self.assertGreater(int(census.births.sum()), 0)
+            scores.append(score)
+            with self.assertRaises(ValueError):
+                ev.verify(raw, cfg, genes, case, not reverse)
+        torch.testing.assert_close(scores[0], -scores[1], rtol=0, atol=0)
+        with self.assertRaises(ValueError):
+            ev.assign(banks, 5, True)
 
     def test_sample_occupied_slots_by_quantile(self):
         live = torch.tensor([[False, True, False, True], [False, True, False, False]])
