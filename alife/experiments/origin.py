@@ -11,6 +11,8 @@ import torch
 
 from alife.core import Layout, RandomStream, gather
 from alife.core.generations import offspring
+from alife.experiments.archive import decode as decode
+from alife.experiments.archive import encode as encode
 from alife.experiments.archive import load, save
 from alife.habitats.signaling import Patch, arrange
 from alife.learning.signaling import ClearingCourse, Schedule
@@ -68,34 +70,6 @@ class Design:
 
 def pair_genes(genes):
     return {k: v.reshape(-1, 2, *v.shape[2:]) for k, v in genes.items()}
-
-
-def encode(genes):
-    """Repeated synapse values share a dictionary. Float32 bits round-trip."""
-    result = {}
-    for k, v in genes.items():
-        values, idx = torch.unique(v.flatten(), return_inverse=True)
-        result[k] = {
-            "shape": list(v.shape),
-            "values": values.tolist(),
-            "indices": idx.tolist(),
-        }
-    return result
-
-
-def decode(data):
-    result = {}
-    for name, table in data.items():
-        index = torch.tensor(table["indices"], dtype=torch.long)
-        values = torch.tensor(table["values"], dtype=torch.float32)
-        if (
-            not values.isfinite().all()
-            or (index < 0).any()
-            or (index >= len(values)).any()
-        ):
-            raise ValueError("Invalid weight archive")
-        result[name] = values[index].view(*table["shape"])
-    return result
 
 
 def founders(params, arm, seed, device="cpu"):
