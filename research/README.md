@@ -143,7 +143,9 @@ Training one concentration to predict benefit and one to predict injury improved
 
 ## 21 · Can the same intake policy survive in a mobile body?
 
-[Transfer design](foraging-design.md)
+Without any movement training, a controller adapted to a walking body by repeatedly returning to familiar materials. Blocking a return movement cost 12.2 ticks of life relative to blocking a different option. The effect increased when resources replenished immediately.
+
+[Study](foraging.md) · [Transfer design](foraging-design.md) · [Four bodies and movement interventions](../results/foraging/)
 
 ## 22 · Can a partner carry an experience back to its source?
 
