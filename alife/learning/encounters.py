@@ -39,6 +39,16 @@ def batch(cfg, layout, seed, index):
 
 
 @dataclass(frozen=True)
+class Checkpoint:
+    """A decision boundary with no pending action. Treat the tensors as read-only."""
+
+    tick: int
+    fields: Channels
+    body: Channels
+    memory: Channels
+
+
+@dataclass(frozen=True)
 class Trajectory:
     rewards: Tensor
     contacts: Tensor
@@ -47,6 +57,20 @@ class Trajectory:
     signals: Channels
     body: Channels
     memory: Channels
+
+    def followed_by(self, other):
+        """Concatenate two consecutive runs and retain the final private state."""
+        if self.signals.keys() != other.signals.keys():
+            raise ValueError("Both segments must record the same signals")
+        return Trajectory(
+            torch.cat((self.rewards, other.rewards)),
+            torch.cat((self.contacts, other.contacts)),
+            torch.cat((self.effort, other.effort)),
+            torch.cat((self.actions, other.actions)),
+            {k: torch.cat((v, other.signals[k])) for k, v in self.signals.items()},
+            other.body,
+            other.memory,
+        )
 
 
 class Course:
@@ -74,17 +98,52 @@ class Course:
     def observe(self, fields, body, tick):
         return self.eye.observe(fields, body)
 
-    def run(self, brain, data, draws=None, *, intervention="intact", diagnostics=False):
-        cfg = self.cfg
+    def begin(self, brain, data):
         fields, body = self.initial(data)
-        memory = brain.initial(data.layout, {})
+        return Checkpoint(0, fields, body, brain.initial(data.layout, {}))
+
+    def run(self, brain, data, draws=None, *, intervention="intact", diagnostics=False):
+        run, _ = self.segment(
+            brain,
+            self.begin(brain, data),
+            self.cfg.steps,
+            draws,
+            intervention=intervention,
+            diagnostics=diagnostics,
+        )
+        return run
+
+    def segment(
+        self,
+        brain,
+        start,
+        stop,
+        draws=None,
+        *,
+        intervention="intact",
+        diagnostics=False,
+        observe=None,
+    ):
+        """Run [start.tick, stop) with the original draw schedule.
+
+        An optional observer receives local readings and the pre-decision
+        memory. Its output has no path into the controller. Never mutate
+        the inputs in place, including when recording observations.
+        """
+        if not 0 <= start.tick < stop <= self.cfg.steps:
+            raise ValueError("Choose a nonempty interval within this encounter")
+        if draws is not None and len(draws) < stop:
+            raise ValueError("Use a draw schedule indexed from the start of life")
+        fields, body, memory = start.fields, start.body, start.memory
         scores, effects, effort, choices = [], [], [], []
         history = []
         names = ["entropy", "value", "log_prob", "reconstruction"]
         if brain.spec.modular:
             names.extend(["updated", "secretion", "levels"])
-        for i in range(cfg.steps):
+        for i in range(start.tick, stop):
             obs = self.observe(fields, body, i)
+            if observe is not None:
+                observe(i, obs, memory)
             response = brain.step(
                 obs,
                 memory,
@@ -105,7 +164,7 @@ class Course:
                 if diagnostics
                 else {k: response.signals[k] for k in names}
             )
-        return Trajectory(
+        run = Trajectory(
             torch.stack(scores),
             torch.stack(effects),
             torch.stack(effort),
@@ -114,6 +173,7 @@ class Course:
             body,
             memory,
         )
+        return run, Checkpoint(stop, fields, body, memory)
 
 
 def objective(trajectory, *, anchor=0.0, reconstruct=0.025):

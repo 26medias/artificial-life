@@ -158,6 +158,26 @@ assert prediction.shape == (16, 1, 6)
 
 The inputs and predicted directions are normalized. The update skips a blank vector in either sense. Pass a boolean `valid` mask shaped like `[world, slot]` to limit updates to a subset of bodies. A probe can read any number of times without updating. The [private calibration test](research/calibration-design.md) changes the input wiring and uses entirely new materials for its probes.
 
+### Branch a moving life at a decision
+
+Run `python -m examples.branch_senses`. This [short example](examples/branch_senses.py) transfers a trained motor to a body that can measure light and odor together. The [private projection](alife/neural/twilight.py) updates only while both arrays are active. At tick 48, the example compares the next 48 decisions with and without the acquired link.
+
+```python
+import torch
+from examples.branch_senses import compare
+
+torch.set_num_threads(2)
+day, learned, erased = compare()
+gains = learned.contacts[..., 0].sum(0)
+injuries = learned.contacts[..., 1].sum(0)
+delta = (learned.rewards - erased.rewards).sum(0)
+print(delta.mean().item())
+```
+
+In this small CPU example 127 of 128 individuals changed at least one action. Both versions lost net units in darkness. Use the [matched multi-controller experiment](research/twilight-design.md) for population estimates.
+
+[Course.segment](alife/learning/encounters.py) accepts a decision boundary, an exclusive stop tick and the original schedule of action draws. It returns a trajectory and a new boundary containing fields, body and memory. To branch, replace just the tensors of interest in a fresh mapping. Keep the original tensors read-only. Reuse the same draw schedule in both branches. `earlier.followed_by(later)` joins consecutive trajectories with matching signals. The optional `observe(tick, readings, memory)` callback can record local evidence before a decision. The simulator ignores its return value.
+
 ## A recurrent brain for a variable number of sites
 
 `alife.neural.sites.SiteBrain` implements the controller interface for a body that can address one local site per action. The receptor contract is a tensor called `sites` with axes [world, slot, site, measurement] and a tensor called `feedback` with axes [world, slot, effect]. The action is one integer `site` per organism. The decoder has shared weights across sites. The number and order of sites can change between steps. A spatial head can use a site to address a direction, a field sample or a nearby location. A controller for a different action space can reuse the components separately.
