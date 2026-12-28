@@ -124,7 +124,7 @@ def expose(
     return Exposure(v, torch.stack(first), torch.stack(choices), history)
 
 
-def meals(cfg, trial, draws, visitor, memory, *, history=()):
+def meals(cfg, trial, draws, visitor, memory, *, history=(), before=None):
     """All stock is replenished. There is no resident input to this segment."""
     layout = trial.layout
     fields = trial.fields
@@ -134,6 +134,8 @@ def meals(cfg, trial, draws, visitor, memory, *, history=()):
     probabilities = []
     orders = []
     for t in range(cfg.opening, cfg.steps):
+        if before is not None:
+            memory, feedback = before(t - cfg.opening, memory, feedback)
         x = decision(
             visitor, cfg, fields, t, VISITOR, feedback, memory, draws[t, :, 1:]
         )

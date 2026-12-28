@@ -139,6 +139,12 @@ By [generation 512](research/discovery.md), 88 of 160 populations made contact i
 
 ## Can a neighbor benefit from another's experience?
 
+One body ate while a second could only observe the local stores. We refilled every store and shuffled their positions before the second body's first meal. [Watching the supply change](research/observation.md) raised the probability of a helpful choice from **49.99% to 99.72%**. A one-frame rule did just as well. When the first body had opposite needs, a strong acquired preference made recovery difficult.
+
+[![Memory updates during a delay and recovery after a misleading observation](results/observation/memory.png)](research/observation.md#why-did-the-preference-disappear-during-the-wait)
+
+[Try four conditions on CPU](examples/observation.py) · [Remember a site before acting on it](FRAMEWORK.md#remember-a-site-before-acting-on-it) · [Inspect all six fits](results/observation/evaluation/)
+
 Starting with random neural weights, populations evolved for 3,000 generations on the energy retained by each individual. After one body made contact, its unexposed neighbor chose the beneficial material 82% of the time in sibling pairs. The same test with partners from different populations gave 50%. Even populations raised with only their own scent reached 63% when allowed to smell one another for the first time.
 
 [Follow a single release](research/origin.md#from-a-local-measurement-to-a-different-decision) · [Compare all 384 populations](research/origin.md) · [Rebuild two lives from inherited synapses](examples/inheritance.py)

@@ -81,7 +81,85 @@ def plot(root):
     )
 
 
+def memory(root):
+    report = load(root / "memory" / "summary.json")
+    ticks = report["ticks"]
+    m = report["means"]
+    fig, (a, b, c) = panels(
+        "When does it help to forget?",
+        (
+            "A delay before the first meal",
+            "The same materials help both bodies",
+            "Opposite materials help each body",
+        ),
+        width=15.9,
+        height=5.85,
+        bottom=0.26,
+        left=0.058,
+        space=0.3,
+    )
+    for ax in (a, b, c):
+        ax.axhline(50, color=GRAY, ls=":", lw=1)
+        ax.set_ylim(-4, 105)
+    for k, caption, color, style in (
+        ("held", "Hold the matrix", BLUE, "--"),
+        ("decay", "Decay alone", ORANGE, "-."),
+        ("ordinary", "Ordinary updates", TEAL, "-"),
+    ):
+        a.plot(
+            ticks,
+            100 * np.array(m["probability"][k]),
+            label=caption,
+            color=color,
+            lw=2,
+            ls=style,
+            marker="o",
+            ms=4,
+        )
+    a.set(
+        xticks=[0, 2, 4, 8, 12, 16],
+        xlabel="Extra observations",
+        ylabel="Probability of benefit (%)",
+    )
+    a.legend(fontsize=9.3, loc="lower left", frameon=False)
+    for ax, src in ((b, "full"), (c, "reverse")):
+        for k, caption, color, style in (
+            ("ordinary", "Intact", TEAL, "-"),
+            ("clear", "Clear once", ORANGE, "--"),
+            ("no_feedback", "No personal feedback", BLUE, "-."),
+        ):
+            key = src + "_" + k
+            y = 100 * np.array([r["sampled"][key] for r in report["fits"]])
+            ax.fill_between(
+                range(1, 5), y.min(0), y.max(0), color=color, alpha=0.09, lw=0
+            )
+            ax.plot(
+                range(1, 5),
+                100 * np.array(m["sampled"][key]),
+                marker="o",
+                ms=4,
+                lw=2,
+                ls=style,
+                color=color,
+                label=caption,
+            )
+        ax.set(
+            xticks=range(1, 5),
+            xlabel="Observer’s meal",
+            ylabel="Beneficial choices (%)",
+        )
+    finish(
+        fig,
+        root / "memory.png",
+        "Left shows effects of changing writes between observation and intake. Center and right show interventions after the first meal. Shading spans all six fits. Dotted lines mark chance.",
+        legend=c,
+        columns=3,
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=Path("results/observation"))
-    plot(p.parse_args().root)
+    root = p.parse_args().root
+    plot(root)
+    memory(root)

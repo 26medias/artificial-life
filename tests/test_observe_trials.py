@@ -5,6 +5,7 @@ import torch
 
 from alife.core import Layout
 from alife.experiments import observation as experiment
+from alife.experiments import observation_memory as follow
 from alife.experiments import observe_trials as probe
 from alife.experiments.evaluate_observation import summarize
 from alife.habitats.shared_patch import RESIDENT, VISITOR, Patch, observe, ports
@@ -95,3 +96,36 @@ class TrialTests(unittest.TestCase):
             effect["mean"], field["full"]["first"] - field["blank"]["first"]
         )
         self.assertEqual(field["full"], field["alternate"])
+
+    def test_delayed_reads_and_late_interventions_recover_the_first_intake(self):
+        cfg = self.cfg
+        seed = experiment.SEEDS[0]
+        ref = probe.compare(
+            cfg,
+            self.layout,
+            follow.TEST,
+            (self.resident, self.resident),
+            {"field": self.visitor},
+        )
+        data = follow.rerun(self.visitor, self.resident, seed, cfg, self.layout, ref)
+        info = follow.verify(data, ref, cfg)
+        for k in follow.BRANCHES:
+            self.assertEqual(
+                info["probability"][k][0], info["probability"]["ordinary"][0]
+            )
+        for k in follow.CORRECTIONS:
+            self.assertEqual(
+                info["sampled"]["reverse_" + k][0],
+                info["sampled"]["reverse_ordinary"][0],
+            )
+        for name in ("decay", "baseline", "first"):
+            bad = deepcopy(data)
+            if name == "decay":
+                bad["curves"]["decay"][-1][1] += 1
+            elif name == "baseline":
+                bad["curves"]["ordinary"][-1][0] = 0.72
+            else:
+                prior = bad["choices"]["reverse"]["clear"][0][0]
+                bad["choices"]["reverse"]["clear"][0][0] = (prior + 1) % 4
+            with self.assertRaises((AssertionError, ValueError)):
+                follow.verify(bad, ref, cfg)
