@@ -117,3 +117,5 @@ python -m tools.audit_priors
 python -m alife.experiments.transplants --audit --out results/priors/transplants
 python -m tools.plot_priors
 ```
+
+[Follow-up on regulatory timing](regulation.md) separates blocking endocrine activity from replaying a signal produced by another experience. The effect depended strongly on the individual training run.
