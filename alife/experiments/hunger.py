@@ -21,6 +21,9 @@ MODES = ("latent", "unfelt", "grounded", "immediate")
 SEEDS = tuple(range(187101, 187109))
 # Additional, independent fits for the population experiment only.
 EXTRA = tuple(range(187109, 187117))
+# A disjoint set for selection on the private reinforcement signal.
+VALUATION = tuple(range(187117, 187133))
+AVAILABLE = SEEDS + EXTRA + VALUATION
 OUT = Path("runs/hunger")
 FIT = Fit(batches=1200, worlds=384, gamma=0.97, trace=0.9, entropy=0.02)
 MEAL = Meal()
@@ -158,7 +161,7 @@ def study(
     if (
         not seeds
         or not modes
-        or set(seeds) - set(SEEDS + EXTRA)
+        or set(seeds) - set(AVAILABLE)
         or set(modes) - set(MODES)
         or len(set(seeds)) != len(seeds)
         or len(set(modes)) != len(modes)
@@ -197,7 +200,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument(
-        "--seeds", type=int, nargs="+", choices=SEEDS + EXTRA, default=SEEDS
+        "--seeds", type=int, nargs="+", choices=AVAILABLE, default=SEEDS
     )
     parser.add_argument("--modes", nargs="+", choices=MODES, default=MODES)
     parser.add_argument("--device", default="cpu")

@@ -532,3 +532,7 @@ Among 453 surviving families, groups using copies of one descendant’s steering
 ## 86 · Can learning help a parent provide for more offspring even when it shortens life?
 
 [Experiment design](fecundity-design.md)
+
+## 87 · Can selection change what an individual finds reinforcing?
+
+[Experiment design](valuation-design.md)
