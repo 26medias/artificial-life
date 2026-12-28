@@ -708,6 +708,30 @@ print((current - previous + offset).tolist())  # [[-8.0, 2.0]]
 
 Both bodies now have eleven units total. For the second body, including the ten exported units changes which sign of feedback the preceding command receives before subtracting its baseline. In a simulation use `Practice(model, (12., 12.), measure=read, outflow_key="outflow")` for two fractional sensors with capacities of twelve. The adapter converts fractions to units and removes the outflow channel before invoking the shared model. Omitting the offset gene suppresses this input to the learner as well. The [two-reserve habitat](alife/habitats/brood.py) supplies it with `sense_outflow=True`. The [selection protocol](research/valuation-design.md) starts every coefficient at zero and changes them at birth.
 
+### Change the value of an outcome during a life
+
+What if the same loss of energy matters more after an internal signal rises? [RegulatedChange](alife/neural/valuation.py) lets each organism inherit a matrix connecting its own signals to feedback weights. This example uses one internal measurement and one signal. The first decision finds six units. A rise of one in the signal reverses the value of losing two units.
+
+```python
+import torch
+from alife.core import Layout
+from alife.neural.valuation import RegulatedChange
+
+layout = Layout(1, 2, torch.device("cpu"))
+read = RegulatedChange(("energy",), (("slope",),), context="level")
+genes = {"energy": layout.full(1), "slope": layout.full(-2)}
+start = {**read.initial(layout), "level": layout.zeros(1)}
+first = read(layout.full(6, 1), None, genes, start)
+decision = {**first.memory, "level": torch.tensor([[[0.], [1.]]])}
+result = read(layout.full(4, 1), None, genes, decision)
+print(result.signals["fixed_change"].tolist())  # [[-2.0, -2.0]]
+print(result.signals["change"].tolist())        # [[-2.0, 2.0]]
+```
+
+The example assigns the slopes. [An evolution experiment](research/revaluation-design.md) starts them at zero. Use `Practice(..., transition=read)` with one row per internal level, one more row for optional outflow, and one column per component of the named vector in the controller's memory. That vector must store the signal when the body chose its last action. Keep a separate copy of earlier readings for each body. The module weights both ends of a transition with the same coefficients, so moving the signal while holding the reserves constant contributes zero. The initial decision has no previous action to reinforce.
+
+Pass `regrowth=RenewalCycle(0.30, 0.50, 16)` from [the resource habitat](alife/habitats/roaming.py) to a meadow or nursery to change food renewal every 16 steps. Each world starts at a random phase. The phase lives in the physical state and survives snapshots. Only the effects on the ground reach the tips.
+
 ### Compare different individuals with copies of themselves
 
 Use `mixed, copies = cyclic_groups(traits)` from [alife.analysis.cohorts](alife/analysis/cohorts.py) with a tensor of shape `[world, donor, ...]`. Each output has axes `[world, trial, slot, ...]`. In one trial of `mixed`, each slot uses a different donor. In one trial of `copies`, every slot uses the same donor. Over all trials each donor appears in each slot exactly once in both designs. Use `flatten(0, 1)` to make a batch of worlds with matched starts. Keep private memories separate. [Comparing relatives](research/relatives-design.md) uses this arrangement to test collective movement with the same set of inherited steering weights.

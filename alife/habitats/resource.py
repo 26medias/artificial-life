@@ -11,7 +11,16 @@ from dataclasses import dataclass, field
 
 import torch
 
-from alife.core import Births, Channels, Habitat, Initial, Outcome, Resolution, select
+from alife.core import (
+    Births,
+    Channels,
+    Habitat,
+    Initial,
+    Outcome,
+    Resolution,
+    expand_to,
+    select,
+)
 
 
 @dataclass(frozen=True)
@@ -71,9 +80,16 @@ class ResourceWorld(Habitat):
         }
         return Initial(fields, groups)
 
+    def renewal_rate(self, fields):
+        """Return a scalar or one growth fraction per world."""
+        return self.regrowth
+
     def replenish(self, fields):
         stock = fields["stock"]
-        return stock + self.regrowth * (fields["ceiling"] - stock).clamp_min(0.0)
+        rate = self.renewal_rate(fields)
+        if torch.is_tensor(rate):
+            rate = expand_to(rate, stock)
+        return stock + rate * (fields["ceiling"] - stock).clamp_min(0.0)
 
     def assimilate(self, state, key, moved, amount, intent):
         return Assimilation(amount, intent["cost"])

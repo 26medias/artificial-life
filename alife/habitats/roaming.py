@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import torch
 
 from alife.core import Engine, Founders, Organism, Outcome, Resolution, select
@@ -57,6 +59,29 @@ class Tips(Texture):
         }
 
 
+@dataclass(frozen=True)
+class RenewalCycle:
+    """Alternate growth fractions after equal numbers of physical steps."""
+
+    low: float
+    high: float
+    duration: int
+
+    def __post_init__(self):
+        if (
+            not 0 <= self.low <= self.high <= 1
+            or type(self.duration) is not int
+            or self.duration < 1
+        ):
+            raise ValueError("Specify two growth fractions and a positive duration")
+
+    def initial(self, layout, rng):
+        return (rng.uniform(layout.worlds) * (2 * self.duration)).long()
+
+    def rate(self, phase):
+        return torch.where(phase < self.duration, self.low, self.high)
+
+
 class Meadow(Mosaic):
     """Deplete food together, apply both reserve changes, then replenish the field."""
 
@@ -79,6 +104,7 @@ class Meadow(Mosaic):
             or any(type(i) is not int for i in stock_shift)
         ):
             raise ValueError("Use one integer shift per axis on a periodic grid")
+        self.cycle = regrowth if isinstance(regrowth, RenewalCycle) else None
         super().__init__(
             grid,
             founders,
@@ -86,10 +112,23 @@ class Meadow(Mosaic):
             types=types,
             features=features,
             stock=float(meal.food),
-            regrowth=regrowth,
+            regrowth=regrowth
+            if self.cycle is None
+            else (regrowth.low + regrowth.high) / 2,
         )
         self.meal = meal
         self.stock_shift = tuple(stock_shift)
+
+    def initialize(self, layout, rng):
+        fields = super().initialize(layout, rng)
+        if self.cycle is not None:
+            fields["phase"] = self.cycle.initial(layout, rng.fork("phase"))
+        return fields
+
+    def renewal_rate(self, fields):
+        if self.cycle is None:
+            return self.regrowth
+        return self.cycle.rate(fields["phase"])
 
     def replenish(self, fields):
         """Regrow on site before transporting stock. Material stays on the ground."""
@@ -149,6 +188,8 @@ class Meadow(Mosaic):
         results = {k: self.receive(state, k, moved[k], receipts[k]) for k in keys}
         fields = {**state.fields, "stock": stock}
         fields["stock"] = self.replenish(fields)
+        if self.cycle is not None:
+            fields["phase"] = (fields["phase"] + 1) % (2 * self.cycle.duration)
         return Resolution(fields, results)
 
 

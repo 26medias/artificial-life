@@ -38,3 +38,17 @@ The **primary test** uses the latent controller on alternating ground. Subtract 
 Compare immediate regulation and constant renewal separately. Examine whether the advantage changes with renewal, how often the source populations persist, how many births occur and how strongly the matrix changes reinforcement on experienced transitions. These are secondary outcomes. Both source populations also evolve the fixed weights. Changes of genetic background and selection against harmful variants could contribute to an apparent advantage.
 
 Show every paired effect. Use equally weighted means over the 16 controller pairs and descriptive pointwise 95% intervals from 32,768 resamples of whole pairs, seed 203201. Do not count donors, lineages, positions or offspring as independent fits. Keep undefined estimates visible.
+
+## Running the study
+
+The [implementation](../alife/experiments/revaluation.py) uses the [earlier fits](valuation-design.md). The default output directory is `runs/revaluation`. Each compressed file contains the population history, eligible donor worlds, the sampled coefficients and both position assignments of all the contests. The summary uses `ticks` for the population phase and `test_ticks` for the contests.
+
+```bash
+python -m alife.experiments.revaluation --device cuda --capture 4 --resume
+python -m alife.experiments.revaluation --audit
+python -m alife.experiments.revaluation --device cuda --capture 4 --reproduce
+```
+
+The [tests](../tests/test_revaluation.py) use small worlds and generated weights. They cover the case of no surviving donors, the effect of swapping two identical families, exact recovery of the fixed learner, and a change in renewal phase with unchanged sensory readings.
+
+For each fit, `magnitude` is the mean absolute difference in feedback with the matrix active versus set to zero on the same observed transition. `changed` is the fraction of updates with an absolute difference greater than 0.000001. Pool transitions within a fit, excluding first decisions. A body that dies receives no later update. These quantities describe what the circuit did on the experienced history. The separate competitions allow histories to diverge.

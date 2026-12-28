@@ -35,10 +35,10 @@ PRIMARY_ARMS = ("immediate.anchor.same", "immediate.anchor.no_export")
 COLUMNS = ("births", "deaths", "decisions", "intake", "damage", "living")
 
 
-def sample_survivors(row, seed, life=b.LIFE):
+def sample_survivors(row, seed, life=b.LIFE, *, survey=v.SURVEY):
     """Uniformly sample two donors from each source that has living bodies."""
     size = torch.tensor(row["history"]["size"][-1], dtype=torch.long)
-    occupied, genes = p.endpoints(row["endpoint"], size, life, v.SURVEY)
+    occupied, genes = p.endpoints(row["endpoint"], size, life, survey)
     worlds = occupied.any(1).nonzero().flatten()
     rng = RandomStream(seed, "cpu", "lineage", "donors")
     draws = rng.uniform(len(size), 2)
@@ -120,8 +120,15 @@ def follow(sim, worlds, seed, *, ticks=TICKS, block=b.BLOCK, capture=0):
 
 def inspect(raw, case, draws, *, ticks=TICKS, life=b.LIFE):
     """Reconcile each lineage across time before averaging over positions."""
-    if case not in VARIANTS or draws < 0 or draws % 2:
+    if case not in VARIANTS:
         raise ValueError("Use paired donor samples and a defined comparison")
+    return compare(raw, draws, identical=case == "same", ticks=ticks, life=life)
+
+
+def compare(raw, draws, *, identical=False, ticks=TICKS, life=b.LIFE):
+    """Check reciprocal assignments, then weight each contributing world equally."""
+    if draws < 0 or draws % 2:
+        raise ValueError("Use paired donor samples")
     expected = (2, len(ticks), draws, 2, len(COLUMNS))
     x = torch.as_tensor(raw, dtype=torch.float64)
     if draws == 0:
@@ -130,7 +137,7 @@ def inspect(raw, case, draws, *, ticks=TICKS, life=b.LIFE):
         x = x.reshape(expected)
     if x.shape != expected or not x.isfinite().all() or (x < 0).any():
         raise ValueError("Missing or invalid lineage histories")
-    if case == "same" and not x[0].equal(x[1].flip(2)):
+    if identical and not x[0].equal(x[1].flip(2)):
         raise ValueError("Swapping an inert lineage label changed a history")
     delta = x.diff(dim=1, prepend=torch.zeros_like(x[:, :1]))
     if (delta[..., :-1] < 0).any() or not x[..., [0, 1, 2, 5]].eq(

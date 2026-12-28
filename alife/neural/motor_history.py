@@ -162,6 +162,7 @@ class Practice(Controller):
         gain_gene=None,
         outflow_key=None,
         measure=None,
+        transition=None,
     ):
         super().__init__()
         scale = torch.as_tensor(scale, dtype=torch.float32)
@@ -177,14 +178,18 @@ class Practice(Controller):
         self.late, self.learn = late, learn
         self.gain_gene = gain_gene
         self.outflow_key = outflow_key
+        if measure is not None and transition is not None:
+            raise ValueError("Choose one way to measure reinforcement")
         self.measure = measure
+        self.transition = transition
 
     def initial(self, layout, genes):
         base = self.model.initial(layout, genes)
         motor = self.motor.initial(layout)
-        if base.keys() & motor.keys():
+        extra = {} if self.transition is None else self.transition.initial(layout)
+        if base.keys() & motor.keys() or extra.keys() & (base.keys() | motor.keys()):
             raise ValueError("The motor needs its own private fields")
-        return {**base, **motor}
+        return {**base, **motor, **extra}
 
     def forward(self, observations, memory, genes, rng):
         sites = observations["sites"]
@@ -196,7 +201,14 @@ class Practice(Controller):
             if exported.shape != observations["internal"].shape:
                 raise ValueError("Report outflow in the same channels as reserves")
             exported = exported * self.scale
-        if self.measure is None:
+        history = memory
+        private, diagnostics = {}, {}
+        if self.transition is not None:
+            result = self.transition(levels, exported, genes, memory)
+            measurement, outflow = result.current, result.offset
+            history = {**memory, "measurement": result.previous}
+            private, diagnostics = result.memory, result.signals
+        elif self.measure is None:
             measurement = levels.sum(-1)
             outflow = None if exported is None else exported.sum(-1)
         else:
@@ -205,7 +217,7 @@ class Practice(Controller):
         if not self.learn:
             gain = torch.zeros_like(measurement)
         bias, features, updated = self.motor.adapt(
-            memory,
+            history,
             measurement,
             sites.shape[-2] + 1,
             gain=gain,
@@ -220,8 +232,9 @@ class Practice(Controller):
         )
         return Decision(
             response.actions,
-            {**response.memory, **motor},
+            {**response.memory, **motor, **private},
             {
+                **diagnostics,
                 **response.signals,
                 "sensitivity": updated["sensitivity"],
                 "motor_bias": bias,

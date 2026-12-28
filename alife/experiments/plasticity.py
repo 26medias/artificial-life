@@ -105,13 +105,18 @@ def newborn_check(pop, newborn, life):
         & pop.age.eq(0)
         & stores(pop.body).eq(life.transfer).all(-1)
     )
+    if "has_reading" in pop.memory:
+        zero &= (
+            ~pop.memory["has_reading"]
+            & pop.memory["prior_readings"].eq(0).all(-1)
+            & pop.memory["prior_context"].eq(0).all(-1)
+        )
     return (~zero & newborn).any(1)
 
 
 def measure(sim, survey=SURVEY):
     life = sim.habitat.life
     controller = sim.groups[b.GROUP].controller
-    regrowth = sim.habitat.regrowth
 
     def sample(before, step):
         parent = before.groups[b.GROUP]
@@ -152,7 +157,7 @@ def measure(sim, survey=SURVEY):
         field = before.fields["stock"].double().flatten(1).sum(1)
         current = step.state.fields["stock"].double().flatten(1).sum(1)
         refill = current - field + food
-        nominal = regrowth * (320 - field + food)
+        nominal = sim.habitat.renewal_rate(before.fields) * (320 - field + food)
         invalid |= (refill - nominal).abs() > 5e-5
         invalid |= (costs < -2e-5).any(1)
         flows = torch.stack((food, damage, *costs.unbind(-1), refill), -1)
@@ -214,8 +219,12 @@ def run(sim, seed, design=DESIGN, *, capture=0, block=b.BLOCK, survey=SURVEY):
         if totals[:, -1].any():
             raise ValueError("Birth, reset, survival or physical balance failed")
         records.append(torch.cat((totals[:, :-1], census(state, survey)), -1))
-    pop = state.groups[b.GROUP]
-    if not torch.equal(pop.next_id, sim.habitat.life.founders + totals[:, 0].long()):
+    return archive(state.groups[b.GROUP], sim.habitat.life, records, survey)
+
+
+def archive(pop, life, records, survey):
+    """Preserve the census and the complete genotype of each surviving donor."""
+    if not torch.equal(pop.next_id, life.founders + records[-1][:, 0].long()):
         raise ValueError("Number of identities disagrees with total births")
     table = torch.stack(records).cpu()
     integers = survey.integers
