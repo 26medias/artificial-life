@@ -212,3 +212,42 @@ python -m examples.community --steps 400 --out runs/community.json
 ```
 
 Load the file into the [inspector](https://26medias.github.io/artificial-life/inspect.html). Select a body or choose an ID. Family controls jump to its first and last recorded appearances and to the parent or a specific child in that panel. A recording can start after birth or end before death. To enable this feature include a `parentProperty` index in the paired file. It selects an integer property containing the parent's UID or −1 for a founder. Within each panel IDs must be stable across frames and never reused. After reproduction the same number on opposite sides may denote different lives. Changing measurements or looking at another individual affects only playback.
+
+## Whole-generation replacement
+
+Some populations have overlapping ages and use the engine's stepwise mortality and birth settlement. For a cohort that produces a new generation all at once, [parent sampling](alife/core/generations.py) accepts one nonnegative reproductive weight per individual in each world. The caller chooses how resources affect that weight. The function returns the offspring genes and a parent slot for every newborn. Supply genes separately from the body and private state. The caller initializes each new individual's other systems afresh.
+
+```python
+import torch
+from alife.core import Genome, Layout, RandomStream, Trait
+from alife.core.generations import offspring
+
+layout = Layout(2, 8, torch.device("cpu"))
+genome = Genome(radius=Trait(.08, spread=.02, mutation=.005, low=.04, high=.2))
+parents = genome.founders(layout, RandomStream(7, "cpu"))
+energy = RandomStream(8, "cpu").uniform(*layout.shape)
+children, sources = offspring(
+    parents, genome, energy, rng=RandomStream(9, "cpu"), shared_parent=.1
+)
+print(children["radius"], sources)
+```
+
+With `shared_parent=.1`, one in ten adjacent offspring pairs on average receives a second child of the first parent. Otherwise sampling is independent with replacement. Mutations remain independent after a shared draw. A zero total weight is undefined and requires a decision about extinction in the habitat. The faster binary implementation integrates over parent identities. It is valid only with one inherited binary trait, no mutation and no other family effect. The [signal maintenance experiment](research/signal-maintenance-design.md) uses it under exactly those restrictions.
+
+## Temporary interventions on a controller
+
+[Intercept](alife/analysis/interventions.py) is a scoped PyTorch forward hook for modules that produce a dictionary of tensors. A callback can observe the outputs or supply replacements for selected keys. The first argument counts invocations. In the [regulation experiment](research/regulation.md) the module runs once on each tick. A new context starts at zero by default. Use `start=state.tick` if resuming a life.
+
+```python
+from alife.analysis.interventions import intercept
+
+def suppress(tick, output):
+    if 6 <= tick < 14:
+        return {name: output[name] * 0 for name in ("pool", "drive")}
+
+# Given a modular Navigator and a simulation that uses it
+with intercept(brain.regulator, suppress, start=state.tick):
+    step = engine(state)
+```
+
+Replacements must preserve type, shape and device. Leave the original tensors untouched. A hook can affect subsequent private states through the dynamics. The context removes the hook on exit, including after exceptions. Run these interventions in eager mode with exclusive use of the module. Captured graphs do not replay Python callbacks.
