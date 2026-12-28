@@ -434,3 +434,7 @@ A rule for choosing filters transferred to a body with two steering networks. Th
 ## 69 · Can a body detect the need to try another action before it tries one?
 
 [Experiment design](departure-design.md)
+
+## 70 · Does an inherited way of traveling spread when other bodies can compete?
+
+[Experiment design](mixed-travel-design.md)
