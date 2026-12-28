@@ -125,7 +125,9 @@ def intake(trial, plan, layout):
 
 
 @torch.inference_mode()
-def evolve(params, arm, seed, device="cpu", *, verbose=False):
+def evolve(
+    params, arm, seed, device="cpu", *, verbose=False, sense_own=True, transmission=None
+):
     cfg, brain, genome = params.setup(arm)
     device = torch.device(device)
     course = ClearingCourse(cfg, device)
@@ -137,7 +139,14 @@ def evolve(params, arm, seed, device="cpu", *, verbose=False):
     for t in range(params.generations):
         rng = RandomStream(seed, device, "trace", str(t), "environment")
         plan = Schedule(**arrange(cfg, sites, rng))
-        trial = course.run(brain, plan, None, inherited=pair_genes(genes))
+        trial = course.run(
+            brain,
+            plan,
+            None,
+            inherited=pair_genes(genes),
+            sense_own=sense_own,
+            isolated=None if transmission is None else not transmission,
+        )
         metrics = intake(trial, plan, group)
         weights = trial.body["balance"].view(*group.shape) + params.initial
         if arm == "drift":
@@ -186,6 +195,8 @@ def evolve(params, arm, seed, device="cpu", *, verbose=False):
         "device": str(device),
         "torch": str(torch.__version__),
         "design": asdict(params),
+        "sense_own": sense_own,
+        "transmission": (not cfg.isolated) if transmission is None else transmission,
         "loci": brain.spec.loci,
         "history": history,
         "families": labels.tolist(),

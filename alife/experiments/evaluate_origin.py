@@ -82,7 +82,7 @@ def messages(trace, plan, n, pairs):
 
 
 @torch.no_grad()
-def assays(model, cfg, genomes, *, chunk=2):
+def assays(model, cfg, genomes, *, chunk=2, extended=False):
     if chunk <= 0:
         raise ValueError("Use positive evaluation chunks")
     worlds, slots = genomes["coupled"]["afferent"].shape[:2]
@@ -92,6 +92,8 @@ def assays(model, cfg, genomes, *, chunk=2):
     far = ClearingCourse(replace(habitat, distance=3), "cpu")
     early = ClearingCourse(replace(habitat, decision=3), "cpu")
     data = {k: [] for k in (*ARMS, "emissions")}
+    if extended:
+        data.update({"other": [], "neither": []})
     for start in range(0, worlds, chunk):
         n = min(chunk, worlds - start)
         plan = factorial(n * pairs)
@@ -114,6 +116,9 @@ def assays(model, cfg, genomes, *, chunk=2):
         torch.testing.assert_close(same.events, run.events, rtol=0, atol=0)
         collect("opposite", donors=external.roll(plan.layout.worlds // 2, 1))
         collect("isolated", isolated=True)
+        if extended:
+            collect("other", sense_own=False)
+            collect("neither", sense_own=False, isolated=True)
         collect("mute_exposed", emit=plan.first == 0)
         collect("mute_neighbor", emit=plan.first != 0)
         collect("no_self", sense_own=False, donors=external)
@@ -124,13 +129,14 @@ def assays(model, cfg, genomes, *, chunk=2):
     return {k: torch.cat(samples) for k, samples in data.items()}
 
 
-def measure(data, cfg, params):
+def measure(data, cfg, params, *, extended=False):
     w = params.worlds
     pairs = params.population // 2
-    if set(data) != set(ARMS) | {"emissions"}:
+    arms = (*ARMS, "other", "neither") if extended else ARMS
+    if set(data) != set(arms) | {"emissions"}:
         raise ValueError("Incomplete trial record")
     results = {}
-    for label in ARMS:
+    for label in arms:
         x = data[label]
         if (
             x.shape != (w, len(BITS), pairs)
@@ -139,7 +145,7 @@ def measure(data, cfg, params):
             or x.max() > 3
         ):
             raise ValueError("Invalid paired choices")
-        if label in ("isolated", "mute_exposed"):
+        if label in ("isolated", "mute_exposed", "neither"):
             # Matched choices of the neighbor must have opposite consequences.
             neighbor = x // 2
             if not (neighbor[:, :16] + neighbor[:, 16:]).eq(1).all():

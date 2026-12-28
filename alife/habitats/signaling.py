@@ -155,9 +155,10 @@ def trace_field(cfg, field, position, release, identity):
 
 
 class LocalSites(Sensor):
-    def __init__(self, cfg):
+    def __init__(self, cfg, *, sense_own=True):
         super().__init__()
         self.cfg = cfg
+        self.sense_own = sense_own
         self.register_buffer("tips", torch.tensor([[0.0, -1.0], [0.0, 1.0]]))
         self.register_buffer("identity", torch.eye(2))
 
@@ -173,6 +174,8 @@ class LocalSites(Sensor):
         traces = grid.sample(state.fields["chemical"], positions).unflatten(-1, (2, 2))
         if self.cfg.isolated:
             traces = traces * self.identity[..., None]
+        if not self.sense_own:
+            traces = traces * (1 - self.identity[..., None])
         return measurements(self.cfg, body, ports, traces.sum(-2), center)
 
 
@@ -233,6 +236,6 @@ class Clearing(Habitat):
         )
 
 
-def build(cfg, brain, *, genome=None, debug=False):
-    pair = Organism(2, LocalSites(cfg), brain, Root(), genome)
+def build(cfg, brain, *, genome=None, debug=False, sense_own=True):
+    pair = Organism(2, LocalSites(cfg, sense_own=sense_own), brain, Root(), genome)
     return Engine(Clearing(cfg), {GROUP: pair}, debug=debug)
