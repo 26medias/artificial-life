@@ -2,6 +2,8 @@
 
 [Learning in a population](../FRAMEWORK.md#learn-from-a-population-as-it-lives) · [Training](../alife/experiments/residents.py) · [Optical controls](../alife/habitats/retina.py)
 
+After the original measurements we specified a [follow-up with repeated training under both test conditions](specialization-design.md).
+
 In the [first competition](competition-design.md), residents entered a common habitat after separate training in individual worlds. Here the population is also where the shared policy trains. A body can be born midway through training, grow up sensing other residents and learn from the surfaces those residents leave behind.
 
 Does seeing the other residents while learning affect competition when all descendants have ordinary eyes? When an organism can see others, its view may also contain less information about more distant surfaces. Separate these effects.
