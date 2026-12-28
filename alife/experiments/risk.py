@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from time import monotonic
 
@@ -47,7 +47,7 @@ PILOT = Fit(
     reconstruct=0.0,
     predict=0.0,
 )
-FIT = PILOT
+FIT = replace(PILOT, batches=1200)
 REPORT = 25
 
 
