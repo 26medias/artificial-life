@@ -8,6 +8,7 @@ import torch
 from alife.analysis.ancestry import Descent
 from alife.core import Layout
 from alife.experiments import discovery as d
+from alife.experiments import evaluate_discovery as compare
 from alife.experiments import resemblance as m
 from alife.experiments import select_resemblance as evo
 from alife.experiments.archive import load, save
@@ -94,3 +95,21 @@ class AncestryTests(unittest.TestCase):
         self.assertEqual(list(miss["checkpoints"]), ["2"])
         with self.assertRaises(ValueError):
             d.line(c, 0, "ordinary", ref, archived=miss)
+        rows = {"ordinary": compare.describe(c, a), "miss": compare.describe(c, miss)}
+        for mode in ("copy", "double"):
+            data = d.line(c, 0, mode, ref, assay=assay)
+            rows[mode] = compare.describe(c, data)
+        merged = compare.aggregate([rows], [503], c)
+        for entry in merged["transitions"].values():
+            self.assertEqual(sum(v[0] for v in entry.values()), c.populations)
+        self.assertIn("time_vs_copy", merged["comparisons"])
+        broken = deepcopy(a)
+        broken["checkpoints"]["2"]["major"][0] = 40
+        with self.assertRaises(ValueError):
+            compare.describe(c, broken)
+
+    def test_first_date_treats_no_contact_separately_from_generation_zero(self):
+        x = torch.tensor(
+            [[True, False, False], [False, False, True], [True, False, True]]
+        )
+        self.assertEqual(compare.first_true(x).tolist(), [0, -1, 1])

@@ -249,4 +249,6 @@ When contact raised reproductive weight, some populations evolved markings that 
 
 ## 38 · Why did only some populations evolve a lookalike?
 
-[Design for removing the first reproductive advantage, tracking descent and changing mutation](discovery-design.md)
+When offspring copied their parents' markings exactly, the same 16 populations out of 160 achieved frequent contact after 128 and 512 generations. With the original mutation size, 54 rose to 88. With a larger mutation, 101 rose to 151. Removing the first reproductive advantage mattered more for ancestry than for later behavior.
+
+[Study](discovery.md) · [Design](discovery-design.md) · [Ancestry and contact records](../results/discovery/)

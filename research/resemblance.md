@@ -76,4 +76,4 @@ python -m tools.plot_resemblance --root runs/resemblance/evaluation
 
 The [selection archive](../results/resemblance/selection/) records every contact used for selection. The CPU audit reconstructs the genetic trajectories from those contacts, compares all final inherited vectors, checks the observer and source hashes and recalculates the paired summary. It does not repeat the physical encounters. The [test archive](../results/resemblance/evaluation/) includes the separate observations in fresh lives. Plotting requires Matplotlib and NumPy.
 
-[Follow-up design for tracing first contact and changing mutation](discovery-design.md)
+[Which populations eventually evolved similar markings?](discovery.md)
