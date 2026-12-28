@@ -393,4 +393,4 @@ Each moving body learned a link between its own senses over 48 ticks. Keeping it
 
 ## 62 · Do residents travel together when they can see each other?
 
-[Measure movement and change one neighbor's visual history](neighbors-design.md)
+[Measure movement and change one neighbor's visual history](neighbors-design.md) · [Overlay paths from separate worlds](overlays-design.md)
