@@ -92,6 +92,46 @@ These rules are replaceable modeling choices. They are intentionally simpler tha
 
 For a concrete 2D example, `alife.retina.Retina(grid, reach)` expects a scalar stock field and bodies with five material channels. `alife.retina.pretrained()` loads a small reference model for the instrument. The [compression study](research/perception.md) shows how to test new environments against raw and linear controls before attributing a behavior to cognition.
 
+### Read a moving chemical trail
+
+[Plume](alife/spatial/transport.py) samples a finite history of releases directly at any set of points in a periodic volume. Pass the newest release first, one tick old. The source positions have axes `[..., age, source, dimension]` and the amounts `[..., age, source, compound]`. Supply one steady flow per batch item to carry earlier deposits downstream. The result combines every source into one concentration per receptor and compound.
+
+```python
+import torch
+from alife.spatial import Box
+from alife.spatial.transport import Plume
+
+plume = Plume(Box((8., 8.), periodic=True))
+positions = torch.tensor([[[.4, .0]], [[.3, .0]]])
+amounts = torch.tensor([[[.2, .8]], [[.2, .8]]])
+sites = torch.tensor([[.1, .0], [-.1, .0]])
+local = plume.sample(positions, amounts, sites, flow=torch.tensor([.02, .0]))
+assert local.shape == (2, 2)
+```
+
+This approximation discards deposits outside the history and Gaussian tails beyond four standard deviations. The support must fit in half the shortest side of the box. Use `Grid` to maintain a persistent field with arbitrary deposits and withdrawals.
+
+### Share memory keys between senses
+
+[Concurrent](alife/neural/coincidence.py) holds an independent encoder and decoder per sensory array. Each input ends with `[frame, site, channel]`. Receptor counts can vary, while the number of frames and channels stay fixed per encoder. Pooling removes absolute direction. Use the local features separately if an action needs spatial detail.
+
+```python
+from alife.habitats.trails import Trails, environment, sense
+from alife.neural.coincidence import Concurrent, coincidence
+
+scene = Trails()
+x = sense(scene, environment(scene, 16, 72))
+model = Concurrent({"light": 6, "odor": 9})
+z = model(x)
+loss = coincidence(z["light"], z["odor"])
+eye = model["light"]
+reconstructed = eye.decode(eye.encode(x["light"]))
+query = model({"odor": x["odor"]})["odor"]
+assert query.shape == z["light"].shape == (16, 12)
+```
+
+These initial weights are random. The [paired sensory experiment](research/coincidence-design.md) trains on simultaneous observations, freezes the encoders and uses `Episodes` to associate a stored key with the effect of a contact. Matching uses other worlds only during training. The private reader works with one body's own sensory history.
+
 ## A recurrent brain for a variable number of sites
 
 `alife.neural.sites.SiteBrain` implements the controller interface for a body that can address one local site per action. The receptor contract is a tensor called `sites` with axes [world, slot, site, measurement] and a tensor called `feedback` with axes [world, slot, effect]. The action is one integer `site` per organism. The decoder has shared weights across sites. The number and order of sites can change between steps. A spatial head can use a site to address a direction, a field sample or a nearby location. A controller for a different action space can reuse the components separately.

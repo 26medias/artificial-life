@@ -362,3 +362,7 @@ With four founders of each type, the four-image lineage accounted for 57.3% of t
 Two selected actors dodged every direct return yet steered into near misses on opposite sides. The other six avoided all 6,144 passes at the test distance. Reversing the earlier images caused injuries on 4.5% of their passes.
 
 [Study](passing.md) · [Design](passing-design.md) · [Measurements](../results/passing/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=passing-161037.json)
+
+## 58 · Can smell retrieve a memory formed through sight?
+
+[Concurrent sensory arrays, mixed chemical trails and recall after a change of sense](coincidence-design.md)

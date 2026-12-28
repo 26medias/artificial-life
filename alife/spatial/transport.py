@@ -1,11 +1,94 @@
-"""Impulse responses for linear tracer exchange between stationary sites."""
+"""Linear tracer exchange with stationary sites or moving emitters."""
 
 from __future__ import annotations
+
+import math
+from dataclasses import dataclass
 
 import torch
 from torch import Tensor
 
 from .fields import Grid
+from .geometry import Box
+
+
+@dataclass(frozen=True)
+class Plume:
+    """Sum recent Gaussian pulses at receptors in a periodic space.
+
+    The first retained release is one tick old. Its center follows the
+    ambient medium, independently of subsequent source movement. Each
+    axis has variance 2 * diffusivity * age. The quantity remaining is
+    exp(-loss * age) before a cutoff at four standard deviations. Support
+    must fit in one periodic image. Supply a finite history explicitly.
+    """
+
+    box: Box
+    diffusivity: float = 0.025
+    loss: float = 0.28
+
+    def __post_init__(self):
+        if (
+            not self.box.periodic
+            or not 0 < self.diffusivity < math.inf
+            or not 0 <= self.loss < math.inf
+        ):
+            raise ValueError(
+                "Use a periodic volume, positive diffusion and finite nonnegative loss"
+            )
+
+    def sample(
+        self,
+        positions: Tensor,
+        quantities: Tensor,
+        receptors: Tensor,
+        *,
+        flow: Tensor | None = None,
+    ) -> Tensor:
+        """Return [..., site, channel] after mixing all sources.
+
+        Releases use [..., age, source, dimension] and [..., age, source,
+        channel]. Receptors are [..., site, dimension]. A steady uniform
+        ambient flow can be specified per batch as [..., dimension].
+        """
+        d = self.box.dim
+        batch = positions.shape[:-3]
+        if (
+            positions.ndim < 3
+            or positions.shape[-1] != d
+            or min(positions.shape[-3:-1]) < 1
+            or quantities.shape[:-1] != positions.shape[:-1]
+            or quantities.shape[-1] < 1
+            or receptors.ndim != len(batch) + 2
+            or receptors.shape[:-2] != batch
+            or receptors.shape[-1] != d
+            or receptors.shape[-2] < 1
+            or (flow is not None and flow.shape != (*batch, d))
+            or not positions.is_floating_point()
+            or any(
+                t.dtype != positions.dtype or t.device != positions.device
+                for t in (quantities, receptors, flow)
+                if t is not None
+            )
+        ):
+            raise ValueError("Use matching release histories and receptor geometry")
+        steps = positions.shape[-3]
+        if 4 * math.sqrt(2 * self.diffusivity * steps) > min(self.box.lengths) * 0.5:
+            raise ValueError("Truncated pulse intersects multiple periodic images")
+        ages = torch.arange(
+            1, steps + 1, device=positions.device, dtype=positions.dtype
+        )
+        if flow is not None:
+            positions = positions + flow[..., None, None, :] * ages[:, None, None]
+        delta = receptors[..., :, None, None, :] - positions.unsqueeze(-4)
+        r2 = self.box.displacement(delta).square().sum(-1)
+        variance = 2 * self.diffusivity * ages[:, None]
+        log_scale = (
+            -self.loss * ages[:, None] - (d * 0.5) * (2 * math.pi * variance).log()
+        )
+        density = (log_scale - (0.5 * r2 / variance)).exp()
+        kernel = density.masked_fill(r2 > 16 * variance, 0.0)
+        return kernel.flatten(-2) @ quantities.flatten(-3, -2)
 
 
 def impulse_response(
