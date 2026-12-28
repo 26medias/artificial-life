@@ -487,5 +487,15 @@
     "file": "anticipation-swap.json",
     "title": "Exchange four private scores",
     "group": "Individual learning"
+  },
+  {
+    "file": "escape-conditioning.json",
+    "title": "One injury changes the next encounter",
+    "group": "Individual learning"
+  },
+  {
+    "file": "escape-preview.json",
+    "title": "Three early images",
+    "group": "Individual learning"
   }
 ]

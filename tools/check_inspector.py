@@ -315,6 +315,18 @@ with sync_playwright() as p:
     expect(page.locator("#tick")).to_have_text("Tick 43")
     assert len(set(page.locator(".body").all_text_contents())) == 1
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.select_option("#recording", "escape-conditioning.json")
+    expect(page.locator("#tick")).to_have_text("Tick 17")
+    expect(page.locator("#bearing option")).to_have_count(65)
+    page.select_option("#bearing", "30")
+    expect(page.locator(".reading").first).to_contain_text("0.90312")
+    expect(page.locator(".reading").last).to_contain_text("-0.90312")
+    page.select_option("#recording", "escape-preview.json")
+    expect(page.locator("#landmarks")).to_contain_text("First free choice")
+    page.select_option("#field-mode", "ring-3")
+    page.select_option("#bearing", "30")
+    assert len(set(page.locator(".reading").all_text_contents())) == 1
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.select_option("#recording", "free-3001.json")
     expect(page.locator("#optics-control")).to_be_hidden()
     expect(page.locator("#field-controls")).not_to_be_visible()

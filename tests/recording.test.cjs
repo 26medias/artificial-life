@@ -36,6 +36,38 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("escape-")) {
+      const preview = item.file === "escape-preview.json";
+      assert.equal(a.frames.length, 31);
+      assert.equal(pair.startTick, 17);
+      assert.equal(pair.rings[0].tips, 64);
+      const shared = preview ? 14 : 6;
+      assert.deepEqual(a.frames.slice(0, shared), b.frames.slice(0, shared));
+      assert.deepEqual(a.rings.slice(0, shared), b.rings.slice(0, shared));
+      assert.equal(a.frames[6][2][0].at(-1), preview ? -1 : 1);
+      assert.equal(b.frames[6][2][0].at(-1), -1);
+      assert.deepEqual(a.frames[17][3], b.frames[17][3]);
+      assert.deepEqual(a.rings[17].slice(3), b.rings[17].slice(3));
+      for (const panel of pair.panels) {
+        assert.ok(panel.frames.slice(0, 17).every((f) => f[2][0][6] === 0));
+      }
+      if (preview) {
+        assert.equal(a.frames[14][3].length, 1);
+        assert.equal(b.frames[14][3].length, 0);
+        assert.equal(a.frames[17][1][1], b.frames[17][1][1]);
+        assert.ok(a.frames[17][1][0] > b.frames[17][1][0]);
+        assert.ok(a.frames[17][1][2] > b.frames[17][1][2]);
+      } else {
+        assert.equal(a.frames[17][1][0], b.frames[17][1][0]);
+        assert.ok(a.frames[17][1][1] > 0 && b.frames[17][1][1] < 0);
+      }
+      const effects = (panel) =>
+        panel.frames
+          .slice(17)
+          .map((f) => f[2][0].at(-1))
+          .filter(Boolean);
+      assert.deepEqual(effects(a), preview ? [] : [1]);
+      assert.deepEqual(effects(b), preview ? [-1] : []);
     } else if (item.file.startsWith("anticipation-")) {
       assert.equal(a.frames.length, 58);
       assert.equal(pair.optics.relative, false);

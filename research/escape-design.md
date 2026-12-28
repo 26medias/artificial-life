@@ -22,7 +22,7 @@ We ran a preliminary 350 updates with actor seed 161001 and the first existing t
 
 Use 1,024 pairs per fit from seed 161101. Force rest until initial contact on tick six. Give the same surface opposite signs in the two branches. After eight more empty ticks, present a single surface in a new direction. Free movement lasts 14 ticks. Contact is counted at most once. Use the same action draws in each branch.
 
-In the main test the body sees three preceding frames at forced rest. At the first free decision the surface is at .68. It has speed .12 and would make contact after four ticks of a direct approach. Compare reversal of its velocity and a path that clears the body by .045. All three paths share exactly the same current image. Confirm that no contact was possible in the three previous ticks and check every trajectory against the resting counterfactual. Test the response to a novel material with independent effect as a control.
+In the main test the body sees three preceding frames at forced rest. At the first free decision the surface is at .68. It has speed .12 and would make contact after four ticks of a direct approach. Compare reversal of its velocity and a path that clears the body by .045. All three paths share exactly the same current image. Confirm that no contact was possible in the three previous ticks and check every trajectory against the resting counterfactual. Test the response to a novel material with independent effect as a control. For sudden appearances keep those three preceding frames blank to match age and the phase of hormone release.
 
 - **Primary conditioning contrast.** Probability of contacting the returning surface after gain minus the probability after injury on direct approaches. Compare this with the gap for a novel surface. Report the two probabilities separately. Approaching a helpful surface and avoiding a harmful one can both increase the difference.
 - **Primary motion contrast.** On the injury branch compare the initial probability of active movement on approach minus retreat between the history and snapshot bodies. Also report signed radial movement, transverse movement, the initial drive and pool readings, and effort over the first four decisions. A motor response need not be straight withdrawal. Lateral motion can prevent contact.
@@ -33,3 +33,14 @@ In the main test the body sees three preceding frames at forced rest. At the fir
 Draw 2,048 new lives per fit with seed 161137. No imposed initial contact, pause or paired sign assignment. **The primary performance comparison is net reward with a history eye minus net with a snapshot eye.** Include worlds with no contacts and worlds with entirely helpful or harmful surfaces. Report total gains, injuries, movement frequency and the fraction avoiding all injury. Repeat on drifting releases, with twice as many surfaces and with motor inertia .65. In ordinary worlds test bodies that stay still, move at random, receive no history in the visual encoder, lose both private association pathways, have their regulation suppressed, or have their five direct forecast inputs muted. These changes can affect which experiences are available.
 
 Average trials within each training pair first. Use 32,768 paired bootstrap draws over the eight fits with seed 161151 for descriptive 95% intervals. Report all fits. The experiment can support a claim of conditioned avoidance with an acquired sensory association. It cannot establish subjective fear, a necessary endocrine mechanism, long-term survival or a response to strategically pursuing attackers.
+
+## Inspect one pair
+
+[Compare gain and injury](https://26medias.github.io/artificial-life/inspect.html?record=escape-conditioning.json) or [hide the first three images](https://26medias.github.io/artificial-life/inspect.html?record=escape-preview.json) for the same individual. At tick 17 the actor has its first free choice. The six bands are its actual image. The two observer overlays are computed after the decision and are used to draw the rays.
+
+Both recordings use the first history fit and a separate seed, 161173. The [recording script](../examples/record_escape.py) selects the first of 32 trials with contact after gain, an escape after harm and a second injury when the early view is missing. It finds the third pair. The [complete observations for this fit](../results/escape/evaluation/history-161011.json.gz) use a different seed and include every trial.
+
+```bash
+python -m examples.record_escape --out runs/escape-view
+python -m alife.experiments.evaluate_escape --root results/escape/policies --out runs/escape-check --seeds 161011 --modes history
+```
