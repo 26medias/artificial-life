@@ -516,3 +516,25 @@ with torch.inference_mode():
 ```
 
 Each output has a leading axis of intervention times, followed by the original world and slot axes. Lag zero measures the update that received the replacement. To restore a particular pathway, add `restore={3: ("pool",)}` to `replace_once`. This restores the reference concentrations just before processing the fourth frame. For a module with slower secretion, its stored drive may also carry information. The [follow-up protocol](research/credit-memory-design.md) separates the isolated signal test from experiments where changes in actions can alter future encounters.
+
+## Replace a programmed hazard with an organism
+
+[Predation](alife/habitats/predation.py) puts two populations in the same optical scene. Each has a separate genome, eye, steering policy, propulsion speed and maximum turn. The [builder](alife/experiments/hunt.py) accepts one matrix of steering parameters per population. Each row can control a block of repeated worlds. The weights in this example are random.
+
+```python
+from alife.core import RandomStream
+from alife.experiments.hunt import build, habitat
+
+rng = RandomStream(17, "cpu")
+small, large = 0.55 * rng.normal(2, 1, 40)
+engine = build(habitat("short"), small, large)
+state = engine.start(32, seed=801)
+step = engine(state)
+for group, record in step.records.items():
+    print(group, record.observations["present"].shape,
+          record.actions["turn"][0], record.events.keys())
+```
+
+The eye casts rays through both populations, excluding only the body that owns it. The image has 24 bearings per body. The two observation shapes for `present` are `[32, 14, 24]` and `[32, 1, 24]`. The larger body has no shortcut to a target. The habitat resolves contact after both bodies move. Only that resolution uses their actual positions to decide which body is caught.
+
+To study the influence of one kind of surface, call `build(..., eye="occluded")`. The smaller bodies receive blank readings on rays that hit a peer. The peer still blocks the view behind it. The other population keeps all its readings. [Tests](tests/test_hunt.py) check these boundaries and compare the accelerated search with ordinary simulation.

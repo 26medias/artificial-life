@@ -107,21 +107,33 @@ def project_discs(box, position, radius, alive):
     return box.move(position, offset.sum(2) * 0.5)[0]
 
 
+def propel(box, population, turn, speed, *, corrections=0):
+    """Move a cohort, then resolve contact within it by simultaneous projection."""
+    b = population.body
+    heading = b["heading"] + turn
+    velocity = speed * direction(heading)
+    position, _ = box.move(b["position"], velocity)
+    for _ in range(corrections):
+        position = project_discs(box, position, b["radius"], population.alive)
+    return {**b, "heading": heading, "velocity": velocity, "position": position}
+
+
 class HeadingBody(Body):
     """A constant propulsive speed and a single bounded turn actuator."""
 
-    def __init__(self, cfg: Arena):
+    def __init__(self, cfg: Arena, *, material=0.22):
         super().__init__()
         self.speed = cfg.speed
         self.turn = cfg.turn
         self.radius = cfg.radius
+        self.material = material
 
     def develop(self, layout, placement, genes, rng):
         return {
             **placement,
             "velocity": self.speed * direction(placement["heading"]),
             "radius": layout.full(self.radius),
-            "material": layout.full(0.22, 1),
+            "material": layout.full(self.material, 1),
         }
 
     def forward(self, body, actions, genes, rng):
@@ -165,10 +177,17 @@ class AngularEye(Panorama):
         surfaces, index = super().surfaces(state, group, rng)
         if self.mode == "intact":
             return surfaces, index
-        n = state.groups[group].uid.shape[1]
+        pop = state.groups[group]
+        n = pop.uid.shape[1]
+        offset = 0
+        for key, other in state.groups.items():
+            if key == group:
+                break
+            offset += other.uid.shape[1]
+        peers = slice(offset, offset + n)
         if self.mode == "transparent":
             active = surfaces.active.clone()
-            active[:, :n] = False
+            active[:, peers] = False
             surfaces = replace(surfaces, active=active)
         if self.mode == "monochrome":
             surfaces = replace(
@@ -178,9 +197,9 @@ class AngularEye(Panorama):
             v = surfaces.velocity.clone()
             if self.mode == "scrambled":
                 angle = rng.uniform(state.worlds, n, dtype=v.dtype) * 2 * math.pi
-                v[:, :n] = self.speed * direction(angle)
+                v[:, peers] = self.speed * direction(angle)
             else:
-                v[:, :n] = 0.0
+                v[:, peers] = 0.0
             surfaces = replace(surfaces, velocity=v)
         return surfaces, index
 
@@ -270,18 +289,14 @@ class Pursuit(Habitat):
             return draws(rng.fork(key), layout, self.replicas, *shape, normal=True)
 
         turn = intents[self.name]["rotate"] + cfg.noise * noise("motor", layout.slots)
-        orientation = b["heading"] + turn
-        speed = cfg.speed * direction(orientation)
-        position, _ = box.move(b["position"], speed)
-        if cfg.collisions:
-            for _ in range(cfg.projection_steps):
-                position = project_discs(box, position, b["radius"], p.alive)
-        next_body = {
-            **b,
-            "position": position,
-            "velocity": speed,
-            "heading": orientation,
-        }
+        next_body = propel(
+            box,
+            p,
+            turn,
+            cfg.speed,
+            corrections=cfg.projection_steps if cfg.collisions else 0,
+        )
+        position = next_body["position"]
         if not cfg.threat:
             return Resolution(fields, {self.name: Outcome(next_body, p.alive)})
 
