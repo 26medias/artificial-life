@@ -145,20 +145,31 @@ POLICIES = ("plan", "immediate", "rewired", "random")
 class RouteController(Controller):
     """Use a sensory encoder, transition memory and empty store fractions."""
 
-    def __init__(self, encoder, actions, spec=MapSpec(), *, policy="plan"):
+    def __init__(
+        self, encoder, actions, spec=MapSpec(), *, policy="plan", context=None
+    ):
         super().__init__()
         if policy not in POLICIES:
             raise ValueError("Unknown planning intervention")
         self.encoder = encoder
+        if context is not None and (
+            context.width != spec.width or context.actions != actions
+        ):
+            raise ValueError("Motor or memory dimension disagrees with sensory context")
+        self.context = context
         self.map = TransitionMemory(actions, spec)
         self.policy = policy
 
     def initial(self, layout, genes):
-        return self.map.initial(layout)
+        state = self.map.initial(layout)
+        if self.context is not None:
+            state.update(self.context.initial(layout))
+        return state
 
     def forward(self, observations, memory, genes, rng):
         encoding = self.encoder.encode(observations["texture"])
-        state = self.map.observe(memory, encoding, observations["intake"])
+        key = encoding if self.context is None else self.context.key(memory, encoding)
+        state = self.map.observe(memory, key, observations["intake"])
         immediate, scores = self.map.scores(
             state,
             1 - observations["internal"],
@@ -170,6 +181,8 @@ class RouteController(Controller):
         tie = scores == scores.amax(-1, keepdim=True)
         draw = rng.uniform(*scores.shape, dtype=scores.dtype)
         choice = draw.masked_fill(~tie, -1).argmax(-1)
+        if self.context is not None:
+            state.update(self.context.remember(memory, encoding, choice))
         return Decision(
             {"motor": choice},
             {**state, "command": choice},

@@ -88,12 +88,15 @@ def sample(
     spec=SPEC,
     noise=0.035,
     device="cpu",
+    context=None,
 ):
     if spec.capacity < 2 or max(spec.capacity, space.size) > 256:
         raise ValueError("Record between two and 256 slots and up to 256 sites")
 
     def sim(policy):
-        brain = RouteController(encoder, space.actions, spec, policy=policy)
+        brain = RouteController(
+            encoder, space.actions, spec, policy=policy, context=context
+        )
         return world.build(
             space, mixture, brain, noise=noise, textures=APPEARANCE[appearance]
         ).to(device)
@@ -272,7 +275,7 @@ class Ledger:
             raise ValueError("The chosen action missed a better recorded route")
 
 
-def inspect(data, space, design=DESIGN, spec=SPEC):
+def inspect(data, space, design=DESIGN, spec=SPEC, *, details=False):
     if not 0 < spec.discount < 1:
         raise ValueError("This shortest-path check needs a strict discount")
     w = design.worlds
@@ -281,7 +284,11 @@ def inspect(data, space, design=DESIGN, spec=SPEC):
     if explore[..., 8:].any():
         raise ValueError("Full stores must have zero immediate value")
     ledger = Ledger(start, space.actions, spec)
+    split = 0
     for row in explore:
+        if details:
+            known_site = (ledger.origin == ledger.site[:, None]).any(-1)
+            split += int((known_site & row[:, 7].bool()).sum())
         ledger.observe(row)
     at = ledger.site
     b = ledger.batch
@@ -297,6 +304,14 @@ def inspect(data, space, design=DESIGN, spec=SPEC):
             [ledger.mistaken / (w * design.explore)], dtype=torch.double
         ),
     }
+    if details:
+        total = w * design.explore
+        for name, count in {
+            "correct": ledger.recognized - ledger.mistaken,
+            "novel": total - ledger.recognized,
+            "split": split,
+        }.items():
+            reports[name] = torch.tensor([count / total], dtype=torch.double)
     ref = {}
     for policy in POLICIES:
         if len(data[policy]) != 2:
@@ -307,8 +322,12 @@ def inspect(data, space, design=DESIGN, spec=SPEC):
             book = ledger.branch()
             stores = torch.ones(w, 2, dtype=torch.long)
             stores[:, nutrient] = 0
-            for row in trace:
+            for i, row in enumerate(trace):
                 book.observe(row)
+                if details and i == 0:
+                    known = (book.link[b, row[:, 6]] >= 0).double().mean().view(1)
+                    if not reports.setdefault("support", known).equal(known):
+                        raise ValueError("Different first-step action coverage")
                 book.check(row, stores, policy)
                 stores = row[:, 4:6]
             # A need and a readout can change the chosen action but
