@@ -10,7 +10,7 @@
     topic = $("topic"),
     clear = $("clear");
   const url = new URL(location.href);
-  const flocking = "6 18 42 43 44 62 65 70 72 75";
+  const flocking = "6 18 42 43 44 62 65 70 72 74 75";
   const endocrine = "8 12 20 23 28 29 34 35 47 53 55 64 77";
   const terms = {
     flocking,
@@ -22,7 +22,7 @@
     mimicry: "37 38 39",
     communication: "14 15 16 17 19 22 40 41",
     rl: "14 26 27 28 29 30 34 35 46 53 67 68",
-    vision: "2 6 9 13 18 25 36 37 38 39 42 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 70 72 75 77",
+    vision: "2 6 9 13 18 25 36 37 38 39 42 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 70 72 74 75 77",
     smell: "14 15 16 17 19 22 58 59 60 61 63 64",
   };
   const paths = [...document.querySelectorAll("[data-path]")];

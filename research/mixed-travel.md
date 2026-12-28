@@ -61,7 +61,7 @@ In even lethal mixtures against adapted competitors, ordinary families averaged 
 
 For a changing population we asked whether the nearest living neighbor was within .35 units at the start of a decision and whether the pair's heading cosine exceeded .90. The ordinary type had a close neighbor on 85.4% of decisions, and a close, aligned one on 45.4%. Adapted competitors had 51.6% and 11.6%. This local measurement allows small pairs and short encounters. It cannot establish sustained group travel or explain why a particular family reproduced.
 
-A rare ordinary founder has few peers who can respond to its motion. Its surroundings, competition and encounters with the hunter can all change as its numbers increase. [Changing one family's eyes separately from the other families](companions.md) showed that the value of peer vision depended on who else could see. The [random founder experiment](turnover-design.md) asks whether a population can discover a strategy without the earlier group searches.
+A rare ordinary founder has few peers who can respond to its motion. Its surroundings, competition and encounters with the hunter can all change as its numbers increase. [Changing one family's eyes separately from the other families](companions.md) showed that the value of peer vision depended on who else could see. In the [random founder experiment](turnover.md), descendants outlived random families of the same sizes while spending less time in close travel.
 
 ## Inspect and reproduce
 

@@ -23,8 +23,8 @@ PATHS = {
     ),
     "flocking": (
         "Flocking",
-        (6, 18, 42, 65, 70, 72, 75),
-        "Distinguish alignment from staying together. Compare survival in groups with competition between families and the food left by other bodies.",
+        (6, 18, 42, 65, 70, 72, 75, 74),
+        "Distinguish alignment from staying together. Compare a search over whole groups with generations of births and deaths in competing families.",
     ),
     "inheritance": (
         "Inheritance",
@@ -43,7 +43,7 @@ TOPICS = {
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62, 65, 72, 75),
-    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63, 70, 71),
+    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63, 70, 71, 74),
 }
 # Each preview opens on one documented trial. Estimates come from the report.
 REPLAYS = {

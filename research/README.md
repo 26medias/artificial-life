@@ -463,7 +463,9 @@ A family gained 338 decisions across its members from seeing its peers when the 
 
 ## 74 · Can a population evolve a way of moving through its own births and deaths?
 
-[Habitat, calibration and comparison design](turnover-design.md)
+Over 8,192 decisions, 479 of 896 populations with inherited, mutable steering survived. On fresh ground their descendants traveled together less often and lived longer than random families of the same sizes in all seven follow-up comparisons. Comparing them with the original 14 unrelated founders instead reversed the sign of the travel difference.
+
+[Study](turnover.md) · [Design](turnover-design.md) · [Measurements](../results/turnover/)
 
 ## 75 · Do bodies follow others onto ground that is easier to eat from?
 

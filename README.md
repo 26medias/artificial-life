@@ -30,6 +30,8 @@ These are three separate experiments. Each changes what the organism can learn o
 
 [Scramble the motion they see](research/pressures.md) and coordinated travel disappears. A network selected without seeing peers can still survive about as long. In [mixed families](research/mixed-travel.md) the advantage of seeing peers depends on how many others can see them.
 
+When [families started with independent random brains](research/turnover.md) and paid for their own offspring, descendants in surviving populations lived **10.4 steps longer** than random families of the same sizes. They traveled together on **3.0%** of steps versus **10.7%** for those controls. The cost of staying alive was lower in this experiment.
+
 [Compare two groups](https://26medias.github.io/artificial-life/inspect.html?record=surface-peers.json) · [Follow the flocking experiments](https://26medias.github.io/artificial-life/?path=flocking#studies)
 
 ## Build or test a mechanism
