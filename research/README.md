@@ -214,3 +214,7 @@ Movement and pump weights learned together produced more net energy than mismatc
 ## 32 · Does access to a learned transfer mechanism spread?
 
 [Heritable pump access, age, energy price and rare founders](pump-access-design.md)
+
+## 33 · Can a single early exchange change a later habit?
+
+[Separate the physical outcome from a one-decision change in a private reading](first-exchange-design.md)
