@@ -448,3 +448,7 @@ When scraping stopped exposing food, the chance of trying a different motor with
 ## 72 · Does a family gain more from seeing peers when other families can see them too?
 
 [Experiment design](companions-design.md)
+
+## 73 · Does inherited sampling help in a new body?
+
+[Experiment design](mobile-trials-design.md)
