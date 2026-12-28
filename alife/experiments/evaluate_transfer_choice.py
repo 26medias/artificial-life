@@ -56,12 +56,13 @@ class UniformMeal(nn.Module):
     def __init__(self, rule):
         super().__init__()
         self.rule = rule
+        self.gene_shapes = getattr(rule, "gene_shapes", {})
 
     def initial(self, layout, options):
         return self.rule.initial(layout, options)
 
-    def forward(self, memory, payoff, draw):
-        return self.rule(memory, torch.ones_like(payoff), draw)
+    def forward(self, memory, payoff, draw, *genes):
+        return self.rule(memory, torch.ones_like(payoff), draw, *genes)
 
 
 def selector(rules, key, n, course):

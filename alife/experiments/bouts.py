@@ -15,7 +15,7 @@ from alife.habitats.abrasion import Abrasion
 from alife.habitats.grazing import SurfaceArray
 from alife.habitats.pursuit import HeadingBody
 from alife.neural.reinforcement import TraceRates
-from alife.neural.repertoire import Repertoire
+from alife.neural.repertoire import Repertoire, RepertoireGenome
 
 SOURCE = Path("results/abrasion/policies")
 GROUP = Abrasion.name
@@ -75,7 +75,16 @@ def bank(seed, root=SOURCE):
     )
 
 
-def build(weights, track, *, cfg=Settings(), learn=True, replicas=None, selector=None):
+def build(
+    weights,
+    track,
+    *,
+    cfg=Settings(),
+    learn=True,
+    replicas=None,
+    selector=None,
+    selector_genome=None,
+):
     """Each row of the bank contains one paired set of motor weights."""
     motor = a.policy(track)
     if (
@@ -94,9 +103,12 @@ def build(weights, track, *, cfg=Settings(), learn=True, replicas=None, selector
         learn=learn,
         selector=selector,
     )
-    organism = Organism(
-        1, Senses(track, a.GROUND), controller, FedBody(track), Motors(weights)
-    )
+    bank = Motors(weights)
+    if bool(controller.gene_shapes) != (selector_genome is not None):
+        raise ValueError("Supply a selector genome for an inherited rule")
+    if selector_genome is not None:
+        bank = RepertoireGenome(bank, selector_genome)
+    organism = Organism(1, Senses(track, a.GROUND), controller, FedBody(track), bank)
     return Engine(
         Feedback(track, a.GROUND, a.COVER, replicas=replicas), {GROUP: organism}
     ).to(weights.device)
