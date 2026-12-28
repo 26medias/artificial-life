@@ -229,7 +229,9 @@ A single successful withdrawal increased the probability of trying again in a ma
 
 ## 35 · Does the regulator use its recent sensory history?
 
-[Design for single-frame interventions and simple replacement rules](credit-memory-design.md)
+A replacement frame still changed the proposed chance of reinforcing the pump by 1.85 percentage points three decisions later. Restoring the previous concentrations removed the effect. A small imitation of the regulator lost 13.3% of early net energy. A designed rule using touch and recent pump use sometimes matched the trained network.
+
+[Study](credit-memory.md) · [Design](credit-memory-design.md) · [Paired results](../results/credit-memory/) · [Reusable replay tool](../alife/analysis/impulses.py)
 
 ## 36 · Can a body use what it learned about a particular neighbor?
 
