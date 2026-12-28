@@ -568,3 +568,7 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 ## 93 · What changes when a solitary learner can see its competitors?
 
 [Experiment design](visible-rivals-design.md)
+
+## 94 · Can an organism learn routes before it needs them?
+
+[Experiment design](routes-design.md)
