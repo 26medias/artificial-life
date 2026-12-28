@@ -49,21 +49,25 @@ class Foraging(Predation):
         )
         return Initial({**scene.fields, "surface": surface}, scene.groups)
 
-    def advance(self, state, intents, motor, pursuit):
-        movement = super().advance(state, intents, motor, pursuit)
-        outcome = movement.groups[self.name]
-        active = state.groups[self.name].alive
-        eligible = outcome.survives if self.risks.capture else active
+    def feed(self, state, body, active, eligible):
         surface, fed = harvest(
             self.ground,
             self.cover,
             self.grid,
             state.fields["surface"],
-            outcome.body,
+            body,
             active,
             eligible,
             lethal=self.cfg.lethal and self.risks.starvation,
         )
+        return {"surface": surface}, fed
+
+    def advance(self, state, intents, motor, pursuit):
+        movement = super().advance(state, intents, motor, pursuit)
+        outcome = movement.groups[self.name]
+        active = state.groups[self.name].alive
+        eligible = outcome.survives if self.risks.capture else active
+        fields, fed = self.feed(state, outcome.body, active, eligible)
         events = {
             **outcome.events,
             **fed.events,
@@ -71,6 +75,6 @@ class Foraging(Predation):
             "starved": eligible & ~fed.survives,
         }
         return Resolution(
-            {**movement.fields, "surface": surface},
+            {**movement.fields, **fields},
             {**movement.groups, self.name: replace(fed, events=events)},
         )

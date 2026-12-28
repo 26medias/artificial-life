@@ -77,12 +77,17 @@ class SurfaceArray(Sensor):
 def harvest(ground, cover, grid, surface, body, active, eligible, *, lethal):
     """A body active at contact can feed even if another event ends its life."""
     surface, received = cover.contact(grid, surface, body["position"], active)
+    return surface, metabolize(ground, body, received, eligible, lethal=lethal)
+
+
+def metabolize(ground, body, received, eligible, *, lethal):
+    """Settle reserves after any allocation of food among the bodies."""
     available = body["energy"] + received
     balance = (available - ground.cost).clamp(0, ground.capacity)
     live = eligible & (balance > 0) if lethal else eligible
     # Includes the actual expenditure and any discarded excess or terminal reserve.
     loss = available - select(live, balance)
-    return surface, Outcome(
+    return Outcome(
         {**body, "energy": balance}, live, events={"received": received, "loss": loss}
     )
 
