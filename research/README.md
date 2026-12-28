@@ -413,4 +413,4 @@ After one day, individuals recalled whether a material helped or hurt with 79% a
 
 ## 66 · Will selection for feeding favor moving a loose object?
 
-[Experiment design](abrasion-design.md)
+[Experiment design](abrasion-design.md) · [First generation comparison](first-draw-design.md)
