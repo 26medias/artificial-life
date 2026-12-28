@@ -28,8 +28,8 @@ PATHS = {
     ),
     "inheritance": (
         "Inheritance",
-        (11, 24, 37, 38, 39, 84, 85, 87, 91),
-        "See how selection changes memory capacity, recognition and even the appearance of organisms that others learn to recognize.",
+        (11, 24, 37, 38, 39, 84, 85, 87, 91, 92),
+        "Follow changes in memory capacity, appearance and the signals that reinforce a parent’s actions. Test descendants on fresh ground.",
     ),
     "hunger": (
         "Hunger and injury",
@@ -98,6 +98,7 @@ TOPICS = {
         86,
         87,
         91,
+        92,
     ),
 }
 # Each preview opens on one documented trial. Estimates come from the report.

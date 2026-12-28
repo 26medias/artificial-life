@@ -567,7 +567,9 @@ A family with its inherited adjustment for the cost of producing offspring avera
 
 ## 92 · Can an inherited circuit change what an organism learns from the same outcome?
 
-[Experiment design](revaluation-design.md)
+Under alternating food supply, inherited connections from a slow regulator changed the reinforcement signal for 95.31% of eligible actions. Allowing those connections to influence behavior during evolution gave no clear advantage to descendants in new contests.
+
+[Study](revaluation.md) · [Design](revaluation-design.md) · [Measurements](../results/revaluation/)
 
 ## 93 · What changes when a solitary learner can see its competitors?
 
