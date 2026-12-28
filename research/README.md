@@ -195,7 +195,9 @@ Two internal concentrations controlled how much of the private movement policy s
 
 ## 29 · Does a useful neural regulator spread through a population?
 
-[Competition between descendants with regulated and fixed retention](gate-selection-design.md)
+An inherited switch let a trained neural regulator control retention. In changing worlds, 1,011 of 1,024 fully regulated populations survived compared with 913 at fixed .99 retention. The regulated lineage also gained ground in mixed populations against both .99 and .997. The network was supplied before selection began.
+
+[Study](gate-selection.md) · [Design](gate-selection-design.md) · [All 32,768 population runs](../results/gate-selection/)
 
 ## 30 · Can individuals learn when to take energy from one another?
 

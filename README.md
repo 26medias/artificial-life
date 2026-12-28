@@ -58,6 +58,10 @@ Every individual gets a motor attached at a different angle. It can sense the st
 
 With births and deaths, populations in stable worlds evolved to keep more of their movement weights. When descendants of each population competed for the same resources, the stable lineage stayed ahead even in changing worlds. The [competition test](research/learning-ecology.md#do-descendants-do-best-at-home) separates a change in the inherited trait from a survival advantage.
 
+Can the body decide when to forget? We trained a second network on short lives. Its only output to the learner is how much of its old policy to keep. In a mixture of stable and reversed motors, [learned timing improved net energy by 58.7%](research/consolidation.md) over the best of eleven fixed rates. A direct recurrent network slightly outperformed the version with two decaying concentrations.
+
+[Watch the internal signals change](https://26medias.github.io/artificial-life/inspect.html?record=motor-regulated.json) · [Does the regulator spread when it can be inherited?](research/gate-selection.md)
+
 ## Can identical bodies learn different ways to interact?
 
 Six bodies each learn two actions at once. They can move and use a pump to take or offer energy during contact. They all start with the same empty policy. In an identical scene after learning, a quarter of the individuals tried to take energy with a probability below 3.3%. Another quarter did so with a probability above 88.6%.

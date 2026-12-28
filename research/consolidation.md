@@ -79,4 +79,4 @@ python -m examples.record_motor --regulated
 
 The published runs use CUDA. Omit `--device cuda --graph` for CPU training and `--device cuda` for CPU tests. Separate devices can produce different trajectories. The [accelerated course](../alife/experiments/motor_course.py) removes contact and life cycle work that cannot affect these solitary, funded lives. [Tests](../tests/test_regulated_motor.py) compare it step by step with the general engine on both devices. The [audit](../alife/experiments/evaluate_consolidation.py) loads the fitted parameters, checks intervention timing and paired prefixes, compares time and world averages and regenerates the [estimates](../results/consolidation/evaluation/summary.json).
 
-A [population test](gate-selection-design.md) asks whether the regulator also helps when food is shared, lives can end early and parents pay to reproduce.
+A [population test](gate-selection.md) asks whether the regulator also helps when food is shared, lives can end early and parents pay to reproduce.
