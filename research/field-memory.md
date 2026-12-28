@@ -25,7 +25,7 @@ We kept the genome, port orientations, initial surface and exposed body identica
 
 Exchanging everything that differs reproduces the other twin's decision. As a result the paired success scores complement one another exactly. The two exchanges of one component are complements too. We check these identities at trial level. Erasing a component may place the controller in an unfamiliar state, so exchanging it and setting it to zero answer different questions.
 
-The average loss from a full replay was .442, compared with .115 from a single reading. It was larger in 42 of 48 populations. A body's own local field can therefore help shape what it later remembers internally. The replay fixes **every** reading even if an intervened individual changes what it emits. [Exchanging actual deposits once and resuming normal interaction](persistence-design.md) tests whether deposits have to persist for this effect.
+The average loss from a full replay was .442, compared with .115 from a single reading. It was larger in 42 of 48 populations. A body's own local field can therefore help shape what it later remembers internally. The replay fixes **every** reading even if an intervened individual changes what it emits. [Exchanging actual deposits once and resuming normal interaction](persistence.md) tests whether deposits have to persist for this effect.
 
 ## Different populations found different solutions
 

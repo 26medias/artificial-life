@@ -125,4 +125,14 @@ In 48 populations raised in isolation, substituting the final scent from a life 
 
 ## 19 · Which deposits can carry a memory?
 
-[One-time exchanges during ongoing feedback](persistence-design.md)
+In 128 populations, exchanging deposits older than a tick with a twin that had the opposite experience reduced successful intake by 21.45 percentage points. The most recent deposit and neural state were unchanged at the exchange. Afterwards every individual could sense, act and emit again.
+
+[Study](persistence.md) · [Design](persistence-design.md) · [Population results](../results/persistence/fresh/)
+
+## 20 · Can an internal signal anticipate an injury?
+
+[Design and engineering pilot](appraisal-design.md)
+
+## 21 · Can the same intake policy survive in a mobile body?
+
+[Transfer design](foraging-design.md)
