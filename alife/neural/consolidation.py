@@ -30,7 +30,9 @@ class RetentionGate(nn.Module):
     def initial(self, layout):
         return self.modulation.initial(layout)
 
-    def forward(self, frame, state, *, override=None, reconstruct=False):
+    def forward(
+        self, frame, state, *, override=None, override_mask=None, reconstruct=False
+    ):
         if frame.shape[-1] != self.width or frame.shape[:-1] != state["phase"].shape:
             raise ValueError("Expected one local sensory frame per organism")
         encoded = self.codec.encode(frame)
@@ -45,7 +47,18 @@ class RetentionGate(nn.Module):
         if override is not None:
             if override.shape != keep.shape:
                 raise ValueError("Need one retention level per organism")
-            keep = override.clamp(0, 1)
+            value = override.clamp(0, 1)
+            if override_mask is None:
+                keep = value
+            else:
+                if (
+                    override_mask.shape != keep.shape
+                    or override_mask.dtype != torch.bool
+                ):
+                    raise ValueError("Supply a boolean intervention mask per organism")
+                keep = torch.where(override_mask, value, keep)
+        elif override_mask is not None:
+            raise ValueError("A mask requires a replacement value")
         if reconstruct:
             residual = self.codec.decode(encoded) - frame.detach()
             emission["reconstruction"] = torch.mean(residual.square(), dim=-1)

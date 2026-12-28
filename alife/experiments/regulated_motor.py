@@ -46,13 +46,24 @@ class RegulatedLearner(IntakeLearner):
     def initial(self, layout, genes):
         return {**super().initial(layout, genes), **self.gate.initial(layout)}
 
-    def step(self, obs, memory, draw, *, override=None, training=False, block=None):
+    def step(
+        self,
+        obs,
+        memory,
+        draw,
+        *,
+        override=None,
+        override_mask=None,
+        training=False,
+        block=None,
+    ):
         local = obs["local"]
         reserve = obs["energy"]
         choices, features = self.features(local)
-        delta = reserve - memory["previous"]
+        previous = memory["previous"]
         if "allocation" in obs:
-            delta = delta + obs["allocation"]
+            previous = previous - obs["allocation"]
+        delta = reserve - previous
         consequence = torch.where(memory["experienced"], delta / self.scale, 0.0)
         frame = torch.cat(
             (
@@ -73,7 +84,11 @@ class RegulatedLearner(IntakeLearner):
                 raise ValueError("Unrecognized sensory intervention")
             frame[..., parts[block]] = 0
         keep, internal, report = self.gate(
-            frame, memory, override=override, reconstruct=training
+            frame,
+            memory,
+            override=override,
+            override_mask=override_mask,
+            reconstruct=training,
         )
         action, private, signals = self.policy(
             memory, choices, features, consequence, draw, retention=keep
