@@ -56,6 +56,8 @@ Two sensory encoders learn from simultaneous scenes before any contact has conse
 
 [Sample a chemical trail](FRAMEWORK.md#read-a-moving-chemical-trail) · [Train shared memory keys](FRAMEWORK.md#share-memory-keys-between-senses) · [Compare controls](research/coincidence.md#test-the-link-separately)
 
+What happens when the body can move? A motor trained only in light [used those memories to avoid injuries in the dark](research/nocturnal.md). Open [a familiar danger](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-dusk.json) and [a change of consequences](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-reversal.json). At tick 49 the same choice protects the body in one world and costs it a gain in the other.
+
 Can that link form inside one life? Give every body a different order of smell channels and 54 zero synapses. After 64 simultaneous scenes, [recall on new materials reached 67.5%](research/rewiring.md). Changing the connections reduced recall to chance. Further experience restored it. [Build a private sensory projection](FRAMEWORK.md#learn-a-sensory-association-inside-one-life).
 
 ## Can a body teach itself how to move?

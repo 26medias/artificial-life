@@ -94,6 +94,13 @@ class TransferTests(unittest.TestCase):
             parms = {**args, "root": path, "design": ev.Design(worlds=8)}
             rows = ev.study(path / "test", **parms)
             self.assertEqual(ev.study(path / "test", **parms, audit=True), rows)
+            self.assertEqual(ev.study(path / "test", **parms, reproduce=True), rows)
+            counts = path / "test" / "motor-167011.json.gz"
+            changed = load(counts)
+            changed["observations"]["dusk.intact"]["complete"] = "0" * 64
+            save(counts, changed)
+            with self.assertRaisesRegex(ValueError, "Replay changed"):
+                ev.study(path / "test", **parms, reproduce=True)
             p = path / "motor-167011.json.gz"
             raw = load(p)
             raw["encoders"] = "0" * 64

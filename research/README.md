@@ -373,7 +373,9 @@ A body stored the effects of two contacts through sight. It recalled the right o
 
 ## 59 · Can a body trained to move by sight use smell in the dark?
 
-[Persistent chemical trails, motor training in light and a midlife change of sense](nocturnal-design.md)
+A controller trained to move in light used memory to avoid .307 injuries per life after dark. The extra movement paid off when the materials kept their effects. When effects reversed, the cost of carrying the memory across senses was over five times the original benefit.
+
+[Study](nocturnal.md) · [Design](nocturnal-design.md) · [Measurements](../results/nocturnal/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-dusk.json)
 
 ## 60 · Can an individual learn the link between its own senses?
 

@@ -236,6 +236,7 @@ def study(
     device="cpu",
     resume=False,
     audit=False,
+    reproduce=False,
     design=Design(),
     task=n.TASK,
     fit=n.FIT,
@@ -249,7 +250,7 @@ def study(
         model = n.read(
             root,
             seed,
-            device="cpu" if audit else device,
+            device="cpu" if audit and not reproduce else device,
             sources=sources,
             fit=fit,
             task=task,
@@ -268,11 +269,17 @@ def study(
             "actor": hashlib.sha256((root / name).read_bytes()).hexdigest(),
         }
         path = out / name
-        existing = audit or (resume and path.exists())
+        existing = audit or reproduce or (resume and path.exists())
         if existing:
             report = load(path)
             if report["settings"] != settings:
                 raise ValueError("Different motor or conditions")
+            if reproduce:
+                if str(device) != report["device"]:
+                    raise ValueError("Use the recorded device for exact replay")
+                replay = measure(model, world_seed, design.worlds, task=task)
+                if replay != report["observations"]:
+                    raise ValueError(f"Replay changed actions or counts for {seed}")
         else:
             report = {
                 "settings": settings,
@@ -315,7 +322,7 @@ def study(
             "main": aggregate(rows[1:]),
         }
         path = out / "summary.json"
-        if audit:
+        if audit or reproduce:
             if summary != load(path):
                 raise ValueError("Results differ from the archived counts")
         else:
@@ -332,5 +339,6 @@ if __name__ == "__main__":
     p.add_argument("--device", default="cpu")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--audit", action="store_true")
+    p.add_argument("--reproduce", action="store_true")
     torch.set_num_threads(2)
     study(**vars(p.parse_args()))

@@ -14,7 +14,7 @@ TOPICS = {
     "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58),
     "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45, 49, 60),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55),
-    "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57),
+    "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41),
     "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54),
 }
@@ -36,6 +36,7 @@ REPLAYS = {
     46: "anticipation-swap",
     53: "escape-preview",
     57: "passing-161037",
+    59: "nocturnal-dusk",
 }
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 HEADING = re.compile(r"^## (\d+) · (.+)$", re.M)
