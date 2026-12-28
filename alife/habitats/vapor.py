@@ -1,0 +1,136 @@
+"""Synchronous movement through a field of persistent, mixed chemical trails."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+
+import torch
+
+from alife.core import Engine, Organism, Sensor
+from alife.habitats.encounters import Encounters, Motor, Passage
+from alife.habitats.retina import SpectralEye
+from alife.habitats.trails import Trails, material_emission
+from alife.spatial import circle
+from alife.spatial.transport import Plume
+
+CHEMISTRY = Trails()
+
+
+@dataclass(frozen=True)
+class Exposure:
+    """Select available hardware for a controlled change in sensing."""
+
+    first: str = "light"
+    switch: int | None = None
+
+    def __post_init__(self):
+        if self.first not in ("light", "odor") or (
+            self.switch is not None
+            and (type(self.switch) is not int or self.switch < 1)
+        ):
+            raise ValueError("Use one initial modality and an optional later switch")
+
+    def at(self, tick):
+        if self.switch is None or tick < self.switch:
+            return self.first
+        return "odor" if self.first == "light" else "light"
+
+    @property
+    def uses_odor(self):
+        return self.first == "odor" or self.switch is not None
+
+
+class Deposits:
+    """Release at the start of each motion, including a surface's last tick."""
+
+    def __init__(self, cfg: Passage, chemistry: Trails):
+        if cfg.channels >= chemistry.compounds:
+            raise ValueError(
+                "The emission map requires more compounds than texture bands"
+            )
+        self.cfg = cfg
+        self.chemistry = chemistry
+
+    def empty(self, fields):
+        p = fields["surfaces.position"]
+        shape = (len(p), self.chemistry.releases, p.shape[1])
+        return {
+            **fields,
+            "pulse.position": p.new_zeros(*shape, 2),
+            "pulse.amount": p.new_zeros(*shape, self.chemistry.compounds),
+        }
+
+    def update(self, fields, advanced):
+        c = self.chemistry
+        quantity = material_emission(
+            fields["contact_spectrum"], c.compounds, c.contrast
+        )
+        quantity = quantity * fields["surfaces.active"].unsqueeze(-1)
+        output = {**advanced}
+        for name, new in (
+            ("pulse.position", fields["surfaces.position"]),
+            ("pulse.amount", quantity),
+        ):
+            # The source slot can have been removed or replaced in advanced.
+            output[name] = torch.cat((new[:, None], fields[name][:, :-1]), 1)
+        return output
+
+
+class TrailsHabitat(Encounters):
+    def __init__(self, cfg, chemistry=CHEMISTRY):
+        super().__init__(cfg)
+        self.deposits = Deposits(cfg, chemistry)
+
+    def start(self, layouts, rng):
+        initial = super().start(layouts, rng)
+        return replace(initial, fields=self.deposits.empty(initial.fields))
+
+    def forward(self, state, intents, rng):
+        advanced = super().forward(state, intents, rng)
+        return replace(
+            advanced, fields=self.deposits.update(state.fields, advanced.fields)
+        )
+
+
+class Alternating(Sensor):
+    """A single external sensory array and private contact feedback.
+
+    No tactile identity reaches the controller. It must attribute the most
+    recent feedback using its own earlier sensory history.
+    """
+
+    def __init__(self, cfg, exposure=Exposure(), chemistry=CHEMISTRY):
+        super().__init__()
+        self.exposure = exposure
+        self.eye = SpectralEye(cfg)
+        self.plume = Plume(cfg.box, chemistry.diffusivity, chemistry.loss)
+        self.sensitivity = chemistry.sensitivity
+        self.register_buffer("directions", circle(chemistry.sites))
+
+    def observe(self, fields, body, tick):
+        mode = self.exposure.at(tick)
+        if mode == "light":
+            x = self.eye.observe(fields, body)["spectrum"]
+        else:
+            sites = (
+                body["position"].unsqueeze(-2)
+                + body["radius"][..., None, None] * self.directions
+            )
+            concentration = self.plume.sample(
+                fields["pulse.position"], fields["pulse.amount"], sites.flatten(1, 2)
+            )
+            x = torch.log1p(self.sensitivity * concentration).unflatten(
+                1, sites.shape[1:3]
+            )
+        return {mode: x, **{k: body[k] for k in ("feedback", "velocity", "fatigue")}}
+
+    def forward(self, state, group, rng):
+        return self.observe(state.fields, state.groups[group].body, state.tick)
+
+
+def build(cfg, controller, *, exposure=Exposure(), chemistry=CHEMISTRY, debug=False):
+    world = TrailsHabitat(cfg, chemistry)
+    organism = Organism(
+        1, Alternating(cfg, exposure, chemistry), controller, Motor(cfg)
+    )
+    return Engine(world, {world.group: organism}, debug=debug)

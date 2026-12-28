@@ -71,6 +71,9 @@ class Course:
         intent = self.body(body, actions, {}, None)
         return advance(self.cfg, fields, body, intent, t)
 
+    def observe(self, fields, body, tick):
+        return self.eye.observe(fields, body)
+
     def run(self, brain, data, draws=None, *, intervention="intact", diagnostics=False):
         cfg = self.cfg
         fields, body = self.initial(data)
@@ -81,7 +84,7 @@ class Course:
         if brain.spec.modular:
             names.extend(["updated", "secretion", "levels"])
         for i in range(cfg.steps):
-            obs = self.eye.observe(fields, body)
+            obs = self.observe(fields, body, i)
             response = brain.step(
                 obs,
                 memory,

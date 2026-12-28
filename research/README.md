@@ -370,3 +370,7 @@ Two selected actors dodged every direct return yet steered into near misses on o
 A body stored the effects of two contacts through sight. It recalled the right outcome through smell 72.8% of the time. Changing the alignment between the senses brought recall back to chance while leaving every same-sense score unchanged.
 
 [Study](coincidence.md) · [Design](coincidence-design.md) · [Measurements](../results/coincidence/)
+
+## 59 · Can a body trained to move by sight use smell in the dark?
+
+[Persistent chemical trails, motor training in light and a midlife change of sense](nocturnal-design.md)
