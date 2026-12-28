@@ -1,0 +1,112 @@
+"""Advance controlled branches of a life with common future disturbances."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+
+import torch
+
+from alife.learning.windows import DrawTable, Start
+
+
+def signature(engine, state):
+    """Discover named requests with a dry step. Use pure, fixed-shape modules."""
+    table = DrawTable(1, state.device, 0)
+    with torch.inference_mode():
+        engine(state, stream=table.at(0))
+    return dict(table.signature)
+
+
+class Segment:
+    """Run a stationary engine from an arbitrary snapshot with explicit draws.
+
+    measure(before, step) returns a fixed-size tensor. The leading time axis
+    is added here. Each call returns a new state and measurements, so branches
+    may share a checkpoint and the same DrawTable without overwriting it.
+
+    Scalar seed and tick are deliberately held at zero at each step. Use
+    tensor state for age, timing, or changing physics. The returned metadata
+    advances from the caller's starting point. For a captured segment the
+    module, layout and random request signature must remain fixed, and the
+    number of steps must be divisible by the capture length.
+    """
+
+    def __init__(self, engine, measure, *, capture=0):
+        if type(capture) is not int or capture < 0:
+            raise ValueError("Use a nonnegative capture length")
+        self.engine = engine
+        self.measure = measure
+        self.capture = capture
+        self.graph = None
+
+    def _step(self, state, rng):
+        before = replace(state, tick=0, seed=0)
+        step = self.engine(before, stream=rng)
+        sample = self.measure(before, step)
+        return step.state, sample
+
+    def _chunk(self):
+        state = self.start.state
+        rows = []
+        for i in range(self.capture):
+            state, sample = self._step(state, self.draws.at(i))
+            rows.append(sample)
+        output = torch.stack(rows)
+        # An engine can share views or constants between input and output.
+        # Finish all reads before updating the input storage.
+        self.start.copy_(Start(replace(state.clone(), tick=0, seed=0)))
+        return output
+
+    def _record(self, state, draws):
+        self.start = Start(replace(state.clone(), seed=0, tick=0))
+        self.draws = DrawTable(self.capture, state.device, 0, draws.signature)
+        stream = torch.cuda.Stream(device=state.device)
+        stream.wait_stream(torch.cuda.current_stream())
+        with torch.cuda.stream(stream):
+            for _ in range(3):
+                self._chunk()
+        torch.cuda.current_stream().wait_stream(stream)
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph, stream=stream):
+            self.output = self._chunk()
+        self.graph = graph
+
+    @torch.inference_mode()
+    def __call__(self, state, draws, steps, *, offset=None):
+        offset = state.tick if offset is None else offset
+        if (
+            type(steps) is not int
+            or steps <= 0
+            or type(offset) is not int
+            or offset < 0
+            or offset + steps > draws.steps
+            or draws.device != state.device
+            or not draws.sealed
+        ):
+            raise ValueError(
+                "Use a valid range of a prepared draw table on the state's device"
+            )
+        tick, seed = state.tick, state.seed
+        samples = []
+        if self.capture:
+            if steps % self.capture or state.device.type != "cuda":
+                raise ValueError("Use whole chunks on CUDA")
+            if self.graph is None:
+                self._record(state, draws)
+            if self.draws.signature != draws.signature:
+                raise ValueError("Draws no longer match the captured requests")
+            self.start.copy_(Start(replace(state, seed=0, tick=0)))
+            for i in range(offset, offset + steps, self.capture):
+                for k, target in self.draws.series.items():
+                    target.copy_(draws.series[k][i : i + self.capture])
+                self.graph.replay()
+                samples.append(self.output.clone())
+            state = self.start.state.clone()
+            trace = torch.cat(samples)
+        else:
+            for i in range(offset, offset + steps):
+                state, sample = self._step(state, draws.at(i))
+                samples.append(sample)
+            trace = torch.stack(samples)
+            state = state.clone()
+        return replace(state, tick=tick + steps, seed=seed), trace
