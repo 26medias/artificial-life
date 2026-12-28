@@ -196,7 +196,7 @@ def branch(state, assay, law, change, scenes, probes):
     return replace(state, fields=fields), probe
 
 
-def phase(course, brain, assay, state, draws, probe, offset):
+def phase(course, brain, assay, state, draws, probe, offset, *, capture=None):
     fields, body, memory = state.fields, state.body, state.memory
     sections = []
     for block in range(assay.blocks // 2):
@@ -204,6 +204,8 @@ def phase(course, brain, assay, state, draws, probe, offset):
         for j in range(assay.block):
             tick = offset + block * assay.block + j
             obs = course.eye.observe(fields, body)
+            if capture is not None:
+                capture(tick, obs)
             response = brain.step(obs, memory, {}, draw=draws[tick])
             memory = response.memory
             if tick == offset:
