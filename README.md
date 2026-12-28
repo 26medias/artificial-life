@@ -77,6 +77,7 @@ Open `runs/community.json` in the [trajectory inspector](https://26medias.github
 python -m examples.experience                  # branch one individual's memory
 python -m examples.hosted                      # run a trained brain in an external world
 python -m examples.branch_senses               # learn a link between two senses in motion
+python -m examples.branch_memory               # remove a preference, keep the learned routes
 python -m examples.inheritance                # rebuild two lives from genes
 python -m examples.transfer --worlds 32        # switch bodies and world geometry
 ```

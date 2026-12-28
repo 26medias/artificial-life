@@ -1486,3 +1486,33 @@ assert choice.item() == 1
 As long as `commit` stays true, the selector keeps using that choice and accumulating evidence. One false step releases the previous choice. The next rising edge chooses again. Every choice uses the individual's current cumulative evidence. Ties go to the first eligible index in the order supplied. Modules without forecasts can win when the others have negative scores. A newborn starts with no evidence and no commitment.
 
 [PredictiveRoutes](alife/neural/forecast_choice.py) connects several route controllers sharing the same encoder. Each one looks up its prediction **before** writing the consequence of the last movement. The selector compares just the current-sensation component of the predicted key. The controllers propose command scores and remember the single action actually issued by the body. A deficit in either store holds the selected readout. The [comparison protocol](research/forecast-choice-design.md) tests the value of these private scores against separate fixed readouts and controls with more slots.
+
+### Choose a memory from its consequences
+
+[ReinforcedRoutes](alife/neural/sustenance.py) can choose among controllers with a shared encoder and motor interface. Give it a list of `RouteController` instances. Each may use a different sensory history. Every controller records the actual movement and its outcome, including on steps when the body used another controller's proposal. Every `duration` steps a small actor chooses which of the proposals to use. The actor learns from the mean level of the lower store over the preceding interval. The body is free to change movement on every step.
+
+Run this [short example](examples/branch_memory.py) on CPU. It fits a sensory encoder from scratch. It needs no downloaded models.
+
+```bash
+python -m examples.branch_memory
+python -m examples.branch_memory --space network --textures 12
+python -m examples.branch_memory --space volume --worlds 1
+```
+
+At movement 192 the example keeps each body's routes and makes two copies. One retains the private actor weights and the other begins with equal probabilities. Both continue to update their route memories with preference learning switched off. They receive the same series of random draws. A tiny change in choice probability can lead to a different route. Later readings can then differ even on a step when the two individuals use the same kind of memory. The [longer study](research/sustenance-design.md) also tests learning throughout life and reversing the feedback.
+
+Use [PairedSegment](alife/learning/branches.py) to compare branches in your own experiment.
+
+```python
+from alife.learning.branches import PairedSegment, stack_worlds
+
+# Each state holds n independent worlds at the same moment, on one device.
+twins = stack_worlds([state, changed_state])
+run = PairedSegment(engine, measure, worlds=state.worlds, block=32)
+end, history = run(twins, state.tick + 96)
+a, b = history.split(state.worlds, dim=1)
+```
+
+Here `measure(before, step)` returns a tensor with worlds on its first axis. History stacks those tensors along time. `engine` must accept the combined batch. The initial states must have identical channel names, tensor shapes, seed and tick. Start and end on a block boundary. Every named random draw must have the full world dimension first. A draw for world 0 is copied to its counterpart at world `n`. The initial states and the dynamics determine what the bodies experience. They have no access to one another's readings or actions. The implementation assumes independent worlds and a fixed request pattern. Use the same block size when comparing runs. Changing that size changes the random draws.
+
+For another reinforcement signal, reuse [choose_for_duration](alife/neural/repertoire.py) with your own reading and initialize it with `initial_choices`. Pass one scalar per individual at each decision. The reading belongs to the preceding action. The first choice receives zero feedback and a partial final interval has no update. The supply law and lower-store rule belong to this example.
