@@ -131,6 +131,10 @@ Facing an [active pursuer](research/pursuer.md) exposed a limit. An early injury
 
 ## Can groups discover flocking?
 
+An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.
+
+When real populations shared resources, seeing other bodies increased time lived. Traveling trios appeared in **2.7%** of worlds with visible neighbors and **30.5%** with transparent neighbors. Every follow-up controller aligned less with neighbors it could see.
+
 We selected 40 neural weights for time alive under pursuit. There was no reward for alignment or proximity. With direct strikes, selection favored groups traveling in the same direction while **increasing** the distance between neighbors. When nearby bodies could interfere with targeting, groups clustered tightly and traveled in different directions.
 
 [![Agreement and spacing of selected and unselected groups, with survival controls](results/collective/alignment.png)](research/coordination.md)

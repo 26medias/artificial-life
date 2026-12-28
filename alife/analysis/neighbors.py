@@ -39,7 +39,7 @@ def _sum_windows(x, length):
     return cumulative[length - 1 :] - prefix
 
 
-def _block(box, position, movement, uid, age, rule):
+def _neighborhood(box, position, uid, age, rule):
     eligible = (uid >= 0) & (age >= rule.mature)
     pair = (
         eligible[..., None]
@@ -49,6 +49,11 @@ def _block(box, position, movement, uid, age, rule):
     delta = box.displacement(position.unsqueeze(-2) - position.unsqueeze(-3))
     d2 = delta.square().sum(-1)
     near = pair & (d2 < rule.radius**2)
+    return eligible, pair, d2, near
+
+
+def _block(box, position, movement, uid, age, rule):
+    eligible, pair, d2, near = _neighborhood(box, position, uid, age, rule)
     nearest = d2.masked_fill(~pair, torch.inf).amin(-1).sqrt()
     has_peer = nearest.isfinite()
     moving = movement.square().sum(-1) > 0
@@ -72,6 +77,15 @@ def _block(box, position, movement, uid, age, rule):
         "permuted": (baseline * count).sum(0, dtype=torch.float64),
     }
 
+    joint, triangle = _travel(movement, uid, eligible, near, rule)
+    for label, mask in (("pair", joint), ("trio", triangle)):
+        windows = mask.any((-1, -2))
+        values[label + "_windows"] = windows.sum(0)
+        values[label + "_worlds"] = windows.any(0).long()
+    return values
+
+
+def _travel(movement, uid, eligible, near, rule):
     length = rule.window
     net = _sum_windows(movement.double(), length)
     # Identity at both endpoints suffices under the runtime's monotonic ID
@@ -88,11 +102,19 @@ def _block(box, position, movement, uid, age, rule):
     # vertices completes a triangle, including in worlds with vacant slots.
     edge = joint.float()
     triangle = joint & (edge @ edge > 0)
-    for label, mask in (("pair", joint), ("trio", triangle)):
-        windows = mask.any((-1, -2))
-        values[label + "_windows"] = windows.sum(0)
-        values[label + "_worlds"] = windows.any(0).long()
-    return values
+    return joint, triangle
+
+
+def travel_windows(box, position, movement, uid, age, rule):
+    """Locate individual traveling pairs and edges belonging to a trio.
+
+    Both boolean arrays have axes [window start, world, slot, slot]. Use
+    movement_totals to reduce large recordings in smaller batches.
+    """
+    if len(uid) < rule.window:
+        raise ValueError("Expected at least one complete travel window")
+    eligible, _, _, near = _neighborhood(box, position, uid, age, rule)
+    return _travel(movement, uid, eligible, near, rule)
 
 
 def movement_totals(
@@ -136,3 +158,25 @@ def movement_totals(
         )
     ]
     return {k: torch.cat([block[k] for block in blocks]) for k in blocks[0]}
+
+
+def movement_rates(totals, worlds):
+    """Normalize pooled totals by eligible observations, preserving the pair weights."""
+    if (
+        worlds < 1
+        or min(totals[k] for k in ("local", "has_peer", "adults", "pairs")) <= 0
+    ):
+        raise ValueError("Too few moving pairs to estimate travel")
+    return {
+        **{
+            k: totals[k] / worlds
+            for k in ("pair_windows", "trio_windows", "pair_worlds", "trio_worlds")
+        },
+        "adjacent": totals["near"] / totals["pairs"],
+        "overlap": totals["overlap"] / totals["pairs"],
+        "nearest": totals["distance"] / totals["has_peer"],
+        "moving": totals["movers"] / totals["adults"],
+        "alignment": totals["aligned"] / totals["local"],
+        "chance": totals["permuted"] / totals["local"],
+        "excess": (totals["aligned"] - totals["permuted"]) / totals["local"],
+    }

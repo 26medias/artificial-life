@@ -11,7 +11,7 @@ from time import monotonic
 import torch
 
 from alife.analysis.estimates import paired_curves
-from alife.analysis.neighbors import Travel, movement_totals
+from alife.analysis.neighbors import Travel, movement_rates, movement_totals
 from alife.analysis.optics import recast_material
 from alife.core import gather, select
 from alife.experiments import evaluate_residents as ev
@@ -261,27 +261,16 @@ def inspect(row, optics, design=DEFAULT):
     ):
         raise ValueError("Invalid population, optics or movement ledger")
     totals = {k: float(v.sum()) for k, v in x.items()}
-    if min(totals[k] for k in ("local", "has_peer", "adults", "pairs", "probes")) <= 0:
-        raise ValueError("Too few observations to estimate movement or steering")
+    if totals["probes"] <= 0:
+        raise ValueError("Too few observations to estimate steering")
     metrics = {
-        k: totals[k] / design.worlds
-        for k in LIFE + ("pair_windows", "trio_windows", "pair_worlds", "trio_worlds")
+        **{k: totals[k] / design.worlds for k in LIFE},
+        **movement_rates(totals, design.worlds),
+        **{
+            k: totals[k] / totals["probes"]
+            for k in ("tv", "lateral", "projected", "flip", "seen")
+        },
     }
-    metrics.update(
-        {
-            "adjacent": totals["near"] / totals["pairs"],
-            "overlap": totals["overlap"] / totals["pairs"],
-            "nearest": totals["distance"] / totals["has_peer"],
-            "moving": totals["movers"] / totals["adults"],
-            "alignment": totals["aligned"] / totals["local"],
-            "chance": totals["permuted"] / totals["local"],
-            "excess": (totals["aligned"] - totals["permuted"]) / totals["local"],
-            **{
-                k: totals[k] / totals["probes"]
-                for k in ("tv", "lateral", "projected", "flip", "seen")
-            },
-        }
-    )
     return {"metrics": metrics, "totals": totals}
 
 
@@ -304,7 +293,14 @@ def summary(fits, *, repeats=32768):
         "before": data["alone"] - data["alone_transparent"],
     }
     contrasts["interaction"] = contrasts["visibility"] - contrasts["before"]
-    intervals = paired_curves({**data, **contrasts}, seed=BOOT, repeats=repeats)
+    return matched_report(
+        fits, names, {**data, **contrasts}, seed=BOOT, repeats=repeats
+    )
+
+
+def matched_report(fits, names, values, *, seed, repeats):
+    """Keep the first eye separate and keep every other eye intact on resampling."""
+    intervals = paired_curves(values, seed=seed, repeats=repeats)
     estimates = intervals.pop("estimates")
     return {
         "starts": list(r.SEEDS),

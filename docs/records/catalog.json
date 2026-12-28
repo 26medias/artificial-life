@@ -517,5 +517,10 @@
     "file": "nocturnal-reversal.json",
     "title": "Avoiding a material that now helps",
     "group": "Individual learning"
+  },
+  {
+    "file": "overlays.json",
+    "title": "Apparent group travel in separate worlds",
+    "group": "Collective movement"
   }
 ]

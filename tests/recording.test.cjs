@@ -36,6 +36,18 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file === "overlays.json") {
+      assert.equal(pair.focusBody, 6);
+      assert.equal(pair.startTick, 100);
+      assert.equal(a.frames.length, 145);
+      assert.deepEqual(
+        a.frames[100][2].filter((x) => x.at(-1)).map((x) => x[0]),
+        [5, 6, 7],
+      );
+      assert.equal(b.frames[100][1][2], 0);
+      // Only group membership can differ for body 6.
+      const focus = (row) => row[2].find((x) => x[0] === 6).slice(0, -2);
+      assert.deepEqual(a.frames.map(focus), b.frames.map(focus));
     } else if (item.file.startsWith("nocturnal-")) {
       assert.equal(pair.startTick, 48);
       assert.equal(a.frames.length, 61);

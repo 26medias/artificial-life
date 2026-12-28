@@ -393,4 +393,6 @@ Each moving body learned a link between its own senses over 48 ticks. Keeping it
 
 ## 62 · Do residents travel together when they can see each other?
 
-[Measure movement and change one neighbor's visual history](neighbors-design.md) · [Overlay paths from separate worlds](overlays-design.md)
+Traveling trios appeared in 2.7% of worlds with visible bodies and 30.5% with transparent bodies. Even bodies in separate worlds could appear to flock when the same materials drifted past. Regrouping their paths across unrelated environments brought alignment back to chance.
+
+[Study](neighbors.md) · [Design](neighbors-design.md) · [Independent-world control](overlays-design.md) · [Measurements](../results/neighbors/) · [Inspect a trio](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json)
