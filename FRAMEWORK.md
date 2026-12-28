@@ -136,6 +136,30 @@ with torch.inference_mode():
 
 Each row is one body in the first world. Action zero waits. Other actions open the corresponding inlet, starting at one. The observer can read the final amounts even on a fatal step. A survivor senses the result on its next decision. To keep the physical consequences while withholding the readings, pass `internal=False` to `build`. This feeds .5 for both readings throughout the life. The [experiment](research/hunger-design.md) also trains a controller under that restriction. [Tests](tests/test_hunger.py) compare the general engine with the faster training path through death.
 
+### Move the same intake controller onto a surface
+
+The [roaming adapter](alife/habitats/roaming.py) measures every tip on a body. An opening samples the chosen tip's cell. A mobile body also steps to the selected point. An anchored body samples without moving. A wait does neither. All residents using a cell share the available food. On an injurious cell, injury scales with the amount absorbed. The body feels the result and its remaining reserves. Only the observer sees the full map, the amount still present and the underlying effects.
+
+```python
+import torch
+from alife.habitats.roaming import build
+from alife.neural.appraisal import Appraisal
+
+torch.manual_seed(7)
+brain = Appraisal(internal=2)
+for rooted in (True, False):
+    sim = build(brain, slots=8, anchored=rooted, regrowth=0.25)
+    with torch.inference_mode():
+        state = sim.start(16, seed=189001)
+        step = sim(state)
+        rec = step.records["bodies"]
+        print(rec.observations["sites"].shape)
+        print(rec.actions["intake"][0])
+        print(rec.events["received"][0])
+```
+
+This example starts both worlds with the same untrained network and first views. Each body has its own private state. For another geometry pass `grid` and `offsets` together. For instance, `Grid(Box((4., 4., 4.), True), (5, 5, 5))` and `sphere(7)` from `alife.spatial` give each body seven probes in a periodic volume. The [transfer experiment](research/roaming-design.md) uses four probes in a plane. The volume is an interface test.
+
 ### Bound the time lost to decisions
 
 For a finite set of living states and a fixed external schedule, [hindsight](alife/analysis/survival.py) computes the greatest achievable survival at each decision on a recorded path. A transition table maps each state and action to the next state, using −1 for death. The action mask lists the opportunities at each time. It must remain valid even if earlier actions change. Each surviving step counts once.

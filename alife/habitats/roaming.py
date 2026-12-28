@@ -1,0 +1,160 @@
+"""Transfer an intake controller to local contact in a shared spatial field."""
+
+from __future__ import annotations
+
+import torch
+
+from alife.core import Engine, Founders, Organism, Outcome, Resolution, select
+from alife.habitats.mosaic import ContactBody, Mosaic, Texture
+from alife.habitats.reserves import Meal
+from alife.habitats.resource import Budget
+from alife.spatial import Box, Grid, circle
+
+DEFAULT_MEAL = Meal()
+
+
+def stores(body):
+    return torch.stack((body["energy"], body["integrity"]), -1)
+
+
+class Reach(ContactBody):
+    """Zero waits. A positive command opens the corresponding tip, starting at one."""
+
+    def __init__(self, offsets, amount, *, anchored=False):
+        super().__init__(
+            offsets, rooted=anchored, uptake=amount, work=0.0, maintenance=0.0
+        )
+
+    def develop(self, layout, placement, genes, rng):
+        return {
+            **super().develop(layout, placement, genes, rng),
+            "integrity": placement["integrity"],
+        }
+
+    def forward(self, body, actions, genes, rng):
+        command = actions["intake"]
+        site = (command - 1).clamp_min(0)
+        intent = super().forward(body, {"site": site}, genes, rng)
+        return {
+            key: select(command != 0, intent[key])
+            for key in ("velocity", "sample_delta", "demand")
+        }
+
+
+class Tips(Texture):
+    """The internal receptor and all tip measurements, including depleted cells."""
+
+    def __init__(self, grid, law, *, noise=0.025, internal=True, scramble=False):
+        super().__init__(grid, noise=noise, scramble=scramble)
+        self.law, self.internal = law, internal
+
+    def forward(self, state, group, rng):
+        obs = super().forward(state, group, rng)
+        read = self.law.sense(stores(state.groups[group].body))
+        return {
+            **obs,
+            "internal": read if self.internal else torch.full_like(read, 0.5),
+        }
+
+
+class Meadow(Mosaic):
+    """Deplete food together, apply both reserve changes, then replenish the field."""
+
+    def __init__(
+        self, grid, founders, meal=DEFAULT_MEAL, *, types=6, features=6, regrowth=0.25
+    ):
+        if meal.food <= 0:
+            raise ValueError("A full cell must contain food")
+        super().__init__(
+            grid,
+            founders,
+            Budget(reproduce=False),
+            types=types,
+            features=features,
+            stock=float(meal.food),
+            regrowth=regrowth,
+        )
+        self.meal = meal
+
+    def place(self, layout, count, rng):
+        start = super().place(layout, count, rng)
+        x = self.meal.stores.start(layout, rng.fork("reserves"))
+        return Founders(
+            start.active,
+            {
+                "position": start.placement["position"],
+                "energy": x[..., 0],
+                "integrity": x[..., 1],
+            },
+        )
+
+    def receive(self, state, key, moved, amount):
+        pop = state.groups[key]
+        safe = self.grid.sample(
+            state.fields["yield"], moved["contact"], linear=False
+        ).squeeze(-1)
+        harm = 1 - safe
+        damage = amount * harm * (self.meal.damage / self.meal.food)
+        feedback = select(amount > 0, torch.stack((safe, harm), -1))
+        after, alive = self.meal.stores.settle(
+            stores(pop.body), pop.alive, amount, damage
+        )
+        body = {
+            **pop.body,
+            **moved,
+            "energy": after[..., 0],
+            "integrity": after[..., 1],
+            "intake": amount,
+            "feedback": feedback,
+        }
+        events = {
+            "received": amount,
+            "damage": damage,
+            "touch": feedback,
+            "after": after,
+            "contact": moved["contact"],
+        }
+        return Outcome(body, alive, events=events)
+
+    def forward(self, state, intents, rng):
+        keys = sorted(state.groups)
+        moved = {
+            k: self.travel(state.fields, state.groups[k].body, intents[k]) for k in keys
+        }
+        demands = {k: intents[k]["demand"] for k in keys}
+        stock, receipts = self.distribute(state.fields["stock"], moved, demands, keys)
+        results = {k: self.receive(state, k, moved[k], receipts[k]) for k in keys}
+        fields = {**state.fields, "stock": stock}
+        fields["stock"] = self.replenish(fields)
+        return Resolution(fields, results)
+
+
+def build(
+    brain,
+    *,
+    grid=None,
+    offsets=None,
+    meal=DEFAULT_MEAL,
+    slots=1,
+    anchored=False,
+    regrowth=0.25,
+    internal=True,
+    scramble=False,
+    noise=0.025,
+    debug=False,
+):
+    """Four tips and a continuous periodic plane unless other geometry is supplied."""
+    if grid is None:
+        grid = Grid(Box((8.0, 8.0), True), (8, 8))
+    if offsets is None:
+        offsets = 1.2 * circle(4)
+    if offsets.shape[-1] != grid.box.dim:
+        raise ValueError("Use one offset component per spatial axis")
+    field = Meadow(grid, {"bodies": slots}, meal, regrowth=regrowth)
+    receptor = Tips(
+        grid, meal.stores, noise=noise, internal=internal, scramble=scramble
+    )
+    reach = Reach(offsets, meal.food, anchored=anchored)
+    return Engine(
+        field, {"bodies": Organism(slots, receptor, brain, reach)}, debug=debug
+    )
