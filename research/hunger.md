@@ -62,7 +62,7 @@ The immediate contrast varied from .006 to 20.28 points across fits. Changing en
 
 Exchanging both concentrations reproduced the donor probability exactly, as required by the wiring. Averaging each single-channel exchange over both settings of the other channel attributed 3.99 and 1.16 points of the familiar contrast to the two concentrations. Their meanings can vary by fit.
 
-A sudden reading of two integrity after the imposed waits falls outside the histories available to survivors. This test identifies a response to a signal. The [follow-up](need-design.md) changes the history and counts real decisions where eating or waiting was lethal. Neither measurement establishes a subjective emotion.
+A sudden reading of two integrity after the imposed waits falls outside the histories available to survivors. This test identifies a response to a signal. The [follow-up](need.md) changes the history and counts real decisions where eating or waiting was lethal. Neither measurement establishes a subjective emotion.
 
 ## Reproduce
 

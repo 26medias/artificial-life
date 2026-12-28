@@ -495,7 +495,9 @@ A regulator with access to internal reserves gained 3.15 steps of life in a 48-s
 
 ## 79 · Does a body need a history of hunger to risk an injury?
 
-[Experiment design](need-design.md)
+With a complete history of hunger, five of seven controllers usually risked a familiar injury when waiting meant death. The other two almost always refused. The same split appeared in free behavior, even though total survival was similar.
+
+[Study](need.md) · [Design](need-design.md) · [Measurements](../results/need/) · [Survival accounting](../FRAMEWORK.md#bound-the-time-lost-to-decisions)
 
 ## 80 · Will regulation learned in a current help a moving body?
 

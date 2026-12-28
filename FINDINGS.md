@@ -80,6 +80,12 @@ When two actions overlap, an organism can have trouble telling which one helped.
 
 ## What happens after an injury?
 
+When injury and nourishment come from the same meal, the right action depends on two competing needs. [Giving a neural regulator the body's own readings](research/hunger.md) increased survival by 3.15 steps across eight training runs. A version with faster changes to its signals survived 32 of 48 steps on average.
+
+In [a follow-up](research/need.md), refusing a familiar meal could mean starving. With a full reserve history the difference in the willingness to risk injury between hungry and frail bodies was 66 percentage points. Changing only the last reading gave 12 points. Five controllers usually ate when refusing was lethal. Two almost always refused. Their total survival was similar.
+
+### Avoiding a second collision
+
 An approaching surface hurts the body once. When the same material returns, [a body with a four-image eye avoids 85.9% of direct impacts](research/escape.md). With a single image at a time it avoids 24.0%. Both can remember the past and neither receives the surface's speed or distance. Suppressing two private forms of associative memory erases avoidance. Silencing the hormone system after the injury leaves avoidance intact.
 
 [Watch a gain and an injury change the next choice](https://26medias.github.io/artificial-life/inspect.html?record=escape-conditioning.json) · [Remove three images before the choice](https://26medias.github.io/artificial-life/inspect.html?record=escape-preview.json)
