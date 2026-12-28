@@ -298,3 +298,7 @@ Two individuals saw the same six contacts in different orders. With four learned
 ## 47 · When should a body forget what it learned?
 
 [Changing outcomes, switching cues and replaying memory retention from a stable world](revision-design.md)
+
+## 48 · Can changing how long a memory lasts help a moving body recover?
+
+[Matching pre-change lives and measuring both free movement and forecasts on common queries](relearning-design.md)
