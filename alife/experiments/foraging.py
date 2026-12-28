@@ -13,20 +13,14 @@ from alife.analysis.estimates import paired_estimate
 from alife.core import Controller, Decision, Engine, Organism, RandomStream
 from alife.experiments.appraisal import SEEDS, read
 from alife.experiments.archive import load, save
-from alife.habitats.mosaic import Texture
-from alife.habitats.network import links
 from alife.habitats.regions import (
     Deposits,
-    MarkedNetwork,
-    NearbyMarks,
     Reach,
-    Regions,
-    Traverse,
+    anatomy,
 )
 from alife.habitats.resource import Budget
 from alife.neural.appraisal import MODES
 from alife.neural.sites import categorical
-from alife.spatial import Box, Grid
 
 BODIES = ("rooted", "walker", "spatial", "graph")
 TESTS = ("usual", "shuffled", "full", "no_recall", "clamp")
@@ -134,26 +128,16 @@ def build(model, kind, condition, cfg, *, debug=False):
     if kind not in BODIES or condition not in conditions(kind, model is not None):
         raise ValueError("Unknown foraging assay")
     field = Deposits(shuffled=condition == "shuffled")
-    kwargs = {
-        "founders": {GROUP: 1},
-        "budget": cfg.budget(),
-        "field": field,
-        "regrowth": 1.0 if condition.startswith("full") else cfg.regrowth,
-        "stock": 1.0,
-    }
-    costs = {"maintenance": cfg.maintenance, "uptake": 1.0, "work": cfg.movement}
-    if kind == "graph":
-        world = MarkedNetwork(links(100, (-4, -1, 1, 4)), **kwargs)
-        sensor = NearbyMarks(noise=cfg.noise)
-        body = Traverse(**costs)
-    else:
-        d = 3 if kind == "spatial" else 2
-        length = 6 if d == 3 else 10
-        grid = Grid(Box((float(length),) * d, True), (length,) * d)
-        world = Regions(grid, **kwargs)
-        sensor = Texture(grid, noise=cfg.noise)
-        offsets = torch.cat([torch.eye(d), -torch.eye(d)])
-        body = Reach(offsets, rooted=kind == "rooted", **costs)
+    world, sensor, body = anatomy(
+        kind,
+        {GROUP: 1},
+        cfg.budget(),
+        field=field,
+        noise=cfg.noise,
+        regrowth=1.0 if condition.startswith("full") else cfg.regrowth,
+        maintenance=cfg.maintenance,
+        movement=cfg.movement,
+    )
     subject = Organism(1, sensor, Intervention(model, condition), body)
     return Engine(world, {GROUP: subject}, debug=debug)
 

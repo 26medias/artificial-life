@@ -7,9 +7,10 @@ from dataclasses import dataclass
 
 import torch
 
-from alife.core import Sensor, gather
-from alife.habitats.mosaic import ContactBody, Mosaic, digest
-from alife.habitats.network import Hopper, Network
+from alife.core import Habitat, Resolution, Sensor, gather
+from alife.habitats.mosaic import ContactBody, Mosaic, Texture, digest
+from alife.habitats.network import Hopper, Network, links
+from alife.spatial import Box, Grid
 
 
 @dataclass(frozen=True)
@@ -17,6 +18,7 @@ class Deposits:
     features: int = 6
     reliable: float = 0.85
     shuffled: bool = False
+    track_chance: bool = False
 
     def __post_init__(self):
         if self.features < 1 or not 0.5 <= self.reliable <= 1:
@@ -48,10 +50,61 @@ class Deposits:
             order = uniform("assignment", n).argsort(-1)
             marks = gather(marks, order)
             effects = gather(effects, order)
+            probability = gather(probability, order)
         return {
+            **(
+                {"chance": probability.reshape(w, *shape, 1)}
+                if self.track_chance
+                else {}
+            ),
             "texture": marks.view(w, *shape, self.features),
             "yield": effects.view(w, *shape, 1),
         }
+
+
+class Turnover(Habitat):
+    """Replace local marks and effects after settlement, preserving resource mass.
+
+    Wrap either a grid or a graph with a probability field. In every world
+    an independent draw may exchange favorable and unfavorable regions.
+    Each location's replacement draw is independent of local occupancy.
+    """
+
+    def __init__(self, habitat, *, rate, switch):
+        super().__init__()
+        if not 0 <= rate <= 1 or not 0 <= switch <= 1:
+            raise ValueError("Expected probabilities in [0, 1]")
+        self.habitat = habitat
+        self.rate, self.switch = rate, switch
+
+    def start(self, layouts, rng):
+        scene = self.habitat.start(layouts, rng)
+        fields = scene.fields
+        if "chance" not in fields or fields["chance"].shape != fields["yield"].shape:
+            raise ValueError("Track the probability of each new material")
+        return scene
+
+    def forward(self, state, intents, rng):
+        result = self.habitat(state, intents, rng)
+        fields = result.fields
+        p = fields["chance"]
+        marks = fields["texture"]
+
+        def draw(key, shape):
+            return rng.fork("turnover").fork(key).uniform(*shape, dtype=p.dtype)
+
+        exchange = draw("exchange", (p.shape[0],) + (1,) * (p.ndim - 1)) < self.switch
+        new_p = torch.where(exchange, 1 - p, p)
+        fresh = draw("fresh", p.shape) < self.rate
+        good = (draw("consequence", p.shape) < new_p).to(p.dtype)
+        texture = 2 * draw("mark", marks.shape) - 1
+        updated = {
+            **fields,
+            "chance": new_p,
+            "texture": torch.where(fresh, texture, marks),
+            "yield": torch.where(fresh, good, fields["yield"]),
+        }
+        return Resolution(updated, result.groups)
 
 
 class Regions(Mosaic):
@@ -146,3 +199,41 @@ class Traverse(Hopper):
             "demand": self.uptake * opened,
             "cost": self.maintenance + self.work * opened,
         }
+
+
+def anatomy(
+    kind,
+    founders,
+    budget,
+    *,
+    field=Deposits(),
+    noise=0.025,
+    regrowth=0.12,
+    maintenance=0.1,
+    movement=0.04,
+    dispersal=0.18,
+):
+    """Assemble interchangeable contact surfaces, receptors and intake motors."""
+    if kind not in ("walker", "spatial", "rooted", "graph"):
+        raise ValueError("Unknown contact body")
+    kwargs = {
+        "founders": founders,
+        "budget": budget,
+        "field": field,
+        "regrowth": regrowth,
+        "stock": 1.0,
+    }
+    costs = {"maintenance": maintenance, "uptake": 1.0, "work": movement}
+    if kind == "graph":
+        world = MarkedNetwork(links(100, (-4, -1, 1, 4)), **kwargs)
+        sensor = NearbyMarks(noise=noise)
+        body = Traverse(**costs)
+    else:
+        d = 3 if kind == "spatial" else 2
+        length = 6 if d == 3 else 10
+        grid = Grid(Box((float(length),) * d, True), (length,) * d)
+        world = Regions(grid, dispersal=dispersal, **kwargs)
+        sensor = Texture(grid, noise=noise)
+        offsets = torch.cat([torch.eye(d), -torch.eye(d)])
+        body = Reach(offsets, rooted=kind == "rooted", **costs)
+    return world, sensor, body

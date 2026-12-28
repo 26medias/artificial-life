@@ -97,7 +97,15 @@ class Appraisal(Controller):
         return logits, value
 
     def step(
-        self, obs, memory, *, draw=None, forced=None, levels=None, block_recall=False
+        self,
+        obs,
+        memory,
+        *,
+        draw=None,
+        forced=None,
+        levels=None,
+        block_recall=False,
+        address_shift=None,
     ):
         x = obs["sites"]
         feedback = obs["feedback"]
@@ -115,11 +123,17 @@ class Appraisal(Controller):
             reg["pool"] = levels
         pool = reg["pool"]
         if self.address_encoder is None:
+            if address_shift is not None:
+                raise ValueError("Per-body shifts require separate memory addresses")
             keys, last_key = z, memory["previous"]
         else:
             keys, last_key = self.address_encoder(x), memory["previous_key"]
             if keys.shape != z.shape:
                 raise ValueError("Memory keys must match the site embedding shape")
+            if address_shift is not None:
+                if address_shift.shape != last_key.shape:
+                    raise ValueError("Expected one address shift per body")
+                keys = keys + address_shift.unsqueeze(-2)
         book = self.book.write(
             memory,
             F.normalize(last_key, dim=-1, eps=1e-6),
