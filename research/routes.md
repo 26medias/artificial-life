@@ -6,6 +6,12 @@ Yes, when local sensations distinguish places. On a 5 × 5 plane, a body that ex
 
 ![With distinctive textures, the planner pulls ahead of the one-step controller on the second move. With four textures the planner often uses a memory formed at a different site.](../results/routes/routes.png)
 
+### Inspect one decision
+
+In [world 9 of the first fit](https://26medias.github.io/artificial-life/routes.html), the body stands at site 17. It picks motor 4 to reach nutrient A in three moves. [Empty store B instead](https://26medias.github.io/artificial-life/routes.html?need=1) and it takes a different first step, refilling in two moves. [Repeat four textures](https://26medias.github.io/artificial-life/routes.html?textures=repeated) and the same body at site 17 recalls a record from site 6. It misses A.
+
+The inspector opens this example to show both success and error. It contains all 256 worlds for each body from [the first fit](../results/routes/207101.json.gz). An [independent reader](../docs/route-book.js) reconstructs the private links and command values from the stored choices and sensory matches. The physical layout and the placement of the memory records on it are observer information. A dashed path is one possible explanation for the score, and later choices may change it.
+
 ## A body can value an old experience in a new way
 
 Start a body with both stores full. Give it a noisy twelve-channel reading of the material in contact with its body, the previous intake of two substances and its two store levels. Each movement takes it to a new reading. It learns which readings follow each motor command and how much of each substance it absorbs. Even with full stores it can sense intake. It chooses at random while exploring.

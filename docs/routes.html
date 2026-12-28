@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning a route · Artificial Life</title>
+    <meta
+      name="description"
+      content="Compare a simulated body's actual movement with the routes it learned from noisy sensations. Inspect recorded successes and failures in three worlds."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="research.css" />
+    <link rel="stylesheet" href="routes.css" />
+    <script src="route-book.js" defer></script>
+    <script src="routes.js" defer></script>
+  </head>
+  <body>
+    <a href="#controls" class="skip">Skip to controls</a>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="31" height="31" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Main">
+          <a href="index.html#study-94">Studies</a>
+          <a href="inspect.html">Inspector</a>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/routes.md"
+            >Full study ↗</a
+          >
+          <a
+            href="https://github.com/26medias/artificial-life/tree/main/results/routes"
+            >Data ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div class="eyebrow">Study 94 · Recorded decisions</div>
+          <h1>Finding the way <em>back</em></h1>
+        </div>
+        <p>
+          After 192 moves with full stores, one store empties. Can a body use
+          what it learned on the way to reach the nutrient it needs? Switch the
+          empty store or make places look alike.
+        </p>
+      </div>
+      <p id="notice" role="status">Loading the recorded worlds…</p>
+      <noscript
+        >This inspector needs JavaScript. The full study has the
+        measurements.</noscript
+      >
+      <fieldset id="controls" disabled hidden>
+        <legend class="sr">Recorded world and decision</legend>
+        <div class="settings">
+          <label
+            >Body
+            <select id="body">
+              <option value="plane">Plane</option>
+              <option value="volume">Volume</option>
+              <option value="network">Network</option>
+            </select>
+          </label>
+          <div class="setting">
+            <label for="world">World of 256</label>
+            <div class="group" id="number">
+              <button type="button" id="prev" aria-label="Previous world">
+                −
+              </button>
+              <input type="number" min="1" max="256" value="9" id="world" />
+              <button type="button" id="next" aria-label="Next world">+</button>
+            </div>
+          </div>
+          <div class="setting">
+            <span id="material">Textures</span>
+            <div
+              class="group"
+              role="group"
+              aria-labelledby="material"
+              id="textures"
+            >
+              <button type="button" data-value="distinct">Distinct</button>
+              <button type="button" data-value="repeated">Repeated</button>
+            </div>
+          </div>
+          <div class="setting">
+            <span id="nutrient">Empty store</span>
+            <div
+              class="group"
+              role="group"
+              aria-labelledby="nutrient"
+              id="need"
+            >
+              <button type="button" data-value="0">A</button>
+              <button type="button" data-value="1">B</button>
+            </div>
+          </div>
+          <label
+            >Choice rule
+            <select id="policy">
+              <option value="plan">Plan</option>
+              <option value="immediate">One step</option>
+              <option value="rewired">Rewired</option>
+              <option value="random">Random</option>
+            </select>
+          </label>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <div class="stage">
+          <div class="time">
+            <output id="clock" for="explore"></output>
+            <div class="seek">
+              <label for="explore">Explore</label>
+              <input
+                type="range"
+                min="1"
+                max="193"
+                id="explore"
+                value="193"
+                aria-label="Exploration move or start of test"
+              />
+            </div>
+            <div class="after">
+              <span id="post">After need</span>
+              <div
+                class="group"
+                role="group"
+                id="moves"
+                aria-labelledby="post"
+              ></div>
+            </div>
+          </div>
+          <div class="panels">
+            <figure>
+              <h2>Physical world</h2>
+              <div class="subtitle" id="physical"></div>
+              <svg
+                id="worldMap"
+                viewBox="0 0 366 318"
+                role="img"
+                aria-label="Physical map"
+              ></svg>
+              <figcaption id="direction"></figcaption>
+            </figure>
+            <figure>
+              <h2>Private memory</h2>
+              <div class="subtitle" id="coverage"></div>
+              <svg
+                id="memoryMap"
+                viewBox="0 0 366 318"
+                role="img"
+                aria-label="Sensory memory"
+              ></svg>
+              <figcaption id="match"></figcaption>
+            </figure>
+            <section class="choice" aria-labelledby="which">
+              <h2 id="which">Motor choice</h2>
+              <div class="subtitle" id="prediction"></div>
+              <div id="scores"></div>
+              <div id="explanation"></div>
+            </section>
+          </div>
+          <p id="summary" role="status"></p>
+        </div>
+        <div class="compare">
+          <div>
+            <h2>Same past, four choices</h2>
+            <p>First refill within six moves</p>
+          </div>
+          <div id="results"></div>
+        </div>
+      </fieldset>
+      <section class="guide" aria-label="Reading the record">
+        <div>
+          <h2>Reading the two maps</h2>
+          <p>
+            The solid arrow shows the actual movement. The small dot marks the
+            body before moving. A and B mark both supplies. The darker ring
+            marks the current need. Pale lines trace recent moves. Opposite
+            edges of the plane and of each volume axis meet. The volume appears
+            as three slices. Network connections are directed.
+          </p>
+          <p>
+            The second map places each memory at the site where the body first
+            stored that reading. The numbers are private records. One site can
+            have several records. Faint links show remembered transitions. A
+            dashed line shows one possible continuation behind the chosen score.
+            The body chooses again on each move.
+          </p>
+        </div>
+        <div>
+          <h2>What the body knows</h2>
+          <p>
+            The observer supplies both layouts. Repeating textures use four
+            materials across the world. The body senses local texture,
+            recent intake and its stores. It remembers what happened after each
+            command. The planner scores the best single intake up to six moves
+            ahead, discounting each extra move by 20%. Ties use a random draw.
+            During exploration all scores are zero.
+          </p>
+          <p>
+            One step uses immediate predictions alone. Rewired changes the
+            destinations used for foresight. Random ignores the scores. All four
+            branches begin with the same history. The inspector includes every
+            world from
+            <a href="records/routes/207101.json.gz" download>fit 207101</a>.
+            World 9 opens as an example. The
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/routes.md"
+              >report</a
+            >
+            covers all twelve fits.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
