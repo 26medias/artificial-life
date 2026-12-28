@@ -135,7 +135,14 @@ const Recording = (() => {
             (i) => Number.isInteger(i) && i >= 0 && i < rings.length,
           ) &&
           optics.proximity !== optics.present &&
-          rings.every((r) => !r.center && r.tips === rings[0].tips),
+          (optics.relative === undefined ||
+            typeof optics.relative === "boolean") &&
+          rings.every(
+            (r) =>
+              !r.center &&
+              r.tips === rings[0].tips &&
+              (!r.relative || optics.relative !== false),
+          ),
       );
     const f = data.field;
     if (f !== undefined) {
@@ -348,7 +355,9 @@ const Recording = (() => {
       near = readings[optics.proximity][slot];
     return readings[optics.present][slot].map((hit, i) => {
       const length = reach * (1 - near[i]);
-      const angle = body[4] + (i * 2 * Math.PI) / near.length;
+      const angle =
+        (optics.relative === false ? 0 : body[4]) +
+        (i * 2 * Math.PI) / near.length;
       return {
         hit: Boolean(hit),
         dx: Math.cos(angle) * length,

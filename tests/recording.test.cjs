@@ -36,6 +36,33 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("anticipation-")) {
+      assert.equal(a.frames.length, 58);
+      assert.equal(pair.optics.relative, false);
+      const swap = item.file === "anticipation-swap.json";
+      const shared = swap ? 44 : 18;
+      assert.deepEqual(a.frames.slice(0, shared), b.frames.slice(0, shared));
+      assert.deepEqual(a.rings.slice(0, shared), b.rings.slice(0, shared));
+      assert.deepEqual(a.frames[44][3], b.frames[44][3]);
+      assert.deepEqual(a.rings[44].slice(1, 4), b.rings[44].slice(1, 4));
+      assert.equal(a.frames[44][1][2], 6);
+      assert.equal(b.frames[44][1][2], 6);
+      assert.ok(a.frames[44][1][1] > 0.9);
+      assert.ok(b.frames[44][1][1] < -0.5);
+      for (const panel of pair.panels) {
+        const body = [...panel.frames[44][2][0]];
+        const measured = R.rays(pair.optics, body, panel.rings[44], 0);
+        body[4] = Math.PI / 2;
+        assert.deepEqual(
+          R.rays(pair.optics, body, panel.rings[44], 0),
+          measured,
+        );
+        assert.ok(
+          measured[24].hit &&
+            Math.abs(measured[24].dx) < 1e-8 &&
+            measured[24].dy < 0,
+        );
+      }
     } else if (item.file.startsWith("resemblance-")) {
       assert.equal(a.frames.length, 42);
       assert.equal(pair.startTick, 32);
@@ -410,6 +437,7 @@ test("rays rotate with the body and preserve blank readings", () => {
     { proximity: 0.5 },
     { present: 8 },
     { present: 1 },
+    { relative: "body" },
   ]) {
     assert.throws(() =>
       R.validate({ ...data, optics: { ...data.optics, ...spec } }),

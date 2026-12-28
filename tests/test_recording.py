@@ -12,6 +12,7 @@ from alife.analysis.recording import (
     receptor_ring,
     scalar_field,
 )
+from examples.record_anticipation import record as anticipation
 from examples.record_contact import ROOT as POLICIES
 from examples.record_contact import record as contact
 from examples.record_grazing import record as grazing
@@ -23,6 +24,31 @@ from examples.record_succession import record as succession
 
 
 class RecordingTests(unittest.TestCase):
+    def test_sensory_history_and_score_only_intervention(self):
+        pairs = []
+        for name, swapped in (("cues", False), ("swap", True)):
+            archive = json.loads(
+                Path(f"docs/records/anticipation-{name}.json").read_text()
+            )
+            pair = anticipation(exchange=swapped)
+            self.assertEqual(pair, archive)
+            self.assertFalse(pair["optics"]["relative"])
+            pairs.append(pair["panels"])
+        (first, second), (source, target) = pairs
+        self.assertEqual(first["frames"], source["frames"])
+        self.assertEqual(source["frames"][:44], target["frames"][:44])
+        self.assertEqual(source["rings"][:44], target["rings"][:44])
+        self.assertEqual(
+            second["frames"][44][2][0][9:13], target["frames"][44][2][0][9:13]
+        )
+        self.assertNotEqual(
+            source["frames"][44][2][0][9:13], target["frames"][44][2][0][9:13]
+        )
+        self.assertEqual(source["frames"][44][3], target["frames"][44][3])
+        self.assertEqual(source["frames"][44][1][2], 6)
+        self.assertEqual(source["frames"][48][1][2], 7)
+        self.assertEqual(target["frames"][-1][1][2], 6)
+
     def test_population_rows_keep_parents_within_inherited_types(self):
         original = [[7, 2, 1, 0.1, 0, 2], [8, 1, 1, 0.1, 0, -1]]
         rows = population_rows(original, [1, 0], 2, parent_property=0)

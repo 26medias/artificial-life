@@ -477,5 +477,15 @@
     "file": "succession-mixed.json",
     "title": "Which families remain?",
     "group": "Changing surfaces"
+  },
+  {
+    "file": "anticipation-cues.json",
+    "title": "One return, opposite histories",
+    "group": "Individual learning"
+  },
+  {
+    "file": "anticipation-swap.json",
+    "title": "Exchange four private scores",
+    "group": "Individual learning"
   }
 ]

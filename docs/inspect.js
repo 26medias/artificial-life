@@ -158,15 +158,19 @@
     const projected = Boolean(
       channel !== null && data.optics && $("project").checked,
     );
-    return { mode, channel, local, spec, projected };
+    const relative =
+      channel !== null && data.optics
+        ? data.optics.relative !== false
+        : Boolean(spec?.relative);
+    return { mode, channel, local, spec, projected, relative };
   }
   function bearings() {
-    const { local, spec, channel } = viewMode();
+    const { local, spec, channel, relative } = viewMode();
     $("optics-control").hidden = !data.optics || channel === null;
     const control = $("bearing");
     control.setAttribute(
       "aria-label",
-      spec?.relative || (data.optics && channel !== null)
+      relative
         ? "Bearing clockwise from the body's heading"
         : "Bearing clockwise from right",
     );
@@ -194,7 +198,7 @@
     const view = Recording.viewport(w, h, data.extent);
     ctx.fillStyle = "#0b1f23";
     ctx.fillRect(0, 0, w, h);
-    const { mode, channel, local, spec, projected } = viewMode();
+    const { mode, channel, local, spec, projected, relative } = viewMode();
     const focus = panel.byId[frame].get(selected);
     let samples = null;
     if (spec?.tips && focus && mode !== "off") {
@@ -218,9 +222,7 @@
           ? ((spec.center ?? true)
               ? ". Center then clockwise from "
               : ". Clockwise from ") +
-            (spec.relative || (channel !== null && data.optics)
-              ? "the body's heading, "
-              : "the right, ") +
+            (relative ? "the body's heading, " : "the right, ") +
             samples.map(number).join(", ")
           : ""),
     );
@@ -343,7 +345,7 @@
     frame = Math.max(0, Math.min(n - 1, frame));
     panels.forEach(map);
     if (data.field || data.rings) {
-      const { mode, local, spec, projected } = viewMode();
+      const { mode, local, spec, projected, relative } = viewMode();
       $("field-title").textContent = mode === "off" ? "" : spec.name;
       if (spec) {
         $("field-low").textContent = number(spec.range[0]);
@@ -352,9 +354,10 @@
       $("field-help").textContent = projected
         ? selected === null
           ? "Select a body to see its rays"
-          : "Solid hits · dotted blanks · 0° ahead"
+          : "Solid hits · dotted blanks · " +
+            (relative ? "0° ahead" : "0° right")
         : local
-          ? data.optics || spec.relative
+          ? relative
             ? "Select a reading · 0° ahead"
             : "Select a reading · clockwise from right"
           : mode === "map"

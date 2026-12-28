@@ -101,7 +101,7 @@ class Conflict(Probe):
         return History(history.tick, f, history.body, history.memory)
 
     @torch.no_grad()
-    def learn(self, model, polarity, *, delay=8, intervention="intact"):
+    def learn(self, model, polarity, *, delay=8, intervention="intact", capture=None):
         length = self.conditioning * len(POSITIVE)
         if delay < 1 or length + delay + self.horizon > self.cfg.steps:
             raise ValueError("Invalid empty interval")
@@ -117,6 +117,8 @@ class Conflict(Probe):
             move = model.step(
                 obs, history.memory, {}, forced=rest, intervention=intervention
             )
+            if capture is not None:
+                capture(t, history.fields, history.body, obs, move)
             f, b, _ = self.course.advance(history.fields, history.body, move.actions, t)
             history = History(t + 1, f, b, move.memory)
             trace.append(b["feedback"])

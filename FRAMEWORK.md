@@ -579,3 +579,51 @@ python -m examples.record_succession --out runs/fields
 ```
 
 Load either recording from `runs/fields` using **Open JSON**. Supply `--seed` for a different world or `--fit` for a saved controller pair. These examples use frozen policies. The surface changes with use, and in the second example reproduction changes which policies remain in the population.
+
+## Let each body learn which sensory comparisons to trust
+
+[Memory module](alife/neural/evidence.py) · [Paired forecast study](research/evidence.md) · [Movement adapter](alife/neural/anticipation.py) · [Controlled return design](research/anticipation-design.md)
+
+A `PredictiveMemory` stores events that an individual has experienced. Its shared sensory projection gives several ways to compare measurements. Each comparison uses its own part of that projection. At a contact, the memory checks the outcome each comparison would have predicted using only earlier records. A body's private scores accumulate the log probabilities of the actual outcomes. The scores then determine which comparisons have the most influence on the next forecast.
+
+```python
+from pathlib import Path
+import torch
+from alife.core import Layout
+from alife.experiments.evidence import SEEDS, read, sequence, TASK
+
+module = read(Path("results/evidence/policies"), "adaptive", SEEDS[0])
+layout = Layout(16, 1, torch.device("cpu"))
+state = module.initial(layout)
+image, contact, outcome = sequence(155001, 0, TASK, layout.worlds, 10)
+
+with torch.inference_mode():
+    for t in range(10):
+        # Each example has a single visible measurement at this instant.
+        cues = image[:, None, t:t+1]
+        forecast, strength = module(cues, state)
+        state = module.write(
+            state, contact[:, t:t+1], outcome[:, t:t+1], layout.founders()
+        )
+print(forecast.shape, strength.shape)
+print(state["scores"][0, 0].softmax(-1))
+```
+
+Use local measurements shaped `[world, slot, site, channel]` for a read. It returns one probability vector and one measure of support per site. An empty memory gives a uniform distribution and zero support. The example supplies one encounter at a time. A moving organism may read many sites for many ticks without a write. A write takes one contact vector and one nonnegative outcome-count vector per slot, plus a boolean mask of real contacts. A zero total leaves the store unchanged. `predict_sequence` is a batched training shortcut for streams containing an actual contact at every step. Both modes keep scores even when the oldest event is displaced.
+
+Use `Evidence(channels=..., outcomes=..., heads=..., width=..., count=...)` to configure another sensor or outcome vocabulary. A fresh projection needs training on appropriate observations. In the movement adapter, sight and touch share an eight-channel encoding. A body without this sensory correspondence needs a different adapter or training setup.
+
+### Inspect two histories before an action
+
+[Opposite histories](https://26medias.github.io/artificial-life/inspect.html?record=anticipation-cues.json) · [Exchange only the scores](https://26medias.github.io/artificial-life/inspect.html?record=anticipation-swap.json) · [Export code](examples/record_anticipation.py)
+
+In the first recording, compare the return at tick 44. Select bearing **270°**. Both bodies see the same slowly moving surface. The signal for expected benefit minus injury is +.85042 in one body and −.94763 in the other. To see which experiences differed, jump to tick 18. In the second recording the histories match through tick 43. The intervention replaces only the four private scores immediately before the decision at tick 44. The values labeled Head 1 through Head 4 are the resulting normalized weights. Recall, movement and regulatory signals can then change together.
+
+The returned surface happens to cause injury in this trial. Its actual effect is drawn independently of the six contacts. The first body reaches it and receives that outcome at tick 48. This recording illustrates a prediction and a decision. Estimate the consequences of acting on predictions using the free movement tests.
+
+This body has a fixed array. It can move in any direction without turning its receptors. Use `optics={"relative": False, "reach": 2, "proximity": 1, "present": 2}` in a paired recording to project such rays from world positive x. Optical recordings default to bearings relative to body heading.
+
+```bash
+python -m examples.evidence
+python -m examples.record_anticipation --out runs/forecast-replay
+```

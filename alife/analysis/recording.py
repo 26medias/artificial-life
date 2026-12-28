@@ -304,15 +304,21 @@ def comparison(
     ):
         raise ValueError("Give each population a distinct display name")
     if optics is not None and (
-        set(optics) != {"proximity", "present", "reach"}
-        or any(type(v) is not int for v in optics.values())
+        set(optics) - {"relative"} != {"proximity", "present", "reach"}
+        or type(optics.get("relative", True)) is not bool
+        or any(type(optics[k]) is not int for k in ("proximity", "present", "reach"))
         or not 0 <= optics["reach"] < len(properties)
         or not 0 <= optics["proximity"] < len(rings)
         or not 0 <= optics["present"] < len(rings)
         or optics["proximity"] == optics["present"]
-        or any(r["center"] or r["tips"] != rings[0]["tips"] for r in rings)
+        or any(
+            r["center"]
+            or r["tips"] != rings[0]["tips"]
+            or (r.get("relative") and not optics.get("relative", True))
+            for r in rings
+        )
     ):
-        raise ValueError("Optical overlays require a common set of body-relative rays")
+        raise ValueError("Optical overlays require a common set of rays")
     if len(rings) > 16 or len({r["name"] for r in rings}) != len(rings):
         raise ValueError("Use at most 16 uniquely named receptor rings")
     panels = []
