@@ -1089,6 +1089,8 @@ print("Living", state.groups["cohort"].size.tolist())
 
 This CPU example produced 45 births across 16 worlds. Replace `"lethal"` with `"harmless"` to disable mortality from capture alone. Replace `"adapted"` with `"masked"` to make the second lineage use the same steering weights as the first with reduced optical sensitivity. Both of these comparisons keep the hunter and the feeding dynamics. A [census](alife/experiments/succession.py) can follow families despite slot reuse. Its optional `observe(tick, before, step)` callback receives a one-based count of completed movements, the state that generated the movement and the resulting transition.
 
+[Follow one of the founding families](https://26medias.github.io/artificial-life/inspect.html?record=mixed-travel.json). Step from tick 45 to 46, then select offspring 14 on the right. Its first offspring appears at tick 252. The two panels use the same founder assignments and random streams. A difference in mortality can change the hunter’s next target and the soil under other bodies. Recreate this additional CPU trial with `python -m examples.record_mixed_travel`.
+
 ## Predict the first departure from a routine
 
 Run a controlled copy that must take a particular option. Let the body move, react to its own sensors and update private state after every decision. Keep all physical disturbances fixed, with independent uniform draws used only to select an option. Collect the probabilities the selector proposed **before** the intervention. The [first departure analysis](alife/analysis/departure.py) computes the chance of trying any other option while the body is still on that path.

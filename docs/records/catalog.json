@@ -547,5 +547,10 @@
     "file": "choice-report.json",
     "title": "A meal that changed a later movement",
     "group": "Individual learning"
+  },
+  {
+    "title": "One founder, two futures",
+    "file": "mixed-travel.json",
+    "group": "Changing surfaces"
   }
 ]

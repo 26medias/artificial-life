@@ -331,6 +331,11 @@ test("paired spatial records have synchronized times and matching initial bodies
             }
         }
       }
+    } else if (item.file === "mixed-travel.json") {
+      assert.equal(a.frames.length, 257);
+      assert.equal(a.frames[0][2].length, 15);
+      assert.deepEqual(a.layers[0], b.layers[0]);
+      assert.deepEqual(pair.populations, ["Ordinary", "Adapted", "Hunter"]);
     } else if (item.file.startsWith("community-")) {
       assert.equal(a.frames.length, 401);
       for (const panel of pair.panels) {
@@ -655,4 +660,35 @@ test("a changed meal alters the choice only on the following draw", () => {
   assert.equal(b.frames[64][1][1], 0);
   assert.notDeepEqual(a.frames[65][2][0].slice(1, 3), b.frames[65][2][0].slice(1, 3));
   assert.ok(a.frames.at(-1)[1][3] > b.frames.at(-1)[1][3]);
+});
+
+test("a catch changes the continuation of a founding family", () => {
+  const data = R.validate(read("mixed-travel.json"));
+  const [a, b] = data.panels;
+  assert.deepEqual(a.frames.slice(0, 39), b.frames.slice(0, 39));
+  assert.deepEqual(a.rings.slice(0, 39), b.rings.slice(0, 39));
+  const left = R.families(a.frames, data.parentProperty);
+  const right = R.families(b.frames, data.parentProperty);
+  const founder = data.focusBody;
+  assert.equal(R.identity(data.populations, founder), "Ordinary #5");
+  assert.equal(left.get(founder).last, 45);
+  assert.deepEqual(left.get(founder).children, []);
+  const child = right.get(founder).children[0];
+  assert.equal(R.identity(data.populations, child), "Ordinary #14");
+  assert.equal(right.get(child).first, 159);
+  const grandchild = right.get(child).children[0];
+  assert.equal(R.identity(data.populations, grandchild), "Ordinary #17");
+  assert.equal(right.get(grandchild).first, 252);
+  for (const panel of data.panels) {
+    for (const [time, [ordinary, adapted], bodies] of panel.frames) {
+      assert.equal(ordinary + adapted + 1, bodies.length);
+      assert.equal(bodies.filter(([id]) => id % 3 === 2).length, 1);
+      bodies.forEach(([id], slot) => {
+        if (id % 3 === 1) {
+          const returns = panel.rings[time][2][slot];
+          assert.ok(returns.every((x) => x === 0 || x > 0.5));
+        }
+      });
+    }
+  }
 });
