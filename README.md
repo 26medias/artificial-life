@@ -165,7 +165,7 @@ A different path to the behavior uses [reinforcement learning](research/signalin
 
 ## Browser experiments
 
-[**Test a trained eye**](https://26medias.github.io/artificial-life/vision.html) · [Experimental design](research/looming-design.md) · [Browser checks](tests/eye.test.cjs)
+[**Test a trained eye**](https://26medias.github.io/artificial-life/vision.html) · [Prediction accuracy and limits](research/looming.md) · [Browser checks](tests/eye.test.cjs)
 
 Change a trajectory. The final image can stay the same while an approaching surface starts moving away. Compare two neural forecasts against the actual time of contact. Try doubling the size, distance and speed of a surface to see how the same four images can lead to different outcomes.
 

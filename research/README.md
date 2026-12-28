@@ -315,4 +315,6 @@ After the first unexpected reversal, a trained regulator kept 5% of the previous
 
 ## 51 · Can a body foresee contact from images alone?
 
-[Learning future skin signals, matched approaches, near misses and optically identical worlds](looming-design.md)
+Four panoramic images cut contact prediction loss by 37% compared with a single image. When the last panorama was identical, the history model ranked a direct approach above a retreat in 94% of pairs. Doubling the surface’s size, distance and speed made it possible to change the outcome without changing a single pixel.
+
+[Study](looming.md) · [Design](looming-design.md) · [Measurements](../results/looming/) · [Test the two eyes](https://26medias.github.io/artificial-life/vision.html)
