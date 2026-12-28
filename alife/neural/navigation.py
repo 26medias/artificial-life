@@ -8,7 +8,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from alife.core import Controller, Decision, Layout
+from alife.core import Controller, Decision, Layout, select
 from alife.spatial import circle
 
 from .encoding import AttentionPool, PointCodec
@@ -159,6 +159,25 @@ class Navigator(Controller):
             reconstruction,
         )
 
+    def associate(
+        self,
+        memory,
+        genes,
+        effect,
+        touched,
+        *,
+        signature,
+        queries,
+        contact,
+        image,
+        visible,
+    ):
+        """Update a private store and query it at every sensory bearing."""
+        records = self.memory.write(memory, signature, effect, touched)
+        if "memory_capacity" in genes:
+            records = self.memory.limit(records, genes["memory_capacity"])
+        return records, self.memory(queries, records)
+
     def step(
         self, obs, memory, genes, *, draw=None, intervention="intact", forced=None
     ):
@@ -186,11 +205,21 @@ class Navigator(Controller):
         context = h
         if self.spec.modular:
             context = torch.cat((h, memory["pool"]), -1)
-            records = self.memory.write(memory, signature, effect, touched)
-            if "memory_capacity" in genes:
-                records = self.memory.limit(records, genes["memory_capacity"])
+            visible = (
+                present if intervention != "no_spectrum" else torch.zeros_like(present)
+            )
+            records, recall = self.associate(
+                memory,
+                genes,
+                effect,
+                touched,
+                signature=signature,
+                queries=queries,
+                contact=skin,
+                image=select(visible, obs["spectrum"]),
+                visible=visible,
+            )
             state.update(records)
-            recall = self.memory(queries, records)
             weights, rate = self.plastic.write(
                 memory["weights"], signature, effect, context, touched
             )
