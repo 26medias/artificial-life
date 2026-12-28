@@ -130,13 +130,28 @@ def create(seed, mode, protocol=DEFAULT, *, source=c.ROOT):
 
 
 def train(
-    seed, mode, device="cpu", *, protocol=DEFAULT, graph=False, every=25, source=c.ROOT
+    seed,
+    mode,
+    device="cpu",
+    *,
+    protocol=DEFAULT,
+    graph=False,
+    every=25,
+    source=c.ROOT,
+    population_seed=None,
 ):
     if graph and torch.device(device).type != "cuda":
         raise ValueError("CUDA graph training needs a CUDA device")
     brain, settings = create(seed, mode, protocol, source=source)
     engine = build(brain, optics(mode), protocol).to(device)
-    batches = Windows(engine, protocol.fit.worlds, protocol.steps, seed)
+    if population_seed is not None:
+        settings["population_seed"] = population_seed
+    batches = Windows(
+        engine,
+        protocol.fit.worlds,
+        protocol.steps,
+        settings.get("population_seed", seed),
+    )
     trainer = PopulationTrainer(
         engine,
         GROUP,
@@ -182,7 +197,11 @@ def train(
     }
 
 
-def validate(data, seed, mode, protocol=DEFAULT, *, source=c.ROOT):
+def validate(
+    data, seed, mode, protocol=DEFAULT, *, source=c.ROOT, population_seed=None
+):
+    if data.get("population_seed") != population_seed:
+        raise ValueError("The training population seed changed")
     model, metadata = create(seed, mode, protocol, source=source)
     return escape.restore(model, data, metadata, protocol.fit.batches)
 
