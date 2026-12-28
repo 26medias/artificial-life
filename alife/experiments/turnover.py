@@ -12,8 +12,7 @@ import torch
 from alife.core import Genome, Trait
 from alife.experiments import mixed_travel as m
 from alife.experiments.archive import load, save
-from alife.learning.segments import Segment, signature
-from alife.learning.windows import DrawTable
+from alife.learning.segments import rollout
 
 p, s, GROUP = m.p, m.s, m.e.GROUP
 OUT = Path("runs/turnover/calibration")
@@ -61,34 +60,6 @@ class Steering(Genome):
                 ),
             }
         return {**parents, **super().inherit(parents, rng)}
-
-
-def rollout(sim, state, schedule, measure, *, block=BLOCK, capture=0):
-    """Keep individual histories continuous, renewing only the table of draws."""
-    if (
-        not schedule
-        or schedule[0] <= state.tick
-        or tuple(sorted(set(schedule))) != tuple(schedule)
-        or block < 1
-        or any((t - state.tick) % block for t in schedule)
-        or capture
-        and block % capture
-    ):
-        raise ValueError(
-            "Align increasing checkpoints, random blocks and capture length"
-        )
-    requests = signature(sim, state)
-    segment = Segment(sim, measure, capture=capture)
-    totals = None
-    while state.tick < schedule[-1]:
-        draws = DrawTable(
-            block, state.device, (state.seed << 32) + state.tick, requests
-        )
-        state, trace = segment(state, draws, block, offset=0)
-        part = trace.sum(0, dtype=torch.float64)
-        totals = part if totals is None else totals + part
-        if state.tick in schedule:
-            yield state, totals
 
 
 def events(before, step):

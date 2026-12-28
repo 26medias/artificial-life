@@ -110,3 +110,37 @@ class Segment:
             trace = torch.stack(samples)
             state = state.clone()
         return replace(state, tick=tick + steps, seed=seed), trace
+
+
+def rollout(sim, state, schedule, measure, *, block=32, capture=0):
+    """Keep individual histories continuous, renewing only the table of draws."""
+    """Yield a state and cumulative world-level measurements at each checkpoint.
+
+    Roll out a closed history in blocks while replacing only its random draws.
+    The named streams are keyed by the initial seed and the absolute block
+    start. Supply a stationary engine, as required by Segment.
+    """
+    if (
+        not schedule
+        or schedule[0] <= state.tick
+        or tuple(sorted(set(schedule))) != tuple(schedule)
+        or block < 1
+        or any((t - state.tick) % block for t in schedule)
+        or capture
+        and block % capture
+    ):
+        raise ValueError(
+            "Align increasing checkpoints, random blocks and capture length"
+        )
+    requests = signature(sim, state)
+    segment = Segment(sim, measure, capture=capture)
+    totals = None
+    while state.tick < schedule[-1]:
+        draws = DrawTable(
+            block, state.device, (state.seed << 32) + state.tick, requests
+        )
+        state, trace = segment(state, draws, block, offset=0)
+        part = trace.sum(0, dtype=torch.float64)
+        totals = part if totals is None else totals + part
+        if state.tick in schedule:
+            yield state, totals
