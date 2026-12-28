@@ -441,7 +441,9 @@ When scraping stopped exposing food, the chance of trying a different motor with
 
 ## 70 · Does an inherited way of traveling spread when other bodies can compete?
 
-[Experiment design](mixed-travel-design.md)
+Families with ordinary vision took 56.85% of time lived when seven of 14 founders could see peers. One such founder among thirteen adapted rivals lost share on average. Lethal capture reduced the advantage of ordinary vision.
+
+[Study](mixed-travel.md) · [Design](mixed-travel-design.md) · [Measurements](../results/mixed-travel/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=mixed-travel.json)
 
 ## 71 · Can individual selection favor trying a costly alternative?
 

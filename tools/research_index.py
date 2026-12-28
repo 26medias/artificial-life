@@ -16,7 +16,7 @@ TOPICS = {
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62, 65),
-    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63),
+    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63, 70),
 }
 # Each preview opens on one documented trial. Estimates come from the report.
 REPLAYS = {
@@ -42,6 +42,7 @@ REPLAYS = {
     65: "surface-peers",
     66: "surface-disk",
     68: "choice-report",
+    70: "mixed-travel",
 }
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 HEADING = re.compile(r"^## (\d+) · (.+)$", re.M)

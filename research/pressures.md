@@ -117,4 +117,4 @@ python -m alife.experiments.evaluate_pressures --device cuda
 python -m alife.experiments.apparent_turn --root runs/pressures
 ```
 
-The [next experiment](mixed-travel-design.md) removes the assumption of shared weights. Individuals must pay for their own young while other families use the same ground.
+The [next experiment](mixed-travel.md) removes the assumption of shared weights. Individuals must pay for their own young while other families use the same ground.
