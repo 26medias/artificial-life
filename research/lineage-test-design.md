@@ -34,3 +34,9 @@ Repeat with a moving body on the same supply rate and with the latent controller
 Use CPU donor draws keyed by 201101 through 201116 in fit order. Use seed 202101 through 202116 for the CUDA ground and decision streams, 32-decision blocks and 32,768 paired resamples of whole fits with seed 201201 for descriptive pointwise 95% intervals. Mark the estimate undefined if a fit has no occupied source world. Do not drop the fit.
 
 This is a competition between two equally common founder types. A lineage can do well in that setting and still fail when rare. Sampling surviving genomes conditions on the outcome of evolution. The study cannot establish that every proposed mutation would have been beneficial to its ancestor, or that a negative integrity weight makes injury desirable.
+
+## Additional ground sample
+
+The first implementation check used fit 187117 on CPU, then CUDA with seed 202101. Both identical competitions gave an exact zero. For the outflow change the CPU difference was +1.22 bodies and the CUDA difference was −0.75. The same integer seed on these backends produces different ground, positions and future draws. A second backend is useful as a separate sample. It is not a controlled test of numerical precision.
+
+Keep the CUDA comparison as planned. Repeat the identical and no-outflow comparisons with the immediate controller and anchored body on CPU for every fit. Use the same sampled donors and paired position exchange. Archive these histories separately, report the two estimates side by side and do not count the CPU runs as new independently trained policies. This check was added after seeing the two results for fit 187117.
