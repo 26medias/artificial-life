@@ -346,6 +346,28 @@ test("paired spatial records have synchronized times and matching initial bodies
             }
         }
       }
+    } else if (item.file === "roaming.json") {
+      assert.equal(a.frames.length, 15);
+      assert.deepEqual(a.frames.slice(0, 4), b.frames.slice(0, 4));
+      assert.deepEqual(a.layers.slice(0, 5), b.layers.slice(0, 5));
+      assert.deepEqual(a.frames[4][1], [7, 8, 1.25, 0]);
+      assert.deepEqual(b.frames[4][1], [7, 8, 5, 0]);
+      for (let t = 0; t < 14; ++t) {
+        assert.deepEqual(a.rings[t].slice(2), b.rings[t].slice(2));
+        assert.deepEqual(b.rings[t][1][0], [0, 0, 0, 0]);
+        for (const panel of [a, b]) {
+          const row = panel.frames[t][2][0];
+          const sum = panel.rings[t][0][0].reduce((x, y) => x + y, row[6]);
+          assert.ok(Math.abs(sum - 1) < 0.00003);
+        }
+        if (t < 4) continue;
+        assert.equal(a.frames[t][2][0][5], 4);
+        assert.equal(a.frames[t][1][0], 7 - 0.75 * (t - 4));
+        assert.equal(a.frames[t][1][2], 1.25);
+      }
+      assert.deepEqual(a.frames[13][2][0].slice(-2), [0, 12]);
+      assert.equal(a.frames[14][2].length, 0);
+      assert.equal(b.frames[14][2].length, 1);
     } else if (item.file === "mixed-travel.json") {
       assert.equal(a.frames.length, 257);
       assert.equal(a.frames[0][2].length, 15);

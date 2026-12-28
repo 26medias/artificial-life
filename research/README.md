@@ -501,7 +501,9 @@ With a complete history of hunger, five of seven controllers usually risked a fa
 
 ## 80 · Will regulation learned in a current help a moving body?
 
-[Experiment design](roaming-design.md)
+A controller trained to open two inlets gained 11.69 steps from sensing its reserves when it moved through a four-tip body. Recalling past meals helped it while moving, but cost 5.84 steps when anchored on slowly replenishing ground.
+
+[Study](roaming.md) · [Design](roaming-design.md) · [Measurements](../results/roaming/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json)
 
 ## 81 · When can a useful memory lead to starvation?
 

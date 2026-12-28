@@ -31,6 +31,11 @@ PATHS = {
         (11, 24, 37, 38, 39),
         "See how selection changes memory capacity, recognition and even the appearance of organisms that others learn to recognize.",
     ),
+    "hunger": (
+        "Hunger and injury",
+        (78, 79, 80),
+        "Follow one controller from competing needs to movement. See how an accurate memory of a harmless meal can lead to starvation.",
+    ),
     "senses": (
         "Sight and smell",
         (58, 59, 60, 61, 63, 64),
@@ -58,7 +63,7 @@ TOPICS = {
         77,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79),
-    "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66),
+    "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66, 80),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62, 65, 72, 75, 82),
     "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63, 70, 71, 74),
 }
@@ -88,6 +93,7 @@ REPLAYS = {
     68: "choice-report",
     70: "mixed-travel",
     77: "recall",
+    80: "roaming",
 }
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 HEADING = re.compile(r"^## (\d+) · (.+)$", re.M)
