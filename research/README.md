@@ -115,7 +115,9 @@ After 3,000 generations of selection on individual energy, unexposed neighbors c
 
 ## 17 · Can the environment hold a private memory?
 
-[Intervention and factorial design](field-memory-design.md)
+In 48 populations raised in isolation, substituting the final scent from a life with the opposite outcome reduced successful intake from .846 to .731. Replacing the full history of scent readings gave .404. In some populations, changing the last reading had almost no effect even when the earlier ones mattered a great deal.
+
+[Private memory tests](field-memory.md) · [Intervention and factorial design](field-memory-design.md) · [Per-trial data](../results/field-memory/)
 
 ## 18 · Does individual survival favor coordination?
 
