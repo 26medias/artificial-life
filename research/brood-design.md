@@ -21,3 +21,11 @@ An individual that successfully reproduces will feel the drop in both reserves i
 Before testing evolution, choose a birth threshold using separate pilot worlds. Keep the two genes at zero. Use training seeds 187101 and 187102 of the immediate and latent controllers, with 32 worlds per seed, mode and body. Use seeds 193001 and 193002 for fresh starts and draws respectively by training seed, matched across the two controllers, three settings and three thresholds. Keep all worlds for 512 decisions without replacing extinct populations. Record counts at 64, 128, 256 and 512.
 
 Test thresholds 10, 8 and 6. Take the highest threshold at which each setting under the immediate controller retains at least half of its 64 worlds and median births per starting world reach 24. Use the midpoint of the central two counts. Report the latent results separately and use no genetic outcomes to pick a threshold. If none qualify, report the failure before adjusting the design. This pilot can establish that a world sustains reproduction. It cannot demonstrate selection for any trait.
+
+## The first habitat failed this test
+
+Among the 64 anchored populations with the immediate controller, the counts still occupied were **12, 11 and 2**, in threshold order. None reached 32. The mobile counts were 53, 54 and 54. With food moving under the tips all 64 survived at each threshold. We specified the following extension once those results were in, before testing other rates.
+
+Keep the most demanding threshold of ten. Change only the fraction of missing stock that returns. Test .30, .35, .375, .40, .425, .45 and .50 in the anchored setting with the two immediate policies and the same calibration starts. Measure all seven. Select the **lowest** rate meeting the same occupancy and median birth criteria. At that rate check mobility and transport, then measure the three settings with the two latent controllers. Keep these calibration cases outside the evolution estimates.
+
+Also keep .25 as an adverse environment. There may be few descendants, including none in some blocks. An extinct world supplies information about persistence even if it can supply no new individuals for a transfer test.
