@@ -600,3 +600,7 @@ Learning which memory to use raised the lower of two stores from 40.10% to 40.89
 ## 99 · Can a body find its way back between grid points?
 
 [Experiment design](wayfinding-design.md)
+
+## 100 · Can a body learn to use its own movement to find its way back?
+
+[Experiment design](odometry-design.md)
