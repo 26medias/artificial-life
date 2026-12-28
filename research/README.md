@@ -413,4 +413,6 @@ After one day, individuals recalled whether a material helped or hurt with 79% a
 
 ## 66 · Will selection for feeding favor moving a loose object?
 
-[Experiment design](abrasion-design.md) · [First generation comparison](first-draw-design.md)
+A controller selected for intake pushed a rough disk and fed on the trail. Scraping supplied 10.14 of 13.02 food units. Some untrained networks already pushed effectively. After selection, fresh networks from the same searches did so much more consistently.
+
+[Study](abrasion.md) · [Design](abrasion-design.md) · [First generation comparison](first-draw-design.md) · [Measurements](../results/abrasion/) · [Watch a push](https://26medias.github.io/artificial-life/inspect.html?record=surface-disk.json)

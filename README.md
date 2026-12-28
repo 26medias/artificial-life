@@ -133,6 +133,14 @@ When the world changed, [gradual forgetting](research/relearning.md) cut injurie
 
 Facing an [active pursuer](research/pursuer.md) exposed a limit. An early injury report bought about 14 ticks of life at one speed and cost about 31 at another. [Replay an encounter](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json) to see how the same response can have different consequences.
 
+## Can a body discover a use for a loose object?
+
+A body could steer, see nearby surfaces and feel the ground. The only score was food eaten. All eight searches selected controllers that pushed a disk and fed on the trail. [Watch the disk move at tick 11](https://26medias.github.io/artificial-life/inspect.html?record=surface-disk.json). The first extra food arrives at tick 19.
+
+The body took 13.02 units on average. Replaying its paths without the disk scraping the ground left 2.88. Some random networks were already effective. [Picking the best starting candidate](research/abrasion.md) gave most of the benefit. Continued selection made useful pushing more common. The controller kept pushing a fixed disk, even when it gained nothing from doing so.
+
+[![Measured intake and food made available by pushing before and after selection](results/abrasion/abrasion.png)](research/abrasion.md)
+
 ## Can groups discover flocking?
 
 An apparent flock can form even when each body lives alone. [Follow body 6 in two overlays](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json). Eight isolated bodies meet the same kinds of drifting materials on the left. At tick 100, three of them pass the group travel test. In the [full comparison](research/neighbors.md), rearranging the same paths across unrelated environments brought alignment back to chance.
