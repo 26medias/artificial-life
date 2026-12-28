@@ -153,6 +153,27 @@ class Associations(Episodes):
         return out
 
 
+def delta_update(weights: Tensor, key: Tensor, target: Tensor, rate: Tensor) -> Tensor:
+    """One private prediction-error update, with one scalar rate per body.
+
+    A target can come from a second receptor array or from later feedback.
+    With unit keys and rates in [0, 1] the prediction on this key moves
+    toward the target without overshoot. The caller handles decay and gating.
+    """
+    if (
+        min(key.ndim, target.ndim) < 1
+        or key.shape[:-1] != target.shape[:-1]
+        or weights.shape != (*key.shape, target.shape[-1])
+        or rate.shape != key.shape[:-1]
+    ):
+        raise ValueError("Supply matching private weights, key, target and rate")
+    prediction = (key.unsqueeze(-2) @ weights).squeeze(-2)
+    change = key.unsqueeze(-1) * ((target - prediction) * rate.unsqueeze(-1)).unsqueeze(
+        -2
+    )
+    return weights + change
+
+
 class PlasticMap(nn.Module):
     """A private linear layer fitted online with a gated delta rule.
 
@@ -174,10 +195,8 @@ class PlasticMap(nn.Module):
 
     def write(self, weights, key, target, context, valid, bias: Tensor | float = 0.0):
         previous = self.retention * weights
-        prediction = (key.unsqueeze(-2) @ previous).squeeze(-2)
-        rate = (self.gate(context) + bias).sigmoid() * valid.unsqueeze(-1)
-        change = key.unsqueeze(-1) * ((target - prediction) * rate).unsqueeze(-2)
-        return previous + change, rate.squeeze(-1)
+        rate = (self.gate(context) + bias).sigmoid().squeeze(-1) * valid
+        return delta_update(previous, key, target, rate), rate
 
     def forward(self, queries, weights):
         return queries @ weights

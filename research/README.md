@@ -374,3 +374,7 @@ A body stored the effects of two contacts through sight. It recalled the right o
 ## 59 · Can a body trained to move by sight use smell in the dark?
 
 [Persistent chemical trails, motor training in light and a midlife change of sense](nocturnal-design.md)
+
+## 60 · Can an individual learn the link between its own senses?
+
+[Private synapses, swapped observations and a change of receptor wiring](calibration-design.md)

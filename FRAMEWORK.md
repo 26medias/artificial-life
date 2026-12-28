@@ -132,6 +132,32 @@ assert query.shape == z["light"].shape == (16, 12)
 
 These initial weights are random. The [paired sensory experiment](research/coincidence-design.md) trains on simultaneous observations, freezes the encoders and uses `Episodes` to associate a stored key with the effect of a contact. Matching uses other worlds only during training. The private reader works with one body's own sensory history.
 
+### Learn a sensory association inside one life
+
+[Pairing](alife/neural/pairing.py) learns to predict a vector from a second vector measured at the same time. Pass one reading per body, such as the outputs of two sensory encoders. The weights belong in the controller's private state. Each newborn starts from zero. No negative examples, labels or measurements from other organisms are needed.
+
+```python
+import torch
+from alife.core import Layout
+from alife.habitats.trails import Trails, environment, sense
+from alife.neural.pairing import Pairing
+
+layout = Layout(16, 1, torch.device("cpu"))
+link = Pairing(9, 6, rate=0.1)
+weights = link.initial(layout)
+scene = Trails()
+for i in range(8):
+    both = sense(scene, environment(scene, 16, 73, i))
+    light = both["light"].mean((1, 2))[:, None]
+    odor = both["odor"].mean((1, 2))[:, None]
+    odor = odor - odor.mean(-1, keepdim=True)
+    weights = link.observe(weights, odor, light)
+prediction = link(weights, odor)
+assert prediction.shape == (16, 1, 6)
+```
+
+The inputs and predicted directions are normalized. The update skips a blank vector in either sense. Pass a boolean `valid` mask shaped like `[world, slot]` to limit updates to a subset of bodies. A probe can read any number of times without updating. The [private calibration test](research/calibration-design.md) changes the input wiring and uses entirely new materials for its probes.
+
 ## A recurrent brain for a variable number of sites
 
 `alife.neural.sites.SiteBrain` implements the controller interface for a body that can address one local site per action. The receptor contract is a tensor called `sites` with axes [world, slot, site, measurement] and a tensor called `feedback` with axes [world, slot, effect]. The action is one integer `site` per organism. The decoder has shared weights across sites. The number and order of sites can change between steps. A spatial head can use a site to address a direction, a field sample or a nearby location. A controller for a different action space can reuse the components separately.
