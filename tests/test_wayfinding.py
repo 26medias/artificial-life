@@ -13,6 +13,7 @@ from alife.analysis.exploration import Design
 from alife.core import RandomStream
 from alife.experiments import exploration as training
 from alife.experiments import wayfinding as e
+from alife.experiments.archive import load
 from alife.habitats import wayfinding as h
 from alife.learning import routes as learning
 from alife.neural.exploration import ExploringRoutes
@@ -120,7 +121,7 @@ class Recording(unittest.TestCase):
             for operation in ("audit", "reproduce"):
                 other = test.trial(SEED, out, **kwargs, **{operation: True})
                 self.assertTrue(other[e.PRIMARY].equal(row[e.PRIMARY]))
-            data = training.load(out / f"{SEED}.json.gz")["records"]["volume"]
+            data = load(out / f"{SEED}.json.gz")["records"]["volume"]
             for key in ("positions", "effects"):
                 changed = deepcopy(data)
                 changed["records"]["disturbed"]["own"][key] = "bad"

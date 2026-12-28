@@ -72,8 +72,13 @@ def snap(x):
 
 
 class LocalMixture(Sensor):
-    def __init__(self, terrain):
+    def __init__(self, terrain, *, motion_noise=None):
         super().__init__()
+        if motion_noise is not None and (
+            not math.isfinite(motion_noise) or motion_noise < 0
+        ):
+            raise ValueError("Use a finite motion error scale")
+        self.motion_noise = motion_noise
         self.grid = terrain.grid
         self.noise = terrain.noise
 
@@ -86,11 +91,20 @@ class LocalMixture(Sensor):
         point = self.grid.box.move(p, state.fields["translated"] * offset)[0]
         reading = self.grid.sample(state.fields["material"], point)
         noise = rng.normal(*reading.shape, dtype=reading.dtype)
-        return {
+        reading = {
             "texture": reading + self.noise * noise,
             "intake": body["intake"],
             "internal": body["stores"],
         }
+        if self.motion_noise is not None:
+            motion = body["last_motion"]
+            error = rng.fork("motion_error").normal(*motion.shape, dtype=motion.dtype)
+            reading["motion"] = torch.where(
+                body["moved"].unsqueeze(-1),
+                motion + self.motion_noise * error,
+                0.0,
+            )
+        return reading
 
 
 class CalibratedMotion(Body):
@@ -105,7 +119,7 @@ class CalibratedMotion(Body):
 class Sources(Habitat):
     """Enter a finite radius to absorb a nutrient. Staying inside gives no new intake."""
 
-    def __init__(self, terrain, mixture, *, disturbed, translated):
+    def __init__(self, terrain, mixture, *, disturbed, translated, track_motion=False):
         super().__init__()
         if (
             mixture.ndim != 2
@@ -118,6 +132,7 @@ class Sources(Habitat):
         self.box = terrain.grid.box
         self.disturbed = disturbed
         self.translated = translated
+        self.track_motion = track_motion
         self.register_buffer("mixture", mixture.detach().clone())
         self.register_buffer(
             "radius", torch.tensor(terrain.radius, dtype=torch.float64)
@@ -161,6 +176,10 @@ class Sources(Habitat):
             "stores": layout.full(1.0, 2),
             "motor_vectors": vectors.gather(-2, order.unsqueeze(-1).expand_as(vectors)),
         }
+        if self.track_motion:
+            body.update(
+                last_motion=layout.zeros(d), moved=layout.zeros(dtype=torch.bool)
+            )
         return Initial(fields, {GROUP: Founders(layout.founders(), body)})
 
     def forward(self, state, intents, rng):
@@ -183,6 +202,8 @@ class Sources(Habitat):
             (body["stores"] - self.terrain.maintenance).clamp_min(0) + intake
         ).clamp_max(1)
         next_body = {**body, "position": position, "stores": stores, "intake": intake}
+        if self.track_motion:
+            next_body.update(last_motion=move, moved=pop.alive)
         events = {
             "absorbed": intake,
             "stores": stores,
@@ -195,8 +216,27 @@ class Sources(Habitat):
 
 
 def build(
-    terrain, mixture, brain, *, disturbed=True, translated=False, slots=1, debug=False
+    terrain,
+    mixture,
+    brain,
+    *,
+    disturbed=True,
+    translated=False,
+    slots=1,
+    debug=False,
+    motion_noise=None,
 ):
-    field = Sources(terrain, mixture, disturbed=disturbed, translated=translated)
-    body = Organism(slots, LocalMixture(terrain), brain, CalibratedMotion())
+    field = Sources(
+        terrain,
+        mixture,
+        disturbed=disturbed,
+        translated=translated,
+        track_motion=motion_noise is not None,
+    )
+    body = Organism(
+        slots,
+        LocalMixture(terrain, motion_noise=motion_noise),
+        brain,
+        CalibratedMotion(),
+    )
     return Engine(field, {GROUP: body}, debug=debug)
