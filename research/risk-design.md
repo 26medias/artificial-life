@@ -1,0 +1,25 @@
+# Can an injury teach a moving body when to risk another one?
+
+One [moving controller](escape.md) learned to escape a returning harmful surface. Its [contact record](recall.md) carried most of the effect. A [different body](need.md) could sometimes accept a harmful meal when refusing would mean starvation. Here a single life must combine both problems. The body has to see an approach, remember the effect of a material and decide whether a collision is worth the risk.
+
+## The body
+
+Use a periodic square eight units across, a body of radius .085 and four discs of radius .115. The body can wait or propel itself .065 units in any of eight directions at each decision. Three discs initially drift on independent paths. One starts .9 ahead on a random bearing with a uniform sideways offset up to .22 in either direction and travels toward the launch area at .105 to .155 per step. Every eight decisions, replace the oldest disc with a new approach relative to the body's current position. A disc disappears on contact. Check collisions throughout each movement. Use 64 decisions per trial.
+
+Draw four random six-band materials per life. Two happen to injure, independent of appearance, chosen afresh each life. Every contact supplies fourteen energy units. A harmful contact also removes eighteen units of integrity. Each decision consumes one energy unit and restores one integrity unit. Apply all effects before bounding the stores at 24 and 28 respectively. Zero in either kills the body. Draw initial energy uniformly from eight through 24, integrity from one through 28, independently. A simultaneous contact produces summed physical signals and the average tactile spectrum. No supervised example identifies a safe or dangerous material.
+
+## The brain
+
+Use the [earlier four-frame visual encoder](looming.md) without further training. The receptor has 64 rays, covers the full circle and reports the nearest visible material per ray within 2.2 units, with optical noise of .035 per band. The frozen encoder learned to reconstruct images and forecast touch in stationary bodies. Supply its local embedding and contact forecast. Do not supply disc boundaries, range, speed, launch schedules or an occupancy mask. A private associative store writes the last touched spectrum with the two measured food and injury pulses. It uses spectral similarity to read those records at each bearing.
+
+Attention pools local visual embeddings and their recalled consequences for a neural regulator. It also receives the last pulses and the body's two reserve fractions. A learned network takes three such frames and its current concentrations to drive four channels. Retention, saturation and mutual inhibition act separately. The actor can use local vision, memory and the concentrations. Current reserves reach the actor through regulation only. A learned angular readout converts local signals to steering scores. The coefficients can favor any turn including movement toward or away from a bearing. No coefficient has a prescribed meaning.
+
+## Pilot and decision to continue
+
+Use visual encoder 159011 and training seed 197011 for development. Optimize the actor and critic on **time alive only**, one tenth per decision survived, with a small entropy bonus. There is no objective for contact, avoiding an injury, turning or any internal concentration. The physical world is outside differentiation. Try 400 batches of 128 fresh worlds, Adam at .002, gradient norm bound one, discount .97, trace .9 and entropy coefficient .005. Inspect training stability, agreement with the general engine, time alive and behavior after an experimentally matched encounter before deciding whether to change the schedule or model. Record revisions and report the pilot separately. Use separate initializations for any follow-up comparison.
+
+## What would count as learning when to take a risk?
+
+After a single controlled contact, let the same material return in a direct approach. Give copies of the individual either low energy and ample integrity or ample energy and low integrity. Measure actual contact within the next eight steps. Use the **change in contact probability from frail to hungry after injury, minus that change after a harmless meal**. Condition all four branches on the same starting scene and draws. This difference discounts a general tendency for hungry bodies to seek every contact. A positive change alone cannot show that memory of this material caused the choice. Compare a different returning material and remove access to recall, with all other sensory channels intact.
+
+Also test unconstrained lives with multiple surfaces and natural reserves. Check that the organism actually benefits from any internal readings, memory and sensory dynamics it uses. Changes to a current reading, stored frame, drive and accumulated concentration are different interventions. The controller's architecture gives internal readings only one path to action. Demonstrating a role on that path would not establish that the body discovered a need for endocrine regulation, or that an internal signal has the subjective quality of fear.

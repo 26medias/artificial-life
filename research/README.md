@@ -544,3 +544,7 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 ## 87 · Can selection change what an individual finds reinforcing?
 
 [Experiment design](valuation-design.md)
+
+## 88 · Can an injury teach a moving body when to risk another one?
+
+[Experiment design](risk-design.md)
