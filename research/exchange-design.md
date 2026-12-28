@@ -32,7 +32,7 @@ Place each saved actor in a measured scene with one other stationary body. Use e
 
 ### Distinguish timing, personal gain and population cost
 
-Return all six saved actors to a fresh world with new stock, placements and draws (seed 123239). Run 256 decisions with learning frozen. Measure the value of the focal body's pump, choosing slot zero before running. Compare four branches to the intact run.
+Return all six saved actors to a fresh world with new stock, placements and draws (seed 123239). Run 256 decisions with learning frozen. Give every body a functioning pump for this test, including learners that experienced a sealed pump. Retain sensory blocks in the corresponding conditions. Measure the value of the focal body's pump, choosing slot zero before running. Compare four branches to the intact run.
 
 1. Replay the exact recorded pump commands to check identity.
 2. Delay the focal body's own pump commands by 64 ticks circularly. This preserves its command counts and effort cost.
