@@ -560,3 +560,7 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 ## 91 · Does an inherited way of valuing an experience help a lineage compete?
 
 [Experiment design](lineage-test-design.md)
+
+## 92 · Can an inherited circuit change what an organism learns from the same outcome?
+
+[Experiment design](revaluation-design.md)
