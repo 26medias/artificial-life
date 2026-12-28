@@ -22,7 +22,11 @@ def change(before: Population, after: Population, record: Record, trait: str):
     This identity assumes a closed population and no change in surviving adults'
     genes. It is undefined at extinction, where all three outputs are set to zero.
     """
-    old, new = before.genes[trait], after.genes[trait]
+    return contributions(before, after, record, before.genes[trait], after.genes[trait])
+
+
+def contributions(before, after, record, old, new):
+    """Decompose explicit fixed trait arrays, including stacked scalar loci."""
     if old.shape != new.shape:
         raise ValueError("Incompatible trait shapes")
     deviation = old - mean_living(old, before).unsqueeze(1)

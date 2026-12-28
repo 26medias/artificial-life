@@ -11,6 +11,7 @@ from time import monotonic
 import torch
 from torch import nn
 
+from alife.analysis import cohorts
 from alife.core import Controller, Engine, Genome, Organism, Trait
 from alife.experiments import appraisal
 from alife.experiments.archive import load, save
@@ -134,33 +135,13 @@ def build(
     )
 
 
-def genotype(pop):
-    return torch.stack([pop.genes[k] for k in LOCI], -1)
-
-
 def census(pop):
-    size = pop.size
-    total = genotype(pop).double().sum(1)
-    return total / size.clamp_min(1).unsqueeze(-1)
+    total = cohorts.values(pop, LOCI).double().sum(1)
+    return total / pop.size.clamp_min(1).unsqueeze(-1)
 
 
 def decompose(before, after, record):
-    """Split a generation-overlap change into parental, mortality, and mutation terms.
-
-    After extinction the mean is undefined. Set all increments to zero for
-    that step and later. Keep extinction and the last occupied state separately.
-    """
-    prior = genotype(before).double()
-    new = genotype(after).double()
-    centered = prior - census(before).unsqueeze(1)
-    parent = (centered * record.reproduced.unsqueeze(-1)).sum(1)
-    deaths = -(centered * record.died.unsqueeze(-1)).sum(1)
-    mutation = (
-        new * record.newborn.unsqueeze(-1) - prior * record.reproduced.unsqueeze(-1)
-    ).sum(1)
-    n = after.size[:, None, None]
-    parts = torch.stack([parent, deaths, mutation], -1)
-    return (parts / n.clamp_min(1)) * (n > 0)
+    return cohorts.decompose(before, after, record, LOCI)
 
 
 @torch.inference_mode()
@@ -240,153 +221,51 @@ def population(model, setting, base):
     """Archive even empty worlds, with a separate date for their last occupied state."""
     cfg = setting.ecology(base)
     sim = build(model, setting.kind, setting.replacement, cfg, express=setting.express)
-    state = sim.start(cfg.worlds, seed=cfg.seed)
-    pop = state.groups[GROUP]
-    genes = genotype(pop)
-    last = pop.alive
-    date = torch.zeros(cfg.worlds, dtype=torch.long)
-    change = torch.zeros(cfg.worlds, 2, 3, dtype=torch.float64)
-    births = torch.zeros_like(date)
-    deaths = torch.zeros_like(date)
-
-    def row():
-        return {
-            "tick": state.tick,
-            "size": pop.size.tolist(),
-            "births": births.tolist(),
-            "deaths": deaths.tolist(),
-            "generation": pop.generation.sum(1).tolist(),
-            "traits": genotype(pop).double().sum(1).tolist(),
-        }
-
-    history = [row()]
-    for tick in range(1, cfg.ticks + 1):
-        step = sim(state)
-        state = step.state
-        record = step.records[GROUP]
-        prior = pop
-        pop = state.groups[GROUP]
-        change += decompose(prior, pop, record)
-        births += record.reproduced.sum(1)
-        deaths += record.died.sum(1)
-        occupied = pop.alive.any(1)
-        date = torch.where(occupied, tick, date)
-        last = torch.where(occupied[:, None], pop.alive, last)
-        genes = torch.where(occupied[:, None, None], genotype(pop), genes)
-        if tick % INTERVAL == 0 or tick == cfg.ticks:
-            history.append(row())
-
     return {
         "setting": asdict(setting),
         "ecology": asdict(cfg),
-        "history": history,
-        "last": {
-            "tick": date.tolist(),
-            "alive": last.tolist(),
-            "values": genes.tolist(),
-        },
-        "change": change.tolist(),
+        **cohorts.follow(
+            sim,
+            GROUP,
+            LOCI,
+            worlds=cfg.worlds,
+            seed=cfg.seed,
+            ticks=cfg.ticks,
+            interval=INTERVAL,
+        ),
+    }
+
+
+def bounds(cfg):
+    return {
+        "worlds": cfg.worlds,
+        "slots": cfg.slots,
+        "ticks": cfg.ticks,
+        "low": [0.0] * len(LOCI),
+        "high": [LIMIT] * len(LOCI),
     }
 
 
 def recover(data, cfg):
-    archive = data["last"]
-    day = torch.tensor(archive["tick"])
-    live = torch.tensor(archive["alive"])
-    genes = torch.tensor(archive["values"], dtype=torch.float64)
-    if (
-        day.shape != (cfg.worlds,)
-        or day.dtype != torch.long
-        or day.min() < 0
-        or day.max() > cfg.ticks
-        or live.dtype != torch.bool
-        or live.shape != (cfg.worlds, cfg.slots)
-        or not live.any(1).all()
-        or genes.shape != (cfg.worlds, cfg.slots, 2)
-        or not genes.isfinite().all()
-        or genes.min() < 0
-        or genes.max() > LIMIT
-        or genes[~live].any()
-    ):
-        raise ValueError("Invalid last occupied cohort")
-    return day, live, genes
+    return cohorts.recover(data, **bounds(cfg))
 
 
 def validate(data, setting, base):
     cfg = setting.ecology(base)
     if data["setting"] != asdict(setting) or data["ecology"] != asdict(cfg):
         raise ValueError("Wrong physical conditions")
-    day, live, genes = recover(data, cfg)
-    rows = data["history"]
-    ticks = list(range(0, cfg.ticks, INTERVAL)) + [cfg.ticks]
-    if [r["tick"] for r in rows] != ticks:
-        raise ValueError("Incomplete history")
-    # The embodied loci are float32. Sum the actual representable midpoint
-    # values for capacities whose quantile spacing is not a power of two.
+    # Sum the representable float32 founder midpoints in double precision.
     initial = (
         ((torch.arange(cfg.slots, dtype=torch.float32) + 0.5) * (LIMIT / cfg.slots))
         .double()
         .sum()
     )
-    prior = torch.zeros(2, cfg.worlds, dtype=torch.long)
-    for tick, row in zip(ticks, rows, strict=True):
-        counts = torch.tensor(
-            [row[k] for k in ("size", "generation", "births", "deaths")]
-        )
-        if (
-            counts.dtype != torch.long
-            or counts.shape != (4, cfg.worlds)
-            or counts.min() < 0
-        ):
-            raise ValueError("Invalid demographic count")
-        n, g, b, d = counts
-        v = torch.tensor(row["traits"], dtype=torch.float64)
-        if (
-            v.shape != (cfg.worlds, 2)
-            or not v.isfinite().all()
-            or v.min() < 0
-            or (v > LIMIT * n[:, None]).any()
-            or (b < prior[0]).any()
-            or (d < prior[1]).any()
-            or (g > tick * n).any()
-            or (n > cfg.slots).any()
-            or not n.eq(cfg.slots + b - d).all()
-            or not torch.equal(n > 0, day >= tick)
-        ):
-            raise ValueError("Census, extinction time or gene totals disagree")
-        if tick == 0 and (b.any() or d.any() or not v.eq(initial).all()):
-            raise ValueError("Wrong founder distribution")
-        mask = day == tick
-        if not torch.equal(n[mask], live[mask].sum(1)) or not torch.equal(
-            v[mask], genes[mask].sum(1)
-        ):
-            raise ValueError("Last cohort differs from census")
-        prior = counts[2:]
-    change = torch.tensor(data["change"], dtype=torch.float64)
-    avg = genes.sum(1) / live.sum(1)[:, None]
-    if change.shape != (cfg.worlds, 2, 3) or not torch.allclose(
-        avg, initial / cfg.slots + change.sum(-1), atol=1e-8, rtol=0
-    ):
-        raise ValueError("Birth, mortality and mutation terms do not explain change")
-    ok = day == cfg.ticks
-
-    def mean(x):
-        return float(x.double().mean())
-
-    return {
-        "survival": mean(ok),
-        "time": mean((day + 1).clamp_max(cfg.ticks)),
-        "count": mean(n),
-        "archive_tick": mean(day),
-        "archive_size": mean(live.sum(1)),
-        "births": mean(b),
-        "deaths": mean(d),
-        "generation": float(g.sum().double() / n.sum()) if ok.any() else None,
-        "offset": mean(avg[:, 0]),
-        "marker": mean(avg[:, 1]),
-        "living_offset": mean(avg[ok, 0]) if ok.any() else None,
-        "components": change.mean(0).tolist(),
-    }
+    result = cohorts.verify(
+        data, **bounds(cfg), interval=INTERVAL, initial=initial.repeat(len(LOCI))
+    )
+    summary = result.summary(LOCI)
+    del summary["living_marker"]  # preserve the published study's schema
+    return summary
 
 
 def save_run(model, seed, setting, base, out, *, resume):
