@@ -61,3 +61,10 @@ For the paid inherited condition, use two complementary diagnostics.
 - Reconstruct the final mean of the **original founder values** using the final number of descendants of each founder. Compare this with the final expressed values, which include mutation. Permute the nine original values independently for each world index, retaining a common permutation across fits and laws. This gives a reference for a randomly assigned immutable label on the same family trees. The comparison can reveal a chance association with large families. It does not simulate changing founders' actual capacities.
 
 Use 131,072 draws and seed 882169. Report the empirical central 95% range, a two-sided tail fraction with the plus-one correction, and the observed difference. For sampling uncertainty in the actual capacity contrast resample the 128 world indices jointly across fits and laws, retaining only extant pairs within each fit. Use 16,384 draws. This describes new worlds for these fixed policies. It cannot account for uncertainty from fitting new policies. Report heterogeneity across fits separately.
+
+The neutral marker was unusual even under the conditional checks. The reflection tail fraction was .0126, and the permutation tail fraction for its original founder labels was .0213. Repeat the paid inherited comparison in **512 fresh worlds** per policy, seed 893933, with the same five frozen controllers. Inspect both laws and both traits regardless of outcome. Estimate the same final paired differences, world resampling intervals and founder contributions separately. Expect a positive capacity gap. The direction of a neutral difference should be unstable across new draws, with an expected value of zero. Reusing the policy fits isolates uncertainty from the ecology. This repeat does not give another five independent fits.
+
+```bash
+python -m alife.experiments.capacity --device cuda --policies results/navigation/policies --modes inherited --no-gardens --worlds 512 --ecology-seed 893933 --out runs/replication/raw
+python -m tools.founder_effects --root runs/replication --write
+```
