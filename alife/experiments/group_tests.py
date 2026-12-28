@@ -57,7 +57,7 @@ def lethal(sim, cfg):
 
 
 @torch.no_grad()
-def movement(sim, cfg):
+def movement(sim, cfg, *, diameter=None):
     arena = sim.habitat.cfg
     if arena.lethal and arena.threat:
         raise ValueError("Movement tests require a fixed census")
@@ -73,7 +73,11 @@ def movement(sim, cfg):
         if (i - cfg.burn_in) % cfg.every == 0:
             samples.append(
                 kinematics(
-                    arena.box, body["position"], body["velocity"], radius=cfg.radius
+                    arena.box,
+                    body["position"],
+                    body["velocity"],
+                    radius=cfg.radius,
+                    diameter=diameter,
                 )
             )
     if not state.groups["cohort"].alive.all():

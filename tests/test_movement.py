@@ -24,6 +24,15 @@ class MovementTests(unittest.TestCase):
         self.assertEqual(metrics["polarization"].item(), 0.0)
         self.assertAlmostEqual(metrics["nearest_distance"].item(), 0.235, places=5)
 
+    def test_periodic_overlap_thresholds(self):
+        box = Box((5.0, 5.0), True)
+        x = torch.tensor([[[0.1, 1.0], [4.92, 1.0], [2.0, 2.0], [2.195, 2.0]]])
+        v = torch.ones_like(x)
+        self.assertNotIn("overlap_1pct", kinematics(box, x, v))
+        m = kinematics(box, x, v, diameter=0.21)
+        self.assertEqual(m["overlap_1pct"].item(), 1.0)
+        self.assertEqual(m["overlap_10pct"].item(), 0.5)
+
     def test_transitive_connectivity(self):
         distance = torch.arange(10)
         chain = (distance[None, :] - distance[:, None]).abs() <= 1

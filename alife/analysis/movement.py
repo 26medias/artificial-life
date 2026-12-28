@@ -24,13 +24,17 @@ def connected_fraction(adjacency: Tensor):
     return reachable.sum(-1).amax(-1) / n
 
 
-def kinematics(box: Box, positions: Tensor, velocities: Tensor, *, radius=0.65):
+def kinematics(
+    box: Box, positions: Tensor, velocities: Tensor, *, radius=0.65, diameter=None
+):
     """Snapshot statistics before time averaging. Every row must be occupied.
 
     Positions and nonzero velocities have shape [world, individual, dimension].
     Pair counts include both orders, excluding the diagonal. Subtracting
     mean all-pair similarity gives the expectation under random permutation
     of the observed headings over the same locations, with no sampling noise.
+    Optionally measure violations of a common minimum separation. A fraction
+    of bodies is counted, irrespective of how many other bodies they overlap.
     """
     n = positions.shape[1]
     if (
@@ -51,7 +55,15 @@ def kinematics(box: Box, positions: Tensor, velocities: Tensor, *, radius=0.65):
     baseline = similarity.masked_fill(diagonal, 0.0).sum((1, 2)) / (n * (n - 1))
     local_total = (neighbors * similarity).sum((1, 2))
     pairs = neighbors.sum((1, 2))
+    packing = {}
+    if diameter is not None:
+        if diameter <= 0:
+            raise ValueError("Expected a positive diameter")
+        for tolerance in (1, 10):
+            inside = nearest < (diameter * (1 - tolerance / 100)) ** 2
+            packing[f"overlap_{tolerance}pct"] = inside.to(positions.dtype).mean(1)
     return {
+        **packing,
         "polarization": forward.mean(1).norm(dim=-1),
         "all_alignment": baseline,
         "nearest_alignment": similarity.gather(2, index[..., None]).mean((1, 2)),
