@@ -266,6 +266,7 @@ def sample(
     transport=False,
     trace=None,
     monitor=None,
+    active=None,
 ):
     state = sim.start(design.worlds, seed=seed)
     observer = Observer(state, setting, arm, regrowth=regrowth, transport=transport)
@@ -285,6 +286,8 @@ def sample(
             state = step.state
         else:
             step, act = None, commands[t]
+        if active is not None:
+            active.append(observer.active)
         frame = observer.step(act, step)
         if trace is not None:
             trace.append(frame)

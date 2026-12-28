@@ -603,6 +603,33 @@ The controller can pass `prior` for shared action logits and `gain` or `retentio
 
 [Population tracking](alife/analysis/cohorts.py) records births, deaths and generation totals alongside scalar genes. `follow` archives the last living cohort in every world. `verify` checks histories for a closed population starting at full capacity, including extinction dates and the integrated contributions of births, deaths and transmission. `sample` draws from occupied slots at supplied quantiles. The [competition assay](alife/experiments/evaluate_learning_ecology.py) uses this to seed new bodies and reverses the allocation of genomes to starting slots.
 
+### Learn from a copy of the last commands
+
+An efference copy is an internal record of a command sent to a motor. [MotorHistory](alife/neural/motor_history.py) uses the last few commands as features of each available action. The same scalar weight applies to every action at a given lag. A positive first weight favors repeating the last action. A negative weight suppresses it. All weights start at zero. The next bodily measurement determines the update. This lets a body learn an individual preference even when different actions produce identical sensory images.
+
+```python
+import torch
+from alife.core import Layout
+from alife.neural.motor_history import MotorHistory
+
+layout = Layout(1, 1, torch.device("cpu"))
+layer = MotorHistory()
+state = layer.initial(layout)
+prior = layout.zeros(3)
+for level, command in [(8, 2), (8, 2), (7, 1)]:
+    bias, features, pending = layer.adapt(state, layout.full(level), 3)
+    probability = (prior + bias).softmax(-1)
+    print(probability[0, 0].tolist())
+    chosen = layout.full(command, dtype=torch.long)
+    state = layer.remember(state, pending, features, probability, chosen)
+```
+
+The example supplies a short sequence by hand. The first two choices have equal probabilities across the three actions. The third motor has lower probability after a decrease following its repetition. In a live policy, sample from the adjusted probabilities and pass the actual command to `remember`. Keep the action indices stable over time. Give each newborn a new state. The [Practice adapter](alife/neural/motor_history.py) does this with the learned intake policy, including the option to wait. Its [experiment design](research/motor-history-design.md) specifies the private measurement and the controls for timing.
+
+### Compare different individuals with copies of themselves
+
+Use `mixed, copies = cyclic_groups(traits)` from [alife.analysis.cohorts](alife/analysis/cohorts.py) with a tensor of shape `[world, donor, ...]`. Each output has axes `[world, trial, slot, ...]`. In one trial of `mixed`, each slot uses a different donor. In one trial of `copies`, every slot uses the same donor. Over all trials each donor appears in each slot exactly once in both designs. Use `flatten(0, 1)` to make a batch of worlds with matched starts. Keep private memories separate. [Comparing relatives](research/relatives-design.md) uses this arrangement to test collective movement with the same set of inherited steering weights.
+
 ## Let neural signals regulate private learning
 
 A [retention gate](alife/neural/consolidation.py) takes a local sensory vector and its own private state. At each step an encoder compresses the measurements. Three consecutive embeddings and the previous concentrations drive secretion. A bounded readout of the resulting concentrations supplies `retention` to the learner. The gate has no action outputs. Changing `width` and the vector construction adapts it to another sensory array. Learned weights apply to the original input ordering and scale.
