@@ -618,3 +618,41 @@ test("steady close travel depends on seeing peers in the first paired example", 
     data.panels[1].rings.every((r) => r[2].flat().every((x) => x === 0)),
   );
 });
+
+test("a changed meal alters the choice only on the following draw", () => {
+  const clip = R.validate(read("choice-report.json"));
+  const [a, b] = clip.panels;
+  assert.equal(clip.startTick, 672);
+  assert.equal(a.frames[0][0], 640);
+  assert.deepEqual(a.frames.slice(0, 32), b.frames.slice(0, 32));
+  assert.deepEqual(a.layers.slice(0, 65), b.layers.slice(0, 65));
+  for (let i = 0; i <= 64; i++) {
+    const left = a.frames[i];
+    const right = b.frames[i];
+    assert.deepEqual(left[2][0].slice(0, 5), right[2][0].slice(0, 5));
+    assert.deepEqual(left[3], right[3]);
+    assert.equal(left[1][3], right[1][3]);
+    // The turn contribution can change at the decision. Ray and ground
+    // measurements stay identical until after movement.
+    assert.deepEqual(a.rings[i].slice(1), b.rings[i].slice(1));
+  }
+  const offset = (k) => 5 + clip.properties.indexOf(k);
+  for (const i of [32, 64]) {
+    assert.equal(a.frames[i][2][0][offset("Shared draw (%)")],
+      b.frames[i][2][0][offset("Shared draw (%)")]);
+    for (const pane of [a, b]) {
+      const [, [chance, rough], [body]] = pane.frames[i];
+      assert.equal(rough, Number(chance > body[offset("Shared draw (%)")]));
+    }
+  }
+  assert.equal(a.frames[32][1][2], a.frames[32][2][0][offset("Actual meal")]);
+  assert.equal(a.frames[32][2][0][offset("Actual meal")],
+    b.frames[32][2][0][offset("Actual meal")]);
+  assert.ok(a.frames[32][1][2] > b.frames[32][1][2]);
+  assert.equal(a.frames[32][1][1], b.frames[32][1][1]);
+  assert.equal(a.frames[64][1][2], b.frames[64][1][2]);
+  assert.equal(a.frames[64][1][1], 1);
+  assert.equal(b.frames[64][1][1], 0);
+  assert.notDeepEqual(a.frames[65][2][0].slice(1, 3), b.frames[65][2][0].slice(1, 3));
+  assert.ok(a.frames.at(-1)[1][3] > b.frames.at(-1)[1][3]);
+});

@@ -1017,3 +1017,46 @@ for branch in (left, right):
 The first number is the average probability of using network zero at the last decision. The second is the mean intake since the branch. On CPU these 32 starts gave .944 and 27.95 with continued scraping, .826 and 6.49 after the change. An old preference can persist during a fall in intake. The [controlled experiment](research/bouts-design.md) also tests erasing and freezing that preference.
 
 A [Segment](alife/learning/segments.py) advances a copy and stacks one observer tensor per tick. The default starting offset into the [draw table](alife/learning/windows.py) is the snapshot tick. A named request gets identical draws on both branches, even when the actions diverge. A dry step discovers the requests. Use only fixed layouts and pure modules with the same request shapes throughout. The segment holds Python seed and tick at zero inside every step. Put any changing clock in a tensor. The returned state still has the correct elapsed time. On CUDA, `Segment(engine, sample, capture=4)` replays groups of four steps when the length is a multiple of four. Keep the engine and tensor layout fixed between calls. A draw table uses a different random sequence from individual engine calls with the same seed.
+
+### Move the selector into another body
+
+A [choice network](alife/neural/choices.py) can replace the private actor and critic. This one was trained on a [stationary body](alife/habitats/inlets.py) with three possible filters. The body measures every band at eight inlets. The chosen filter opens the inlet with the highest reading in its own band. The band the body can metabolize can change without warning. The selector receives only the previous option and the body's single intake reading.
+
+Run the same frozen selector with five filters, then with two trained steering networks. Each engine starts new lives. Each motor still takes in the full local sensory array for that body.
+
+```python
+from pathlib import Path
+from alife.experiments import bouts, transfer_choice
+from alife.habitats.inlets import Flow, Inlets, rooted
+
+rule = transfer_choice.read(Path("results/transfer-choice/policies"), 178101, "pool")
+valves = rooted(rule, Flow(bands=5))
+walker = bouts.build(bouts.bank(176101)[None], bouts.a.TRACK, selector=rule)
+
+for engine, group, duration in [(valves, Inlets.name, 1), (walker, bouts.GROUP, 32)]:
+    state = engine.start(8, seed=107)
+    for tick in range(duration + 1):
+        step = engine(state)
+        signal = step.records[group].signals
+        if signal["boundary"][0, 0]:
+            print(group, tick, signal["probability"][0, 0].tolist())
+        state = step.state
+    print(state.groups[group].memory["choice.pool"].shape)
+```
+
+The last two dimensions of `choice.pool` are options and concentrations. This example uses five by four and two by four. The same small network scores each option from its private concentrations and the last three pairs of use and intake readings. The options share weights. Only the final softmax compares their scores. The valve changes every tick. The moving body can switch every 32 ticks and reports mean intake in units of .03. A different choice of units changes the input to the network. See the [transfer test](research/transfer-choice-design.md) for comparisons across bodies and scales.
+
+A custom selector implements `initial(layout, options)` and `forward(memory, payoff, draw)`. Its initial state includes one `actor` logit per option and an `experienced` flag per slot. `Repertoire` supplies the previous `index` and a uniform draw. Return the chosen index, the updated private state without `index`, and a dictionary of diagnostic tensors. Only updates at a decision boundary persist. Learn from the previous action only where `experienced` is true.
+
+### Inspect a delayed consequence
+
+[Open the paired replay](https://26medias.github.io/artificial-life/inspect.html?record=choice-report.json) or run `python -m examples.record_choice` and open `runs/choice-view/choice-report.json`. These are two copies of the first body in the first development batch. They spent 640 ticks with a smooth disk. When the disk starts exposing food, the experimenter makes both use the rough-trained network for 32 ticks.
+
+| Tick | Both bodies receive | Left report | Right report | Chance of the rough motor, left and right | Shared draw | Motor used |
+|---|---:|---:|---:|---:|---:|---|
+| 672 | 2.376 | 2.376 | .640 | 30.551% and .090% | 86.347% | Both smooth |
+| 704 | .909 | .909 | .909 | 97.182% and .037% | 77.789% | Left rough, right smooth |
+
+At tick 672 the right selector reads the intake of a third copy that used the same motor on a disk that stayed smooth. Its body keeps the food it actually took in. The draw is above both probabilities, so the bodies follow the same path for another 32 ticks. Select **Different choices**. Both copies now have the same latest reading. The earlier intervention survives in the recent history and the concentrations. This example alone cannot tell us which memory mattered more. The [controlled trial](research/trial-choice-design.md) also tests clearing each one separately.
+
+The [exporter](examples/record_choice.py) verifies decisions and readings against the archived batch of 256 bodies before displaying world zero. It shifts the periodic map by whole cells to keep the disk in view. Only an observer can see this map. Select **Open ground samples** to see samples available to the motor.

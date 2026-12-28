@@ -90,3 +90,28 @@ class ImposedTrial(unittest.TestCase):
         report = tc.summary(rows, repeats=16)
         self.assertEqual(report["means"]["trial-substitute.p1"], 0.0)
         self.assertEqual(report["intervals"]["units"], 6)
+
+    def test_public_frames_match_the_first_measured_body(self):
+        from alife.experiments.archive import load
+        from examples import record_choice as rc
+
+        panels = load(Path("docs/records") / rc.NAME)["panels"]
+        path = rc.ROOT / "trial" / f"trial-{rc.FIT}.json.gz"
+        raw = load(path)["results"]
+        settings = tc.COURSE.settings
+        unit = settings.duration * settings.unit
+        for panel, key in zip(panels, ("trial", "substitute"), strict=True):
+            history = raw[key]["history"]
+            cumulative = 0.0
+            for i, frame in enumerate(panel["frames"][:: settings.duration]):
+                tick, metrics, bodies, _ = frame
+                self.assertEqual(tick, (tc.COURSE.pre + i) * settings.duration)
+                probability, choice, meal, reading = history[i][0]
+                expected = [probability * 100, choice, reading * unit, cumulative]
+                for x, y in zip(metrics, expected, strict=True):
+                    self.assertAlmostEqual(x, y, delta=1e-5)
+                if i:
+                    self.assertAlmostEqual(
+                        bodies[0][8], history[i - 1][0][2], delta=1e-5
+                    )
+                cumulative += meal

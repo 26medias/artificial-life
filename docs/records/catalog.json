@@ -542,5 +542,10 @@
     "file": "surface-disk.json",
     "title": "What did the moving disk add?",
     "group": "Changing surfaces"
+  },
+  {
+    "file": "choice-report.json",
+    "title": "A meal that changed a later movement",
+    "group": "Individual learning"
   }
 ]
