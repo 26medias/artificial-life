@@ -460,3 +460,7 @@ Families with ordinary vision took 56.85% of time lived when seven of 14 founder
 ## 74 · Can a population evolve a way of moving through its own births and deaths?
 
 [Habitat, calibration and comparison design](turnover-design.md)
+
+## 75 · Do bodies follow others onto ground that is easier to eat from?
+
+[Experiment design](openings-design.md)
