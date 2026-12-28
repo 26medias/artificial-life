@@ -385,4 +385,6 @@ Each body started with 54 zero synapses and a different order of smell channels.
 
 ## 61 · Can a moving body learn the link between its own senses?
 
-[A private sensory projection, a frozen motor and a change of illumination](twilight-design.md)
+Each moving body learned a link between its own senses over 48 ticks. Keeping it added .105 net units after dark. Learning five times as quickly made every follow-up motor perform worse than removing the link.
+
+[Study](twilight.md) · [Design](twilight-design.md) · [Measurements](../results/twilight/) · [Run the example](../examples/branch_senses.py)

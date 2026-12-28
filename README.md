@@ -36,6 +36,7 @@ Open `runs/community.json` in the [trajectory inspector](https://26medias.github
 
 ```bash
 python -m examples.experience                  # branch one individual's memory
+python -m examples.branch_senses               # learn a link between two senses in motion
 python -m examples.inheritance                # rebuild two lives from genes
 python -m examples.transfer --worlds 32        # switch bodies and world geometry
 python -m unittest discover -q                 # Python suite
@@ -59,6 +60,8 @@ Two sensory encoders learn from simultaneous scenes before any contact has conse
 What happens when the body can move? A motor trained only in light [used those memories to avoid injuries in the dark](research/nocturnal.md). Open [a familiar danger](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-dusk.json) and [a change of consequences](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-reversal.json). At tick 49 the same choice protects the body in one world and costs it a gain in the other.
 
 Can that link form inside one life? Give every body a different order of smell channels and 54 zero synapses. After 64 simultaneous scenes, [recall on new materials reached 67.5%](research/rewiring.md). Changing the connections reduced recall to chance. Further experience restored it. [Build a private sensory projection](FRAMEWORK.md#learn-a-sensory-association-inside-one-life).
+
+During continuous movement, [all seven follow-up motors benefited from the connection they acquired](research/twilight.md). Multiplying the learning rate by five reversed the result for every motor. [Branch a life at nightfall](examples/branch_senses.py) to compare two different ways of remembering the day.
 
 ## Can a body teach itself how to move?
 
