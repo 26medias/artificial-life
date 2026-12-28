@@ -75,7 +75,9 @@ class FounderGenome(Genome):
             raise ValueError("Supply all inherited traits")
         self.base = genome
         self._keys = tuple(sorted(genes))
-        for i, (key, value) in enumerate(genes.items()):
+        # Buffer numbering must follow the same order when saving and restoring.
+        for i, key in enumerate(self._keys):
+            value = genes[key]
             if (
                 value.ndim < 2
                 or value.shape[:2] != genes[self._keys[0]].shape[:2]

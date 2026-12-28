@@ -36,6 +36,24 @@ class FounderGenomeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             FounderGenome(g, {"hidden": v})
 
+    def test_named_traits_survive_different_insertion_orders(self):
+        g = Genome(offset=Trait(0), marker=Trait(0), coat=Trait(0, shape=(2,)))
+        data = {
+            "offset": torch.tensor([[0.02, 0.76]]),
+            "coat": torch.tensor([[[0.4, 0.8], [0.3, 0.5]]]),
+            "marker": torch.tensor([[0.92, 0.12]]),
+        }
+        layout = Layout(1, 2, torch.device("cpu"))
+        original = FounderGenome(g, data)
+        inverse = FounderGenome(
+            g, {k: torch.zeros_like(data[k]) for k in reversed(data)}
+        )
+        inverse.load_state_dict(original.state_dict())
+        for storage in (original, inverse):
+            torch.testing.assert_close(
+                storage.founders(layout, RandomStream(321, "cpu")), data
+            )
+
     def test_real_grid_matches_fast_assay_for_archived_pairs(self):
         root = Path(__file__).resolve().parents[1] / "results" / "origin"
         for condition, population, pair in [
