@@ -119,12 +119,17 @@ def train(
 def validate(data, seed, mode, *, sources=SOURCES, task=TASK, fit=FIT):
     model = create(seed, mode, sources=sources, task=task)
     metadata = settings(model, seed, mode, sources, task, fit)
+    return restore(model, data, metadata, fit.batches)
+
+
+def restore(model, data, metadata, batches):
+    """Load an actor only after checking training settings and its frozen eye."""
     curve = data["curve"]
     if (
         any(data.get(k) != v for k, v in metadata.items())
         or not curve
         or curve[0]["batch"] < 1
-        or curve[-1]["batch"] != fit.batches
+        or curve[-1]["batch"] != batches
         or any(x["batch"] >= y["batch"] for x, y in zip(curve, curve[1:], strict=False))
         or not torch.tensor([list(d.values()) for d in curve]).isfinite().all()
     ):

@@ -348,3 +348,7 @@ Two surfaces can look identical until the eye moves. A controller trained with c
 ## 55 · Can a familiar danger change a later decision without touching the body?
 
 [Matched visual histories, interrupted approaches and the replay of internal signals](aftereffect-design.md)
+
+## 56 · Does seeing other bodies during learning help a lineage compete?
+
+[Training a shared policy inside a physical community under three optical conditions](residents-design.md)
