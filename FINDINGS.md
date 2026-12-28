@@ -134,6 +134,8 @@ How does a body discover an opportunity? When a previously smooth disk began exp
 
 When [the timing of change shaped inheritance](research/prospecting.md), 92.3% of descendants tried a poor filter within twelve decisions in a test where it became useful. With fixed yields during evolution, 28.8% did. The original founders tried even more often but barely responded to a good meal. [Build the circuit](FRAMEWORK.md#give-each-body-its-own-rule-for-choosing-a-motor).
 
+We put the [same inherited circuits in moving bodies](research/mobile-trials.md). When scraping began exposing food, descendants of the changing environments collected 87.54 units, compared with 68.18 for descendants of stable environments. Always using the scraping motor yielded 93.33. Doubling only the reading given to the circuit cut the first group's intake to 37.23.
+
 ## Can groups discover flocking?
 
 **Yes, under some survival pressures.** When we [combined hunger and pursuit](research/pressures.md), groups traveled close together in the same direction on **53.65%** of measured steps in a separate test without a hunter. With either pressure alone it was less than .01%. Each candidate brain steered the whole group. Only time alive counted toward selection.

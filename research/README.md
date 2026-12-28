@@ -459,7 +459,9 @@ A family gained 338 decisions across its members from seeing its peers when the 
 
 ## 73 · Does inherited sampling help in a new body?
 
-[Experiment design](mobile-trials-design.md)
+A decision rule inherited from stationary bodies helped a moving body use a new food source. Descendants of populations that experienced hidden improvements gained 19.36 food units over descendants from stable environments. Doubling the internal reading of each meal erased that advantage.
+
+[Study](mobile-trials.md) · [Design](mobile-trials-design.md) · [Measurements](../results/mobile-trials/) · [Newborn circuits](../results/prospecting/cohorts/)
 
 ## 74 · Can a population evolve a way of moving through its own births and deaths?
 

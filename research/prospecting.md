@@ -74,7 +74,7 @@ All 64 populations in each treatment traced back to a single original family per
 | 180103 | 91.03% | 35.04% | 46.05% | 22.52 | 9.72 |
 | 180104 | 93.00% | 19.63% | 38.96% | 23.60 | 5.41 |
 
-Each source had 16,384 individuals tested on 16 fresh flows per individual. The [intervals](../results/prospecting/evaluation/summary.json) use 32,768 paired resamples of the 64 whole populations. The assigned yield is invisible before use. This experiment shows how selection can preserve costly sampling and favor using the result. It leaves open whether the circuit represents uncertainty, forecasts a change or follows a stochastic habit. A [transfer test](mobile-trials-design.md) gives the exact same circuits a moving body that can alter its food supply.
+Each source had 16,384 individuals tested on 16 fresh flows per individual. The [intervals](../results/prospecting/evaluation/summary.json) use 32,768 paired resamples of the 64 whole populations. The assigned yield is invisible before use. This experiment shows how selection can preserve costly sampling and favor using the result. It leaves open whether the circuit represents uncertainty, forecasts a change or follows a stochastic habit. A [transfer test](mobile-trials.md) gives the exact same circuits a moving body that can alter its food supply.
 
 ## Reproduce
 
