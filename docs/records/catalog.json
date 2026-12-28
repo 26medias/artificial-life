@@ -497,5 +497,15 @@
     "file": "escape-preview.json",
     "title": "Three early images",
     "group": "Individual learning"
+  },
+  {
+    "file": "passing-161037.json",
+    "title": "Two passing paths · actor 161037",
+    "group": "Individual learning"
+  },
+  {
+    "file": "passing-161061.json",
+    "title": "Two passing paths · actor 161061",
+    "group": "Individual learning"
   }
 ]

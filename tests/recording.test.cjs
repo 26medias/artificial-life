@@ -36,6 +36,25 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("passing-")) {
+      assert.equal(a.frames.length, 31);
+      assert.equal(pair.startTick, 17);
+      assert.deepEqual(a.frames.slice(0, 14), b.frames.slice(0, 14));
+      assert.deepEqual(a.rings.slice(0, 14), b.rings.slice(0, 14));
+      assert.notDeepEqual(a.rings[14].slice(3, 9), b.rings[14].slice(3, 9));
+      assert.deepEqual(a.rings[17].slice(3, 9), b.rings[17].slice(3, 9));
+      assert.deepEqual(
+        a.frames[17][3][0].slice(0, 3),
+        b.frames[17][3][0].slice(0, 3),
+      );
+      assert.notEqual(a.frames[17][3][0][3], b.frames[17][3][0][3]);
+      const injuries = pair.panels.map((panel) =>
+        panel.frames.filter((f) => f[2][0].at(-1) === -1).map((f) => f[0]),
+      );
+      assert.deepEqual(
+        injuries,
+        item.file === "passing-161037.json" ? [[6, 23], [6]] : [[6], [6, 23]],
+      );
     } else if (item.file.startsWith("escape-")) {
       const preview = item.file === "escape-preview.json";
       assert.equal(a.frames.length, 31);

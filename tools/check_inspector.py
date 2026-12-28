@@ -327,6 +327,14 @@ with sync_playwright() as p:
     page.select_option("#bearing", "30")
     assert len(set(page.locator(".reading").all_text_contents())) == 1
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    for fit in (161037, 161061):
+        page.select_option("#recording", f"passing-{fit}.json")
+        expect(page.locator("#landmarks")).to_contain_text("Contact or clear")
+        expect(page.locator("#tick")).to_have_text("Tick 17")
+        page.select_option("#field-mode", "ring-3")
+        page.select_option("#bearing", "59")
+        assert len(set(page.locator(".reading").all_text_contents())) == 1
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.select_option("#recording", "free-3001.json")
     expect(page.locator("#optics-control")).to_be_hidden()
     expect(page.locator("#field-controls")).not_to_be_visible()

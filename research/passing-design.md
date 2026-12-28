@@ -27,3 +27,15 @@ Use 512 separate orientation pairs from seed 165019 to identify each fit's mean 
 At speed .12 and each signed nonzero offset, repeat the approach with the three initial frames taken from the opposite path. Both paths meet at the same position. At the first free decision and from then on the real path and subsequent sensory feedback apply. Only the pre-decision trajectory changes. Repeat with blank preview and with both private association pathways muted throughout the return. Compare contact, turning and the corresponding gain histories on the same cases. An effective response to perceived passing side should change when that evidence changes. The preview intervention also tests an abrupt change of velocity.
 
 Report descriptive 95% intervals over the eight fits and the six excluding the two pilot actors, using 32,768 paired resamples with seed 165151. A persistent preference in one fit would not establish a species-wide preference or optimal evasion. Each fit has its own learned motor weights, image encoder and early experiences.
+
+## Inspect the two opposite responses
+
+[Actor 161037](https://26medias.github.io/artificial-life/inspect.html?record=passing-161037.json) · [Actor 161061](https://26medias.github.io/artificial-life/inspect.html?record=passing-161061.json) · [Recording script](../examples/record_passing.py)
+
+The recordings show the first of eight matched pairs at a separate seed, 165173. Each fit saw the same training geometry for its first contact. The return is one of the .245 passes at speed .12. The two panels reflect the passing direction while sharing all motor draws and sensory noise. The first contact hurt the body in both panels.
+
+1. Start at tick 14. Follow the moving surface for three ticks before the body can act.
+2. Pause at tick 17. Compare a spectral band at bearing 59. All six bands match at all 64 bearings in the two panels. The predicted touch readings can differ because the previous images differ.
+3. Advance to tick 23. The body with actor 161037 takes another injury on the positive path. Actor 161061 takes one on the negative path. The opposite branch of each trial avoids contact. In every branch staying still would have cleared the surface by .045 units.
+
+Run `python -m examples.record_passing` to recreate both comparisons in `runs/passing-view/`. The two selected actors illustrate the failure that motivated the test.
