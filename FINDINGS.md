@@ -7,7 +7,7 @@ Experiments use different bodies, sensors, policies and objectives. Each link po
 - **Perception and memory** · [Link sight and smell](#can-smell-retrieve-a-memory-formed-through-sight) · [Avoid a familiar injury](#what-happens-after-an-injury) · [Learn inside one life](#learning-within-one-life)
 - **Action** · [Learn to move](#can-a-body-teach-itself-how-to-move) · [Use a loose object](#can-a-body-discover-a-use-for-a-loose-object)
 - **Social behavior** · [Individual differences](#can-identical-bodies-learn-different-ways-to-interact) · [Flocking](#can-groups-discover-flocking) · [Learn from a neighbor](#can-a-neighbor-benefit-from-anothers-experience)
-- **Evolution** · [Follow a population](#follow-a-population) · [What offspring inherit](#from-personal-memory-to-inheritance)
+- **Evolution** · [Follow a population](#follow-a-population) · [What offspring inherit](#from-personal-memory-to-inheritance) · [Learning and reproduction](#can-learning-spread-even-when-it-shortens-life)
 - **Experiments to try** · [Browser experiments](#browser-experiments) · [Run locally](README.md#reproduce)
 
 ## Follow a population
@@ -200,6 +200,20 @@ python -m alife.experiments.evaluate_adaptation --root results/adaptation/polici
 [How long should a memory last?](research/retention.md) Updating similar cues in the same five entries preserved a strong response through 64 contacts with three recurring materials. With 64 distinct materials it failed. Larger stores helped in stable environments but could keep an organism acting on obsolete information.
 
 [When do internal signals matter?](research/regulation.md) In some movement controllers, swapping endocrine activity during the first experience changed what they did at a later encounter. Transferring only the resulting recurrent state carried much of that effect. Other fits reached similar behavior with little dependence on the swapped signals.
+
+## Can learning spread even when it shortens life?
+
+An organism can starve while eating. [Watch two copies](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json&tick=4) with the same surroundings, reserves and action draws. The one with recall remembers that a material was harmless. It keeps feeding from a tip that now supplies less than the cost of living. At 25% replenishment, [36.83% of stationary bodies](research/depletion.md) starved during a run of harmless meals from one spot. Moving food beneath them removed this pattern.
+
+We gave each individual [three private weights](research/motor-history.md) that can favor or suppress repetition of recent commands. A learning rate controls how strongly changes in reserves affect these weights. We started a population with that rate at zero and let children inherit mutations. They were born with empty memories. The survival of individuals, the ability to provide for offspring and the persistence of populations gave different answers.
+
+| Question | Intervention and observation |
+|---|---|
+| [Does the learning rate evolve?](research/brood.md) | With 30% replenishment, the mean reached .618 for anchored bodies. After 2,048 decisions 69.8% of worlds remained occupied, compared with 55.7% when the gene was silent. Moving bodies showed a smaller shift and lower persistence. |
+| [Does it help the individual?](research/offspring.md) | In a fresh solitary life, the inherited rate cost 6.89 steps compared with switching it off. Reversing its sign was much worse. |
+| [Can a shorter life still provide for more offspring?](research/fecundity.md) | A separate test set the rate to one or zero. Alone, learning allowed .77 more transfers at a cost of 8.53 steps. With competitors, learning allowed 1.24 more transfers at similar lifespans. |
+
+These tests isolate different parts of the life cycle. The transfer test uses surviving families, and the parent test removes offspring immediately. Neither determines the fate of the descendants a particular parent would have raised.
 
 ## From personal memory to inheritance
 

@@ -63,7 +63,7 @@ The CPU stream gives a different set of individual starts and disturbances for t
 
 The five development fits gave −6.26, +.83, +9.21, −11.85 and +1.21 on GPU. They are excluded above. All comparisons average donors within an occupied population, then populations within a fit, then fits equally. The pointwise intervals resample whole fits 32,768 times.
 
-The transfer removes competitors, birth costs and age limits together. A [separate comparison](fecundity-design.md) measures what a parent can provide when payments and competition return.
+The transfer removes competitors, birth costs and age limits together. A [separate comparison](fecundity.md) measures what a parent can provide when payments and competition return.
 
 ## Reproduce
 

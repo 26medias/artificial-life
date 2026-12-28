@@ -24,6 +24,8 @@ These are three separate experiments. Each changes what the organism can learn o
 
 [Follow a family](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) · [Population experiment and replication](research/capacity.md) · [Reproduction and inheritance](alife/core/genetics.py)
 
+**Can learning spread even if it shortens life?** In [a second series of experiments](FINDINGS.md#can-learning-spread-even-when-it-shortens-life), the inherited tendency to reinforce recent actions rose from zero. On their own, descendants lived 6.89 steps longer when we switched that learning off. A controlled test showed how a shorter life could still provide for more offspring.
+
 ## Can they discover flocking?
 
 **Under some conditions.** When a group shared a steering network selected for survival under both hunger and pursuit, 14 bodies traveled close together in the same direction on 53.65% of measured steps in a separate test. Selection under either pressure alone gave less than 0.01%. The score used time alive. The network received a local image and ground readings, with no alignment target.

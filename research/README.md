@@ -537,7 +537,9 @@ Giving the same 6,918 inherited samples to solitary bodies shortened life by 6.8
 
 ## 86 · Can learning help a parent provide for more offspring even when it shortens life?
 
-[Experiment design](fecundity-design.md)
+With eleven competitors, a learner could pay for 3.94 potential offspring per life, compared with 2.71 without motor learning. Alone it also paid more, despite living 8.53 steps less. Offspring left immediately.
+
+[Study](fecundity.md) · [Design](fecundity-design.md) · [Measurements](../results/fecundity/)
 
 ## 87 · Can selection change what an individual finds reinforcing?
 

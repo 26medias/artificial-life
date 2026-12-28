@@ -48,7 +48,7 @@ In the main setting, each starting world with the gene expressed averaged 19,567
 
 Private motor weights had changed on 80.7% of live decisions in the main expressed setting, versus zero with the gene silent. Every decision immediately following a successful birth gave a change below the parent's running baseline. In an observer calculation, adding the ten exported units back for just this update reduced that fraction to 4.76%.
 
-Across those opportunities, charging the parent raised the chance of repeating its last command by 4.01 percentage points on average compared with the adjusted update. A negative change can discourage a recent switch. Mean total variation between the two action distributions was .111. We never executed the alternative choice here. The [individual parent experiment](fecundity-design.md) follows its consequences.
+Across those opportunities, charging the parent raised the chance of repeating its last command by 4.01 percentage points on average compared with the adjusted update. A negative change can discourage a recent switch. Mean total variation between the two action distributions was .111. We never executed the alternative choice here. The [individual parent experiment](fecundity.md) follows its consequences.
 
 During development, the observer initially mixed raw and fractional units for this comparison. We corrected it and regenerated the 17 affected files. Only the adjusted negative counts, repeat probabilities and distribution distances changed. All population histories and endpoint traits agreed exactly.
 

@@ -33,8 +33,8 @@ PATHS = {
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80, 81, 83, 84, 85),
-        "Follow one controller from competing needs to movement. See how an accurate memory of a harmless meal can lead to starvation.",
+        (78, 79, 80, 81, 83, 84, 85, 86),
+        "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
     "senses": (
         "Sight and smell",
@@ -67,7 +67,7 @@ TOPICS = {
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66, 80),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62, 65, 72, 75, 82),
-    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63, 70, 71, 74, 84, 85),
+    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38, 44, 50, 54, 56, 63, 70, 71, 74, 84, 85, 86),
 }
 # Each preview opens on one documented trial. Estimates come from the report.
 REPLAYS = {
