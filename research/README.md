@@ -101,7 +101,9 @@ Suppressing all regulatory drive and replaying the wrong individual's experience
 
 ## 14 · Can reinforcement learning produce an informative scent?
 
-[Design and interventions](signaling-design.md)
+At one cell and a price of .008, shared training gave the unexposed neighbor 99.97% accuracy with a copy of the same controller. Ordered pairs of different fits averaged 46.0%. In 22 of the 56 pairs, the neighbor chose correctly less than 10% of the time.
+
+[Study](signaling.md) · [Design and interventions](signaling-design.md) · [All 128 fits](../results/signaling/policies/) · [Per-world actions](../results/signaling/evaluation/)
 
 ## 15 · Would a costly release persist under individual selection?
 
