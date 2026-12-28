@@ -1499,7 +1499,7 @@ python -m examples.branch_memory --space network --textures 12
 python -m examples.branch_memory --space volume --worlds 1
 ```
 
-At movement 192 the example keeps each body's routes and makes two copies. One retains the private actor weights and the other begins with equal probabilities. Both continue to update their route memories with preference learning switched off. They receive the same series of random draws. A tiny change in choice probability can lead to a different route. Later readings can then differ even on a step when the two individuals use the same kind of memory. The [longer study](research/sustenance-design.md) also tests learning throughout life and reversing the feedback.
+At movement 192 the example keeps each body's routes and makes two copies. One retains the private actor weights and the other begins with equal probabilities. Both continue to update their route memories with preference learning switched off. They receive the same series of random draws. A tiny change in choice probability can lead to a different route. Later readings can then differ even on a step when the two individuals use the same kind of memory. The [longer study](research/sustenance.md) also tests learning throughout life and reversing the feedback.
 
 Use [PairedSegment](alife/learning/branches.py) to compare branches in your own experiment.
 

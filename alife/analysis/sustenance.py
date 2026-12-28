@@ -240,6 +240,35 @@ def choice_record(raw, arm, design, prior, lower):
     return actual.repeat_interleave(d, 0)
 
 
+def acquisition(intake, interval):
+    """Cumulative encounters at each census, including every starting individual."""
+    if (
+        intake.ndim != 3
+        or intake.shape[-1] != 2
+        or not intake.shape[1]
+        or type(interval) is not int
+        or interval < 1
+        or not len(intake)
+        or len(intake) % interval
+        or (intake < 0).any()
+        or (intake > 1).any()
+        or not intake.equal(intake.bool())
+        or (intake.sum(-1) > 1).any()
+    ):
+        raise ValueError("Use two mutually exclusive encounter indicators per movement")
+    counts = intake.long().cumsum(0)[interval - 1 :: interval]
+    kinds = counts.gt(0).sum(-1)
+    return {
+        k: v.double().mean(1)
+        for k, v in {
+            "both": kinds == 2,
+            "neither": kinds == 0,
+            "one": kinds == 1,
+            "repeat_one": (kinds == 1) & (counts.sum(-1) > 1),
+        }.items()
+    }
+
+
 def metrics(effects, design, used):
     intake, stores = effects[..., 1:3], effects[..., 3:5]
     lower = stores.amin(-1)

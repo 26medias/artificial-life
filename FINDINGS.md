@@ -194,6 +194,8 @@ Can the preceding sensation and movement help it recognize a place? With four te
 
 Choosing a memory by how well it predicted the next sensation led to a meal in **55.51%** of tests. A single memory keyed by the current sensation reached 56.85%. The choice tracked how often textures repeated. Within a body type and texture setting, we found little evidence that each individual had found a better match for its particular surroundings. [Compare the three memories](research/forecast-choice.md).
 
+With both stores draining from birth, [learning from the lower store](research/sustenance.md) improved it by 0.80 percentage points over choosing a memory uniformly. One fixed choice did better on average. When every site had a distinct texture, 45.75% of the bodies using the current sensation alone repeatedly entered one nutrient site and never reached the other. [Try removing a preference without deleting the routes](FRAMEWORK.md#choose-a-memory-from-its-consequences).
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.

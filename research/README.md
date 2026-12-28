@@ -589,7 +589,9 @@ Choosing a memory from its sensory predictions gave 55.51% success. Always using
 
 ## 97 · Can an individual learn which memory helps it stay fed?
 
-[Experiment design](sustenance-design.md)
+Learning which memory to use raised the lower of two stores from 40.10% to 40.89% of capacity relative to uniform switching. The best fixed memory reached 44.51%. With distinct textures, 45.75% of bodies using only current sensations repeatedly found one nutrient and never reached the other.
+
+[Study](sustenance.md) · [Design](sustenance-design.md) · [Remove a learned preference](../examples/branch_memory.py) · [Measurements](../results/sustenance/)
 
 ## 98 · Can a body learn when to leave a familiar route?
 

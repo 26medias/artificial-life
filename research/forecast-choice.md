@@ -85,4 +85,4 @@ python -m alife.experiments.forecast_choice --out results/forecast-choice --repr
 python -m tools.plot_forecast_choice
 ```
 
-Use the [repository environment](../README.md#reproduce) and include `results/routes` and `results/forecast-choice`. The [next study](sustenance-design.md) lets consequences for the body change its preference over a continuous life.
+Use the [repository environment](../README.md#reproduce) and include `results/routes` and `results/forecast-choice`. The [next study](sustenance.md) lets consequences for the body change its preference over a continuous life.

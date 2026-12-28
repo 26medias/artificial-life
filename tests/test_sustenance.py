@@ -140,6 +140,23 @@ class PairedLives(unittest.TestCase):
 
 
 class Archive(unittest.TestCase):
+    def test_cumulative_encounters_include_bodies_missing_both_and_repeat_visits(self):
+        hits = torch.zeros(4, 4, 2, dtype=torch.long)
+        hits[0, :3, 0] = 1
+        hits[1, 0, 1] = 1
+        hits[1, 1, 0] = 1
+        hits[2, 1, 1] = 1
+        values = a.acquisition(hits, 2)
+        self.assertEqual(values["both"].tolist(), [0.25, 0.5])
+        self.assertEqual(values["one"].tolist(), [0.5, 0.25])
+        self.assertEqual(values["neither"].tolist(), [0.25, 0.25])
+        self.assertEqual(values["repeat_one"].tolist(), [0.25, 0.0])
+        with self.assertRaises(ValueError):
+            a.acquisition(hits, 3)
+        hits[0, 0, 1] = 1
+        with self.assertRaises(ValueError):
+            a.acquisition(hits, 2)
+
     def test_independent_reconstruction_rejects_changed_values(self):
         mix, model, _ = learning.train(SEED, FIT)
         space = h.SPACES["network"]
