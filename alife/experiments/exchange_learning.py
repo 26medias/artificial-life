@@ -196,7 +196,9 @@ def build(case="intact", *, cfg=Ecology(), slots=6, learn=True, debug=False):
         JointLearner(case, learn=learn),
         Membrane(field, cfg.body(case == "sealed"), material=[1.0], trace=[cfg.trail]),
     )
-    return Engine(OpenField(field, {GROUP: slots}), {GROUP: group}, debug=debug)
+    habitat = OpenField(field, {GROUP: slots})
+    habitat.grid = replace(habitat.grid, ordered_deposits=True)
+    return Engine(habitat, {GROUP: group}, debug=debug)
 
 
 def implant(state, actor):

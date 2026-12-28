@@ -164,6 +164,40 @@ class FieldTests(unittest.TestCase):
                 )
                 self.assertTrue((diffused >= 0).all())
 
+    def test_ordered_deposits_match_serial_corners_and_preserve_gradients(self):
+        for periodic in (True, False):
+            for shape in ((1, 3), (4, 5)):
+                grid = Grid(Box((1.0, 1.0), periodic), shape, ordered_deposits=True)
+                for linear in (True, False):
+                    points = torch.tensor(
+                        [[[0.01, 0.02], [0.01, 0.02], [0.97, 0.99], [0.0, 0.0]]]
+                    )
+                    field = torch.rand(1, *shape, 3, requires_grad=True)
+                    amount = torch.randn(1, 4, 3, requires_grad=True)
+                    reference = Grid(grid.box, shape)
+                    actual = grid.deposit(field, points, amount, linear=linear)
+                    expected = reference.deposit(field, points, amount, linear=linear)
+                    torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+                    gradients = torch.autograd.grad(
+                        actual.square().sum(), (field, amount)
+                    )
+                    baseline = torch.autograd.grad(
+                        expected.square().sum(), (field, amount)
+                    )
+                    torch.testing.assert_close(gradients, baseline)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "needs CUDA")
+    def test_ordered_cuda_writes_are_replayable_with_collisions(self):
+        for periodic in (True, False):
+            grid = Grid(Box((1.0, 1.0), periodic), (5, 5), ordered_deposits=True)
+            field = torch.rand(64, 5, 5, 2, device="cuda")
+            points = torch.rand(64, 12, 2, device="cuda") * 0.01
+            amount = torch.rand(64, 12, 2, device="cuda") * 0.05
+            first = grid.deposit(field, points, amount)
+            for _ in range(6):
+                repeat = grid.deposit(field, points, amount)
+                torch.testing.assert_close(first, repeat, atol=0, rtol=0)
+
     def test_competition_independent_of_order(self):
         grid = Grid(Box((4.0,)), (4,))
         supply = torch.tensor([[[1.0], [2.0], [0.0], [1.0]]])

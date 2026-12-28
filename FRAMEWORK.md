@@ -315,6 +315,12 @@ Omitted commands default to zero. The choice of available actuators and the ener
 
 For each world, the initial body energy plus replenished stock equals the new total plus the sum of `events["lost"]` across all individuals. Loss includes actual expenditure, transfer inefficiency, overflow and residual energy discarded on death. Accepted newborns receive a transfer from their parent. The tracer field separately conserves its mass up to explicit injection and decay. See the [multibody](tests/test_basin.py) and [settlement](tests/test_exchange.py) tests, including turnover, occlusion, swept contact and independent random worlds.
 
+### Replay simultaneous field updates
+
+When several bodies deposit into the same cell, floating point addition order can affect low bits. To reproduce a fixed sequence of deposits on CUDA, construct `Grid(box, shape, ordered_deposits=True)`. This processes sources in input order and avoids concurrent additions to one cell. In a periodic field with at least two cells per axis, corners of each source can be processed together. The extra operations scale with the number of sources. Use this option on the grid that **updates** the field. Sampling from the field is unchanged.
+
+The [private interaction experiment](alife/experiments/exchange_learning.py) uses this option. Order matters if intentionally permuting source slots. Independent CPU and CUDA trajectories can still differ because of other numerical operations and random streams.
+
 ## Learn a policy inside one life
 
 [PrivateActorCritic](alife/neural/reinforcement.py) holds learning rates in a module. All learned quantities are explicit tensors in a controller's memory. At a decision provide one feature vector for each possible action, one feature vector for the critic, the consequence measured since the preceding decision and one uniform draw per body. The first consequence is ignored. The new private tensors can be checkpointed, transplanted or erased using the same state operations as other controller memory.

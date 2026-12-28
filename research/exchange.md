@@ -72,3 +72,7 @@ MPLBACKEND=Agg python -m tools.plot_exchange
 ```
 
 The published experiment used the CPU. The archived files contain the final actor and critic coefficients, per-individual scene responses, per-world learning windows and matched transfer results. The audit recomputes staged responses from the stored actors, checks the physical energy budget and outcome identities, and rebuilds the estimates. Rerunning the simulation additionally checks exact pump replay, positions, fields and contact opportunities at every step. The net measure uses the physical flows. Float32 reserve updates differed from summed flows by less than .00003 per tick when averaged over a life or test.
+
+### A GPU replay failure
+
+A follow-up CUDA test on a small world found a difference of 3.73 × 10⁻⁹ in the final tracer field after exact replay. Several bodies could deposit into the same cell concurrently. The [ordered field update](../FRAMEWORK.md#replay-simultaneous-field-updates) fixes the addition order in this experiment. We kept the exact comparison. The CUDA test and a direct test with colliding sources now pass. Repeating all six CPU conditions with ordered deposits reproduced every archived measurement and weight. This checks repeatability within a backend. It does not establish that the two devices produce the same trajectory.

@@ -18,6 +18,7 @@ class Grid:
 
     box: Box
     shape: tuple[int, ...]
+    ordered_deposits: bool = False
 
     def __post_init__(self):
         object.__setattr__(self, "shape", tuple(self.shape))
@@ -84,7 +85,12 @@ class Grid:
     def deposit(
         self, field: Tensor, points: Tensor, amount: Tensor, *, linear=True
     ) -> Tensor:
-        """Add a local source or sink, using the adjoint of sample."""
+        """Add a local source or sink, using the adjoint of sample.
+
+        With ordered_deposits, each scatter has unique cell addresses per
+        world. This avoids unordered additions on CUDA for strict replays.
+        The extra launches scale with the number of sources.
+        """
         addresses, weights = self._addresses(points, linear)
         features = field.shape[-1]
         flat = self._flat(field)
@@ -92,7 +98,18 @@ class Grid:
             raise ValueError("Deposit needs one amount vector per point")
         values = amount.reshape(*weights.shape[:2], 1, features) * weights[..., None]
         ids = addresses.flatten(1)[..., None].expand(-1, -1, features)
-        return flat.scatter_add(1, ids, values.flatten(1, 2)).view_as(field)
+        payload = values.flatten(1, 2)
+        if not self.ordered_deposits:
+            return flat.scatter_add(1, ids, payload).view_as(field)
+        # Interior corners are distinct on periodic grids at least two cells
+        # wide. Clamping or wrapping a one-cell axis can merge corners.
+        distinct = self.box.periodic and min(self.shape) > 1
+        batch = addresses.shape[-1] if distinct else 1
+        for target, addition in zip(
+            ids.split(batch, 1), payload.split(batch, 1), strict=True
+        ):
+            flat = flat.scatter_add(1, target, addition)
+        return flat.view_as(field)
 
     def share(
         self, stock: Tensor, points: Tensor, demand: Tensor
