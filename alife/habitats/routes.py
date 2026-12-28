@@ -111,7 +111,7 @@ class Switch(Body):
 class Sites(Habitat):
     """Stationary, independent samples and two immediately renewed substances."""
 
-    def __init__(self, space, mixture, *, textures=None):
+    def __init__(self, space, mixture, *, textures=None, maintenance=0.0):
         super().__init__()
         if (
             mixture.ndim != 2
@@ -125,6 +125,9 @@ class Sites(Habitat):
                 "Use a finite mixing matrix and an optional positive texture count"
             )
         self.space, self.grid, self.textures = space, space.grid, textures
+        if not 0 <= maintenance <= 1:
+            raise ValueError("Maintenance must be a fraction of a full store")
+        self.maintenance = maintenance
         self.register_buffer("mixing", mixture.detach().clone())
 
     def start(self, layouts, rng):
@@ -173,7 +176,10 @@ class Sites(Habitat):
             site = self.grid.cell_index(position)
             location = {"position": position}
         intake = gather(state.fields["supply"], site)
-        stores = (body["stores"] + intake).clamp_max(1)
+        available = body["stores"]
+        if self.maintenance:
+            available = (available - self.maintenance).clamp_min(0)
+        stores = (available + intake).clamp_max(1)
         changed = {**body, **location, "intake": intake, "stores": stores}
         outcome = Outcome(
             changed, pop.alive, events={"arrival": site, "absorbed": intake}
@@ -181,8 +187,18 @@ class Sites(Habitat):
         return Resolution(state.fields, {GROUP: outcome})
 
 
-def build(space, mixture, brain, *, noise=0.035, textures=None, slots=1, debug=False):
-    habitat = Sites(space, mixture, textures=textures)
+def build(
+    space,
+    mixture,
+    brain,
+    *,
+    noise=0.035,
+    textures=None,
+    slots=1,
+    debug=False,
+    maintenance=0.0,
+):
+    habitat = Sites(space, mixture, textures=textures, maintenance=maintenance)
     body = Switch() if space.ports else Stepper(len(space.shape))
     return Engine(
         habitat,

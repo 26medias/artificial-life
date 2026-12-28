@@ -102,6 +102,67 @@ class ReinforcedChoice(nn.Module):
         return candidate, updated, {"error": info["error"]}
 
 
+def initial_choices(selector, layout, options):
+    """Start a private selector with no preceding choice or accumulated payoff."""
+    private = selector.initial(layout, options)
+    if (
+        private.keys() & {"index", "phase", "total"}
+        or "actor" not in private
+        or "experienced" not in private
+        or private["actor"].shape != (*layout.shape, options)
+        or private["experienced"].shape != layout.shape
+        or private["experienced"].dtype != torch.bool
+    ):
+        raise ValueError("Incompatible private selector state")
+    return {
+        **private,
+        "phase": layout.zeros(dtype=torch.long),
+        "index": layout.zeros(dtype=torch.long),
+        "total": layout.zeros(),
+    }
+
+
+def choose_for_duration(
+    selector, memory, reading, rng, *, duration, unit=1.0, shared=None
+):
+    """Credit the preceding bout and hold the chosen option between updates."""
+    if (
+        type(duration) is not int
+        or duration < 1
+        or not math.isfinite(unit)
+        or unit <= 0
+    ):
+        raise ValueError("Expected a positive bout length and feedback scale")
+    if reading.shape != memory["total"].shape or not reading.is_floating_point():
+        raise ValueError("Use one feedback reading per slot")
+    boundary = memory["phase"] == 0
+    # A newborn has no previous command, even if its first reading is nonzero.
+    total = memory["total"] + reading
+    payoff = select(boundary & memory["experienced"], total / (unit * duration))
+    draw = rng.fork("selection").uniform(*reading.shape, dtype=reading.dtype)
+    private = {k: v for k, v in memory.items() if k not in ("phase", "total")}
+    if shared is not None:
+        candidate, updated, info = selector(private, payoff, draw, shared)
+    else:
+        candidate, updated, info = selector(private, payoff, draw)
+    if updated.keys() != private.keys() - {"index"}:
+        raise ValueError("Selector changed its private channels")
+    index = select(boundary, candidate, memory["index"])
+    state = {
+        **{k: select(boundary, x, memory[k]) for k, x in updated.items()},
+        "index": index,
+        "phase": (memory["phase"] + 1).remainder(duration),
+        "total": select(~boundary, total),
+    }
+    return state, {
+        **{k: select(boundary, v) for k, v in info.items()},
+        "boundary": boundary,
+        "index": index,
+        "probability": state["actor"].softmax(-1),
+        "payoff": payoff,
+    }
+
+
 class Repertoire(Controller):
     """Learn private preferences at a slower rate than sensorimotor control.
 
@@ -177,49 +238,23 @@ class Repertoire(Controller):
         index = layout.zeros(dtype=torch.long)
         if self.motor.initial(layout, choose(genes, index)):
             raise ValueError("The motor must have no private state")
-        private = self.selector.initial(layout, self.options)
-        if (
-            private.keys() & {"index", "phase", "total"}
-            or "actor" not in private
-            or "experienced" not in private
-            or private["actor"].shape != (*layout.shape, self.options)
-            or private["experienced"].shape != layout.shape
-            or private["experienced"].dtype != torch.bool
-        ):
-            raise ValueError("Incompatible private selector state")
-        return {
-            **private,
-            "phase": layout.zeros(dtype=torch.long),
-            "index": index,
-            "total": layout.zeros(),
-        }
+        return initial_choices(self.selector, layout, self.options)
 
     def forward(self, observations, memory, genes, rng):
         reading = observations[self.feedback]
-        if reading.shape != memory["total"].shape or not reading.is_floating_point():
-            raise ValueError("Use one feedback reading per slot")
-        boundary = memory["phase"] == 0
-        # A newborn has no previous command, even if its first reading is nonzero.
-        total = memory["total"] + reading
-        payoff = select(
-            boundary & memory["experienced"], total / (self.unit * self.duration)
-        )
-        draw = rng.fork("selection").uniform(*reading.shape, dtype=reading.dtype)
-        private = {k: v for k, v in memory.items() if k not in ("phase", "total")}
+        shared = None
         if self.gene_shapes:
             genes, shared = separate(genes)
-            candidate, updated, info = self.selector(private, payoff, draw, shared)
-        else:
-            candidate, updated, info = self.selector(private, payoff, draw)
-        if updated.keys() != private.keys() - {"index"}:
-            raise ValueError("Selector changed its private channels")
-        index = select(boundary, candidate, memory["index"])
-        state = {
-            **{k: select(boundary, x, memory[k]) for k, x in updated.items()},
-            "index": index,
-            "phase": (memory["phase"] + 1).remainder(self.duration),
-            "total": select(~boundary, total),
-        }
+        state, signals = choose_for_duration(
+            self.selector,
+            memory,
+            reading,
+            rng,
+            duration=self.duration,
+            unit=self.unit,
+            shared=shared,
+        )
+        index = state["index"]
         scene = {k: v for k, v in observations.items() if k != self.feedback}
         decision = self.motor(scene, {}, choose(genes, index), rng.fork("motor"))
         if decision.memory:
@@ -228,11 +263,7 @@ class Repertoire(Controller):
             decision.actions,
             state,
             signals={
-                **{k: select(boundary, v) for k, v in info.items()},
+                **signals,
                 **{"motor." + k: v for k, v in decision.signals.items()},
-                "boundary": boundary,
-                "index": index,
-                "probability": state["actor"].softmax(-1),
-                "payoff": payoff,
             },
         )

@@ -229,3 +229,72 @@ class RouteController(Controller):
                 "record": state["cursor"],
             },
         )
+
+
+class RouteBank(Controller):
+    """Route proposals from memories observing the same physical commands."""
+
+    def __init__(self, members):
+        super().__init__()
+        self.members = nn.ModuleList(members)
+        if not self.members:
+            raise ValueError("Use at least one memory")
+        first = self.members[0]
+        if any(
+            not isinstance(m, RouteController)
+            or m.encoder is not first.encoder
+            or m.map.actions != first.map.actions
+            or m.map.spec.outcomes != first.map.spec.outcomes
+            for m in self.members
+        ):
+            raise ValueError("Use a common encoder, command set and intake channels")
+
+    @staticmethod
+    def put(state, i, record):
+        state.update({f"{i}.{k}": v for k, v in record.items()})
+
+    @staticmethod
+    def get(state, i):
+        prefix = f"{i}."
+        return {
+            k.removeprefix(prefix): v for k, v in state.items() if k.startswith(prefix)
+        }
+
+    def initial_members(self, layout, genes, state):
+        for i, m in enumerate(self.members):
+            self.put(state, i, m.initial(layout, genes))
+        return state
+
+    def propose(self, observations, memory):
+        code = self.members[0].encoder.encode(observations["texture"])
+        parts = []
+        for i, m in enumerate(self.members):
+            old = self.get(memory, i)
+            parts.append((old, *m.evaluate(observations, old, code)))
+        return code, parts
+
+    def enact(self, parts, code, state, chosen, rng, signals):
+        """Sample once and send the same efference copy to every member."""
+
+        def read(index):
+            rows = torch.stack([part[index] for part in parts], -2)
+            address = chosen[..., None, None].expand(*chosen.shape, 1, rows.shape[-1])
+            return rows.gather(-2, address).squeeze(-2)
+
+        scores = read(3)
+        command = RouteController.choose(scores, rng)
+        for i, m in enumerate(self.members):
+            old, updated, _, _ = parts[i]
+            self.put(state, i, m.commit(old, updated, code, command))
+
+        return Decision(
+            {"motor": command},
+            state,
+            {
+                "code": code,
+                "scores": scores,
+                "immediate": read(2),
+                "expert": chosen,
+                **signals,
+            },
+        )

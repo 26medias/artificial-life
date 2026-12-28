@@ -6,8 +6,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from alife.core import Controller, Decision
-from alife.neural.routes import RouteController
+from alife.neural.routes import RouteBank
 
 
 class ForecastChoice(nn.Module):
@@ -56,74 +55,26 @@ class ForecastChoice(nn.Module):
         return {"evidence": evidence, "selected": selected}, choice, delta
 
 
-class PredictiveRoutes(Controller):
-    """Route proposals from memories observing the same physical commands."""
+class PredictiveRoutes(RouteBank):
+    """Select a readout using the record of predictions from all memories."""
 
     def __init__(self, members, threshold=0.96):
-        super().__init__()
-        self.members = nn.ModuleList(members)
+        super().__init__(members)
         self.selector = ForecastChoice(len(self.members), threshold)
-        first = self.members[0]
-        if any(
-            not isinstance(m, RouteController)
-            or m.encoder is not first.encoder
-            or m.map.actions != first.map.actions
-            or m.map.spec.outcomes != first.map.spec.outcomes
-            for m in self.members
-        ):
-            raise ValueError("Use a common encoder, command set and intake channels")
-
-    @staticmethod
-    def put(state, i, record):
-        state.update({f"{i}.{k}": v for k, v in record.items()})
-
-    @staticmethod
-    def get(state, i):
-        prefix = f"{i}."
-        return {
-            k.removeprefix(prefix): v for k, v in state.items() if k.startswith(prefix)
-        }
 
     def initial(self, layout, genes):
-        state = self.selector.initial(layout)
-        for i, m in enumerate(self.members):
-            self.put(state, i, m.initial(layout, genes))
-        return state
+        return self.initial_members(layout, genes, self.selector.initial(layout))
 
     def forward(self, observations, memory, genes, rng):
-        code = self.members[0].encoder.encode(observations["texture"])
-        parts, forecasts, known = [], [], []
-        for i, m in enumerate(self.members):
-            old = self.get(memory, i)
-            guess, valid = m.map.forecast(old)
-            # Contextual keys always start with the present sensory code.
+        code, parts = self.propose(observations, memory)
+        forecasts, known = [], []
+        for m, part in zip(self.members, parts, strict=True):
+            # Use only records from BEFORE the new sensory sample.
+            guess, valid = m.map.forecast(part[0])
             forecasts.append(guess[..., : code.shape[-1]])
             known.append(valid)
-            parts.append((old, *m.evaluate(observations, old, code)))
         active = (observations["internal"] < 1).any(-1)
         state, chosen, delta = self.selector(
             memory, torch.stack(forecasts, -2), torch.stack(known, -1), code, active
         )
-
-        def read(index):
-            rows = torch.stack([part[index] for part in parts], -2)
-            address = chosen[..., None, None].expand(*chosen.shape, 1, rows.shape[-1])
-            return rows.gather(-2, address).squeeze(-2)
-
-        scores = read(3)
-        command = RouteController.choose(scores, rng)
-        for i, m in enumerate(self.members):
-            old, updated, _, _ = parts[i]
-            self.put(state, i, m.commit(old, updated, code, command))
-
-        return Decision(
-            {"motor": command},
-            state,
-            {
-                "code": code,
-                "scores": scores,
-                "immediate": read(2),
-                "expert": chosen,
-                "assessment": delta,
-            },
-        )
+        return self.enact(parts, code, state, chosen, rng, {"assessment": delta})
