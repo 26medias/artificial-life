@@ -459,6 +459,32 @@ python -m tools.audit_navigation runs/navigation-eval
 
 The inspector accepts optional record-specific reading instructions in `guide`, event links as `landmarks` containing pairs of tick and label, and `restProperty`, a zero-based index into `properties` whose value is zero when a stationary body should be drawn as a circle. All three fields are optional. A catalog can group recordings by study. Only filenames already in the catalog are eligible for direct links.
 
+### Move a trained controller into an unfamiliar field
+
+The [relative importance of hunger and injury](research/risk-design.md) can depend on how food approaches a body. The training habitat regularly launches new surfaces. The [scattered field](research/scatter-design.md) contains a finite supply, with no aiming or replacement. Both accept the same trained network.
+
+```python
+from pathlib import Path
+import torch
+from alife.analysis.scatter import conditions
+from alife.experiments import risk as trained
+from alife.habitats import risk, scatter
+
+brain = trained.read(Path("results/risk/policies"), "buffered", 197011)
+scene = conditions(trained.SCENE)["inertial"]
+sim = risk.build(scene, trained.LAW, brain, schedule=scatter.plan)
+state = sim.start(32, seed=555)
+with torch.inference_mode():
+    for _ in range(scene.steps):
+        step = sim(state)
+        state = step.state
+print(state.groups[sim.habitat.group].alive.sum().item())
+```
+
+Select `"drift"` for a motor that can change velocity in one step or `"still"` to keep every surface fixed. To use the original habitat, pass `trained.SCENE` and omit `schedule`. This small run uses the ordinary engine and a fresh population seed. The comparison study uses matched CPU scene draws across conditions.
+
+The controller receives `spectrum`, `last_touch`, `feedback` and `internal`. The image covers 64 bearings in six bands. The contact signals give food and damage from the last movement in units of one meal and one injury. Internal readings give the fractions of energy and integrity left. An unseen disc has no entry in the image. `step.records[sim.habitat.group]` contains observations, the action, learned signals and physical events for inspection. Use the [paired replay](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11) to see how the regulator changes the action after an experimental shift in both reserves.
+
 ## Competing populations and private movement
 
 The [shared habitat](alife/habitats/commons.py) uses the same controller and physical measurements as the [one-body encounter assay](research/approach-design.md). Moving materials and other bodies can all occlude a ray. The body translates a motor index into a velocity. A disc resolves at the first intersection of two paths, with random resolution of ties. Several contacts in one step provide separate counts of gains and injuries and one mean tactile reading.

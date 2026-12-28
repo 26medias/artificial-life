@@ -94,13 +94,14 @@ def advance(cfg, law, fields, body, active, intent, tick):
 
 
 class Habitat(e.Encounters):
-    def __init__(self, cfg, law):
+    def __init__(self, cfg, law, *, schedule=plan):
         super().__init__(cfg)
         self.law = law
+        self.schedule = schedule
 
     def start(self, layouts, rng):
         layout = layouts[self.group]
-        data = plan(self.cfg, self.law, layout, rng)
+        data = self.schedule(self.cfg, self.law, layout, rng)
         return Initial(
             e.start(self.cfg, data),
             {self.group: Founders(layout.founders(), placement(data))},
@@ -120,7 +121,8 @@ class Habitat(e.Encounters):
         return Resolution(fields, {self.group: Outcome(body, survived, events=events)})
 
 
-def build(cfg, law, brain, *, debug=False):
-    habitat = Habitat(cfg, law)
+def build(cfg, law, brain, *, schedule=plan, debug=False):
+    """Select the initial field separately from the receptors, body and controller."""
+    habitat = Habitat(cfg, law, schedule=schedule)
     subject = Organism(1, Eye(cfg, law), brain, Body(cfg))
     return Engine(habitat, {habitat.group: subject}, debug=debug)
