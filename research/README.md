@@ -338,3 +338,7 @@ Four panoramic images cut contact prediction loss by 37% compared with a single 
 ## 53 · Can a body learn to escape an approach using images and a single past injury?
 
 [Moving bodies, spectral history, matched trajectories and free lifetimes](escape-design.md)
+
+## 54 · Can visual experience during an approach give a lineage an advantage?
+
+[Unforced drift, inherited controllers and competition for the same surfaces](competition-design.md)

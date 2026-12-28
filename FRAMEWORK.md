@@ -665,3 +665,55 @@ A body without a contact should pass a false active mask. Its old records, score
 A `Capture` can listen to a stream of skin measurements and feedback. Call `capture(tick, observation)` on consecutive ticks, then `history = capture.history(block=48)` when the entire run contains a whole number of these blocks. The first two axes of each tensor are world and individual. Empty slots use a tick of −1. Each yield from `history.replay(module)` gives the state after the final reading of a block. This skips ticks on which there is no contact. Use it only for modules that hold state during such gaps. Record one individual per slot throughout a segment, or split the recording at replacements so newborns start with their own memories.
 
 The experiment repeats the same independently sampled visual queries at each checkpoint to compare the same memory in two modes. Once the body can steer, it selects some of the evidence that reaches its own skin. Replaying its readings through a second memory lets an observer compare them on identical experience. Scores for these queries never enter the actor.
+
+## Transfer a temporal eye from one body to a population
+
+[Trained eye](research/looming.md) · [Try the eye in a browser](https://26medias.github.io/artificial-life/vision.html) · [Spectral sensors](alife/habitats/retina.py) · [Moving actor](alife/neural/retina.py)
+
+The same actor can operate on an isolated body's spectral panorama or a resident's image in a mixed population. It samples 64 bearings with six bands per bearing. Every body sees the nearest physical surface along each ray, including another resident that blocks the view. There are no object IDs or categories. All six readings are zero for a blank ray in these habitats. The learned actor uses this convention to detect occupied rays. A world with perfectly black surfaces would need a different observation model.
+
+```python
+from pathlib import Path
+import torch
+from alife.experiments import escape
+from alife.habitats.retina import build
+
+brain = escape.read(Path("results/escape/policies"), "history", 161011)
+engine = build(escape.TASK, brain)
+with torch.inference_mode():
+    start = engine.start(8, seed=162251)
+    step = engine(start)
+
+record = step.records["subject"]
+print(sorted(record.observations))
+print(record.observations["spectrum"].shape)               # [8, 1, 64, 6]
+print(step.state.groups["subject"].memory["panoramas"].shape)  # [8, 1, 3, 64, 6]
+print(record.signals["levels"][0, 0])
+```
+
+The current image belongs to the sensor. Three older images live in private memory. The frozen [circular encoder](alife/neural/looming.py) transforms their concatenation into per-bearing embeddings and five local logits for the timing of skin contact. A decoder reconstructs the images. The forecast was trained on stationary organisms. A moving body can prevent the predicted contact or cause one the eye did not predict.
+
+The actor also receives the latest touch, two feedback channels, velocity and fatigue. An event produced by this movement reaches the body at the following decision. [Compare two private histories](https://26medias.github.io/artificial-life/inspect.html?record=escape-conditioning.json) and [remove only the preview](https://26medias.github.io/artificial-life/inspect.html?record=escape-preview.json). Choose bearing 30 of 64 at tick 17 to see the same six inputs. The two observer readings draw the rays on screen and are excluded from the controller's observation.
+
+### Inherit one of two controllers
+
+[Controller adapter](alife/neural/variants.py) · [Competition design](research/competition-design.md) · [Implementation](alife/experiments/competition.py)
+
+```python
+from alife.experiments import competition
+
+controllers = competition.models(competition.ROOT, 161011)
+community = competition.assemble(controllers, kind="mixed")
+with torch.inference_mode():
+    state = community.start(4, seed=162251)
+    for _ in range(100):
+        state = community(state).state
+
+print(competition.groups(state.groups["residents"]).sum(1))
+```
+
+Each row gives the current number of temporal and snapshot controllers in one world. Try `kind="complement"` to exchange the eight founders' assignments at the same initial positions. With `kind="history"` or `kind="snapshot"` all individuals use the specified controller. The columns then track two neutral founder labels.
+
+For a different habitat, wrap two slot-local controllers in `InheritedPair(first, second, trait="variant")`. Supply a boolean gene per slot with the same name. True selects the first controller. The wrapper removes that field from the genes sent to each brain. Both candidates run on the same inputs with matching random streams. Only the selected outputs enter the simulation. Both must accept each other's memory layouts and values, use the same action and signal keys, and avoid side effects. Inference cost includes both forward passes. A single controller passed to `InheritedPair` keeps the random stream identical while ignoring the selector.
+
+Births and deaths still use the engine's shared allocation. A newborn inherits its selector through the genome. Each controller constructs fresh private state. The current example uses clonal inheritance with no mutation. The [retention experiment](research/seasons.md) instead lets inherited numerical traits mutate.
