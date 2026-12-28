@@ -155,7 +155,9 @@ In populations of siblings that evolved with two-way transmission, replacing the
 
 ## 23 · Can a private store compensate for constant internal signals?
 
-[Memory address exchange design](addressing-design.md)
+When the internal concentrations stayed fixed, 92.3% of unrelated marks were similar enough to overwrite a previous association. Changing the memory encoder alone reduced this to 0.77%. Broad matching helped in correlated streams and cost 28.8 ticks of life in a persistent landscape.
+
+[Study](addressing.md) · [Memory address exchange design](addressing-design.md) · [All transfers](../results/addressing/)
 
 ## 24 · Can selection change what an organism treats as familiar?
 
