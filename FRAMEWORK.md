@@ -738,3 +738,35 @@ print(test.statistics(trial, cells, suppressed)["new.regulation.interaction.magn
 The first 16 rows had an earlier gain and the remaining rows an injury. Each row contains probabilities for rest and eight possible movements. The two signed changes `change.replay` and `change.presentation` sum to `change.total`. Their absolute sizes can cancel or reinforce each other. The example reports the average size of the difference between the two outcome groups, matched by trial, at each delay.
 
 To use this with another recurrent module, record its named outputs in a mapping keyed by invocation. Supply those keys in the order the intervention will call the module. Wrap the test with `intercept(module, tape(record, order, ("pool", "drive")))`. The [scoped hook](alife/analysis/interventions.py) replaces only the requested outputs and removes itself when the context ends. Recompute downstream decisions normally. Include a check that replaying the original outputs into their own presentation reproduces the decisions.
+
+## Learn from a population as it lives
+
+[Training API](alife/learning/populations.py) · [Fixed batches](alife/learning/windows.py) · [Life boundary tests](tests/test_population_learning.py)
+
+A neural controller can train in the same engine that handles perception, births, movement and death. Specify which organism group supplies the decisions and which measured consequences count toward the training objective. For example, use the competition habitat with just one kind of inherited actor.
+
+```python
+from pathlib import Path
+from alife.core import Engine, Organism
+from alife.experiments import competition, escape
+from alife.habitats.commons import Community, LivingMotor
+from alife.habitats.retina import CommunityEye
+from alife.learning.populations import collect
+
+cfg = competition.BASE
+actor = escape.read(Path("results/escape/policies"), "history", 161011)
+group = Organism(8, CommunityEye(cfg), actor, LivingMotor(cfg))
+engine = Engine(Community(cfg, {"locals": 4}), {"locals": group})
+lives = collect(engine, engine.start(3, seed=307), "locals", 40,
+                events=("touch", "effort"))
+gain, injury = lives.events["touch"].unbind(-1)
+loss, stats = lives.loss(gain - injury - cfg.cost * lives.events["effort"])
+loss.backward()
+print(lives.uid.shape, int(lives.newborn.sum()), float(loss.detach()))
+```
+
+Every trajectory has leading dimensions of time, world and slot. A slot is a physical allocation. Use `lives.uid` for identity and `lives.continues` for adjacent decisions by the same individual. This includes the transition to the final state. `lives.loss` averages over living actors, detaches the reward, stops return estimates on death and accepts a final value estimate through `bootstrap`. The default gives zero value beyond the window. The controller supplies scalar `log_prob`, `value` and `entropy` signals per body. Choose any additional learning signals or event measurements when collecting the trajectory. Any time-dependent auxiliary target must respect the same identity boundaries as the policy gradient.
+
+For many training batches, `Windows(engine, worlds, steps, seed)` produces a fresh start and an explicit table of random draws for each batch index. It discovers the request shapes in a dry rollout. The table gives a separate time series to every stream path and request index. Calling the same fork twice restarts its sequence so counterfactual actors can share draws. Each batch has a fresh initial state. These are independent training runs using a different ordering of draws from the default inference stream. To reproduce a prepared window use its batch index, the original engine and training seed. Ordinary `collect` without a table uses exactly the simulation's normal random streams.
+
+`PopulationTrainer` accepts an engine, group, optimizer settings and a function of `Lives` returning loss and scalar diagnostics. The optional CUDA graph uses fixed storage for the starting state and random tables. Fresh batches overwrite that storage before replay. Use functional components with the same named random requests, shapes and data types in every batch. Components may use the tick and named `uniform` or `normal` draws. Keep Python control flow independent of variable tensor values. Use the default simulation loop for components with dynamic random requests or direct generator access.

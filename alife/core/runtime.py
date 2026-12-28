@@ -233,14 +233,25 @@ class Engine(nn.Module):
     def step(self, state: State) -> Step:
         return self(state)
 
-    def forward(self, state: State) -> Step:
+    def forward(self, state: State, *, stream: RandomStream | None = None) -> Step:
+        """Advance with the state's usual keyed draws or an explicit round of draws.
+
+        Fixed-length training rollouts can prepare a stream before GPU capture.
+        Ordinary stepping and checkpoint replay use only the seed and tick.
+        """
         if (
             state.groups.keys() != self.groups.keys()
             or state.device != self._reference.device
         ):
             raise ValueError("Mismatch between engine and state populations or device")
         layouts = self.layouts(state.worlds)
-        rng = RandomStream(state.seed, state.device, "step", str(state.tick))
+        rng = (
+            RandomStream(state.seed, state.device, "step", str(state.tick))
+            if stream is None
+            else stream
+        )
+        if rng.device != state.device:
+            raise ValueError("The random stream and state must share a device")
         observations, decisions, intents = {}, {}, {}
         for key, spec in self.groups.items():
             pop, layout = state.groups[key], layouts[key]

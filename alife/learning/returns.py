@@ -46,14 +46,27 @@ def actor_critic(
     *,
     entropy_weight=0.012,
     value_weight=0.25,
+    active: Tensor | None = None,
     **kwargs,
 ):
+    """Average over acting bodies. Life boundaries are supplied via continues."""
+    if active is not None and (
+        active.shape != rewards.shape or active.dtype != torch.bool
+    ):
+        raise ValueError("Supply one boolean activity flag per decision")
+
+    def average(x):
+        if active is None:
+            return x.mean()
+        return torch.where(active, x, 0).sum() / active.sum().clamp_min(1)
+
     advantage, target = advantages(rewards, values, **kwargs)
-    policy = -(log_prob * advantage).mean()
-    critic = (values - target).square().mean()
-    loss = policy + value_weight * critic - entropy_weight * entropy.mean()
+    policy = -average(log_prob * advantage)
+    critic = average((values - target).square())
+    mean_entropy = average(entropy)
+    loss = policy + value_weight * critic - entropy_weight * mean_entropy
     return loss, {
         "policy": policy.detach(),
         "critic": critic.detach(),
-        "entropy": entropy.detach().mean(),
+        "entropy": mean_entropy.detach(),
     }
