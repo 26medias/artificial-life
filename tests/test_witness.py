@@ -8,7 +8,9 @@ from types import SimpleNamespace
 
 import torch
 
+from alife.analysis import witness as a
 from alife.core import Controller, Decision, Layout
+from alife.experiments import evaluate_witness as check
 from alife.experiments import witness as e
 from alife.experiments.archive import load
 from alife.habitats import witness as h
@@ -182,4 +184,94 @@ class Association(unittest.TestCase):
     @unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
     def test_eager_and_captured_training_agree(self):
         opt = {"seed": SEED, "scene": SCENE, "fit": TINY, "device": "cuda"}
-        self.assertEqual(e.train(**opt), e.train(**opt, graph=True))
+        for paired in (False, True):
+            opt["fit"] = replace(TINY, paired=paired)
+            self.assertEqual(e.train(**opt), e.train(**opt, graph=True))
+
+
+class Comparisons(unittest.TestCase):
+    def test_complementary_assignment_preserves_all_other_draws(self):
+        fit = replace(TINY, paired=True)
+        engine = h.build(e.create(SEED, SCENE), SCENE)
+        batch = e.learn.schedule(engine, SEED, SCENE, fit)
+        start, draws = batch(2)
+        state = start.state
+        self.assertEqual(state.worlds, fit.worlds)
+        for k, v in state.fields.items():
+            first, second = v.chunk(2)
+            self.assertTrue(first.equal(~second if k == "harm" else second))
+        for key, v in draws.series.items():
+            self.assertEqual(draws.signature[key][1][0], fit.worlds)
+            left, right = v.chunk(2, 1)
+            self.assertTrue(left.equal(right))
+        self.assertFalse(
+            batch(3)[0].state.fields["materials"].equal(state.fields["materials"])
+        )
+        start.copy_(batch(3)[0])
+        draws.copy_(batch(3)[1])
+        with self.assertRaises(ValueError):
+            replace(fit, worlds=5)
+
+    def test_one_matrix_reverses_the_decision_law(self):
+        brain = e.create(SEED)
+        engine = a.apparatus(brain, "visible", "cpu")
+        state, draws = a.before_offer(engine, 12, 22312)
+        plain = a.offer(engine, state, draws)
+        changed = a.intervene(state, "exchange")
+        self.assertIs(changed.fields, state.fields)
+        self.assertIs(changed.groups[OBSERVER].body, state.groups[OBSERVER].body)
+        for key in ("previous", "ready"):
+            self.assertIs(
+                changed.groups[OBSERVER].memory[key], state.groups[OBSERVER].memory[key]
+            )
+        exchanged = a.offer(engine, changed, draws)
+        self.assertGreater(float((plain[0, :, 0] - plain[1, :, 0]).abs().max()), 0)
+        torch.testing.assert_close(plain.flip(0)[..., :2], exchanged[..., :2])
+        self.assertTrue(plain.flip(0)[..., 2].equal(-exchanged[..., 2]))
+        erased = a.offer(engine, a.intervene(state, "erase"), draws)
+        self.assertTrue(erased[0, :, 0].equal(erased[1, :, 0]))
+        self.assertTrue(plain.equal(a.offer(engine, state, draws)))
+        with self.assertRaises(ValueError):
+            a.intervene(state, "all")
+
+    def test_counterfactual_audit_checks_distributions_actions_and_returns(self):
+        trial = a.Design(2, 10)
+        records = a.sample(e.create(SEED), trial, SEED + 1000)
+        metrics = a.inspect(records, trial)
+        self.assertEqual(metrics["constant.distance"], 0)
+        self.assertEqual(metrics["erase.distance"], 0)
+        self.assertGreater(metrics["visible.distance"], 0)
+        for key in ("p", "open", "net"):
+            wrong = {
+                **records["visible"],
+                key: records["visible"]["net" if key != "net" else "open"],
+            }
+            with self.assertRaises(ValueError):
+                a.inspect({**records, "visible": wrong}, trial)
+        with self.assertRaisesRegex(ValueError, "removal"):
+            a.inspect({**records, "constant": records["visible"]}, trial)
+        with self.assertRaisesRegex(ValueError, "invert"):
+            a.inspect({**records, "exchange": records["visible"]}, trial)
+        with self.assertRaises(ValueError):
+            a.inspect({}, trial)
+        with self.assertRaises(ValueError):
+            a.Design(batches=0)
+
+    def test_archives_bind_trials_to_the_training_sample(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            opt = {"seeds": [SEED], "fit": replace(TINY, paired=True), "out": root}
+            e.study(**opt)
+            with self.assertRaisesRegex(ValueError, "training settings"):
+                e.read(SEED, policies=root, fit=TINY)
+            exp = check.experiment(root, opt["fit"])
+            args = {
+                "out": root / "evaluation",
+                "seeds": [SEED],
+                "design": a.Design(1, 4),
+            }
+            ref = exp.study(**args)
+            self.assertEqual(exp.study(**args, audit=True), ref)
+            self.assertEqual(exp.study(**args, reproduce=True), ref)
+            with self.assertRaisesRegex(ValueError, "comparison"):
+                exp.study(**{**args, "design": a.Design(1, 6)}, resume=True)

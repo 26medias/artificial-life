@@ -32,11 +32,15 @@ def create(seed, scene=DEFAULT, spec=SPEC):
 def settings(seed, scene, spec, fit):
     if seed not in SEEDS:
         raise ValueError("Unknown observer training seed")
+    # The first development archive predates paired sampling.
+    schedule = asdict(fit)
+    if not fit.paired:
+        del schedule["paired"]
     return {
         "seed": seed,
         "scene": asdict(scene),
         "spec": asdict(spec),
-        "fit": asdict(fit),
+        "fit": schedule,
     }
 
 
@@ -184,8 +188,11 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--graph", action="store_true")
+    parser.add_argument("--paired", action="store_true")
     group = parser.add_mutually_exclusive_group()
     for op in ("audit", "resume", "reproduce"):
         group.add_argument("--" + op, action="store_true")
     torch.set_num_threads(1)
-    study(**vars(parser.parse_args()))
+    args = vars(parser.parse_args())
+    fit = learn.PAIRED if args.pop("paired") else learn.FIT
+    study(fit=fit, **args)

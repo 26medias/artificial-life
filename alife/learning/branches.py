@@ -6,7 +6,7 @@ import torch
 
 from alife.core import State
 from alife.learning.segments import Segment, signature
-from alife.learning.windows import DrawTable
+from alife.learning.windows import DrawTable, Start
 
 
 def stack_worlds(states):
@@ -56,6 +56,42 @@ def take_worlds(state, first, count):
     return State.from_tensors(take(state.tensors()))
 
 
+def repeat_draws(table, *, worlds, copies):
+    """Replicate complete per-world disturbance histories without mutating a table."""
+    if any(type(x) is not int or x < 1 for x in (worlds, copies)):
+        raise ValueError("Expected positive world and branch counts")
+    requests = {}
+    for k, (law, shape, dtype) in table.signature.items():
+        if not shape or shape[0] != worlds:
+            raise ValueError("Expected a leading world axis on every random draw")
+        requests[k] = (law, (worlds * copies, *shape[1:]), dtype)
+    draws = DrawTable(table.steps, table.device, table.seed)
+    draws.signature = requests
+    draws.sealed = True
+    for k, x in table.series.items():
+        draws.series[k] = x.repeat(1, copies, *([1] * (x.ndim - 2)))
+    return draws
+
+
+class PairedWindows:
+    """Train on both a fresh start and a transformed copy under identical draws.
+
+    The transform runs outside the learning graph. It can change the distribution
+    of histories. For unbiased variance reduction it must preserve the start law.
+    """
+
+    def __init__(self, windows, transform):
+        self.windows = windows
+        self.transform = transform
+
+    @torch.no_grad()
+    def __call__(self, index):
+        start, draws = self.windows(index)
+        first = start.state
+        both = stack_worlds([first, self.transform(first)])
+        return Start(both), repeat_draws(draws, worlds=first.worlds, copies=2)
+
+
 def matched_draws(steps, device, seed, requests, *, worlds, copies):
     """Repeat the same named disturbance at corresponding worlds in each branch."""
     if any(type(x) is not int or x < 1 for x in (worlds, copies, steps)):
@@ -67,11 +103,9 @@ def matched_draws(steps, device, seed, requests, *, worlds, copies):
                 "Every random stream must start with the combined world axis"
             )
         single[k] = (law, (worlds, *shape[1:]), dtype)
-    draws = DrawTable(steps, device, seed, single)
-    for k, x in draws.series.items():
-        draws.series[k] = x.repeat(1, copies, *([1] * (x.ndim - 2)))
-    draws.signature = dict(requests)
-    return draws
+    return repeat_draws(
+        DrawTable(steps, device, seed, single), worlds=worlds, copies=copies
+    )
 
 
 class PairedSegment:
