@@ -190,3 +190,7 @@ After 4,608 ticks, populations with stable motors retained 99.694% of their acti
 ## 28 · Can an internal signal regulate when a body should forget?
 
 [Neural regulation of private action learning and replay tests](consolidation-design.md)
+
+## 29 · Does a useful neural regulator spread through a population?
+
+[Competition between descendants with regulated and fixed retention](gate-selection-design.md)
