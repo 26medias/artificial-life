@@ -951,3 +951,33 @@ python -m examples.record_arbitration
 ```
 
 Open either JSON file from `runs/arbitration-view` in the [inspector](https://26medias.github.io/artificial-life/inspect.html). Both panels use the same periodic origin, chosen to put the dusk encounter near the middle of the display. The field is an observer map. The organism receives the actual ring measurements.
+
+## Compare surface changes and motion
+
+A [paired impact](alife/spatial/impact.py) resolves one collision during a tick in a periodic box. The two bodies can have different masses. An inverse mass of zero keeps the incident velocity of that body fixed. For each body the result includes the distance traveled before and after impact, its final position and its outgoing velocity. The caller decides what drives motion between ticks. The solver requires isolated pairs. It handles spheres in higher dimensions as well as disks.
+
+```python
+import torch
+from alife.spatial import Box, collide
+
+impact = collide(
+    Box((4., 4.), periodic=True),
+    torch.tensor([1., 1.]), torch.tensor([.6, 0.]),
+    torch.tensor([1.7, 1.]), torch.tensor([0., 0.]),
+    torch.tensor(.4), inverse_second=.5,
+)
+print(impact.time, impact.second.distance)  # about .50 and .10
+```
+
+The [surface habitat](alife/habitats/abrasion.py) uses travel to expose stock under each body. An [observer](alife/analysis/abrasion.py) can settle the same path on another surface without the work of the second body. Only the live surface enters the receptors. Comparing the two totals measures the contribution of that work to intake along this path. Rerunning the controller on the changed ground also lets it alter its path.
+
+```bash
+python -m examples.record_surface
+```
+
+Open either recording from `runs/surface-view` in the [inspector](https://26medias.github.io/artificial-life/inspect.html). The map, aggregate quantities and per-body sensors have different roles. **Full field** shows all cells. **Open ground samples** shows what the selected body actually senses about accessibility. The optical rays show its local measurements. Each network also sees stock samples and a constant reflectance for each visible surface.
+
+- [Moving a loose object](https://26medias.github.io/artificial-life/inspect.html?record=surface-disk.json) follows the first [rough-disk controller](results/abrasion/policies/rough-176101.json) in a separate CPU world. The disk moves at tick 11. At tick 19 intake first exceeds the value on the same path without scraping. Both views use a common display origin in whole cells, centered near the initial position of the disk.
+- [Seeing other bodies](https://26medias.github.io/artificial-life/inspect.html?record=surface-peers.json) follows the first [controller trained with both risks](results/pressures/policies/both-175101.json) in another CPU world. Visibility changes while collisions and local surface sensing remain active. From ticks 97 through 192 the visible group meets the three [travel criteria](research/pressures-design.md) on 90 frames. The largest connected component never reaches 11 bodies on those frames. On the right no frames meet the three criteria.
+
+The two examples were recorded separately from the evaluation worlds. They illustrate the measurement procedures. Each uses one fit and one start.

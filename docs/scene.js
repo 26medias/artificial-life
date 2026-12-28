@@ -170,7 +170,10 @@ const Scene = (() => {
           ctx.stroke();
         }
         ctx.beginPath();
-        if (marker) {
+        const disk = marker && data.markerShape === "disk";
+        if (disk) {
+          ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        } else if (marker) {
           ctx.moveTo(radius * 1.28, 0);
           ctx.lineTo(0, radius);
           ctx.lineTo(-radius, 0);
@@ -184,12 +187,23 @@ const Scene = (() => {
           ctx.lineTo(-radius * 0.87, -radius * 0.84);
         }
         ctx.closePath();
-        ctx.fillStyle = marker ? "#ff6c72" : focus ? "#fff" : pigment;
+        ctx.fillStyle = disk
+          ? "#efc06a"
+          : marker
+            ? "#ff6c72"
+            : focus
+              ? "#fff"
+              : pigment;
         ctx.strokeStyle = "#0e2427";
         ctx.lineWidth = 1.05;
         ctx.fill();
         ctx.stroke();
-        if (marker) {
+        if (disk) {
+          ctx.strokeStyle = "#83572f";
+          ctx.beginPath();
+          ctx.arc(0, 0, 0.65 * radius, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (marker) {
           ctx.beginPath();
           ctx.moveTo(0, 0);
           ctx.lineTo(radius * 0.8, 0);

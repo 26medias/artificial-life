@@ -532,5 +532,15 @@
     "file": "arbitration-gain.json",
     "title": "A movement that missed a gain",
     "group": "Individual learning"
+  },
+  {
+    "file": "surface-peers.json",
+    "title": "Does travel together depend on seeing peers?",
+    "group": "Collective movement"
+  },
+  {
+    "file": "surface-disk.json",
+    "title": "What did the moving disk add?",
+    "group": "Changing surfaces"
   }
 ]

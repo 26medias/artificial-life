@@ -49,7 +49,9 @@
     );
   });
   function sampleColor(value, spec) {
-    return (data.optics ? opticalPalette : palette)[colorIndex(value, spec)];
+    return (data.optics && spec !== data.field ? opticalPalette : palette)[
+      colorIndex(value, spec)
+    ];
   }
   function colorIndex(value, spec = data.field) {
     const [lo, hi] = spec.range;
@@ -126,7 +128,10 @@
       if (radius >= 18) {
         ctx.font =
           "600 " + Math.min(15, radius * 0.53) + "px ui-monospace, monospace";
-        ctx.fillStyle = data.optics || p >= 164 ? "#081b24" : "#f6fafa";
+        ctx.fillStyle =
+          (data.optics && spec !== data.field) || p >= 164
+            ? "#081b24"
+            : "#f6fafa";
         ctx.fillText(
           value.toFixed(3).replace(/^0\./, "."),
           x,
@@ -166,6 +171,9 @@
   }
   function bearings() {
     const { local, spec, channel, relative } = viewMode();
+    document
+      .querySelector(".ramp")
+      .classList.toggle("optical", Boolean(data.optics && channel !== null));
     $("optics-control").hidden = !data.optics || channel === null;
     const control = $("bearing");
     control.setAttribute(
@@ -435,9 +443,6 @@
     Recording.validate(value);
     pause();
     data = value;
-    document
-      .querySelector(".ramp")
-      .classList.toggle("optical", Boolean(data.optics));
     loaded = source;
     $("field-controls").hidden = !data.field && !data.rings;
     const choices = [];
@@ -454,7 +459,8 @@
     choices.push(option("Positions only", "off"));
     $("field-mode").replaceChildren(...choices);
     $("project").checked = true;
-    $("field-mode").value = data.optics ? "ring-0" : data.field ? "map" : "off";
+    $("field-mode").value =
+      data.optics && !data.initialField ? "ring-0" : data.field ? "map" : "off";
     bearings();
     selected = null;
     $("panels").replaceChildren();

@@ -94,6 +94,13 @@ const Recording = (() => {
         data.properties.every(label),
     );
     check(Array.isArray(data.panels) && data.panels.length === 2);
+    if (data.markerShape !== undefined)
+      check(data.markerShape === "disk" || data.markerShape === "diamond");
+    if (data.initialField !== undefined)
+      check(
+        typeof data.initialField === "boolean" &&
+          (!data.initialField || data.field),
+      );
     const names = data.populations;
     if (names !== undefined)
       check(

@@ -36,6 +36,13 @@ test("paired spatial records have synchronized times and matching initial bodies
         a.frames[14][2][0].slice(0, 5),
         b.frames[14][2][0].slice(0, 5),
       );
+    } else if (item.file.startsWith("surface-")) {
+      const peers = item.file === "surface-peers.json";
+      assert.equal(a.frames.length, peers ? 193 : 161);
+      assert.equal(a.frames[0][2].length, peers ? 14 : 1);
+      assert.deepEqual(a.layers[0], b.layers[0]);
+      assert.deepEqual(a.frames[0][3], b.frames[0][3]);
+      assert.equal(pair.rings.length, 6);
     } else if (item.file === "overlays.json") {
       assert.equal(pair.focusBody, 6);
       assert.equal(pair.startTick, 100);
@@ -578,4 +585,36 @@ test("the gate branches share senses through the first changed movement", () => 
     assert.equal(x.frames[tick][1][2], 0);
     assert.equal(y.frames[tick][1][2], effect);
   }
+});
+
+test("shifting the view preserves the delay between disk motion and extra food", () => {
+  const disk = R.validate(read("surface-disk.json"));
+  const [rough, smooth] = disk.panels;
+  assert.equal(disk.initialField, true);
+  assert.equal(disk.markerShape, "disk");
+  assert.equal(
+    rough.frames.findIndex((f) => f[1][2] > 0),
+    11,
+  );
+  assert.equal(
+    rough.frames.findIndex((f) => f[1][0] > f[1][1]),
+    19,
+  );
+  assert.ok(smooth.frames.every((f) => f[1][0] === f[1][1]));
+  assert.deepEqual(rough.frames.slice(0, 11), smooth.frames.slice(0, 11));
+  assert.throws(() => R.validate({ ...disk, markerShape: "unknown" }));
+  assert.throws(() => R.validate({ ...disk, initialField: "true" }));
+});
+
+test("steady close travel depends on seeing peers in the first paired example", () => {
+  const data = R.validate(read("surface-peers.json"));
+  const travel = ({ frames }) =>
+    frames.slice(97).filter(([, m]) => m[0] > 0.9 && m[1] < 0.35 && m[2] > 0.8);
+  const [visible, hidden] = data.panels.map(travel);
+  assert.equal(visible.length, 90);
+  assert.equal(hidden.length, 0);
+  assert.equal(visible.filter(([, m]) => m[3] >= 0.75).length, 0);
+  assert.ok(
+    data.panels[1].rings.every((r) => r[2].flat().every((x) => x === 0)),
+  );
 });
