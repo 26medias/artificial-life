@@ -510,3 +510,7 @@ After one injury, bodies with a four-image eye escaped 89.0% of familiar returns
 ## 84 · Can the capacity to learn arise in a reproducing population?
 
 [Experiment design](brood-design.md)
+
+## 85 · Does an inherited tendency to learn help a newborn on fresh ground?
+
+[Experiment design](offspring-design.md)
