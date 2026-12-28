@@ -604,3 +604,7 @@ Learning which memory to use raised the lower of two stores from 40.10% to 40.89
 ## 100 · Can a body learn to use its own movement to find its way back?
 
 [Experiment design](odometry-design.md)
+
+## 101 · Can a body learn what to avoid by seeing another body get hurt?
+
+[Experiment design](witness-design.md)
