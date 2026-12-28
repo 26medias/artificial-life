@@ -452,3 +452,7 @@ When scraping stopped exposing food, the chance of trying a different motor with
 ## 73 · Does inherited sampling help in a new body?
 
 [Experiment design](mobile-trials-design.md)
+
+## 74 · Can a population evolve a way of moving through its own births and deaths?
+
+[Habitat and calibration design](turnover-design.md)
