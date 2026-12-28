@@ -518,3 +518,7 @@ Among 453 surviving families, groups using copies of one descendant’s steering
 ## 85 · Does an inherited tendency to learn help a newborn on fresh ground?
 
 [Experiment design](offspring-design.md)
+
+## 86 · Can learning help a parent provide for more offspring even when it shortens life?
+
+[Experiment design](fecundity-design.md)
