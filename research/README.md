@@ -405,7 +405,9 @@ After one day, individuals recalled whether a material helped or hurt with 79% a
 
 ## 64 · Can a body learn when to use an acquired sensory link?
 
-[Training and test design](arbitration-design.md) · [Competition design](inherited-arbitration-design.md) · [Memory transfer design](arbitration-memory-design.md)
+A trained gate gave a sight–smell link 60% weight during aimed approaches and 14% in a crowd. It beat every fixed mixture tested across those two settings combined. Four internal concentrations preserved a memory of a crowd. A direct gate performed about as well. Neither handled a reversal of material effects.
+
+[Study](arbitration.md) · [Training and tests](arbitration-design.md) · [Competition](inherited-arbitration-design.md) · [Memory](arbitration-memory-design.md) · [Measurements](../results/arbitration/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-injury.json)
 
 ## 65 · Can two survival pressures favor sustained travel together?
 
