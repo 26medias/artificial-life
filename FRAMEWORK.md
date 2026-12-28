@@ -856,3 +856,24 @@ Every trajectory has leading dimensions of time, world and slot. A slot is a phy
 For many training batches, `Windows(engine, worlds, steps, seed)` produces a fresh start and an explicit table of random draws for each batch index. It discovers the request shapes in a dry rollout. The table gives a separate time series to every stream path and request index. Calling the same fork twice restarts its sequence so counterfactual actors can share draws. Each batch has a fresh initial state. These are independent training runs using a different ordering of draws from the default inference stream. To reproduce a prepared window use its batch index, the original engine and training seed. Ordinary `collect` without a table uses exactly the simulation's normal random streams.
 
 `PopulationTrainer` accepts an engine, group, optimizer settings and a function of `Lives` returning loss and scalar diagnostics. The optional CUDA graph uses fixed storage for the starting state and random tables. Fresh batches overwrite that storage before replay. Use functional components with the same named random requests, shapes and data types in every batch. Components may use the tick and named `uniform` or `normal` draws. Keep Python control flow independent of variable tensor values. Use the default simulation loop for components with dynamic random requests or direct generator access.
+
+## Measure movement across births and deaths
+
+The [movement analysis](alife/analysis/neighbors.py) accepts a trajectory from any number of worlds and any spatial dimension supported by `Box`. Supply positions **before** each move and the corresponding unwrapped step vectors. For a trajectory with walls or collisions, record actual displacements after resolution. A requested velocity can differ from actual motion. In the population above a step lasts one unit of time, positions wrap and a neighbor cannot block a step.
+
+```python
+from alife.analysis.neighbors import Travel, movement_totals
+
+# Ticks, worlds, slots, dimensions. IDs and ages omit the last axis.
+rule = Travel(radius=.65, diameter=.17, mature=25, window=12,
+              displacement=.39, cosine=.8)
+totals = movement_totals(cfg.box, positions, movements, uids, ages, rule)
+pairs = totals["local"].sum()
+if pairs > 0:
+    excess = (totals["aligned"] - totals["permuted"]).sum() / pairs
+    print(float(excess), int(totals["trio_worlds"].sum()))
+```
+
+Set unoccupied IDs to a negative number. Assign each life a distinct ID within its world. The same slot must represent a body continuously throughout each window. A birth in that slot interrupts the window. The local alignment control uses the same set of moving adults at each instant. Joint travel also requires proximity at every observation and sufficient net displacement by each individual. These are separate measures. See [the full collection loop](alife/experiments/neighbors.py) for an example.
+
+To change one surface for one observer, [`recast_material`](alife/analysis/optics.py) returns spectra after a new intersection test on a private copy of each scene. Its integer target refers to a scene index at that instant. Check identity across frames before reusing the index. The spectra include the effect of occlusion. The actor receives only the new image and its ordinary body inputs. Run such probes on a copy of the controller inputs, outside the original population step.
