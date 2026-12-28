@@ -352,3 +352,7 @@ Two surfaces can look identical until the eye moves. A controller trained with c
 ## 56 · Does seeing other bodies during learning help a lineage compete?
 
 [Training a shared policy inside a physical community under three optical conditions](residents-design.md)
+
+## 57 · Can a learned dodge turn a near miss into an injury?
+
+[Reflected paths, an independent estimate of preferred direction and swapped previews](passing-design.md)
