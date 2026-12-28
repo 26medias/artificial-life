@@ -184,6 +184,14 @@ How long can two strategies persist together? With [birth, aging and inheritance
 
 ## Learning within one life
 
+### Can a body learn routes before it needs them?
+
+An individual explores for 192 movements with both stores full. Empty either one. On a plane with distinct textures, the body reached the newly needed nutrient within six movements in **98.86%** of tests. Limiting foresight to the next command gave 50.85%. Changing the destinations in memory while preserving the one-step predictions gave 45.44%. With four repeating textures, the planner succeeded in 25.33%. The same pattern held in a volume and a directed network.
+
+We supplied a planning algorithm. Each body learned which sensory changes and intake followed its own commands. The learner never saw a map. [Look at the first movement and the errors](research/routes.md) · [Build a private memory](FRAMEWORK.md#learn-routes-from-sensory-changes)
+
+### Which other experiences change a choice?
+
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.
 
 [![A reversal exposes the cost of a previous preference and shows how quickly a single experience fades](results/adaptation/learning.png)](research/adaptation.md)

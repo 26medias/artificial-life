@@ -571,4 +571,6 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 
 ## 94 · Can an organism learn routes before it needs them?
 
-[Experiment design](routes-design.md)
+On a plane with distinct textures, a body that explored with full stores could refill either one in six moves in 98.86% of tests. Looking just one move ahead gave 50.85%. The same method worked in a volume and a network. With four repeating textures, success fell to about 25% in all three. The planner was supplied. Each body learned its own routes.
+
+[Study](routes.md) · [Design](routes-design.md) · [Fitted encoders, paths and estimates](../results/routes/)
