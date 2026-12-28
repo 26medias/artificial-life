@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from dataclasses import replace
@@ -11,6 +12,20 @@ from alife.habitats import optics as o
 
 
 class OpticalHistories(unittest.TestCase):
+    def test_browser_export_comes_from_the_first_pair_of_fits(self):
+        from tools.export_looming import CHECK, EXPORT, encode, export
+
+        eyes, examples = export()
+        self.assertTrue(EXPORT.read_text() == encode(eyes))
+        for a, b in zip(json.loads(CHECK.read_text()), examples, strict=True):
+            self.assertEqual(a["trial"], b["trial"])
+            self.assertEqual(a["rays"], b["rays"])
+            self.assertEqual(a["port"], b["port"])
+            for m in l.MODES:
+                torch.testing.assert_close(
+                    torch.tensor(a["prediction"][m]), torch.tensor(b["prediction"][m])
+                )
+
     def test_equal_images_different_future_skin_readings(self):
         for clutter in (False, True):
             triples = o.matching(l.CAMERA, 129, 451, background=clutter)

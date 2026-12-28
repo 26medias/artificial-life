@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seeing motion · Artificial Life</title>
+    <meta
+      name="description"
+      content="Change a trajectory, inspect four panoramic images and ask two trained networks to forecast the next touch."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="research.css" />
+    <link rel="stylesheet" href="vision.css" />
+    <script src="eye.js" defer></script>
+    <script src="vision.js" defer></script>
+  </head>
+  <body>
+    <a href="#controls" class="skip">Skip to controls</a>
+    <header>
+      <div class="mast wrap">
+        <a href="index.html" class="brand"
+          ><img src="mark.svg" width="32" height="32" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Main">
+          <a href="index.html#studies">Studies</a>
+          <a href="inspect.html">Inspector</a>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/looming-design.md"
+            >Method ↗</a
+          >
+          <a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="opening">
+        <div class="eyebrow">
+          Experiment 51 &nbsp; / &nbsp; Panoramic vision
+        </div>
+        <h1>Will it <em>touch?</em></h1>
+        <p>
+          Switch from approach to retreat. The last image stays the same. Can a
+          body use the preceding three images to tell what happens next?
+        </p>
+      </div>
+      <div role="status" id="loading">Loading two trained neural networks…</div>
+      <noscript
+        >This experiment needs JavaScript.
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/looming-design.md"
+          >Read the protocol.</a
+        ></noscript
+      >
+      <section id="bench" hidden aria-label="Experiment">
+        <div class="bar" id="controls">
+          <div class="options" role="group" aria-label="Trajectory">
+            <button data-path="approach" aria-pressed="true">Approach</button>
+            <button data-path="retreat" aria-pressed="false">Retreat</button>
+            <button data-path="miss" aria-pressed="false">Near miss</button>
+          </div>
+          <div
+            class="options"
+            role="group"
+            aria-label="Identical image sequences"
+          >
+            <button data-path="small" aria-pressed="false">Scale ×1</button>
+            <button data-path="large" aria-pressed="false">Scale ×2</button>
+          </div>
+          <button id="reset">Reset</button>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <div class="viewport">
+              <canvas
+                id="view"
+                width="800"
+                height="660"
+                role="img"
+                aria-label="Overhead view of the observer and moving surfaces"
+              ></canvas>
+              <div class="corner" id="instant">Present</div>
+              <div class="truth">
+                <span>Actual first touch</span><strong id="touch"></strong>
+              </div>
+            </div>
+            <div class="history">
+              <label for="clock">Inspect frame</label>
+              <input
+                type="range"
+                id="clock"
+                min="-3"
+                max="5"
+                step="1"
+                value="0"
+              />
+              <output for="clock" id="when">Now</output>
+            </div>
+            <p class="key">
+              <span>Observer</span><span>Moving surface</span
+              ><span>Future path</span>
+            </p>
+          </div>
+          <div class="analysis">
+            <div class="label">
+              <h2>What the eye sees</h2>
+              <span>64 rays · 360°</span>
+            </div>
+            <div class="pixels" id="image"></div>
+            <p class="note" id="observed"></p>
+            <div class="label">
+              <h2>Chance of touch</h2>
+              <span>Next 5 ticks</span>
+            </div>
+            <div class="forecast" aria-live="polite" aria-atomic="true">
+              <div class="reading">
+                Four images<strong id="history"></strong>
+                <div><i id="hbar"></i></div>
+              </div>
+              <div class="reading">
+                Last image<strong id="snapshot"></strong>
+                <div><i id="sbar"></i></div>
+              </div>
+            </div>
+            <div class="label">
+              <h2>Predicted contact</h2>
+              <span>Four images</span>
+            </div>
+            <div class="pixels" id="map"></div>
+            <p class="note" id="maximum"></p>
+          </div>
+        </div>
+        <form id="parameters">
+          <label
+            >Angle <output for="angle"></output
+            ><input id="angle" type="range" min="0" max="359" value="42"
+          /></label>
+          <label
+            >Speed <output for="speed"></output
+            ><input
+              id="speed"
+              type="range"
+              min="0.055"
+              max="0.15"
+              step="0.005"
+              value="0.11"
+          /></label>
+          <label
+            >Radius <output for="radius"></output
+            ><input
+              id="radius"
+              type="range"
+              min="0.075"
+              max="0.15"
+              step="0.005"
+              value="0.11"
+          /></label>
+          <label
+            >Approach time <output for="delay"></output
+            ><input
+              id="delay"
+              type="range"
+              min="3.25"
+              max="4.85"
+              step="0.05"
+              value="3.5"
+          /></label>
+          <label
+            >Surroundings
+            <select id="surround">
+              <option value="clear">Clear</option>
+              <option value="clutter">Four other surfaces</option>
+              <option value="screen">Crossing in front</option>
+            </select>
+          </label>
+        </form>
+        <div class="explain">
+          <div>
+            <h2>What reaches the brain?</h2>
+            <p>
+              Each ray measures six bands of light from the nearest visible
+              surface. Colors here identify the surfaces for you. The networks
+              receive only those six readings and their magnitude. Neither sees
+              the overhead view, speed, range or the true outcome.
+            </p>
+          </div>
+          <div>
+            <h2>Try to fool the eye</h2>
+            <p>
+              Change the angle by a few degrees. A thin edge can fall between
+              rays. Try both scales. Doubling size, speed and distance preserves
+              all four images. The observer keeps its radius, so contact happens
+              at a different time.
+            </p>
+          </div>
+          <div>
+            <h2>How to read a forecast</h2>
+            <p>
+              Darker cells mean higher probability. Each row spans one turn
+              from east, counterclockwise. The model assigns probability to 320
+              combinations of time and direction plus no touch. The frame slider
+              moves your view only. Predictions always use images up to now.
+            </p>
+          </div>
+        </div>
+        <p class="method">
+          Both models run locally with weights from training seed 159011. The
+          starting angle illustrates visible expansion. Try 0° to see what the
+          eye misses. Changing speed or radius also adjusts the distance to
+          preserve the approach time. The observer stays still. Surfaces travel
+          straight through after contact.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>Artificial Life · Seeing motion</p>
+        <nav aria-label="Further reading">
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/alife/neural/looming.py"
+            >Network ↗</a
+          >
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/alife/habitats/optics.py"
+            >Sensors ↗</a
+          >
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/tests/eye.test.cjs"
+            >Parity tests ↗</a
+          >
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

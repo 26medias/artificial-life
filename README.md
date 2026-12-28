@@ -165,6 +165,10 @@ A different path to the behavior uses [reinforcement learning](research/signalin
 
 ## Browser experiments
 
+[**Test a trained eye**](https://26medias.github.io/artificial-life/vision.html) · [Experimental design](research/looming-design.md) · [Browser checks](tests/eye.test.cjs)
+
+Change a trajectory. The final image can stay the same while an approaching surface starts moving away. Compare two neural forecasts against the actual time of contact. Try doubling the size, distance and speed of a surface to see how the same four images can lead to different outcomes.
+
 [Original colony](https://26medias.github.io/artificial-life/colony.html) · [Conditioning](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal](https://26medias.github.io/artificial-life/reversal.html) · [Prototype guide](PROTOTYPES.md) · [Game integration](ECOSYSTEM.md#embed-a-single-forager)
 
 The earlier browser simulator runs interactive experiments with its own policies. The [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html) instead plays measurements from the headless research framework.
