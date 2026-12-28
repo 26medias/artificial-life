@@ -39,6 +39,10 @@ class Cover:
         access = torch.full_like(stock, self.initial)
         return torch.stack((stock, access), -1)
 
+    def replenish(self, stock: Tensor) -> Tensor:
+        """Return the representable stock after renewal, before consumption."""
+        return stock + (1 - stock) * self.refill
+
     def settle(self, surface: Tensor, pressure: Tensor, demand: Tensor):
         """Simultaneous local settlement for a nonnegative pressure and demand.
 
@@ -49,7 +53,7 @@ class Cover:
         if surface.shape != (*demand.shape, 2) or demand.shape != pressure.shape:
             raise ValueError("Use one pressure and demand per surface cell")
         stock, exposed = surface.unbind(-1)
-        supply = stock + (1 - stock) * self.refill
+        supply = self.replenish(stock)
         access = ((1 - self.closure) * exposed + self.wear * pressure).clamp_max(1)
         available = access * self.rate
         unit = torch.minimum(
