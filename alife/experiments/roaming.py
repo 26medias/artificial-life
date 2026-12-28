@@ -96,17 +96,20 @@ def engine(model, setting, arm, *, regrowth=None, transport=False):
 
 def address(x):
     cell = x.floor().long().remainder(8)
-    return cell[..., 0] * 8 + cell[..., 1]
+    index = cell[..., 0]
+    for i in range(1, cell.shape[-1]):
+        index = index * 8 + cell[..., i]
+    return index
 
 
 def encode(commands):
     return base64.b64encode(bytes(commands.flatten().tolist())).decode("ascii")
 
 
-def decode(text, design, setting):
+def decode(text, design, setting, *, tips=4):
     data = bytearray(base64.b64decode(text, validate=True))
     shape = (design.steps, design.worlds, SETTINGS[setting][2])
-    if len(data) != shape[0] * shape[1] * shape[2] or max(data) > 4:
+    if len(data) != shape[0] * shape[1] * shape[2] or max(data) > tips:
         raise ValueError("Expected one legal port per decision")
     return torch.frombuffer(data, dtype=torch.uint8).long().view(shape)
 
@@ -129,8 +132,10 @@ class Observer:
         self.position = b["position"]
         self.before = r.stores(b)
         self.feedback = torch.zeros_like(self.before)
-        self.stock = state.fields["stock"].view(state.worlds, 64)
-        self.safe = state.fields["yield"].view(state.worlds, 64)
+        self.dim = self.position.shape[-1]
+        size = 8**self.dim
+        self.stock = state.fields["stock"].view(state.worlds, size)
+        self.safe = state.fields["yield"].view(state.worlds, size)
         self.texture = state.fields["texture"]
         self.log = []
 
@@ -147,7 +152,7 @@ class Observer:
             field = 2 * sensor.fork("control").uniform(*field.shape) - 1
         pts = address((self.position.unsqueeze(-2) + self.offsets).remainder(8))
         j = torch.arange(len(field))[:, None, None]
-        values = field.flatten(1, 2)[j, pts]
+        values = field.flatten(1, self.dim)[j, pts]
         noise = sensor.fork("measurement").normal(*values.shape)
         sites = values + 0.025 * noise
         internal = (
@@ -170,7 +175,10 @@ class Observer:
             raise ValueError("Missing action or movement after death")
         opening = command != 0
         offset = self.offsets.gather(
-            -2, (command - 1).clamp_min(0)[..., None, None].expand(*command.shape, 1, 2)
+            -2,
+            (command - 1)
+            .clamp_min(0)[..., None, None]
+            .expand(*command.shape, 1, self.dim),
         ).squeeze(-2)
         contact = (self.position + select(opening, offset)).remainder(8)
         position = self.position if self.anchored else contact
@@ -184,8 +192,9 @@ class Observer:
         remaining = (self.stock - wanted).clamp_min(0.0)
         stock = remaining + self.regrowth * (5 - remaining)
         if self.transport:
-            # In the flat address system, one step along x advances eight cells.
-            stock = stock[:, (torch.arange(64) - 8).remainder(64)]
+            # One step along x advances by a complete slice of the field.
+            size = stock.shape[1]
+            stock = stock[:, (torch.arange(size) - size // 8).remainder(size)]
         if not torch.allclose(
             (self.stock - remaining).double().sum(1),
             amount.double().sum(1),
@@ -256,17 +265,22 @@ def sample(
     regrowth=None,
     transport=False,
     trace=None,
+    monitor=None,
 ):
     state = sim.start(design.worlds, seed=seed)
     observer = Observer(state, setting, arm, regrowth=regrowth, transport=transport)
     if saved is not None:
-        commands = decode(saved["commands"], design, setting)
+        commands = decode(
+            saved["commands"], design, setting, tips=observer.offsets.shape[-2]
+        )
     else:
         actions = []
     for t in range(design.steps):
         if saved is None:
             step = sim(state)
             act = step.records["bodies"].actions["intake"]
+            if monitor is not None:
+                monitor(state, step)
             actions.append(act)
             state = step.state
         else:

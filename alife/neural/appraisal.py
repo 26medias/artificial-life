@@ -117,6 +117,7 @@ class Appraisal(Controller):
         levels=None,
         block_recall=False,
         address_shift=None,
+        motor_bias=None,
     ):
         x = obs["sites"]
         feedback = obs["feedback"]
@@ -161,6 +162,12 @@ class Appraisal(Controller):
         if block_recall:
             recall = torch.zeros_like(recall)
         logits, value = self.decide(z, recall, pool)
+        if motor_bias is not None:
+            if motor_bias.shape != logits.shape:
+                raise ValueError(
+                    "Supply one motor adjustment per action including rest"
+                )
+            logits = logits + motor_bias
         logp = logits.log_softmax(-1)
         probability = logp.exp()
         if forced is not None:

@@ -1,0 +1,165 @@
+"""Adapt a categorical policy from private efference copies and measured changes."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import torch
+from torch import nn
+
+from alife.core import Controller, Decision
+
+
+@dataclass(frozen=True)
+class HistoryRule:
+    depth: int = 3
+    step: float = 0.8
+    baseline: float = 0.1
+    bound: float = 8.0
+
+    def __post_init__(self):
+        if (
+            type(self.depth) is not int
+            or self.depth < 1
+            or not all(math.isfinite(x) for x in (self.step, self.baseline, self.bound))
+            or self.step < 0
+            or not 0 <= self.baseline <= 1
+            or self.bound <= 0
+        ):
+            raise ValueError("Invalid command history or learning coefficients")
+
+
+class MotorHistory(nn.Module):
+    """An immediate policy gradient using one coefficient per action lag.
+
+    Use adapt before sampling and remember after sampling. Measurement is
+    one private scalar per individual. The next reading updates the previous
+    decision. All actions, including waiting, are treated alike. Logit offsets
+    are independent of action labels and the number of available motors.
+    """
+
+    def __init__(self, rule=HistoryRule()):
+        super().__init__()
+        self.rule = rule
+
+    def initial(self, layout):
+        d = self.rule.depth
+        return {
+            "commands": layout.full(-1, d, dtype=torch.long),
+            "sensitivity": layout.zeros(d),
+            "score": layout.zeros(d),
+            "earlier_score": layout.zeros(d),
+            "measurement": layout.zeros(),
+            "baseline": layout.zeros(),
+        }
+
+    def adapt(self, state, measurement, actions, *, gain=None, late=False):
+        old = state["commands"]
+        if (
+            measurement.shape != old.shape[:-1]
+            or actions < 1
+            or (gain is not None and gain.shape != measurement.shape)
+        ):
+            raise ValueError("Expected a private scalar and a nonempty action space")
+        valid = old[..., 0] >= 0
+        change = measurement - state["measurement"]
+        error = torch.where(valid, change - state["baseline"], 0.0)
+        baseline = state["baseline"] + self.rule.baseline * error
+        gradient = state["earlier_score" if late else "score"]
+        scale = error if gain is None else error * gain
+        weights = (
+            state["sensitivity"] + (self.rule.step * scale).unsqueeze(-1) * gradient
+        )
+        weights = weights / (
+            weights.norm(dim=-1, keepdim=True) / self.rule.bound
+        ).clamp_min(1)
+        commands = torch.arange(actions, device=old.device)
+        features = (old.unsqueeze(-2) == commands[:, None]).to(weights.dtype)
+        bias = (features * weights.unsqueeze(-2)).sum(-1)
+        return (
+            bias,
+            features,
+            {
+                "sensitivity": weights,
+                "baseline": baseline,
+                "measurement": measurement,
+                "earlier_score": state["score"],
+            },
+        )
+
+    @staticmethod
+    def remember(state, updated, features, probabilities, action):
+        old = state["commands"]
+        if (
+            old.shape[:-1] != action.shape
+            or action.dtype != torch.long
+            or features.shape[:-1] != probabilities.shape
+            or probabilities.shape[:-1] != action.shape
+            or old.shape[-1] != features.shape[-1]
+        ):
+            raise ValueError("Incompatible action, history and proposal")
+        chosen = (old == action.unsqueeze(-1)).to(probabilities.dtype)
+        expected = (features * probabilities.unsqueeze(-1)).sum(-2)
+        return {
+            **updated,
+            "commands": torch.cat((action.unsqueeze(-1), old[..., :-1]), -1),
+            "score": chosen - expected,
+        }
+
+
+class Practice(Controller):
+    """Pair an intake controller with a private memory of outgoing commands.
+
+    The shared policy receives the adjustment before choosing, so the stored
+    embedding and the feedback at the next tick refer to the action taken.
+    A signed linear combination of interoceptive readings supplies the
+    measurement. No event or physical state outside the receptors is used.
+    """
+
+    def __init__(self, model, scale, rule=HistoryRule(), *, late=False, learn=True):
+        super().__init__()
+        scale = torch.as_tensor(scale, dtype=torch.float32)
+        if (
+            scale.shape != (model.internal,)
+            or not model.internal
+            or not scale.isfinite().all()
+        ):
+            raise ValueError("Supply a finite scale per internal receptor")
+        self.model = model
+        self.register_buffer("scale", scale.clone().detach())
+        self.motor = MotorHistory(rule)
+        self.late, self.learn = late, learn
+
+    def initial(self, layout, genes):
+        base = self.model.initial(layout, genes)
+        motor = self.motor.initial(layout)
+        if base.keys() & motor.keys():
+            raise ValueError("The motor needs its own private fields")
+        return {**base, **motor}
+
+    def forward(self, observations, memory, genes, rng):
+        sites = observations["sites"]
+        measurement = (observations["internal"] * self.scale).sum(-1)
+        bias, features, updated = self.motor.adapt(
+            memory,
+            measurement,
+            sites.shape[-2] + 1,
+            gain=None if self.learn else torch.zeros_like(measurement),
+            late=self.late,
+        )
+        draw = rng.uniform(*sites.shape[:2], dtype=sites.dtype)
+        response = self.model.step(observations, memory, draw=draw, motor_bias=bias)
+        action = response.actions["intake"]
+        motor = self.motor.remember(
+            memory, updated, features, response.signals["probability"], action
+        )
+        return Decision(
+            response.actions,
+            {**response.memory, **motor},
+            {
+                **response.signals,
+                "sensitivity": updated["sensitivity"],
+                "motor_bias": bias,
+            },
+        )
