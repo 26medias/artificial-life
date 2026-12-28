@@ -9,6 +9,7 @@ from typing import Literal
 import torch
 from torch import nn
 
+from alife.neural.heredity import CircuitSpec, InheritedCell
 from alife.neural.regulation import Regulator, reservoirs
 from alife.neural.sites import categorical
 
@@ -32,6 +33,52 @@ def evidence(memory, payoff):
     selected = used[..., None] == torch.arange(options, device=used.device)
     last = torch.where(prior, payoff, 0.0)
     return (selected & prior[..., None]).to(payoff.dtype), last
+
+
+class InheritedChoice(nn.Module):
+    """Each individual shares one circuit across its own options, with private activity."""
+
+    def __init__(self, *, hidden=4, retention=0.3, scale=3.0):
+        super().__init__()
+        if type(hidden) is not int or not math.isfinite(scale) or scale <= 0:
+            raise ValueError("Use an integer circuit size and positive scale")
+        self.spec = CircuitSpec(2, hidden, 1, retention)
+        self.gene_shapes = self.spec.shapes
+        self.cell = InheritedCell(self.spec)
+        self.scale = scale
+
+    def initial(self, layout, options):
+        return {
+            **initial(layout, options),
+            "activity": layout.zeros(options, self.spec.hidden),
+        }
+
+    def forward(self, memory, payoff, draw, genes):
+        used, last = evidence(memory, payoff)
+        if draw.shape != payoff.shape or genes.keys() != self.gene_shapes.keys():
+            raise ValueError("Supply matching individual draws and synapses")
+        frame = torch.stack((used, last[..., None].expand_as(used)), -1)
+        if any(
+            genes[k].shape != (*payoff.shape, *shape)
+            for k, shape in self.gene_shapes.items()
+        ):
+            raise ValueError("Require a separate circuit per body")
+        shared = {
+            k: genes[k].unsqueeze(-3).expand(*used.shape, *shape)
+            for k, shape in self.gene_shapes.items()
+        }
+        scores, state = self.cell(frame, memory, shared)
+        logits = self.scale * scores.squeeze(-1)
+        choice = categorical(logits.softmax(-1), draw)
+        return (
+            choice,
+            {
+                **state,
+                "experienced": torch.ones_like(memory["experienced"]),
+                "actor": logits,
+            },
+            {},
+        )
 
 
 @dataclass(frozen=True)

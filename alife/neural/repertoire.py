@@ -7,7 +7,7 @@ import math
 import torch
 from torch import nn
 
-from alife.core import Controller, Decision, select
+from alife.core import Controller, Decision, Genome, select
 from alife.neural.reinforcement import PrivateActorCritic, TraceRates
 
 
@@ -19,6 +19,42 @@ def choose(genes, index):
         ids = ids.expand(*index.shape, 1, *x.shape[3:])
         result[name] = x.gather(2, ids).squeeze(2)
     return result
+
+
+def separate(genes):
+    """Keep shared selector parameters out of a bank of option-specific motors."""
+    bank, shared = {}, {}
+    for k, x in genes.items():
+        if k.startswith("selector."):
+            shared[k.removeprefix("selector.")] = x
+        else:
+            bank[k] = x
+    return bank, shared
+
+
+class RepertoireGenome(Genome):
+    """Copy the full motor bank intact and apply a selector's inheritance law."""
+
+    def __init__(self, motors, selector):
+        super().__init__()
+        self.motors = motors
+        self.selector = selector
+
+    @staticmethod
+    def combine(bank, shared):
+        if not bank or not shared or any(k.startswith("selector.") for k in bank):
+            raise ValueError("Use separate motor and selector genes")
+        return {**bank, **{"selector." + k: v for k, v in shared.items()}}
+
+    def founders(self, layout, rng):
+        return self.combine(
+            self.motors.founders(layout, rng.fork("motors")),
+            self.selector.founders(layout, rng.fork("selector")),
+        )
+
+    def inherit(self, parents, rng):
+        bank, shared = separate(parents)
+        return self.combine(bank, self.selector.inherit(shared, rng.fork("selector")))
 
 
 class ReinforcedChoice(nn.Module):
@@ -50,7 +86,7 @@ class ReinforcedChoice(nn.Module):
 class Repertoire(Controller):
     """Learn private preferences at a slower rate than sensorimotor control.
 
-    Every inherited tensor has shape [world, slot, option, ...]. An existing
+    Motor tensors have shape [world, slot, option, ...]. An existing
     stateless motor maps the current scene and the chosen parameters to
     actions on *every* tick. Only the parameter index is held. The selector
     gets one scalar from the body after each movement. It credits the mean
@@ -62,6 +98,9 @@ class Repertoire(Controller):
     (index, updated, diagnostics), including logits under "actor" and a mask
     for the previous decision under "experienced" in the updated memory.
     A selector has no view of the motor weights or other options' outcomes.
+
+    Selectors declaring gene_shapes receive those channels as a fourth
+    argument. RepertoireGenome stores them once per body under "selector.".
     """
 
     def __init__(
@@ -102,8 +141,16 @@ class Repertoire(Controller):
         elif rates is not None or not learn:
             raise ValueError("Set learning options on the custom selector")
         self.selector = selector
+        self.gene_shapes = getattr(selector, "gene_shapes", {})
 
     def initial(self, layout, genes):
+        if self.gene_shapes:
+            genes, shared = separate(genes)
+            if shared.keys() != self.gene_shapes.keys() or any(
+                x.shape != (*layout.shape, *self.gene_shapes[k])
+                for k, x in shared.items()
+            ):
+                raise ValueError("Incompatible selector genes")
         if not genes or any(
             x.shape[:3] != (*layout.shape, self.options) for x in genes.values()
         ):
@@ -140,7 +187,11 @@ class Repertoire(Controller):
         )
         draw = rng.fork("selection").uniform(*reading.shape, dtype=reading.dtype)
         private = {k: v for k, v in memory.items() if k not in ("phase", "total")}
-        candidate, updated, info = self.selector(private, payoff, draw)
+        if self.gene_shapes:
+            genes, shared = separate(genes)
+            candidate, updated, info = self.selector(private, payoff, draw, shared)
+        else:
+            candidate, updated, info = self.selector(private, payoff, draw)
         if updated.keys() != private.keys() - {"index"}:
             raise ValueError("Selector changed its private channels")
         index = select(boundary, candidate, memory["index"])
