@@ -308,3 +308,7 @@ After the first unexpected reversal, a trained regulator kept 5% of the previous
 ## 49 · Does an organism gather the evidence its memory needs?
 
 [Replay exact experiences through three different memories in fresh worlds](sampling-design.md)
+
+## 50 · Can the timing of change select for forgetting?
+
+[Heritable retention, shared moving surfaces and a neutral expression control](seasons-design.md)
