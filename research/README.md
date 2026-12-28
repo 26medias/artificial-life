@@ -596,3 +596,7 @@ Learning which memory to use raised the lower of two stores from 40.10% to 40.89
 ## 98 · Can a body learn when to leave a familiar route?
 
 [Experiment design](exploration-design.md)
+
+## 99 · Can a body find its way back between grid points?
+
+[Experiment design](wayfinding-design.md)
