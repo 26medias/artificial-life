@@ -11,6 +11,7 @@ from torch import Tensor, nn
 from alife.core import Channels, Controller, Decision, Layout
 
 from .encoding import AttentionPool
+from .field_memory import FieldMemory, FieldSpec
 from .memory import Associations, Episodes, PlasticMap
 from .regulation import Regulator, reservoirs
 
@@ -261,6 +262,64 @@ class SiteBrain(Controller):
         draw = None if self.greedy else rng.uniform(*x.shape[:2], dtype=x.dtype)
         return self.step(
             observations, memory, genes, draw=draw, intervention=self.intervention
+        )
+
+
+class FieldPolicy(SiteBrain):
+    """Append recall at every receptor before the site policy chooses a port.
+
+    The site specification counts raw measurements. The inner policy sees
+    those channels and a learned vector about previous fields at that cue.
+    """
+
+    def __init__(self, spec: SiteSpec, field: FieldSpec, **options):
+        if spec.features != field.channels:
+            raise ValueError("Field memory must read the raw receptor channels")
+        super().__init__(
+            replace(spec, features=spec.features + field.values), **options
+        )
+        self.raw_spec = spec
+        self.field_memory = FieldMemory(field)
+
+    def initial(self, layout, genes):
+        return {
+            **super().initial(layout, genes),
+            "field": self.field_memory.initial(layout),
+        }
+
+    def step(
+        self,
+        observations,
+        memory,
+        genes,
+        *,
+        draw=None,
+        intervention="intact",
+        forced=None,
+    ):
+        x = observations["sites"]
+        if intervention == "reset":
+            memory = self.initial(
+                Layout(*x.shape[:2], device=x.device, dtype=x.dtype), genes
+            )
+            intervention = "intact"
+        recall, matrix, signals = self.field_memory(x, memory["field"])
+        if intervention == "no_field":
+            recall = torch.zeros_like(recall)
+            matrix = torch.zeros_like(matrix)
+            intervention = "intact"
+        choice = super().step(
+            {**observations, "sites": torch.cat((x, recall), -1)},
+            memory,
+            genes,
+            draw=draw,
+            intervention=intervention,
+            forced=forced,
+        )
+        return Decision(
+            choice.actions,
+            {**choice.memory, "field": matrix},
+            {**choice.signals, **signals, "field_recall": recall},
         )
 
 
