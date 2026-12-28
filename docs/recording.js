@@ -28,7 +28,9 @@ const Recording = (() => {
         samples.length === (field.tips ? count : 0) &&
         samples.every(
           (a) =>
-            Array.isArray(a) && a.length === 1 + field.tips && a.every(numeric),
+            Array.isArray(a) &&
+            a.length === Number(field.center ?? true) + field.tips &&
+            a.every(numeric),
         ),
     );
   }
@@ -110,6 +112,7 @@ const Recording = (() => {
             label(r.name) &&
             r.name.length &&
             typeof r.center === "boolean" &&
+            (r.relative === undefined || typeof r.relative === "boolean") &&
             Number.isInteger(r.tips) &&
             r.tips > 0 &&
             r.tips <= 64 &&
@@ -148,9 +151,16 @@ const Recording = (() => {
           f.range.every(numeric) &&
           f.range[0] < f.range[1],
       );
-      if (f.tips !== undefined || f.span !== undefined)
+      if (
+        f.tips !== undefined ||
+        f.span !== undefined ||
+        f.center !== undefined ||
+        f.relative !== undefined
+      )
         check(
-          Number.isInteger(f.tips) &&
+          (f.relative === undefined || typeof f.relative === "boolean") &&
+            (f.center === undefined || typeof f.center === "boolean") &&
+            Number.isInteger(f.tips) &&
             f.tips > 0 &&
             f.tips <= 64 &&
             numeric(f.span) &&

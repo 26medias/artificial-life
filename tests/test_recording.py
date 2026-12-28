@@ -5,16 +5,71 @@ from pathlib import Path
 
 import torch
 
-from alife.analysis.recording import Frame, comparison, scalar_field
+from alife.analysis.recording import (
+    Frame,
+    comparison,
+    population_rows,
+    receptor_ring,
+    scalar_field,
+)
 from examples.record_contact import ROOT as POLICIES
 from examples.record_contact import record as contact
+from examples.record_grazing import record as grazing
 from examples.record_motor import record as motor
 from examples.record_movement import ROOT, record
 from examples.record_pursuit import record as pursuit
 from examples.record_resemblance import record as resemblance
+from examples.record_succession import record as succession
 
 
 class RecordingTests(unittest.TestCase):
+    def test_population_rows_keep_parents_within_inherited_types(self):
+        original = [[7, 2, 1, 0.1, 0, 2], [8, 1, 1, 0.1, 0, -1]]
+        rows = population_rows(original, [1, 0], 2, parent_property=0)
+        self.assertEqual([(r[0], r[-1]) for r in rows], [(15, 5), (16, -1)])
+        self.assertEqual(original[0][0], 7)
+        self.assertEqual(original[0][-1], 2)
+        for labels in ([1], [1, 2], [True, 0]):
+            with self.assertRaises(ValueError):
+                population_rows(original, labels, 2)
+        with self.assertRaises(ValueError):
+            population_rows(original, [1, 0], 2, parent_property=-1)
+
+    def test_two_types_occupy_the_same_slots_and_can_be_followed(self):
+        data = json.loads(Path("docs/records/succession-mixed.json").read_text())
+        prefix = succession(steps=64)
+        self.assertEqual(prefix["populations"], data["populations"])
+        for a, b in zip(data["panels"], prefix["panels"], strict=True):
+            for name in ("layers", "frames"):
+                self.assertEqual(a[name][:17], b[name])
+            self.assertEqual(b["frames"][0][1], [7, 7, 14, 1])
+        with self.assertRaises(ValueError):
+            succession(steps=6)
+
+    def test_centerless_rotating_field_matches_the_sensor_archive(self):
+        data = json.loads(Path("docs/records/grazing-transfer.json").read_text())
+        prefix = grazing(steps=3)
+        self.assertEqual(prefix["field"], data["field"])
+        self.assertEqual(prefix["rings"], data["rings"])
+        self.assertFalse(data["field"]["center"])
+        self.assertTrue(data["field"]["relative"])
+        self.assertEqual(data["field"]["tips"], 24)
+        for a, b in zip(data["panels"], prefix["panels"], strict=True):
+            for name in ("layers", "frames", "rings"):
+                self.assertEqual(a[name][:4], b[name])
+        plane = torch.zeros(3, 3)
+        samples = torch.zeros(2, 1)
+        kwargs = {"limits": (0, 1), "samples": samples, "span": 0.2}
+        single = scalar_field("One", plane, center=False, **kwargs)
+        self.assertEqual(single.spec["tips"], 1)
+        for bad in ({}, {"center": 1}, {"relative": "north", "center": False}):
+            with self.assertRaises(ValueError):
+                scalar_field("Missing", plane, **bad, **kwargs)
+        with self.assertRaises(ValueError):
+            scalar_field("Absent", plane, relative=True, limits=(0, 1))
+        with self.assertRaises(ValueError):
+            receptor_ring("Light", samples, limits=(0, 1), relative=1)
+
     def test_recording_preserves_the_matched_encounters(self):
         for case in ("frequent", "rare"):
             pair = resemblance(case)

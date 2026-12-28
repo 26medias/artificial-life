@@ -166,7 +166,7 @@
     const control = $("bearing");
     control.setAttribute(
       "aria-label",
-      data.optics && channel !== null
+      spec?.relative || (data.optics && channel !== null)
         ? "Bearing clockwise from the body's heading"
         : "Bearing clockwise from right",
     );
@@ -215,11 +215,12 @@
         " — " +
         description +
         (samples && mode !== "off"
-          ? (channel !== null && data.optics
-              ? ". Clockwise from the body's heading, "
-              : channel !== null && !spec.center
-                ? ". Clockwise from the right, "
-                : ". Center then clockwise from the right, ") +
+          ? ((spec.center ?? true)
+              ? ". Center then clockwise from "
+              : ". Clockwise from ") +
+            (spec.relative || (channel !== null && data.optics)
+              ? "the body's heading, "
+              : "the right, ") +
             samples.map(number).join(", ")
           : ""),
     );
@@ -276,9 +277,18 @@
           ? Recording.identity(data.populations, selected) + " absent"
           : [
               Recording.identity(data.populations, selected),
-              ...data.properties.map(
-                (key, i) => key + " " + number(focus[5 + i]),
-              ),
+              ...data.properties.map((key, i) => {
+                const value = focus[5 + i];
+                return (
+                  key +
+                  " " +
+                  (i === data.parentProperty && data.populations
+                    ? value < 0
+                      ? "none"
+                      : Recording.identity(data.populations, value)
+                    : number(value))
+                );
+              }),
             ].join("  ·  ");
   }
   function history() {
@@ -344,7 +354,7 @@
           ? "Select a body to see its rays"
           : "Solid hits · dotted blanks · 0° ahead"
         : local
-          ? data.optics
+          ? data.optics || spec.relative
             ? "Select a reading · 0° ahead"
             : "Select a reading · clockwise from right"
           : mode === "map"
@@ -380,12 +390,14 @@
         };
         controls.append(b);
       }
+      const name = (id) =>
+        data.populations ? Recording.identity(data.populations, id) : "#" + id;
       button("First frame", member.id, member.first);
       button("Last frame", member.id, member.last);
       const parent = panel.family.get(member.parent);
       if (parent)
         button(
-          "Parent #" + member.parent,
+          "Parent " + name(member.parent),
           member.parent,
           Math.min(member.first, parent.last),
         );
@@ -396,7 +408,7 @@
         for (const id of member.children) {
           const child = panel.family.get(id);
           list.append(
-            option("#" + id + " · tick " + panel.frames[child.first][0], id),
+            option(name(id) + " · tick " + panel.frames[child.first][0], id),
           );
         }
         list.onchange = () => {

@@ -53,6 +53,48 @@ test("paired spatial records have synchronized times and matching initial bodies
         assert.deepEqual(a.frames, b.frames);
         assert.deepEqual(a.rings, b.rings);
       }
+    } else if (item.file === "succession-mixed.json") {
+      assert.equal(a.frames.length, 577);
+      assert.deepEqual(pair.populations, ["Sighted", "Ground only"]);
+      for (const panel of pair.panels) {
+        const family = R.families(panel.frames, pair.parentProperty);
+        for (const [i, [tick, row, bodies]] of panel.frames.entries()) {
+          assert.equal(tick, i * 4);
+          assert.equal(bodies.length, row[0] + row[1]);
+          assert.equal(bodies.filter((x) => x[0] % 2).length, row[1]);
+          assert.equal(new Set(bodies.map((x) => x[8])).size, row[2]);
+          for (const body of bodies) {
+            const id = body[0],
+              parent = family.get(id).parent;
+            if (body[7] > 0) {
+              assert.ok(family.has(parent));
+              assert.equal(parent % 2, id % 2);
+            } else {
+              assert.equal(parent, -1);
+              assert.equal(Math.floor(id / 2), body[8]);
+            }
+          }
+        }
+      }
+    } else if (item.file === "grazing-transfer.json") {
+      assert.equal(a.frames.length, 193);
+      assert.ok(pair.field.relative && !pair.field.center);
+      assert.equal(pair.field.tips, 24);
+      assert.ok(
+        pair.rings.every((r) => r.relative && !r.center && r.tips === 24),
+      );
+      assert.ok(a.rings[0][0].flat().every((x) => x === 0));
+      for (const panel of pair.panels) {
+        for (const [tick, row] of panel.frames.entries()) {
+          const [access, vote] = panel.rings[tick];
+          for (const [slot, body] of row[2].entries()) {
+            if (panel === b) assert.ok(access[slot].every((v) => v === 1));
+            assert.equal(panel.layers[tick][1][slot].length, 24);
+            const turn = Math.tanh(vote[slot].reduce((x, y) => x + y, 0));
+            assert.ok(Math.abs(turn - body[7]) < 0.00013);
+          }
+        }
+      }
     } else if (item.file.startsWith("optics-")) {
       assert.deepEqual(pair.populations, ["Traveler", "Pursuer"]);
       assert.equal(a.frames.length, 129);
@@ -225,8 +267,10 @@ test("family identities cannot switch parents or form cycles", () => {
 });
 
 test("all recorded receptor samples agree with the separately quantized field", () => {
-  for (const name of read("catalog.json").filter(
-    (x) => x.file.startsWith("motor-") || x.file.startsWith("exchange-"),
+  for (const name of read("catalog.json").filter((x) =>
+    ["motor-", "exchange-", "grazing-"].some((prefix) =>
+      x.file.startsWith(prefix),
+    ),
   )) {
     const pair = read(name.file);
     const {
@@ -243,13 +287,16 @@ test("all recorded receptor samples agree with the separately quantized field", 
           ((high - low) *
             bytes.charCodeAt(((y + ny) % ny) * nx + ((x + nx) % nx))) /
             255;
-        for (const [n, [id, px, py]] of panel.frames[tick][2].entries()) {
+        for (const [n, [id, px, py, , heading]] of panel.frames[
+          tick
+        ][2].entries()) {
           for (const [k, sample] of samples[n].entries()) {
-            const a = ((k - 1) * 2 * Math.PI) / tips;
-            const x =
-              ((px + (k ? span * Math.cos(a) : 0)) * nx) / pair.extent[0] - 0.5;
-            const y =
-              ((py + (k ? span * Math.sin(a) : 0)) * ny) / pair.extent[1] - 0.5;
+            const site = k - Number(pair.field.center ?? true);
+            const a =
+              (site * 2 * Math.PI) / tips + (pair.field.relative ? heading : 0);
+            const r = site < 0 ? 0 : span;
+            const x = ((px + r * Math.cos(a)) * nx) / pair.extent[0] - 0.5;
+            const y = ((py + r * Math.sin(a)) * ny) / pair.extent[1] - 0.5;
             const i = Math.floor(x),
               j = Math.floor(y),
               dx = x - i,
@@ -258,7 +305,8 @@ test("all recorded receptor samples agree with the separately quantized field", 
               (1 - dy) * ((1 - dx) * value(i, j) + dx * value(i + 1, j)) +
               dy * ((1 - dx) * value(i, j + 1) + dx * value(i + 1, j + 1));
             assert.ok(
-              Math.abs(estimate - sample) < 0.00026,
+              Math.abs(estimate - sample) <
+                (pair.field.relative ? (high - low) / 510 + 0.00008 : 0.00026),
               "Field differs for body " + id + " at tick " + tick,
             );
           }

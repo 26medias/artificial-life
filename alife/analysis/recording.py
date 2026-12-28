@@ -27,17 +27,19 @@ class ReceptorRing:
     samples: list[list[float]]
 
 
-def receptor_ring(name, readings, *, limits, center=False):
+def receptor_ring(name, readings, *, limits, center=False, relative=False):
     """Record local directional measurements without assuming a global map.
 
     Pass [visible body, direction]. If a center reading is present, put it
-    first. Limits describe the color scale only. Values are never clipped.
+    first. Set relative when zero points along the body's heading. Limits
+    describe the color scale only. Values are never clipped.
     """
     low, high = limits
     if (
         not isinstance(name, str)
         or not 1 <= len(name) <= 1024
         or type(center) is not bool
+        or type(relative) is not bool
         or readings.ndim != 2
         or not 1 <= readings.shape[1] - int(center) <= 64
         or not torch.isfinite(readings).all()
@@ -51,6 +53,7 @@ def receptor_ring(name, readings, *, limits, center=False):
         "range": [low, high],
         "tips": readings.shape[1] - int(center),
         "center": center,
+        **({"relative": True} if relative else {}),
     }
 
     def compact(x):
@@ -71,12 +74,15 @@ class FieldLayer:
     samples: list[list[float]]
 
 
-def scalar_field(name, grid, *, limits, samples=None, span=None):
+def scalar_field(
+    name, grid, *, limits, samples=None, span=None, center=True, relative=False
+):
     """Store a display raster and the actual local readings separately.
 
-    Supply a single [x, y] plane and optional [body, 1 + tips] readings.
-    The first reading is at the center. Tips follow equal angles from +x
-    toward +y in world coordinates. Image rows run along x.
+    Supply a single [x, y] plane. By default the first sample is at the
+    center and the others cycle from world +x toward +y. Disable center
+    for an outer ring only. With relative=True the body's heading sets
+    the direction of the first outer sample. Image rows run along x.
     """
     low, high = limits
     if (
@@ -89,6 +95,9 @@ def scalar_field(name, grid, *, limits, samples=None, span=None):
         or not (math.isfinite(low) and math.isfinite(high) and low < high)
         or not torch.isfinite(grid).all()
         or (samples is None) != (span is None)
+        or type(center) is not bool
+        or type(relative) is not bool
+        or (samples is None and (not center or relative))
     ):
         raise ValueError("Need a finite 2D field with a name and display range")
     spec = {"name": name, "cells": list(grid.shape), "range": [low, high]}
@@ -101,13 +110,17 @@ def scalar_field(name, grid, *, limits, samples=None, span=None):
     if samples is not None:
         if (
             samples.ndim != 2
-            or not 2 <= samples.shape[-1] <= 65
+            or not 1 <= samples.shape[-1] - int(center) <= 64
             or not torch.isfinite(samples).all()
             or not math.isfinite(span)
             or span <= 0
         ):
-            raise ValueError("Expected a center and a finite receptor ring per body")
-        spec.update(span=span, tips=samples.shape[-1] - 1)
+            raise ValueError("Expected a finite receptor ring per body")
+        spec.update(span=span, tips=samples.shape[-1] - int(center))
+        if not center:
+            spec["center"] = False
+        if relative:
+            spec["relative"] = True
         readings = [list(map(rounded, x)) for x in samples.detach().tolist()]
     return FieldLayer(spec, pixels, readings)
 
@@ -180,6 +193,36 @@ def observe(
     )
 
 
+def population_rows(bodies, labels, count, *, parent_property=None):
+    """Index independent populations or immutable types in a common timeline.
+
+    Match each displayed row with its zero-based class. The class and count
+    must be stable across frames. A parent link assumes clonal inheritance
+    of that class, as when one population reproduces in a shared slot pool.
+    """
+    if type(count) is not int or not 1 <= count <= 32:
+        raise ValueError("Use between one and 32 display types")
+    rows = []
+    for source, label in zip(bodies, labels, strict=True):
+        if type(label) is not int or not 0 <= label < count:
+            raise ValueError("Invalid display type")
+        row = source.copy()
+        row[0] = row[0] * count + label
+        if parent_property is not None:
+            if (
+                type(parent_property) is not int
+                or not 0 <= parent_property < len(row) - 5
+            ):
+                raise ValueError("Invalid parent property")
+            parent = row[5 + parent_property]
+            if parent < -1 or not float(parent).is_integer():
+                raise ValueError("Use a parent identifier or -1 for founders")
+            if parent >= 0:
+                row[5 + parent_property] = int(parent) * count + label
+        rows.append(row)
+    return rows
+
+
 def observe_populations(
     state: State,
     groups,
@@ -215,15 +258,14 @@ def observe_populations(
     bodies = []
     for i, key in enumerate(groups):
         frame = observe(state, key, world, (), properties=properties[key])
-        for row in frame.bodies:
-            row[0] = row[0] * len(groups) + i
-            if parent_property is not None:
-                parent = row[5 + parent_property]
-                if parent < -1 or not float(parent).is_integer():
-                    raise ValueError("Use a parent identifier or -1 for founders")
-                if parent >= 0:
-                    row[5 + parent_property] = int(parent) * len(groups) + i
-            bodies.append(row)
+        bodies.extend(
+            population_rows(
+                frame.bodies,
+                [i] * len(frame.bodies),
+                len(groups),
+                parent_property=parent_property,
+            )
+        )
     return Frame(
         state.tick,
         list(map(rounded, metrics)),

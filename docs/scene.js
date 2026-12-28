@@ -209,7 +209,9 @@ const Scene = (() => {
       const r = data.field.span * scale;
       copies(focus[1] * scale, focus[2] * scale, r + 3, (x, y) => {
         for (let i = 0; i < data.field.tips; i++) {
-          const a = (i * 2 * Math.PI) / data.field.tips;
+          const a =
+            (i * 2 * Math.PI) / data.field.tips +
+            (data.field.relative ? focus[4] : 0);
           ctx.beginPath();
           ctx.arc(
             x + r * Math.cos(a),
@@ -218,7 +220,12 @@ const Scene = (() => {
             0,
             Math.PI * 2,
           );
-          ctx.fillStyle = "rgb(" + sampleColor(samples[i + 1]).join(",") + ")";
+          ctx.fillStyle =
+            "rgb(" +
+            sampleColor(samples[i + Number(data.field.center ?? true)]).join(
+              ",",
+            ) +
+            ")";
           ctx.strokeStyle = "#ecf7ff";
           ctx.lineWidth = 0.9;
           ctx.fill();

@@ -467,5 +467,15 @@
     "title": "Optical pursuit · Long reach",
     "file": "optics-long.json",
     "group": "Optical pursuit"
+  },
+  {
+    "file": "grazing-transfer.json",
+    "title": "One controller on two surfaces",
+    "group": "Changing surfaces"
+  },
+  {
+    "file": "succession-mixed.json",
+    "title": "Which families remain?",
+    "group": "Changing surfaces"
   }
 ]

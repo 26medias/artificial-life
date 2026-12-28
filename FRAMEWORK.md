@@ -556,3 +556,26 @@ python -m examples.record_hunt --out runs/optics
 ```
 
 Open either file beginning with `optics-` in the inspector. The example uses the first training fit. For clarity the illustrated trial starts with all bodies separated, using the first CPU seed from 148117 with no overlapping travelers and the pursuer more than .8 units from all of them. The statistical evaluation uses different, unrestricted starts.
+
+### Compare a map with what one body senses
+
+[Watch one controller on two surfaces](https://26medias.github.io/artificial-life/inspect.html?record=grazing-transfer.json) · [Record the measurements](examples/record_grazing.py) · [Surface dynamics](research/grazing-design.md)
+
+The map gives the observer a view of remaining stock. A body gets 24 local samples of stock and access at a radius of .24. Try **Body #0** at tick 96. Choose **Remaining stock samples** and bearing **0°**. Straight ahead, the body on covered ground senses .99743 units of material. Switch to **Access** and keep that bearing. The access reading there is just .00619 on a scale from zero to one. On bare ground the access reading is always one. Neither body can see the full map.
+
+The [field sensor](alife/spatial/sensors.py) samples along a ring oriented by the body. To export its actual readings alongside the display grid, use `scalar_field("Stock", plane, limits=(0, 1), samples=readings, span=.24, center=False, relative=True)`. Give the function a 2D plane and one row of readings per visible body. Use the same flags with `receptor_ring` for other directional channels. Zero degrees points forward in the ring and the orientation on the map follows the body. Older field recordings default to world axes with a center reading. Each pixel represents an eight-bit value for display, while the sample list stores readings rounded to five decimals.
+
+### Follow descendants through a shared population
+
+[Compare the two histories](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json) · [Generate another pair](examples/record_succession.py) · [Birth and settlement rules](research/succession-design.md)
+
+Select **Sighted #14** and **First frame**. At tick 64 its age is three, so its birth occurred between recorded frames. Select **Parent Sighted #11** to find the parent. Compare **Families** at tick 384. Both worlds have 24 living bodies, with 11 founding families represented on the left and 13 on the right. Both populations eventually disappear in this particular recording. This example illustrates the measurement. The independent trials use different seeds.
+
+The two inherited types occupy a common pool of slots. Use `population_rows(frame.bodies, labels, 2, parent_property=1)` to assign identifiers from a stable class and a lifetime ID. Provide the class of every active body in recording order. This method assumes that the class never changes and that a child has its parent's class. A reused slot receives a new lifetime ID. After the histories diverge, an identical birth number in two panels can refer to different individuals.
+
+```bash
+python -m examples.record_grazing --out runs/fields
+python -m examples.record_succession --out runs/fields
+```
+
+Load either recording from `runs/fields` using **Open JSON**. Supply `--seed` for a different world or `--fit` for a saved controller pair. These examples use frozen policies. The surface changes with use, and in the second example reproduction changes which policies remain in the population.
