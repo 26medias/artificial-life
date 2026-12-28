@@ -42,7 +42,10 @@ class Constant(Controller):
 def system(cfg, actors, *, n=1, count=None, senses=None):
     groups = {
         key: Organism(
-            n, Surroundings(cfg, senses or Senses()), controller, Membrane(cfg, form, material=skin)
+            n,
+            Surroundings(cfg, senses or Senses()),
+            controller,
+            Membrane(cfg, form, material=skin),
         )
         for key, (controller, form, skin) in actors.items()
     }
@@ -92,6 +95,60 @@ class BasinTests(unittest.TestCase):
         self.assertTrue(last.records["a"].died[0, 0])
         self.assertAlmostEqual(
             float(last.records["a"].events["paid"][0, 0]), 0.8, places=6
+        )
+
+    def test_starvation_with_positive_intake_and_unpaid_maintenance(self):
+        cfg = replace(self.cfg, growth=0)
+        sim = system(
+            cfg,
+            {
+                "a": (
+                    Constant(opening=1.0),
+                    replace(self.form, basal=0.025, aperture=0.1),
+                    [1.0, 0.0],
+                )
+            },
+        )
+        state = sim.start(3, seed=1351)
+        state.groups["a"].body["energy"][:, 0] = torch.tensor([0.010, 0.010, 0.1])
+        state.fields["stock"][0] = 0.005
+        state.fields["stock"][1:] = 0.040
+        step = sim(state)
+        record = step.records["a"]
+        torch.testing.assert_close(
+            record.died[:, 0], torch.tensor([True, False, False])
+        )
+        torch.testing.assert_close(
+            record.events["food"][:, 0], torch.tensor([0.005, 0.040, 0.040])
+        )
+        torch.testing.assert_close(
+            record.events["spent"][:, 0], torch.tensor([0.015, 0.025, 0.025])
+        )
+        torch.testing.assert_close(
+            step.state.groups["a"].body["energy"][:, 0],
+            torch.tensor([0.0, 0.025, 0.115]),
+        )
+        torch.testing.assert_close(record.events["lost"], record.events["spent"])
+
+    def test_earned_energy_can_pay_metabolism_but_cannot_be_sent_back(self):
+        sim = system(
+            self.cfg,
+            {
+                "a": (Constant(pump=-1.0), self.form, [1.0, 0.0]),
+                "b": (Constant(pump=-1.0), replace(self.form, basal=0.20), [0.0, 1.0]),
+            },
+        )
+        state = sim.start(1, seed=131)
+        a, b = state.groups["a"].body, state.groups["b"].body
+        b["position"][:] = a["position"] + 0.01
+        b["energy"].fill_(0.05)
+        step = sim(state)
+        flow = step.records["b"].events
+        self.assertEqual(float(flow["paid"]), 0)
+        self.assertAlmostEqual(float(flow["earned"]), 0.36, places=6)
+        self.assertAlmostEqual(float(flow["spent"]), 0.20, places=6)
+        self.assertAlmostEqual(
+            float(step.state.groups["b"].body["energy"]), 0.21, places=6
         )
 
     def test_sensory_boundary_and_delayed_learning(self):

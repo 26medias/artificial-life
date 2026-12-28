@@ -319,6 +319,18 @@ class OpenField(Habitat):
             fields["ceiling"] - fields["stock"]
         ).clamp_min(0.0)
 
+    @staticmethod
+    def settle_cost(remaining, spent, cost):
+        """Pay any outstanding metabolic bill before testing viability.
+
+        Outgoing transfers use only opening funds after costs. A body with
+        insufficient reserves must also spend its incoming energy to cover
+        the shortfall. Otherwise even an arbitrarily small uptake prevents death.
+        """
+        due = (cost - spent).clamp_min(0)
+        extra = torch.minimum(remaining, due)
+        return remaining - extra, spent + extra
+
     def forward(self, state, intents, rng):
         keys = sorted(state.groups)
         cfg = self.cfg
@@ -347,6 +359,7 @@ class OpenField(Habitat):
         paid = flow.paid()
         injury = flow.extracted.sum(-1)
         remaining = (available - paid).clamp_min(0.0) + food + earned
+        remaining, spent = self.settle_cost(remaining, spent, act("cost"))
         energy = remaining.clamp_max(budget.capacity)
         executed = (flow.offered.sum(-1) + flow.extracted.sum(-2)) > 0
         recovery = torch.where(
