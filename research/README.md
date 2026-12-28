@@ -390,3 +390,7 @@ Each body started with 54 zero synapses and a different order of smell channels.
 Each moving body learned a link between its own senses over 48 ticks. Keeping it added .105 net units after dark. Learning five times as quickly made every follow-up motor perform worse than removing the link.
 
 [Study](twilight.md) · [Design](twilight-design.md) · [Exchange materials and paths](donors.md) · [Measurements](../results/twilight/) · [Run the example](../examples/branch_senses.py)
+
+## 62 · Do residents travel together when they can see each other?
+
+[Measure movement and change one neighbor's visual history](neighbors-design.md)
