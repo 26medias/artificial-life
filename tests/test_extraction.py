@@ -74,6 +74,26 @@ class ExtractionTests(unittest.TestCase):
     def test_paths_explain_intake_and_first_removal(self):
         self.compare("cpu")
 
+    def test_first_loss_is_checked_even_if_intake_matches(self):
+        cfg = replace(evaluate.BASE, worlds=2, steps=5, window=3, start=2, horizon=6)
+        data = evaluate.evaluate(cfg, "survival", {"survival": torch.zeros(50)}, "cpu")
+        data["time"][0][0] = 0
+        with self.assertRaisesRegex(ValueError, "Earliest death"):
+            evaluate.analyze(cfg, "survival", data)
+
+    def test_replay_near_zero_uses_the_original_precision(self):
+        sample = Path("results/grazing/evaluation/149113/survival.json.gz")
+        raw = load(sample)["data"]
+        cfg = evaluate.BASE
+        row = 205
+        columns = raw["path"][row * 14 : (row + 1) * 14]
+        path = unpack(columns, cfg.steps, 1, 14, 400)
+        expected = min(raw["time"][row])
+        self.assertEqual(expected, 130)
+        for dtype, delta in [(torch.float32, 0), (torch.float64, -1)]:
+            received = replay(grazing.LAYER, 400, path, dtype=dtype)
+            self.assertEqual(evaluate.first_loss(received).item(), expected + delta)
+
     def test_cuda_histories_survive_cpu_reconstruction(self):
         if not torch.cuda.is_available():
             self.skipTest("CUDA only")

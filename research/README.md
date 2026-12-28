@@ -279,7 +279,9 @@ Peer vision added 6.8 ticks of life against a pursuer with short reach. Heading 
 
 ## 43 · Can using the ground change which collective movement survives?
 
-[Covered and bare ground, independent selection by survival or intake, and exact replay with private access](grazing-design.md)
+With ground sensing and vision, groups stayed close on 99.75% of ticks. They met the full test for traveling together on just 5 of 196,608. Making each body rely on its own openings in the surface cut intake on the recorded paths by 42%.
+
+[Study](grazing.md) · [Design](grazing-design.md) · [Measurements](../results/grazing/) · [Compare two surfaces](https://26medias.github.io/artificial-life/inspect.html?record=grazing-transfer.json)
 
 ## 44 · Can a successful group leave a lasting population?
 

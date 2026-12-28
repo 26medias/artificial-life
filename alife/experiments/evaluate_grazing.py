@@ -137,6 +137,17 @@ def evaluate(cfg, case, policies, device, search=SEARCH):
     return {**run(make(False), cfg), "time": run(make(True), cfg)}
 
 
+def first_loss(received):
+    """Number of completed steps before the first nonpositive energy balance."""
+    steps, worlds, _ = received.shape
+    balance = torch.full_like(received[0], GROUND.reserve)
+    first = torch.full((worlds,), steps, dtype=torch.long, device=received.device)
+    for t, amount in enumerate(received):
+        balance = (balance + amount - GROUND.cost).clamp(0, GROUND.capacity)
+        first.masked_fill_((first == steps) & (balance.min(-1).values <= 0), t)
+    return first
+
+
 def analyze(cfg, case, raw):
     """Reproduce the gross receipts on CPU before changing who has access."""
     a = cfg.arena(False)
@@ -165,17 +176,19 @@ def analyze(cfg, case, raw):
         raise ValueError("Changing who opens a bare surface affected receipts")
     # The two worlds only diverge after the first death. Before that, energy
     # is never an input to the sensory or steering computation.
-    balance = torch.full_like(income, GROUND.reserve)
-    first = torch.full((cfg.worlds,), cfg.steps, dtype=torch.long)
-    for t, amount in enumerate(shared):
-        balance = (balance + amount - GROUND.cost).clamp(0, GROUND.capacity)
-        first.masked_fill_((first == cfg.steps) & (balance.min(-1).values <= 0), t)
-    difference = (first - life.min(1).values.clamp_max(cfg.steps)).abs()
+    observed = life.min(1).values.clamp_max(cfg.steps)
+    mismatch = first_loss(shared) != observed
+    if mismatch.any():
+        # Retain the double precision discrepancy in the report. If the
+        # balance is close to zero, check the original settlement precision.
+        single = replay(cover, cells, path[:, mismatch], dtype=torch.float32)
+        if not torch.equal(first_loss(single), observed[mismatch]):
+            raise ValueError("Earliest death disagrees with the contact history")
     values.update(
         alive=life.double().mean(1),
         terminal=(life == cfg.horizon).double().mean(1),
         first_loss=life.min(1).values.double(),
-        first_mismatch=(difference > 0).double(),
+        first_mismatch=mismatch.double(),
         early=life.double().clamp_max(cfg.steps).mean(1),
         intake=income.mean(1),
         private=personal.mean((0, 2)),

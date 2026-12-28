@@ -110,7 +110,9 @@ In [320 populations selected through individual reproduction](research/dispersal
 
 With [neural steering on both sides](research/hunt.md), vision still helped. Against a short-sighted pursuer it added 6.8 ticks of life. Groups traveled in the same direction at wide spacing. A controller selected with random ranks met the close-travel test on 99.5% of ticks and died much earlier. [Inspect the rays behind a turn](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json).
 
-How long can two strategies persist together? On [a surface that bodies can open and deplete](research/succession.md), a mixed population lasted 135 ticks longer than the average of the two single-type starts. Every surviving mixed world lost one of the two types by tick 2,304. [Follow a family](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json).
+On [a surface that bodies can open and deplete](research/grazing.md), survival selection favored close spacing. The groups met the full collective travel test on only 5 of 196,608 measured ticks. Making each body rely on its own openings reduced intake on those same paths by 42%. [Watch the same controller on two surfaces](https://26medias.github.io/artificial-life/inspect.html?record=grazing-transfer.json).
+
+How long can two strategies persist together? With [birth, aging and inheritance](research/succession.md), a mixed population lasted 135 ticks longer than the average of the two single-type starts. Every surviving mixed world lost one of the two types by tick 2,304. [Follow a family](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json).
 
 ## Learning within one life
 
