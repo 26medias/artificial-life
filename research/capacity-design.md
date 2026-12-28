@@ -31,7 +31,9 @@ The redrawn control also redraws its neutral marker. The blocked controller stil
 
 **Primary comparison.** Estimate the difference in final mean inherited capacity between stable and random conditions, weighting each surviving world equally and averaging across training seeds. The prediction is a positive difference. Also report change from four in each law. A relative advantage can coexist with a decrease in both. Examine the same contrast for the neutral marker, the other three conditions and pairs with both populations alive. Show extinction and an all-world measure of surviving entries per original founder. Extinct worlds have zero total entries and no mean capacity.
 
-**Accounting.** For an inherited count with old living mean m and new population size N, its change in mean is exactly the sum of three terms when N is positive.
+### Accounting
+
+For an inherited count with old living mean m and new population size N, its change in mean is exactly the sum of three terms when N is positive.
 
 1. Sum the differences between successful parents and m, divided by N.
 2. Subtract the sum of differences between dying individuals and m, divided by N.

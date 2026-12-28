@@ -166,6 +166,14 @@ The versioned format is `alife.xy.v1`. Its top-level fields are a name, a note, 
 
 By default the viewer starts paused three quarters of the way through a recording. A recording can specify an existing frame with `startTick` and a body ID with `focusBody`. The [pursuit example](examples/record_pursuit.py) uses both options to compare two individuals when energy transfer becomes possible again. Drag to the beginning to compare initial conditions. Playback advances at twelve recorded frames per second at normal speed. `python tools/check_inspector.py` runs browser checks against a locally served catalog when Playwright and Chrome are installed.
 
+To share a specific moment, add `tick` to a catalog link. [Tick 14 after a first contact](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json&tick=14) shows the same surface approaching again. The tick must match a recorded time. An unknown tick falls back to the recording's starting frame. Switching records clears the time.
+
+### Browse studies locally
+
+Run `python -m http.server 8703 --bind 127.0.0.1 -d docs` from the repository root and open [the study index](http://127.0.0.1:8703/). The previews and the full inspector use the same recorded frames and drawing code. Search terms and the topic can be shared through the URL. Each numbered entry also supports a direct link, such as [the moving crowd](https://26medias.github.io/artificial-life/#study-39).
+
+The [index builder](tools/research_index.py) takes the questions, summaries and source links from the [research log](research/README.md). To publish another result, assign it a topic, optionally link a recording and run `python -m tools.research_index`. Use `--check` to check the generated page without changing it. With the server running, `python tools/check_research.py` tests the controls and the handoff to the inspector at desktop and mobile sizes.
+
 ### Inspect the surroundings and the receptor readings
 
 Open [the motor comparison](https://26medias.github.io/artificial-life/inspect.html?record=motor-reversal.json). Jump to **Motor turns**, then choose **Receptors**. The two arrays still agree. Advance one tick to see the first new consequences. These are recorded local measurements. The full-field view is available to an observer. The controller never has access to that map.

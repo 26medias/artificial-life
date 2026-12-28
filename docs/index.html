@@ -1,251 +1,619 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Artificial Life · Living colony</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="colony.css" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore experiments on sensing, learning and evolution in simulated organisms. Compare recorded lives and reproduce each study in PyTorch.">
+    <title>Artificial Life · Research</title>
+    <link rel="stylesheet" href="research.css">
+    <script src="recording.js" defer></script>
+    <script src="scene.js" defer></script>
+    <script src="research.js" defer></script>
   </head>
   <body>
+    <a href="#studies" class="skip">Skip to studies</a>
     <header>
-      <div class="wrap nav">
-        <div class="brand">
-          <svg viewBox="0 0 40 40" width="32" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="3">
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(-45 20 20)"
-              />
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(45 20 20)"
-              />
+      <div class="wrap mast">
+        <a class="brand" href="index.html">
+          <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2.6">
+              <ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate(-45 20 20)"/>
+              <ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate(45 20 20)"/>
             </g>
-            <circle cx="20" cy="20" r="4" fill="currentColor" /></svg
-          >Artificial Life
-        </div>
-        <nav>
-          <a href="inspect.html">Inspector</a
-          ><a href="conditioning.html">Conditioning</a
-          ><a href="reversal.html">Reversal</a
-          ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+          </svg>
+          Artificial Life
+        </a>
+        <nav aria-label="Main">
+          <a href="#studies">Studies</a>
+          <a href="inspect.html">Inspector</a>
+          <a href="https://github.com/26medias/artificial-life/blob/main/FRAMEWORK.md">Framework ↗</a>
+          <a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
         </nav>
       </div>
     </header>
-    <main inert class="wrap">
-      <div class="intro">
-        <div>
-          <div class="eyebrow">Habitat 01 &nbsp;/&nbsp; Shallow water</div>
-          <h1>Living colony</h1>
+    <main class="wrap">
+      <section class="lead" aria-labelledby="title">
+        <div class="intro">
+          <div class="eyebrow">A research framework in PyTorch</div>
+          <h1 id="title">How does behavior <em>emerge?</em></h1>
+          <p>Give an organism a body, senses and a way to learn. Which behaviors can it discover in a lifetime? Which traits survive across generations?</p>
+          <div class="actions">
+            <a class="primary" href="#studies">Explore <!-- count -->39<!-- /count --> studies ↓</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/MISSION.md">Research mission ↗</a>
+          </div>
         </div>
-        <div class="actions">
-          <button id="save">Save world</button><button id="load">Open</button
-          ><input hidden type="file" id="upload" accept=".json" /><button
-            id="new"
-          >
-            New world
-          </button>
-        </div>
-      </div>
-      <div id="message" role="status"></div>
-      <div class="colony">
-        <section>
-          <div class="tank">
-            <div class="topbar">
-              <strong id="day"></strong><span id="weather"></span
-              ><span id="population"></span><span id="generation"></span>
-            </div>
-            <canvas
-              id="water"
-              aria-label="Living colony. Select an animal here or use the inspector."
-            ></canvas>
-            <div class="topbar controls">
-              <button id="pause" aria-label="Pause">Ⅱ</button
-              ><button id="step" title="Step forward one tick">+1</button>
-              <div id="rates">
-                <button aria-pressed="true">1×</button><button>4×</button
-                ><button>15×</button>
-              </div>
-              <select id="layer" aria-label="View layer">
-                <option value="normal">Habitat</option>
-                <option value="vision">Vision</option>
-                <option value="scent">Food scent</option>
-                <option value="stress">Stress</option>
-                <option value="lines">Ancestry</option>
-              </select>
-              <button id="zoom" title="Follow selected forager">Zoom +</button>
-            </div>
+        <figure id="comparison" aria-label="Compare recorded trials">
+          <div class="choices" role="group" aria-label="Choose a recording">
+            <button type="button" data-trial="motion" aria-pressed="true">Group motion</button>
+            <button type="button" data-trial="contact" aria-pressed="false">After injury</button>
+            <button type="button" data-trial="memory" aria-pressed="false">Inheritance</button>
           </div>
-          <div class="legend-row">
-            <span><i></i>Forager</span><span><i></i>Coral</span
-            ><span><i></i>Blue</span><span><i></i>Food</span
-            ><span id="danger"></span>
-          </div>
-          <div class="toolbox">
-            <div class="tools" id="tools">
-              <button data-tool="inspect" aria-pressed="true">Inspect</button
-              ><button data-tool="food">+ Food</button
-              ><button data-tool="prey">+ Forager</button
-              ><button data-tool="coral">+ Coral</button
-              ><button data-tool="blue">+ Blue</button>
-            </div>
-            <div class="tip" id="hint">
-              Select a green forager to follow its life.
-            </div>
-          </div>
-        </section>
-        <aside>
-          <div class="row">
-            <h2>Individual</h2>
-            <select id="who" aria-label="Inspect forager"></select>
-          </div>
-          <div id="identity"></div>
-          <div id="personal">
-            <div id="meters"></div>
-            <canvas
-              id="trace"
-              aria-label="Recent energy, alarm and stress"
-            ></canvas>
-            <div class="row small">
-              <span>Food cue</span><strong id="sense"></strong>
-            </div>
-            <div class="row small">
-              <span>Visitor in focus</span><strong id="focus"></strong>
-            </div>
-            <div class="row small">
-              <span>Risk · coral / blue</span><strong id="risk"></strong>
-            </div>
-            <div class="row small">
-              <span>Learned taste · gold / rose</span
-              ><strong id="taste"></strong>
-            </div>
-            <details open>
-              <summary>Contact memory</summary>
-              <div id="contacts"></div>
-            </details>
-            <details>
-              <summary>Genes &amp; ancestry</summary>
-              <div id="genetics"></div>
-            </details>
-          </div>
-        </aside>
-      </div>
-      <div class="boards">
-        <section class="box">
-          <div class="row">
-            <h2>Population</h2>
-            <span class="mono" id="seed"></span>
-          </div>
-          <div class="stats">
-            <div>Births<b id="births"></b></div>
-            <div>Deaths<b id="deaths"></b></div>
-            <div>Bites<b id="bites"></b></div>
-            <div>Lines<b id="lines"></b></div>
-          </div>
-          <canvas
-            id="census"
-            aria-label="Population and food over time"
-          ></canvas>
-          <div class="row tip">
-            <span>● Living &nbsp; <span class="gold">● Food stock</span></span
-            ><button id="csv">Export CSV ↓</button>
-          </div>
-        </section>
-        <section class="box">
-          <h2>Change the world</h2>
-          <label for="memory">Memory readout</label>
-          <select id="memory">
-            <option value="slot">Last bite</option>
-            <option value="gru">GRU · continuous</option>
-            <option value="binary">GRU · thresholded</option>
-            <option value="blocked">Block recall</option>
-          </select>
-          <div class="row">
-            <label for="growth">Food regrowth</label
-            ><output id="factor"></output>
-          </div>
-          <input id="growth" type="range" min="0" max="3" step=".1" value="1" />
           <div class="pair">
-            <button id="flip">Swap danger</button
-            ><button id="diet">Swap nutrition</button>
+            <div class="pane"><h3>Direct strikes</h3><canvas aria-label="First recorded world"></canvas><div class="measurement"></div></div>
+            <div class="pane"><h3>Target interference</h3><canvas aria-label="Second recorded world"></canvas><div class="measurement"></div></div>
           </div>
-          <div class="tip" id="nutrition"></div>
-          <label class="check"
-            ><input type="checkbox" checked id="mutation" /> Mutate inherited
-            traits</label
-          ><label class="check"
-            ><input type="checkbox" id="freeze" /> Freeze memory and taste
-            updates</label
-          >
-        </section>
-        <section class="box">
-          <h2>Field journal</h2>
-          <ol id="journal"></ol>
-        </section>
-      </div>
-      <section class="notes">
-        <h2>What carries over?</h2>
-        <p>
-          Foragers inherit a movement policy and five traits. Each newborn
-          starts with a blank memory and learns the value of food from meals.
-          Both visitor colors pursue foragers. Only one can bite. The visitors
-          follow scripted rules.
-        </p>
-        <p>
-          Try saving a world, swapping danger, then replaying from the save with
-          recall blocked. Daylight changes vision and plant growth. A day lasts
-          900 ticks. Extinction ends a lineage, and the pond keeps running.
-        </p>
-        <a href="reversal.html">Explore the controlled reversal study →</a>
+          <div class="playback">
+            <button type="button" id="run" aria-label="Play recording" disabled>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1l11 7-11 7z" /></svg>
+            </button>
+            <input type="range" min="0" max="192" value="144" id="frame" aria-label="Recorded frame" disabled>
+            <output id="tick" for="frame"></output>
+            <a id="inspect" href="inspect.html">Inspect ↗</a>
+          </div>
+          <p id="notice" role="status" hidden></p>
+          <figcaption>
+            <a id="source" href="https://github.com/26medias/artificial-life/blob/main/research/coordination.md">Study 06 ↗</a>
+            <span id="note">No attacker is present here. Under direct attack, aligned travel evolved. When crowds could disrupt a strike, tight groups evolved. Alignment reaches 1 when all headings agree.</span>
+          </figcaption>
+          <noscript>Open the study for measurements. Playback requires JavaScript.</noscript>
+        </figure>
       </section>
-      <footer>
-        Local simulation · 10 ticks per second
-        <span>Weights and history stay on your device</span>
-      </footer>
-    </main>
-    <dialog id="setup">
-      <form id="config">
-        <h2>New world</h2>
-        <p>
-          Starting a new world replaces the current colony. Save first to keep
-          it.
-        </p>
-        <label for="worldSeed">World seed</label
-        ><input
-          id="worldSeed"
-          required
-          type="number"
-          min="0"
-          max="4294967295"
-        />
-        <label for="count">Founders</label
-        ><input
-          id="count"
-          required
-          type="number"
-          value="20"
-          min="1"
-          max="100"
-        />
-        <div class="pair">
-          <button type="button" id="cancel">Cancel</button
-          ><button type="submit">Start colony</button>
+      <section id="studies" aria-labelledby="study-label">
+        <div class="library">
+          <h2 id="study-label">Research index</h2>
+          <div class="filters">
+            <label class="search">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="8" cy="8" r="6"/><path d="M12.5 12.5l5.5 5.5"/>
+              </svg>
+              <input type="search" id="search" aria-label="Search studies" placeholder="Search studies" autocomplete="off">
+            </label>
+            <select id="topic" aria-label="Filter by topic">
+              <option value="">All topics</option><!-- topics --><option>Bodies and senses</option><option>Learning and memory</option><option>Internal signals</option><option>Movement and survival</option><option>Social behavior</option><option>Evolution</option><!-- /topics -->
+            </select>
+          </div>
         </div>
-      </form>
-    </dialog>
-    <script src="weights.js"></script>
-    <script src="contact.js"></script>
-    <script src="sim.js"></script>
-    <script src="art.js"></script>
-    <script src="controller.js"></script>
-    <script src="ecology.js"></script>
-    <script src="colony.js"></script>
+        <div class="instructions">
+          <span id="count" role="status"><!-- count -->39<!-- /count --> studies</span>
+          <button type="button" id="clear" hidden>Clear filters</button>
+          <span>Open a question to see the evidence.</span>
+        </div>
+        <!-- studies -->
+        <details class="study" id="study-39">
+          <summary>
+            <span class="number">39</span>
+            <span class="question">Does resemblance help in a crowd with no fixed order of contact?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>A neighbor with a selected marking took 34.5% more energy from the navigator in free movement. When all four withdrawing neighbors wore markings from the same population, the extra payment to the first one fell by 75%. Receiving less energy from the other bodies cost the navigator more than the increase in withdrawals.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/crowd.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/crowd-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/crowd">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-38">
+          <summary>
+            <span class="number">38</span>
+            <span class="question">Why did only some populations evolve a lookalike?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>When offspring copied their parents&#x27; markings exactly, the same 16 populations out of 160 achieved frequent contact after 128 and 512 generations. With the original mutation size, 54 rose to 88. With a larger mutation, 101 rose to 151. Removing the first reproductive advantage mattered more for ancestry than for later behavior.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/discovery.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/discovery-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/discovery">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-37">
+          <summary>
+            <span class="number">37</span>
+            <span class="question">Can one population&#x27;s experience shape another&#x27;s appearance?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>When contact raised reproductive weight, some populations evolved markings that resembled a surface a navigator had learned to approach. Selected descendants made contact in 30.42% of new encounters and neutral descendants in .25%. Swapping the beneficial marking almost eliminated the advantage. Just 54 of 160 populations accounted for 99.8% of contacts.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/resemblance.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/resemblance-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/resemblance">Data ↗</a>
+            <a href="inspect.html?record=resemblance-frequent.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-36">
+          <summary>
+            <span class="number">36</span>
+            <span class="question">Can a body use what it learned about a particular neighbor?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>A navigator approached markings that had accompanied an energy gain and withdrew from others after a loss. Around neighbors with fixed pump directions, swapping markings across those directions dropped survival from 82.1% to 28.8% compared with a swap within each direction. Around neighbors learning their own strategies, a swap had little effect on survival.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/markings.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/markings-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/markings">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-35">
+          <summary>
+            <span class="number">35</span>
+            <span class="question">Does the regulator use its recent sensory history?</span>
+            <span class="topic">Internal signals</span>
+          </summary>
+          <p>A replacement frame still changed the proposed chance of reinforcing the pump by 1.85 percentage points three decisions later. Restoring the previous concentrations removed the effect. A small imitation of the regulator lost 13.3% of early net energy. A designed rule using touch and recent pump use sometimes matched the trained network.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/credit-memory.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/credit-memory-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/credit-memory">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-34">
+          <summary>
+            <span class="number">34</span>
+            <span class="question">Which action should receive credit for an experience?</span>
+            <span class="topic">Internal signals</span>
+          </summary>
+          <p>When a body could reinforce one of two policies per tick, learned timing yielded 27.5% more early net energy than the best fixed lottery. Shifting the same updates in time reduced early gain by 34.0%. Always reinforcing both policies matched the early mean when that limit was lifted. A fixed split did better over a longer life.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/credit.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/credit-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/credit">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-33">
+          <summary>
+            <span class="number">33</span>
+            <span class="question">Can a single early exchange change a later habit?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>A single successful withdrawal increased the probability of trying again in a matched scene by 8.9 percentage points after 1,024 further decisions. Changing only the perceived outcome reproduced most of the effect. The final window showed little difference in net energy. A loss during idleness changed both movement and pump choice, with no clear lasting avoidance.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/first-exchange.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/first-exchange-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/first-exchange">Data ↗</a>
+            <a href="inspect.html?record=exchange-success.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-32">
+          <summary>
+            <span class="number">32</span>
+            <span class="question">Does access to a learned transfer mechanism spread?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>Cheap pumps gave carriers a competitive advantage when they could learn both movement and pump use. With uniform pump choices, carriers lost ground at every price. Even at the lowest price, a pure population of carriers ended smaller than one without pumps.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/pump-access.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/pump-access-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/pump-access">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-31">
+          <summary>
+            <span class="number">31</span>
+            <span class="question">Do acquired differences survive a change of neighbors?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>Movement and pump weights learned together produced more net energy than mismatched weights in 216 of 256 source groups. After 512 further decisions with unfamiliar partners, withdrawal frequencies still correlated across two contexts at .665. When the focal weights were erased, the correlation was −.011.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/individuality.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/individuality-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/individuality">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-30">
+          <summary>
+            <span class="number">30</span>
+            <span class="question">Can individuals learn when to take energy from one another?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>After 1,024 private learning steps, the mean probability of trying to take energy in a controlled scene was 51.8% at contact and 16.2% with nobody in view. Keeping the learned pump timing beat delaying those same actions in 203 of 256 fresh worlds. Average motion was away from a nearby surface, yet many of the most frequent pump users moved toward it.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/exchange.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/exchange-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/exchange">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-29">
+          <summary>
+            <span class="number">29</span>
+            <span class="question">Does a useful neural regulator spread through a population?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>An inherited switch let a trained neural regulator control retention. In changing worlds, 1,011 of 1,024 fully regulated populations survived compared with 913 at fixed .99 retention. The regulated lineage also gained ground in mixed populations against both .99 and .997. The network was supplied before selection began.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/gate-selection.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/gate-selection-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/gate-selection">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-28">
+          <summary>
+            <span class="number">28</span>
+            <span class="question">Can an internal signal regulate when a body should forget?</span>
+            <span class="topic">Internal signals</span>
+          </summary>
+          <p>Two internal concentrations controlled how much of the private movement policy survived each update. Their learned timing improved net energy by 58.7% over the best constant in a mixture of stable and reversed motors. A direct recurrent readout did slightly better. Delaying the same retention values impaired recovery.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/consolidation.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/consolidation-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/consolidation">Data ↗</a>
+            <a href="inspect.html?record=motor-regulated.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-27">
+          <summary>
+            <span class="number">27</span>
+            <span class="question">Can selection tune how long a learned movement lasts?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>After 4,608 ticks, populations with stable motors retained 99.694% of their action and value weights per update. With a 1/128 chance of reversal each tick, they retained 99.185%. In direct competition the stable lineage stayed ahead under both hazards. Giving parents a reading of their reproductive expenditure raised persistence in changing worlds from 182 to 216 of 256.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/learning-ecology.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/learning-ecology-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/learning-ecology">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-26">
+          <summary>
+            <span class="number">26</span>
+            <span class="question">Can an individual learn how to use its own body?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>Each body started with zero movement weights and an unknown motor mounting. After an unexpected reversal, 12 of 1,024 full-retention learners ended with positive net energy. With 1% decay per step, 1,017 did. Erasing the actor at the reversal helped. Erasing the critic alone did little.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/motor-learning.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/motor-learning-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/motor">Data ↗</a>
+            <a href="inspect.html?record=motor-reversal.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-25">
+          <summary>
+            <span class="number">25</span>
+            <span class="question">Does withdrawing after injury keep an organism alive?</span>
+            <span class="topic">Movement and survival</span>
+          </summary>
+          <p>Accurate injury feedback prompted withdrawal in all ten fits. Against a pursuer that could change direction, the feedback prolonged life at one speed and shortened it at another. Replaying the same early movements showed that the first report also affected subsequent decisions.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/pursuer.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/pursuer-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/pursuer">Data ↗</a>
+            <a href="inspect.html?record=pursuit-fast-521.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-24">
+          <summary>
+            <span class="number">24</span>
+            <span class="question">Can selection change what an organism treats as familiar?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>Selection changed how sensory measurements were used to retrieve memories. In fresh lives with empty memories, individuals from stable populations lived 9.55 ticks longer in a stable world. Those from fast-changing populations lived 2.28 ticks longer under rapid replacement, close to the founder baseline.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/recognition.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/recognition-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/recognition">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-23">
+          <summary>
+            <span class="number">23</span>
+            <span class="question">Can a private store compensate for constant internal signals?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>When the internal concentrations stayed fixed, 92.3% of unrelated marks were similar enough to overwrite a previous association. Changing the memory encoder alone reduced this to 0.77%. Broad matching helped in correlated streams and cost 28.8 ticks of life in a persistent landscape.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/addressing.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/addressing-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/addressing">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-22">
+          <summary>
+            <span class="number">22</span>
+            <span class="question">Can a partner carry an experience back to its source?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>In populations of siblings that evolved with two-way transmission, replacing the exposed individual&#x27;s outgoing scent reduced its own success from .855 to .316. With the return path closed, this substitution had no effect on the original individual&#x27;s actions. Neither individual could sense its own scent.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/return.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/return-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/return-path/fresh">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-21">
+          <summary>
+            <span class="number">21</span>
+            <span class="question">Can the same intake policy survive in a mobile body?</span>
+            <span class="topic">Bodies and senses</span>
+          </summary>
+          <p>Without any movement training, a controller adapted to a walking body by repeatedly returning to familiar materials. Blocking a return movement cost 12.2 ticks of life relative to blocking a different option. The effect increased when resources replenished immediately.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/foraging.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/foraging-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/foraging">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-20">
+          <summary>
+            <span class="number">20</span>
+            <span class="question">Can an internal signal anticipate an injury?</span>
+            <span class="topic">Internal signals</span>
+          </summary>
+          <p>Training one concentration to predict benefit and one to predict injury improved direct prediction in all eight paired runs. It made little difference to return. Exchanging the two concentrations between individuals reversed their response to an unfamiliar surface after a single contact.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/appraisal.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/appraisal-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/appraisal/policies">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-19">
+          <summary>
+            <span class="number">19</span>
+            <span class="question">Which deposits can carry a memory?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>In 128 populations, exchanging deposits older than a tick with a twin that had the opposite experience reduced successful intake by 21.45 percentage points. The most recent deposit and neural state were unchanged at the exchange. Afterwards every individual could sense, act and emit again.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/persistence.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/persistence-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/persistence/fresh">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-18">
+          <summary>
+            <span class="number">18</span>
+            <span class="question">Does individual survival favor coordination?</span>
+            <span class="topic">Movement and survival</span>
+          </summary>
+          <p>When each individual&#x27;s time alive determined its chance to reproduce, intact litters evolved more coordinated travel under direct pursuit and closer spacing under interference. In the latter case seeing peers gained a focal individual 7.40 ticks if its companions could also see them and cost 2.90 if its companions could not.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/dispersal.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/dispersal-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/dispersal/policies">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-17">
+          <summary>
+            <span class="number">17</span>
+            <span class="question">Can the environment hold a private memory?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>In 48 populations raised in isolation, substituting the final scent from a life with the opposite outcome reduced successful intake from .846 to .731. Replacing the full history of scent readings gave .404. In some populations, changing the last reading had almost no effect even when the earlier ones mattered a great deal.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/field-memory.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/field-memory-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/field-memory">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-16">
+          <summary>
+            <span class="number">16</span>
+            <span class="question">Can a useful chemical cue arise from random synapses?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>After 3,000 generations of selection on individual energy, unexposed neighbors chose the beneficial material in 82.0% of encounters with siblings and 75.2% with independently sampled parents. Between populations the corresponding scores were 49.9% and 50.4%. When individuals raised in chemical isolation first gained access to each other&#x27;s traces, neighbors achieved 63.0%. The exposed individuals themselves became less successful on average when this link opened.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/origin.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/origin-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/origin/policies">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-15">
+          <summary>
+            <span class="number">15</span>
+            <span class="question">Would a costly release persist under individual selection?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>At the trained price and with independent parent draws, 41.3% retained the ability to emit after 384 generations. With 10% forced same-parent placement, 96.2% did. All eight controllers started with the behavior already trained.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/signal-maintenance.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/signal-maintenance-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/maintenance">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-14">
+          <summary>
+            <span class="number">14</span>
+            <span class="question">Can reinforcement learning produce an informative scent?</span>
+            <span class="topic">Social behavior</span>
+          </summary>
+          <p>At one cell and a price of .008, shared training gave the unexposed neighbor 99.97% accuracy with a copy of the same controller. Ordered pairs of different fits averaged 46.0%. In 22 of the 56 pairs, the neighbor chose correctly less than 10% of the time.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/signaling.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/signaling-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/signaling/policies">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-13">
+          <summary>
+            <span class="number">13</span>
+            <span class="question">Which property of a moving surface predicts injury?</span>
+            <span class="topic">Movement and survival</span>
+          </summary>
+          <p>A shared speed measurement at sight and contact let a body change direction after one injury. Reflecting either reading alone reversed its decisions. When the predictive property could change between lives, a positive average concealed failure under one of the two laws.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/motion.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/motion-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/motion">Data ↗</a>
+            <a href="inspect.html?record=motion-fast-601.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-12">
+          <summary>
+            <span class="number">12</span>
+            <span class="question">Does a regulatory signal carry a memory or help form it?</span>
+            <span class="topic">Internal signals</span>
+          </summary>
+          <p>Suppressing all regulatory drive and replaying the wrong individual&#x27;s experience had very different consequences. Among balanced hybrid fits the average change in response to a novel material was .615 under continuous suppression and .203 under opposite replay. Most of the latter effect came from one fit. Transferring only the recurrent state formed under the wrong signals largely reproduced that change.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/regulation.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/regulation-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/results/regulation/summary.json">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-11">
+          <summary>
+            <span class="number">11</span>
+            <span class="question">Can competition select for memory capacity?</span>
+            <span class="topic">Evolution</span>
+          </summary>
+          <p>With a fee per available entry, inherited memory capacity rose from four to 4.63 in worlds with reliable consequences and fell to 2.76 with independent consequences. The paired difference was 1.88 entries and fell to .02 with retrieval disabled. A neutral marker shifted unexpectedly in the first experiment. In 512 fresh worlds per policy the memory gap replicated at 1.87 and the marker difference fell from .36 to .04. A separate focal intervention found larger surviving families with four entries than with zero only in the predictable habitat, on average.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/capacity.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/capacity-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/results/capacity/replication/founders.json">Data ↗</a>
+            <a href="inspect.html?record=community-503.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-10">
+          <summary>
+            <span class="number">10</span>
+            <span class="question">What does the organism expect from a new material?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>A single injury made an unfamiliar surface attractive when exactly two of four materials helped. Training with independently assigned effects almost eliminated the contrast. Training with effects that tended to agree reversed it. Crossing individual memory components between two histories showed distinct contributions from recurrent and associative state. When we held the order of outcomes fixed and varied how many distinct materials produced them, the responses were inconsistent across orders.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/priors.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/environment-priors.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/priors/transplants">Data ↗</a>
+            <a href="inspect.html?record=priors-independent-503.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-9">
+          <summary>
+            <span class="number">09</span>
+            <span class="question">Can a single injury change how an organism moves?</span>
+            <span class="topic">Movement and survival</span>
+          </summary>
+          <p>In an identical scene with a familiar moving surface, the hybrid made contact in 10,240 of 10,240 trials after benefit and just one after injury. The initial response was active withdrawal and sideways movement. There was a similar response to a receding surface. Without forced exposure, 41% of hybrid lives escaped injury. Increasing material diversity, reversing consequences or removing directed approaches reduced return substantially.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/approach.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/navigation/evaluation">Data ↗</a>
+            <a href="inspect.html?record=encounter-contact-503.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-8">
+          <summary>
+            <span class="number">08</span>
+            <span class="question">Can a learned internal signal regulate memory?</span>
+            <span class="topic">Internal signals</span>
+          </summary>
+          <p>An added network learned to discount older evidence after a surprising injury. The reverse surprise had little effect. On unseen 48-step lives with possible changes at different times, an immediate signal reached .505 net benefit per decision, a leaky signal .462 and calibrated constant decay .452. Replaying another individual&#x27;s response at the same time erased the immediate controller&#x27;s advantage. The rule was costly if only two materials changed.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/modulation.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/modulation-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/modulation/policies">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-7">
+          <summary>
+            <span class="number">07</span>
+            <span class="question">How much experience can a private memory preserve?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>The same learned weights and 870 bytes of private state retained a strong preference after 64 contacts with three recurring distractors when writes updated matching cues. With 64 distinct distractors, the five-entry memory forgot. Keeping 80 records without discounting resolved much of that problem but also prolonged dangerous preferences after a reversal. A 16-entry store that updates close matches had the highest mean score of the ten tested configurations in the changing 24-material world.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/retention.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/retention-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/results/retention/summary.json">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-6">
+          <summary>
+            <span class="number">06</span>
+            <span class="question">Is coordinated movement a survival strategy?</span>
+            <span class="topic">Movement and survival</span>
+          </summary>
+          <p>Groups selected for time alive under direct attack reached mean polarization of 0.942 without an attacker, while spacing increased. Disrupting observed motion largely eliminated the coordination. An independent controller optimized with transparent peers survived 3.3 fewer ticks out of 192. When strikes could miss in a crowd, selection favored tight clusters with little agreement in direction. Those groups survived seven fewer ticks than the transparent-peer control. In 8,192 new worlds per fit, a lone peer-aware individual lost 8.9 ticks against transparent peers under direct attack. The difference fell near zero when neighbors continued to block sight for the controls.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/coordination.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/collective.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/collective/search">Data ↗</a>
+            <a href="inspect.html?record=free-3001.json">Replay →</a>
+          </div>
+        </details>
+        <details class="study" id="study-5">
+          <summary>
+            <span class="number">05</span>
+            <span class="question">Can selection tune a receptor to its body?</span>
+            <span class="topic">Bodies and senses</span>
+          </summary>
+          <p>An inherited scalar controls the position of an organism&#x27;s sensor array. Purely ecological competition changes the distribution of this trait over roughly 19 generations. When final genomes start with fresh memories and new environments, they improve at home but lose that advantage when transferred to the other motor. Most controls go extinct at the lower resource level. The repeat with more resources allows a paired comparison in almost every world.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/inheritance.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/inheritance">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-4">
+          <summary>
+            <span class="number">04</span>
+            <span class="question">How far do the controllers transfer?</span>
+            <span class="topic">Bodies and senses</span>
+          </summary>
+          <p>The same trained parameters operate on a fixed array of probes, mobile 2D and 3D bodies and a body with inertia. Frozen policies retain private learning on persistent materials. Changing receptor placement alone more than doubled net benefit for the inertial body. The same controller can support a persistent population or go extinct depending on access to replenishing stores.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/mosaic.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/results/mosaic/lives.json">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-3">
+          <summary>
+            <span class="number">03</span>
+            <span class="question">Can a private experience change a later choice?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>In a contextual sampling task, the same material can have opposite effects across worlds and within a life. Five matched training seeds favor the modular policy over a recurrent baseline with the same experience and nearly identical trainable parameter count. The modular model has substantially more private memory. Blocking episodic recall drops its score from 0.591 to 0.401. Suppressing endocrine drive has very little effect in this task. Neither design preserves a strong preference through 64 unrelated contacts.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/adaptation.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/results/adaptation/learning.json">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-2">
+          <summary>
+            <span class="number">02</span>
+            <span class="question">What survives sensory compression?</span>
+            <span class="topic">Bodies and senses</span>
+          </summary>
+          <p>An encoder compresses each ray from 12 measurements to eight values. The mean squared error on synthetic test scenes was 0.00147, compared with 0.00462 for PCA. In crowded dim worlds, resource intake under a fixed response came within 0.7% of raw sensing even as the decoder missed 84.5% of close approaches. We varied material properties while exactly preserving trajectories, then tested unlabeled calibration across five training seeds. More varied experience helped transfer but did not make aggregate reconstruction accuracy a reliable proxy for preserving motion cues.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/perception.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/results/calibration.json">Data ↗</a>
+          </div>
+        </details>
+        <details class="study" id="study-1">
+          <summary>
+            <span class="number">01</span>
+            <span class="question">Can the same lifecycle support unlike bodies and worlds?</span>
+            <span class="topic">Bodies and senses</span>
+          </summary>
+          <p>One programmed response ran on rooted, inertial and turning bodies, in a volume and on a graph. Each body could sense and act in its own way. The test checked that the same runtime could support them.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/results/transfer/cpu.json">Data ↗</a>
+          </div>
+        </details>
+        <!-- /studies -->
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>Artificial Life · A modular PyTorch framework</p>
+        <nav aria-label="Resources">
+          <a href="https://github.com/26medias/artificial-life/blob/main/FRAMEWORK.md">Build an organism ↗</a>
+          <a href="colony.html">Original colony</a>
+          <a href="https://github.com/26medias/artificial-life">Source code ↗</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

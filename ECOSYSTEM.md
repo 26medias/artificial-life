@@ -1,6 +1,6 @@
 # Living colony · Simulator and game integration
 
-[Open the pond](https://26medias.github.io/artificial-life/) · [World engine](docs/ecology.js) · [Controller](docs/controller.js) · [Population data](results/population.csv)
+[Open the pond](https://26medias.github.io/artificial-life/colony.html) · [World engine](docs/ecology.js) · [Controller](docs/controller.js) · [Population data](results/population.csv)
 
 ## Run a world
 

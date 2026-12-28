@@ -5,17 +5,17 @@
 These early experiments are preserved with their original policies and results. They use a specialized 2D simulator. Current headless experiments use the modular PyTorch runtime.
 
 
-[Living colony](https://26medias.github.io/artificial-life/) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)
+[Living colony](https://26medias.github.io/artificial-life/colony.html) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)
 
 The earlier prototype uses an NPC controller and a persistent 2D ecosystem to study memory, internal signals and competition. These experiments have their own task-specific interfaces. They remain available for reproduction and comparison.
 
-[![A selected forager after a bite, showing its view, alarm, stress and learned associations](results/colony.png)](https://26medias.github.io/artificial-life/)
+[![A selected forager after a bite, showing its view, alarm, stress and learned associations](results/colony.png)](https://26medias.github.io/artificial-life/colony.html)
 
 ## Follow a lifetime
 
 Select a forager and choose **Vision**. A rock can hide its food source. Switch to **Food scent** to see what information remains. Under **Genes & ancestry**, find its inherited policy and five traits. A newborn gets its parent's policy and a fresh memory.
 
-**Save world** creates a checkpoint. Swap the dangerous visitor color, run forward, then restore and repeat with recall blocked. You can change food values, regrowth, mutation and learning while the population runs. For offline use, open [docs/index.html](docs/index.html) from a clone.
+**Save world** creates a checkpoint. Swap the dangerous visitor color, run forward, then restore and repeat with recall blocked. You can change food values, regrowth, mutation and learning while the population runs. For offline use, open [docs/colony.html](docs/colony.html) from a clone.
 
 The habitat has continuous movement, limited perception, food competition, injury, recovery, reproduction and death. Its foragers combine shared PPO policies with individual hormone dynamics, contact memory and learned food preferences. Pursuing visitors, attention, metabolic costs and reproduction use explicit rules. The shared neural weights are fixed during each life.
 

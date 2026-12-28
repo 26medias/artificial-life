@@ -2,7 +2,7 @@
 
 **How much behavior can emerge from local perception, private experience and selection?** This project builds a headless PyTorch framework to test that question in parallel simulated worlds.
 
-[Research mission](MISSION.md) · [Experiment results](research/README.md) · [Build an organism](FRAMEWORK.md) · [Compare recorded lives](https://26medias.github.io/artificial-life/inspect.html)
+[**Explore the research**](https://26medias.github.io/artificial-life/) · [Research mission](MISSION.md) · [Experiment results](research/README.md) · [Build an organism](FRAMEWORK.md) · [Compare recorded lives](https://26medias.github.io/artificial-life/inspect.html)
 
 ## Follow a population
 
@@ -149,6 +149,6 @@ A different path to the behavior uses [reinforcement learning](research/signalin
 
 ## Browser experiments
 
-[Original colony](https://26medias.github.io/artificial-life/) · [Conditioning](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal](https://26medias.github.io/artificial-life/reversal.html) · [Prototype guide](PROTOTYPES.md) · [Game integration](ECOSYSTEM.md#embed-a-single-forager)
+[Original colony](https://26medias.github.io/artificial-life/colony.html) · [Conditioning](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal](https://26medias.github.io/artificial-life/reversal.html) · [Prototype guide](PROTOTYPES.md) · [Game integration](ECOSYSTEM.md#embed-a-single-forager)
 
 The earlier browser simulator runs interactive experiments with its own policies. The [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html) instead plays measurements from the headless research framework.

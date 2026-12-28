@@ -1,0 +1,153 @@
+"""Build the searchable static index from the reports in research/README.md."""
+
+from __future__ import annotations
+
+import argparse
+import re
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://github.com/26medias/artificial-life"
+TOPICS = {
+    "Bodies and senses": (1, 2, 4, 5, 21),
+    "Learning and memory": (3, 7, 10, 17, 19, 23, 26),
+    "Internal signals": (8, 12, 20, 28, 34, 35),
+    "Movement and survival": (6, 9, 13, 18, 25),
+    "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39),
+    "Evolution": (11, 15, 24, 27, 29, 32, 37, 38),
+}
+# Each preview opens on one documented trial. Estimates come from the report.
+REPLAYS = {
+    6: "free-3001",
+    9: "encounter-contact-503",
+    10: "priors-independent-503",
+    11: "community-503",
+    13: "motion-fast-601",
+    25: "pursuit-fast-521",
+    26: "motor-reversal",
+    28: "motor-regulated",
+    33: "exchange-success",
+    37: "resemblance-frequent",
+}
+LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+HEADING = re.compile(r"^## (\d+) · (.+)$", re.M)
+
+
+def entries(text):
+    """Parse the log's question, first paragraph and supporting links."""
+    heads = list(HEADING.finditer(text))
+    for i, head in enumerate(heads):
+        n = int(head[1])
+        if n != i + 1:
+            raise ValueError(f"Expected consecutive study numbers at {head[0]}")
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        block = text[head.end() : end].strip()
+        summary = block.split("\n\n", 1)[0]
+        refs = [url for _, url in LINK.findall(block) if not urlsplit(url).scheme]
+        summary = LINK.sub(r"\1", summary).replace("**", "").replace("`", "")
+        if n == 1:
+            summary = (
+                "One programmed response ran on rooted, inertial and turning bodies, "
+                "in a volume and on a graph. Each body could sense and act in its own way. "
+                "The test checked that the same runtime could support them."
+            )
+        reports = list(
+            dict.fromkeys(
+                k.split("#")[0]
+                for k in refs
+                if k.split("#")[0].endswith(".md") and "/" not in k
+            )
+        )
+        results = [k.split("#")[0] for k in refs if k.startswith("../results/")]
+        # A protocol may be public before there are results to index.
+        if not results and reports and all(r.endswith("-design.md") for r in reports):
+            continue
+        if not results or (not reports and n != 1) or summary.startswith("["):
+            raise ValueError(f"Study {n} needs a result summary, report and data")
+        yield n, head[2], summary, reports, results[0]
+
+
+def resource(path, root):
+    target = (root / "research" / path).resolve()
+    rel = target.relative_to(root)
+    if not target.exists():
+        raise ValueError(f"Missing resource {rel}")
+    link = "tree" if target.is_dir() else "blob"
+    return f"{BASE}/{link}/main/{rel.as_posix()}"
+
+
+def render(root=ROOT):
+    rows = list(entries((root / "research" / "README.md").read_text()))
+    topics = {n: k for k, items in TOPICS.items() for n in items}
+    if len(topics) != sum(map(len, TOPICS.values())) or set(topics) != {
+        row[0] for row in rows
+    }:
+        raise ValueError("Assign every study to one topic in tools/research_index.py")
+    html = []
+    for n, title, summary, reports, results in reversed(rows):
+        if n == 1:
+            link = (
+                resource("README.md", root)
+                + "#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds"
+            )
+        else:
+            link = resource(reports[0], root)
+        links = {"Read study ↗": link}
+        if len(reports) > 1:
+            links["Design ↗"] = resource(reports[1], root)
+        links["Data ↗"] = resource(results, root)
+        if n in REPLAYS:
+            record = REPLAYS[n] + ".json"
+            if not (root / "docs" / "records" / record).is_file():
+                raise ValueError(f"Missing example for {n}")
+            links["Replay →"] = f"inspect.html?record={record}"
+        anchors = "\n".join(
+            f'            <a href="{escape(url)}">{label}</a>'
+            for label, url in links.items()
+        )
+        html.append(f"""        <details class="study" id="study-{n}">
+          <summary>
+            <span class="number">{n:02d}</span>
+            <span class="question">{escape(title)}</span>
+            <span class="topic">{escape(topics[n])}</span>
+          </summary>
+          <p>{escape(summary)}</p>
+          <div class="sources">
+{anchors}
+          </div>
+        </details>""")
+    options = "".join(f"<option>{escape(name)}</option>" for name in TOPICS)
+    return len(rows), options, "\n".join(html)
+
+
+def build(page, root=ROOT):
+    count, options, studies = render(root)
+    for key, content in (
+        ("count", str(count)),
+        ("topics", options),
+        ("studies", "\n" + studies + "\n        "),
+    ):
+        pattern = re.compile(rf"(<!-- {key} -->).*?(<!-- /{key} -->)", re.S)
+        page, hits = pattern.subn(
+            lambda m, content=content: m[1] + content + m[2], page
+        )
+        if not hits:
+            raise ValueError(f"Missing {key} region in index.html")
+    return page
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--check", action="store_true")
+    args = p.parse_args()
+    index = ROOT / "docs" / "index.html"
+    old = index.read_text()
+    html = build(old)
+    if args.check:
+        if html != old:
+            p.error("Refresh the study index with python -m tools.research_index")
+    else:
+        index.write_text(html)
+    print(html.count('class="study"'), "indexed studies")

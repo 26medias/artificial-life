@@ -7,7 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-url = sys.argv[1] if len(sys.argv) > 1 else Path("docs/index.html").resolve().as_uri()
+url = sys.argv[1] if len(sys.argv) > 1 else Path("docs/colony.html").resolve().as_uri()
 Path("runs").mkdir(exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=shutil.which("google-chrome"))

@@ -1,0 +1,79 @@
+"""Check index filtering and open a specific decision in the full inspector."""
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+url = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8703/"
+out = Path("runs/research")
+out.mkdir(exist_ok=True, parents=True)
+studies = Path("docs/index.html").read_text().count('class="study"')
+with sync_playwright() as driver:
+    browser = driver.chromium.launch(executable_path=shutil.which("google-chrome"))
+    page = browser.new_page(viewport={"width": 1340, "height": 980})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(18000)
+    expect.set_options(timeout=18000)
+    page.goto(url, wait_until="networkidle")
+    expect(page.locator("#tick")).to_have_text("Tick 144")
+    expect(page.locator("#count")).to_have_text(f"{studies} studies")
+    page.screenshot(path=out / "desktop.png")
+    page.locator("#run").click()
+    page.wait_for_function("document.querySelector('#frame').valueAsNumber>146")
+    page.locator("#run").click()
+    page.locator("#search").fill("Flocking")
+    expect(page.locator("#study-6")).to_be_visible()
+    expect(page.locator("#study-18")).to_be_visible()
+    expect(page.locator("#study-12")).to_be_hidden()
+    page.locator("#topic").select_option(label="Internal signals")
+    expect(page.locator("#study-6")).to_be_hidden()
+    page.locator("#clear").click()
+    page.locator("#search").fill("fear")
+    page.locator("#study-9 summary").click()
+    expect(page.locator("#study-9 .sources")).to_be_visible()
+    page.locator("#search").fill("xyznoresults")
+    expect(page.locator("#count")).to_have_text("No matching studies")
+    page.locator("#clear").click()
+    for width, key, file, tick in (
+        (1340, "contact", "encounter-contact-503", 14),
+        (390, "memory", "community-503", 279),
+        (320, "motion", "free-3001", 0),
+    ):
+        page.set_viewport_size({"width": width, "height": 940})
+        page.goto(url)
+        page.locator(f'[data-trial="{key}"]').click()
+        expect(page.locator(f'[data-trial="{key}"]')).to_have_attribute(
+            "aria-pressed", "true"
+        )
+        expect(page.locator("#run")).to_be_enabled()
+        page.locator("#frame").evaluate(
+            "(e,n)=>{e.value=n;e.dispatchEvent(new Event('input'))}", tick
+        )
+        expect(page.locator("#tick")).to_have_text(f"Tick {tick}")
+        expect(page.locator("#inspect")).to_have_attribute(
+            "href", f"inspect.html?record={file}.json&tick={tick}"
+        )
+        frames = json.loads(Path(f"docs/records/{file}.json").read_text())["panels"]
+        for i, panel in enumerate(frames):
+            v = panel["frames"][tick][1][int(key == "memory")]
+            expect(page.locator(".measurement strong").nth(i)).to_have_text(f"{v:.2f}")
+        page.screenshot(path=out / f"{key}.png")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        page.locator("#inspect").click()
+        expect(page.locator("#tick")).to_have_text(f"Tick {tick}")
+        expect(page.locator("#recording")).to_have_value(file + ".json")
+        page.select_option("#recording", "pursued-3011.json")
+        expect(page.locator("#tick")).to_have_text("Tick 144")
+        assert "tick=" not in page.url
+        print("Ready", key, width, tick)
+    page.goto(url + "?q=flocking#study-9")
+    expect(page.locator("#study-9 .sources")).to_be_visible()
+    expect(page.locator("#study-9")).to_have_attribute("open", "")
+    page.locator('footer a[href="colony.html"]').click()
+    expect(page.locator("#day")).to_contain_text("Day")
+    assert not errors, errors
+    browser.close()

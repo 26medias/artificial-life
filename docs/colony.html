@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Artificial Life · Living colony</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="colony.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="32" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3">
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="18"
+                ry="9"
+                transform="rotate(-45 20 20)"
+              />
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="18"
+                ry="9"
+                transform="rotate(45 20 20)"
+              />
+            </g>
+            <circle cx="20" cy="20" r="4" fill="currentColor" /></svg
+          >Artificial Life
+        </div>
+        <nav>
+          <a href="index.html">Research</a><a href="inspect.html">Inspector</a
+          ><a href="conditioning.html">Conditioning</a
+          ><a href="reversal.html">Reversal</a
+          ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main inert class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Habitat 01 &nbsp;/&nbsp; Shallow water</div>
+          <h1>Living colony</h1>
+        </div>
+        <div class="actions">
+          <button id="save">Save world</button><button id="load">Open</button
+          ><input hidden type="file" id="upload" accept=".json" /><button
+            id="new"
+          >
+            New world
+          </button>
+        </div>
+      </div>
+      <div id="message" role="status"></div>
+      <div class="colony">
+        <section>
+          <div class="tank">
+            <div class="topbar">
+              <strong id="day"></strong><span id="weather"></span
+              ><span id="population"></span><span id="generation"></span>
+            </div>
+            <canvas
+              id="water"
+              aria-label="Living colony. Select an animal here or use the inspector."
+            ></canvas>
+            <div class="topbar controls">
+              <button id="pause" aria-label="Pause">Ⅱ</button
+              ><button id="step" title="Step forward one tick">+1</button>
+              <div id="rates">
+                <button aria-pressed="true">1×</button><button>4×</button
+                ><button>15×</button>
+              </div>
+              <select id="layer" aria-label="View layer">
+                <option value="normal">Habitat</option>
+                <option value="vision">Vision</option>
+                <option value="scent">Food scent</option>
+                <option value="stress">Stress</option>
+                <option value="lines">Ancestry</option>
+              </select>
+              <button id="zoom" title="Follow selected forager">Zoom +</button>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span><i></i>Forager</span><span><i></i>Coral</span
+            ><span><i></i>Blue</span><span><i></i>Food</span
+            ><span id="danger"></span>
+          </div>
+          <div class="toolbox">
+            <div class="tools" id="tools">
+              <button data-tool="inspect" aria-pressed="true">Inspect</button
+              ><button data-tool="food">+ Food</button
+              ><button data-tool="prey">+ Forager</button
+              ><button data-tool="coral">+ Coral</button
+              ><button data-tool="blue">+ Blue</button>
+            </div>
+            <div class="tip" id="hint">
+              Select a green forager to follow its life.
+            </div>
+          </div>
+        </section>
+        <aside>
+          <div class="row">
+            <h2>Individual</h2>
+            <select id="who" aria-label="Inspect forager"></select>
+          </div>
+          <div id="identity"></div>
+          <div id="personal">
+            <div id="meters"></div>
+            <canvas
+              id="trace"
+              aria-label="Recent energy, alarm and stress"
+            ></canvas>
+            <div class="row small">
+              <span>Food cue</span><strong id="sense"></strong>
+            </div>
+            <div class="row small">
+              <span>Visitor in focus</span><strong id="focus"></strong>
+            </div>
+            <div class="row small">
+              <span>Risk · coral / blue</span><strong id="risk"></strong>
+            </div>
+            <div class="row small">
+              <span>Learned taste · gold / rose</span
+              ><strong id="taste"></strong>
+            </div>
+            <details open>
+              <summary>Contact memory</summary>
+              <div id="contacts"></div>
+            </details>
+            <details>
+              <summary>Genes &amp; ancestry</summary>
+              <div id="genetics"></div>
+            </details>
+          </div>
+        </aside>
+      </div>
+      <div class="boards">
+        <section class="box">
+          <div class="row">
+            <h2>Population</h2>
+            <span class="mono" id="seed"></span>
+          </div>
+          <div class="stats">
+            <div>Births<b id="births"></b></div>
+            <div>Deaths<b id="deaths"></b></div>
+            <div>Bites<b id="bites"></b></div>
+            <div>Lines<b id="lines"></b></div>
+          </div>
+          <canvas
+            id="census"
+            aria-label="Population and food over time"
+          ></canvas>
+          <div class="row tip">
+            <span>● Living &nbsp; <span class="gold">● Food stock</span></span
+            ><button id="csv">Export CSV ↓</button>
+          </div>
+        </section>
+        <section class="box">
+          <h2>Change the world</h2>
+          <label for="memory">Memory readout</label>
+          <select id="memory">
+            <option value="slot">Last bite</option>
+            <option value="gru">GRU · continuous</option>
+            <option value="binary">GRU · thresholded</option>
+            <option value="blocked">Block recall</option>
+          </select>
+          <div class="row">
+            <label for="growth">Food regrowth</label
+            ><output id="factor"></output>
+          </div>
+          <input id="growth" type="range" min="0" max="3" step=".1" value="1" />
+          <div class="pair">
+            <button id="flip">Swap danger</button
+            ><button id="diet">Swap nutrition</button>
+          </div>
+          <div class="tip" id="nutrition"></div>
+          <label class="check"
+            ><input type="checkbox" checked id="mutation" /> Mutate inherited
+            traits</label
+          ><label class="check"
+            ><input type="checkbox" id="freeze" /> Freeze memory and taste
+            updates</label
+          >
+        </section>
+        <section class="box">
+          <h2>Field journal</h2>
+          <ol id="journal"></ol>
+        </section>
+      </div>
+      <section class="notes">
+        <h2>What carries over?</h2>
+        <p>
+          Foragers inherit a movement policy and five traits. Each newborn
+          starts with a blank memory and learns the value of food from meals.
+          Both visitor colors pursue foragers. Only one can bite. The visitors
+          follow scripted rules.
+        </p>
+        <p>
+          Try saving a world, swapping danger, then replaying from the save with
+          recall blocked. Daylight changes vision and plant growth. A day lasts
+          900 ticks. Extinction ends a lineage, and the pond keeps running.
+        </p>
+        <a href="reversal.html">Explore the controlled reversal study →</a>
+      </section>
+      <footer>
+        Local simulation · 10 ticks per second
+        <span>Weights and history stay on your device</span>
+      </footer>
+    </main>
+    <dialog id="setup">
+      <form id="config">
+        <h2>New world</h2>
+        <p>
+          Starting a new world replaces the current colony. Save first to keep
+          it.
+        </p>
+        <label for="worldSeed">World seed</label
+        ><input
+          id="worldSeed"
+          required
+          type="number"
+          min="0"
+          max="4294967295"
+        />
+        <label for="count">Founders</label
+        ><input
+          id="count"
+          required
+          type="number"
+          value="20"
+          min="1"
+          max="100"
+        />
+        <div class="pair">
+          <button type="button" id="cancel">Cancel</button
+          ><button type="submit">Start colony</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="weights.js"></script>
+    <script src="contact.js"></script>
+    <script src="sim.js"></script>
+    <script src="art.js"></script>
+    <script src="controller.js"></script>
+    <script src="ecology.js"></script>
+    <script src="colony.js"></script>
+  </body>
+</html>
