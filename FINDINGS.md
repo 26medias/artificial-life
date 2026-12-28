@@ -136,6 +136,8 @@ When [the timing of change shaped inheritance](research/prospecting.md), 92.3% o
 
 We put the [same inherited circuits in moving bodies](research/mobile-trials.md). When scraping began exposing food, descendants of the changing environments collected 87.54 units, compared with 68.18 for descendants of stable environments. Always using the scraping motor yielded 93.33. Doubling only the reading given to the circuit cut the first group's intake to 37.23.
 
+Can the body set its own scale? A [running average of recent meals](research/relative-intake.md) added 19.42 units when the sensor gain changed during a life. At the original gain the same adjustment cost 10.89 units. A stationary filter showed the same tradeoff. The rule for setting the reference was designed.
+
 ## Can groups discover flocking?
 
 **Yes, under some survival pressures.** When we [combined hunger and pursuit](research/pressures.md), groups traveled close together in the same direction on **53.65%** of measured steps in a separate test without a hunter. With either pressure alone it was less than .01%. Each candidate brain steered the whole group. Only time alive counted toward selection.

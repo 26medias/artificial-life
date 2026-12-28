@@ -477,7 +477,9 @@ With a lethal hunter, 40.3% of food depended on ground opened earlier by others.
 
 ## 76 · Can a body calibrate its own sense of intake?
 
-[Experiment design](relative-intake-design.md)
+A moving body gained 19.42 food units from comparing meals with a private running average when its sensor changed scale. It lost 10.89 units at the original scale. The same tradeoff appeared in a stationary body with the same inherited choice rule.
+
+[Study](relative-intake.md) · [Design](relative-intake-design.md) · [Measurements](../results/relative-intake/) · [Use the receptor](../FRAMEWORK.md#adapt-a-private-feedback-scale)
 
 ## 77 · Which private memory carries a learned escape?
 

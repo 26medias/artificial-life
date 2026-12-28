@@ -70,7 +70,7 @@ We multiplied the internal meal reading throughout each life while keeping physi
 
 With double readings, only 42.4% of rise descendants tried the rough motor within twelve choices and its use fell to 15.8% in the last eight. All eight motor pairs gave a negative mean difference, yet the interval over populations includes zero. These eight means reuse the same populations.
 
-The circuit transferred between a stationary body and a moving one through a shared record of action and intake. Its response depended on the measurement scale supplied by the experimenter. A [further test](relative-intake-design.md) gives the body a private reference for what counts as a large meal.
+The circuit transferred between a stationary body and a moving one through a shared record of action and intake. Its response depended on the measurement scale supplied by the experimenter. A [further test](relative-intake.md) gives the body a private reference for what counts as a large meal.
 
 ## Check the result
 

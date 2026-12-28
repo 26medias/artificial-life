@@ -1283,4 +1283,4 @@ assert torch.equal(info["reference"], info["payoff"])
 assert info["relative"].eq(1).all()
 ```
 
-In this habitat every meal is positive. The first completed meal sets the reference to its own magnitude. With `duration` greater than one, movements accumulate into a single measurement. Read the signals on an option boundary. The sample count in memory saturates at `window`. Calibration adds no genes. A newborn begins without a reference even when the inner selector inherits synapses. The [gain experiment](research/relative-intake-design.md) tests the cost of losing information about absolute intake.
+In this habitat every meal is positive. The first completed meal sets the reference to its own magnitude. With `duration` greater than one, movements accumulate into a single measurement. Read the signals on an option boundary. The sample count in memory saturates at `window`. Calibration adds no genes. A newborn begins without a reference even when the inner selector inherits synapses. The [gain experiment](research/relative-intake.md) tests the cost of losing information about absolute intake.
