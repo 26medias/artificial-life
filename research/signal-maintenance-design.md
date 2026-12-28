@@ -28,3 +28,11 @@ An independent calculation checks direction. Let *W(i, j)* be the expected perso
 - *w₀ = r W(0,0) + (1−r) [p W(0,1) + (1−p) W(0,0)]*.
 
 The infinite-population update is *p w₁ / [p w₁ + (1−p) w₀]*. For the initial shuffle use independent pairing as the large-population approximation. Compare the expected advantage at .5 and the resulting trajectory with finite population outcomes. No individual is assigned a strategy value from this calculation. Report reversals and policies where disabling the actuator impairs the carrier's own use of experience.
+
+## Replication of the parent lottery
+
+The first fit's 128 equal-parent populations ended near .54 carriers with independent sampling, despite an expected .5. That deviation is similar in magnitude to the change we want to measure. The same lottery draws are used across fits. More fitted policies therefore cannot average away this part of the uncertainty.
+
+Keep all eight interaction libraries fixed. With each controller run 8 more independent blocks of 128 populations over the same 384 generations. Use demographic seeds 947011, 947021, 947033, 947047, 947053, 947069, 947083 and 947101. Pair the draws across controllers and treatments within a block. Retain the paid, free and equal-parent conditions with independent sampling and with .1 probability of same-parent placement. Keep the trajectories in the initial experiment. In the replication save population counts every 64 generations and at the endpoint. Do not pool this replication with the first demographic seed.
+
+Compare the final frequency at the trained price against free release and equal weights with independent parent draws. Also repeat the parent placement contrast at the trained price. Report the distribution across fitted policies and the variation across the 1,024 matched population indices after averaging the policies within each index. A percentile interval (32,768 resamples, seed 947151) over these indices describes demographic uncertainty conditional on the eight behavior libraries. It does not include uncertainty in learning or errors from approximating the continuous world draws by a finite library.
