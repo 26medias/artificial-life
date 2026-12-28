@@ -160,7 +160,7 @@ class Alternating(Sensor):
                 self.plume,
                 self.directions,
                 self.sensitivity,
-                self.odor_order,
+                self.odor_order if self.odor_order is not None else body.get("wiring"),
             )
         return {**readings, **{k: body[k] for k in ("feedback", "velocity", "fatigue")}}
 
