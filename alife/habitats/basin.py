@@ -276,13 +276,30 @@ class Surroundings(Panorama):
 
 
 class OpenField(Habitat):
-    """Renew stock, share it, settle pair flows, then resolve survival and births."""
+    """Renew stock, settle flows and resolve survival and births.
 
-    def __init__(self, cfg: Basin, founders):
+    Optional pair measurements are events from settlement. Their final axis
+    concatenates pre-decision slots in sorted group order, including vacancies.
+    This diagnostic is absent from observations, body state and heritable data.
+    """
+
+    def __init__(self, cfg: Basin, founders, *, record_pairs=False):
         super().__init__()
         self.cfg = cfg
         self.founders = dict(founders)
+        self.record_pairs = record_pairs
         self.grid = cfg.grid
+
+    @staticmethod
+    def partner_slices(state):
+        """Map the last event axis back to the old population slots."""
+        result = {}
+        start = 0
+        for name in sorted(state.groups):
+            end = start + state.groups[name].uid.shape[1]
+            result[name] = slice(start, end)
+            start = end
+        return result
 
     def start(self, layouts, rng):
         if self.founders.keys() != layouts.keys():
@@ -393,15 +410,19 @@ class OpenField(Habitat):
             "contacts": active.sum(-1),
             "overflow": remaining - energy,
         }
+        if self.record_pairs:
+            transfers = flow.offered + flow.extracted
+            events.update(
+                contacts_by_slot=active,
+                paid_by_slot=transfers,
+                received_by_slot=transfers.transpose(-1, -2),
+            )
         odor = self.grid.deposit(state.fields["odor"], next_pos, act("release"))
         odor = self.grid.diffuse(odor, cfg.diffusion, cfg.decay)
         fields = {**state.fields, "stock": stock, "odor": odor}
         outcomes = {}
-        left = 0
-        for key in keys:
+        for key, idx in self.partner_slices(state).items():
             pop = state.groups[key]
-            idx = slice(left, left + pop.uid.shape[1])
-            left = idx.stop
             local = {**pop.body, **{k: v[:, idx] for k, v in updates.items()}}
             history = {k: v[:, idx] for k, v in events.items()}
             e = local["energy"]

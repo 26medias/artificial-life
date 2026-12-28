@@ -130,6 +130,55 @@ class BasinTests(unittest.TestCase):
         )
         torch.testing.assert_close(record.events["lost"], record.events["spent"])
 
+    def test_pair_records_are_private_to_measurement_and_use_old_slots(self):
+        sim = system(
+            self.cfg,
+            {
+                "z": (Constant(pump=-1.0), self.form, [1.0, 0.0]),
+                "a": (Constant(pump=1.0), self.form, [0.0, 1.0]),
+            },
+            n=3,
+            count=2,
+        )
+        state = sim.start(2, seed=225)
+        for pop in state.groups.values():
+            pop.body["position"][pop.alive] = 1.0
+        state.groups["z"].body["energy"][0, 0] = 0.1
+        state.groups["z"].age[0, 0] = self.cfg.budget.lifespan - 1
+        plain = sim(state)
+        sim.habitat.record_pairs = True
+        traced = sim(state)
+        self.assertTrue(traced.records["z"].died[0, 0])
+        torch.testing.assert_close(
+            plain.state.tensors(), traced.state.tensors(), rtol=0, atol=0
+        )
+        self.assertEqual(
+            sim.habitat.partner_slices(state), {"a": slice(0, 3), "z": slice(3, 6)}
+        )
+        for key in ("a", "z"):
+            a, b = plain.records[key], traced.records[key]
+            torch.testing.assert_close(a.observations, b.observations)
+            torch.testing.assert_close(a.actions, b.actions)
+            for name in ("contacts", "paid", "received"):
+                pair = name + "_by_slot"
+                self.assertNotIn(pair, a.events)
+                self.assertNotIn(pair, b.observations)
+                torch.testing.assert_close(b.events[pair].sum(-1), b.events[name])
+
+        def join(name):
+            return torch.cat(
+                [traced.records[k].events[name + "_by_slot"] for k in ("a", "z")], 1
+            )
+
+        paid, touch = join("paid"), join("contacts")
+        torch.testing.assert_close(paid.transpose(1, 2), join("received"))
+        torch.testing.assert_close(paid[0, 3].sum(), torch.tensor(0.1))
+        self.assertFalse(touch.diagonal(dim1=1, dim2=2).any())
+        self.assertTrue(touch[0, 3, 0])
+        self.assertFalse(touch[..., [2, 5]].any())
+        self.assertFalse(touch[:, [2, 5]].any())
+        self.assertFalse(paid[~touch].any())
+
     def test_earned_energy_can_pay_metabolism_but_cannot_be_sent_back(self):
         sim = system(
             self.cfg,

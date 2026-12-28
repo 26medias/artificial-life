@@ -343,6 +343,20 @@ Omitted commands default to zero. The choice of available actuators and the ener
 
 For each world, the initial body energy plus replenished stock equals the new total plus the sum of `events["lost"]` across all individuals. Loss includes actual expenditure, transfer inefficiency, overflow and residual energy discarded on death. Accepted newborns receive a transfer from their parent. The tracer field separately conserves its mass up to explicit injection and decay. See the [multibody](tests/test_basin.py) and [settlement](tests/test_exchange.py) tests, including turnover, occlusion, swept contact and independent random worlds.
 
+### Attribute a transfer to a particular body
+
+For measurements, construct `OpenField(cfg, founders, record_pairs=True)`. The extra events report contact, outgoing energy and incoming energy for each pair. Both amounts are measured before transfer losses. The records describe the bodies present at the **start** of the step, including any that died. Slots can have new occupants on the next step. Use the old state's `uid` to follow an individual.
+
+```python
+partners = sim.habitat.partner_slices(state)
+step = sim(state)
+events = step.records[group].events
+to_others = events["paid_by_slot"][..., partners[other_group]]
+torch.testing.assert_close(events["paid_by_slot"].sum(-1), events["paid"])
+```
+
+The last axis of `contacts_by_slot`, `paid_by_slot` and `received_by_slot` covers all slots in sorted group order. Vacant slots and self-contact contribute zero. Pair records take space proportional to the square of the slot count. They stay outside the receptors, actions and inherited traits.
+
 ### Replay simultaneous field updates
 
 When several bodies deposit into the same cell, floating point addition order can affect low bits. To reproduce a fixed sequence of deposits on CUDA, construct `Grid(box, shape, ordered_deposits=True)`. This processes sources in input order and avoids concurrent additions to one cell. In a periodic field with at least two cells per axis, corners of each source can be processed together. The extra operations scale with the number of sources. Use this option on the grid that **updates** the field. Sampling from the field is unchanged.
