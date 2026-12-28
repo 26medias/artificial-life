@@ -564,3 +564,7 @@ With eleven competitors, a learner could pay for 3.94 potential offspring per li
 ## 92 · Can an inherited circuit change what an organism learns from the same outcome?
 
 [Experiment design](revaluation-design.md)
+
+## 93 · What changes when a solitary learner can see its competitors?
+
+[Experiment design](visible-rivals-design.md)
