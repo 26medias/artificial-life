@@ -41,7 +41,7 @@ The difference between contact and out of sight was **36.60 percentage points la
 
 We examined this joint distribution **after** seeing the average response. At contact, the lower and upper quartiles of withdrawal probability were 3.24% and 88.70%. At .33 the correlation between withdrawal probability and approach was +.475 across the 1,536 individuals. Of the 369 individuals with withdrawal probability above one half at that distance, 250 had a mean command toward the other body and 119 away. The overall mean motion was away.
 
-These are descriptive summaries of related observations within worlds. They leave open whether these differences persist in a different population, whether motor and pump weights work especially well together, and whether distinct strategies are stable. A probability above one half here is a descriptive cutoff.
+These are descriptive summaries of related observations within worlds. They leave open whether these differences persist in a different population, whether motor and pump weights work especially well together, and whether distinct strategies are stable. A probability above one half here is a descriptive cutoff. A [follow-up](individuality.md) tests all pairings of the learned skills and moves learners to unfamiliar groups.
 
 ## Does timing matter?
 

@@ -341,7 +341,10 @@ def matching(matrix):
     diagonal = matrix.diagonal(dim1=1, dim2=2)
     matched = diagonal.mean(-1)
     count = matrix.shape[-1]
-    crossed = (matrix.sum((1, 2)) - diagonal.sum(-1)) / (count * (count - 1))
+    # Compare within each motor first so an invariant outcome has exactly
+    # zero benefit, even if the common value cannot be represented exactly.
+    gap = (diagonal.unsqueeze(-1) - matrix).sum((1, 2)) / (count * (count - 1))
+    crossed = matched - gap
     return matched, crossed
 
 

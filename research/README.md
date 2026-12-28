@@ -207,7 +207,9 @@ After 1,024 private learning steps, the mean probability of trying to take energ
 
 ## 31 · Do acquired differences survive a change of neighbors?
 
-[Independent replication, all pairings of private skills and continued learning](individuality-design.md)
+Movement and pump weights learned together produced more net energy than mismatched weights in 216 of 256 source groups. After 512 further decisions with unfamiliar partners, withdrawal frequencies still correlated across two contexts at .665. When the focal weights were erased, the correlation was −.011.
+
+[Study](individuality.md) · [Design](individuality-design.md) · [Replication and all 18,432 pairings](../results/individuality/)
 
 ## 32 · Does access to a learned transfer mechanism spread?
 

@@ -68,6 +68,8 @@ Six bodies each learn two actions at once. They can move and use a pump to take 
 
 [![Movement and pump choices for 1,536 individuals in the same two physical scenes](results/exchange/individuals.png)](research/exchange.md)
 
+We moved copies of each individual into two new groups of strangers and let them keep learning. After 512 decisions, [their tendency to take energy was still recognizable](research/individuality.md). Erasing their learned weights removed that consistency. Success at gaining energy was much less predictable.
+
 [How the two actions are learned](FRAMEWORK.md#learn-more-than-one-action-at-a-time) · [Individual differences, sensory controls and the cost to a group](research/exchange.md)
 
 ## What happens after an injury?
