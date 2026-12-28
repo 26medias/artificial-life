@@ -29,3 +29,18 @@ We specified the details below during the first fit, after seeing the improvemen
 Use 96 worlds for each of the plane and volume. Pair the initial positions, fields, sources and motor wiring across steady and disturbed movement and all interventions. Use seed 600,000 above the actor seed for the plane and 610,000 above it for the volume. Prepare matched random draws by moment in blocks of 32 movements. Keep the entire trajectory of 768 movements. Check the first command against all interventions. Check every command in the erase and reverse conditions until the first intake and one subsequent movement have occurred. At that point a nonzero directional record can first affect a decision.
 
 Also zero the measured movement, silence the concentrations at readout, zero the encoded mixture or replace both store fractions by one half. Keep all other paths open. Compare error scales 0 and .12 with .02. Measure the lower store, the proportion of movements with both stores positive, first encounters with both nutrients and [visit intervals](wayfinding-design.md#exploratory-check-added-during-the-transfer-tests). Use the two movement laws separately. The intact and interrupted controllers see different surroundings once their movements diverge. These comparisons test the whole trajectory after changing a signal.
+
+## Development result and fixed follow-up
+
+The first fit completed 600 batches. During the final twenty the lower store averaged 61.54% of capacity over movements 97–192. In the following development results, move limits are longer and all ground, starts and movement axes are new. The network learned only on the plane. All entries give the mean lower store as a percentage of capacity over movements 385–768.
+
+| Development fit 227101 | Intact | Erase direction | Reverse direction | Uniform | No pool at readout | No chemical code | Motion error .12 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Disturbed plane | 61.86 | 5.32 | 5.53 | 2.48 | 61.95 | 62.71 | 32.52 |
+| Disturbed volume | 50.86 | 3.36 | 4.00 | 2.64 | 58.19 | 52.61 | 18.68 |
+
+Every intact individual and every individual with direction erased encountered both intake types in these disturbed worlds. The two groups differed in how often they could eat again. On the disturbed plane, 99.05% of late nutrient receipts were followed by the other nutrient within 15 movements with intact memory and 35.25% with the directions erased. In the volume these rates were 92.44% and 28.34%. The regulator may even hurt on transfer. The plane and volume also differ in size and nutrient density. The small tests verified motor permutation, rotation of the sensing axes, feedback timing, resets and agreement between ordinary and captured training and transfer. A CPU audit recovered each contact from the development trajectories.
+
+Keep all methods unchanged. Use the eleven remaining fits 227102–227112, paired with encoders 207102–207112. Keep the development fit in the archive and out of the estimates. No fitting on test worlds or on volumes. The primary comparison remains intact minus erased directions in the disturbed plane on movements 385–768. Report all individual differences. Give individuals equal weight within each fit except for the conditional visit analyses. Give follow-up fits equal weight, using 32,768 paired whole-fit resamples with seed 827201 for descriptive pointwise 95% intervals. Every other contrast is exploratory, including whether silencing the concentrations helps or hurts on the volume.
+
+[Training](../alife/experiments/odometry.py) · [Transfer](../alife/experiments/evaluate_odometry.py) · [Pilot weights](../results/odometry/policies/227101.json.gz) · [Pilot trajectories](../results/odometry/evaluation/227101.json.gz)
