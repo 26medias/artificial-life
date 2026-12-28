@@ -152,3 +152,7 @@ In populations of siblings that evolved with two-way transmission, replacing the
 ## 23 · Can a private store compensate for constant internal signals?
 
 [Memory address exchange design](addressing-design.md)
+
+## 24 · Can selection change what an organism treats as familiar?
+
+[Heritable recognition and competition design](recognition-design.md)
