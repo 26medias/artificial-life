@@ -30,6 +30,7 @@ class Revision(nn.Module):
         self.spec = spec = source.spec
         self.kind = kind
         self.tied = tied
+        self.intervention = None
         if kind == "leaky":
             kinetics = reservoirs(4)
         elif kind == "direct":
@@ -113,4 +114,4 @@ class Revision(nn.Module):
         }
 
     def write(self, memory, signal, outcome, active):
-        return self.step(memory, signal, outcome, active)[0]
+        return self.step(memory, signal, outcome, active, override=self.intervention)[0]
