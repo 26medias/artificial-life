@@ -282,3 +282,7 @@ Only the first body received feedback. After 16 transfers, the final observer ga
 ## 44 · Can a successful group leave a lasting population?
 
 [Competing lineages, extinction and the effect of limiting how much a full body consumes](succession-design.md)
+
+## 45 · Can a body learn what predicts injury in its own lifetime?
+
+[Learned sensory comparisons, individual prediction errors and a test with conflicting histories](evidence-design.md)
