@@ -74,18 +74,21 @@ def reset(state, initial, actor=None):
     )
 
 
-def reduce_steps(raw, draws, cfg, *, learn=True, fixed=None):
+def reduce_steps(raw, draws, cfg, *, learn=True, fixed=None, force_first=False):
     """Check every sampled option and completed bout before reducing time."""
     d = cfg.settings.duration
     x = raw.view(-1, d, cfg.worlds, 6)
     p, chosen, eaten, moved, credited, boundary = x.unbind(-1)
+    expected = draws[::d, :, 0] < p[:, 0]
+    if force_first:
+        expected[0] = True
     if (
         not x.isfinite().all()
         or (boundary[:, 0] != 1).any()
         or boundary[:, 1:].any()
         or not torch.equal(p, p[:, :1].expand_as(p))
         or not torch.equal(chosen, chosen[:, :1].expand_as(chosen))
-        or not torch.equal(chosen[:, 0].bool(), draws[::d, :, 0] < p[:, 0])
+        or not torch.equal(chosen[:, 0].bool(), expected)
         or credited[:, 1:].any()
     ):
         raise ValueError("Inconsistent sampling, preference, or bout timing")
