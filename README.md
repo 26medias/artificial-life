@@ -141,7 +141,9 @@ The body took 13.02 units on average. Replaying its paths without the disk scrap
 
 [![Measured intake and food made available by pushing before and after selection](results/abrasion/abrasion.png)](research/abrasion.md)
 
-Can that habit change? With a second motor and a private learner, the average organism [began favoring the pushing motor after two feeding intervals](research/bouts.md) when scraping became useful. It took 34 intervals to give up that preference when scraping stopped. Learning beat random choice, while always using the pushing motor yielded more food over the whole life. [Run both futures from one checkpoint](FRAMEWORK.md#learn-when-to-use-an-inherited-motor).
+Can that habit change? With two motors and a private learner, the mean chance of choosing the pushing motor [passed 50% after two feeding intervals](research/bouts.md) when scraping became useful. It took 34 intervals to fall below 50% when scraping stopped. Learning beat random choice, while always using the pushing motor yielded more food over the whole life. [Run both futures from one checkpoint](FRAMEWORK.md#learn-when-to-use-an-inherited-motor).
+
+Can the same learning rule work in unrelated bodies? We trained a [selector in a stationary filter feeder](research/transfer-choice.md) and transferred it to the moving body. A network reading three recent decisions beat the better fixed motor by 3.85 food units. The version with four accumulating signals per option often failed to try the newly useful skill. [Follow two copies of one body](https://26medias.github.io/artificial-life/inspect.html?record=choice-report.json) given different reports about the same meal.
 
 ## Can groups discover flocking?
 

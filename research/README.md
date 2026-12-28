@@ -427,4 +427,6 @@ A body chose between two fixed steering networks using its own intake. When scra
 
 ## 68 · Can a rule for choosing how to feed transfer to a different kind of body?
 
-[Experiment design](transfer-choice-design.md)
+A rule for choosing filters transferred to a body with two steering networks. The direct network earned 142.9 food units against 139.0 with the better fixed motor. The network with accumulating signals averaged 111.8. In a follow-up, half the bodies never tried a newly useful motor in twelve opportunities.
+
+[Study](transfer-choice.md) · [Transfer design](transfer-choice-design.md) · [Trial design](trial-choice-design.md) · [Measurements](../results/transfer-choice/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=choice-report.json)

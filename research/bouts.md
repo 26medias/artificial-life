@@ -118,4 +118,4 @@ We ran the physical trajectories on CUDA. Replace `--audit` in the first command
 
 A second CUDA run after making the selector interchangeable exactly reproduced the stored histories, measurements and estimates across all eight pairs. The extra run checks the implementation. It adds no independent lives to the estimates.
 
-The [transfer test](transfer-choice-design.md) asks whether a preference rule learned in a stationary filter feeder can work in this moving body.
+The [transfer test](transfer-choice.md) asks whether a preference rule learned in a stationary filter feeder can work in this moving body.

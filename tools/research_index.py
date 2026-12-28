@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/26medias/artificial-life"
 TOPICS = {
     "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58),
-    "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45, 49, 60, 61, 67),
+    "Learning and memory": (3, 7, 10, 17, 19, 23, 26, 45, 49, 60, 61, 67, 68),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66),
     "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62),
@@ -40,6 +40,7 @@ REPLAYS = {
     62: "overlays",
     64: "arbitration-injury",
     66: "surface-disk",
+    68: "choice-report",
 }
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 HEADING = re.compile(r"^## (\d+) · (.+)$", re.M)
