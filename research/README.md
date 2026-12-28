@@ -470,3 +470,7 @@ A family gained 338 decisions across its members from seeing its peers when the 
 ## 76 · Can a body calibrate its own sense of intake?
 
 [Experiment design](relative-intake-design.md)
+
+## 77 · Which private memory carries a learned escape?
+
+[Experiment design](recall-design.md)
