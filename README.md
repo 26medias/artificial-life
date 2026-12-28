@@ -58,6 +58,14 @@ Every individual gets a motor attached at a different angle. It can sense the st
 
 With births and deaths, populations in stable worlds evolved to keep more of their movement weights. When descendants of each population competed for the same resources, the stable lineage stayed ahead even in changing worlds. The [competition test](research/learning-ecology.md#do-descendants-do-best-at-home) separates a change in the inherited trait from a survival advantage.
 
+## Can identical bodies learn different ways to interact?
+
+Six bodies each learn two actions at once. They can move and use a pump to take or offer energy during contact. They all start with the same empty policy. In an identical scene after learning, a quarter of the individuals tried to take energy with a probability below 3.3%. Another quarter did so with a probability above 88.6%.
+
+[![Movement and pump choices for 1,536 individuals in the same two physical scenes](results/exchange/individuals.png)](research/exchange.md)
+
+[How the two actions are learned](FRAMEWORK.md#learn-more-than-one-action-at-a-time) · [Individual differences, sensory controls and the cost to a group](research/exchange.md)
+
 ## What happens after an injury?
 
 [Compare two lives](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) that differ only in what happened at first contact. When the same material approached again, the trained hybrid usually moved toward it after benefit and away after injury. It even withdrew when the material was already moving away. In free movement, 41% of lives escaped injury entirely.

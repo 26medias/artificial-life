@@ -363,3 +363,30 @@ sim.groups[GROUP].controller = brain
 For any decision `step = sim(state)`, read `step.records[GROUP].signals`. The keys `embedding`, `drive`, `pool`, `proposed` and `retention` describe the sensory representation, secretion, concentration, intended retention and actual retention. A replay intervention can replace the last quantity for some or all bodies. All gates still process the consequences of the real movement.
 
 Run `python -m examples.record_motor --regulated` to generate a pair, or [inspect the archived recording](https://26medias.github.io/artificial-life/inspect.html?record=motor-regulated.json). Select **Motor turns** to see the same internal state in the two bodies. **12 steps later** shows a large disagreement in how much of their learned weights they keep. Follow **Actor norm** to see the size of the movement weights. A drop can also occur without any physical change to the motor.
+
+## Learn more than one action at a time
+
+Use [FactoredActorCritic](alife/neural/reinforcement.py) for simultaneous categorical choices. Declare a name and feature width for each actuator. Supply one array of action features and one independent uniform draw per actuator. Optional prior logits can be provided for a subset of the names. The distributions are independent given the sensory features and current private weights. Every action contributes to a common prediction error. A single critic, norm bound and retention signal apply to the whole private policy.
+
+```python
+import torch
+from alife.experiments.exchange_learning import build, GROUP, probe
+
+sim = build("intact", slots=6)
+with torch.inference_mode():
+    state = sim.start(8, seed=125)
+    for _ in range(128):
+        step = sim(state)
+        state = step.state
+    record = step.records[GROUP]
+    print(record.signals["motor_probability"][0, 0])
+    print(record.signals["pump_probability"][0, 0])
+    actor = state.groups[GROUP].memory["actor"]
+    parts = sim.groups[GROUP].controller.policy.parts(actor)
+    print({k: v.shape for k, v in parts.items()})
+    print(probe("intact", actor)[0, 0])
+```
+
+In this [experiment](research/exchange.md), pump probabilities are in the order idle, take, give. The body converts the last two requests to positive and negative flow. Each row of the probe gives the probability of taking, the probability of giving and the expected movement toward the other body at one distance. The probe copies an individual's learned weights into a standardized scene. There is no subsequent learning or change to the original world.
+
+The factorization avoids enumerating all combinations. It assumes that seeing a sampled choice from one head is unnecessary for choosing the other. If the permitted combinations themselves matter, treat legal joint commands as a single categorical action or supply an adapter for conditional choices.
