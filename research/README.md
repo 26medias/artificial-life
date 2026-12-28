@@ -367,4 +367,6 @@ Two selected actors dodged every direct return yet steered into near misses on o
 
 ## 58 · Can smell retrieve a memory formed through sight?
 
-[Concurrent sensory arrays, mixed chemical trails and recall after a change of sense](coincidence-design.md)
+A body stored the effects of two contacts through sight. It recalled the right outcome through smell 72.8% of the time. Changing the alignment between the senses brought recall back to chance while leaving every same-sense score unchanged.
+
+[Study](coincidence.md) · [Design](coincidence-design.md) · [Measurements](../results/coincidence/)

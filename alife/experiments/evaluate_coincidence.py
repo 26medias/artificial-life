@@ -33,6 +33,7 @@ CASES = (
 MEASURES = ("correct", "signed", "strength", "both")
 BOOT = 166151
 SCHEDULE = c.Training()
+CONTROLS = ("together", "independent", "reflected")
 
 
 @dataclass(frozen=True)
@@ -115,7 +116,9 @@ def responses(records, state, query, sign):
 
 
 @torch.inference_mode()
-def measure(models, assay=Assay(), *, cfg=c.SCENE, device="cpu", cases=CASES):
+def measure(
+    models, assay=Assay(), *, cfg=c.SCENE, device="cpu", cases=CASES, reflected=()
+):
     """Stream a batch once across every encoder, retaining only its measurements."""
     if not models:
         return {}
@@ -125,18 +128,27 @@ def measure(models, assay=Assay(), *, cfg=c.SCENE, device="cpu", cases=CASES):
     output = {k: {} for k in models}
     for i in range(assay.worlds // assay.batch):
         past, sign, identity = contacts(cfg, layout, assay.seed, i)
+        # The same per-individual reflection is used for every odor write
+        # and query. It preserves dot products within that sense exactly.
+        rng = RandomStream(assay.seed, device, "odor axes", str(i))
+        axes = 2 * (rng.uniform(assay.batch, keys) > 0.5).float() - 1
+
+        def encode(k, sense, frames, axes=axes):
+            values = [models[k][sense](x[sense]) for x in frames]
+            if k in reflected and sense == "odor":
+                return [v * axes for v in values]
+            return values
+
         states = {
-            (k, source): remember(
-                store, layout, [model[source](x[source]) for x in past], sign
-            )
-            for k, model in models.items()
+            (k, source): remember(store, layout, encode(k, source, past), sign)
+            for k in models
             for source in SENSES
         }
         for case in cases:
             query = probes(cfg, identity, assay.seed, i, case)
-            for k, model in models.items():
+            for k in models:
                 for target in SENSES:
-                    now = [model[target](x[target]) for x in query]
+                    now = encode(k, target, query)
                     for source in SENSES:
                         sample = responses(store, states[k, source], now, sign)
                         label = f"{source}.{target}.{case}"
@@ -173,16 +185,29 @@ def reduce(observed, assay):
     }
 
 
-def aggregate(rows, *, repeats=32768):
+def aggregate(rows, *, repeats=32768, modes=c.MODES):
     stats = {}
     for key in rows[0]["together"]:
         views = []
-        for mode in c.MODES:
+        for mode in modes:
             values = torch.tensor([r[mode][key] for r in rows], dtype=torch.float64)
             views.append(values)
             stats[f"{mode}.{key}"] = values
-        stats["paired_difference." + key] = views[0] - views[1]
+        for mode, other in zip(modes[1:], views[1:], strict=True):
+            contrast = "paired_difference" if mode == "shuffled" else "minus_" + mode
+            stats[contrast + "." + key] = views[0] - other
     return paired_curves(stats, seed=BOOT, repeats=repeats)
+
+
+def scene_estimates(blocks, *, repeats=32768):
+    """Resample shared groups of individuals, holding the trained weights fixed."""
+    by_mode = {}
+    for mode in CONTROLS:
+        v = torch.tensor(blocks[mode], dtype=torch.float64)
+        by_mode[mode] = v.mean(0)
+    for mode in CONTROLS[1:]:
+        by_mode["minus_" + mode] = by_mode["together"] - by_mode[mode]
+    return paired_curves(by_mode, seed=166153, repeats=repeats)
 
 
 def study(
@@ -195,29 +220,41 @@ def study(
     device="cpu",
     resume=False,
     audit=False,
+    controls=False,
 ):
     if not seeds or len(set(seeds)) != len(seeds):
         raise ValueError("Supply distinct actor seeds")
+    modes = CONTROLS if controls else c.MODES
+    if controls:
+        out = out / "controls"
+        assay = replace(assay, seed=166043)
     start = monotonic()
     models = {}
+    files = {}
     for seed in seeds:
-        for mode in c.MODES:
-            model = c.read(root, seed, mode, fit=fit)
+        for mode in modes:
+            trained = "together" if mode == "reflected" else mode
+            files[seed, mode] = root / f"{trained}-{seed}.json.gz"
+            model = c.read(root, seed, trained, fit=fit)
             if audit or not resume or not (out / f"{mode}-{seed}.json.gz").exists():
                 models[seed, mode] = model.to(device)
-    raw = measure(models, assay, device=device)
+    raw = measure(
+        models, assay, device=device, reflected={(seed, "reflected") for seed in seeds}
+    )
     print("Measurement seconds", round(monotonic() - start, 1), flush=True)
     fits = []
+    singles = {}
+    blocks = {mode: [] for mode in modes}
     for seed in seeds:
         fitrow = {}
-        for mode in c.MODES:
+        for mode in modes:
             name = f"{mode}-{seed}.json.gz"
             settings = {
                 "seed": seed,
                 "mode": mode,
                 "assay": asdict(assay),
                 "measures": list(MEASURES),
-                "weights": hashlib.sha256((root / name).read_bytes()).hexdigest(),
+                "weights": hashlib.sha256(files[seed, mode].read_bytes()).hexdigest(),
             }
             path = out / name
             if resume and not audit and path.exists():
@@ -234,6 +271,16 @@ def study(
                 if audit and data != load(path):
                     raise ValueError("Predictions differ on replay")
             scores = reduce(data["observations"], assay)
+            if controls:
+                blocks[mode].append(data["observations"]["light.odor.ordinary"])
+            if controls and mode in ("together", "reflected"):
+                within = {
+                    k: v
+                    for k, v in data["observations"].items()
+                    if k.startswith(("light.light.", "odor.odor."))
+                }
+                if singles.setdefault(seed, within) != within:
+                    raise ValueError("Changing alignment affected same-sense recall")
             if not audit and not (resume and path.exists()):
                 save(path, data)
             fitrow[mode] = scores
@@ -248,13 +295,16 @@ def study(
                 flush=True,
             )
         fits.append(fitrow)
-    if tuple(seeds) == c.SEEDS and assay == Assay() and fit == SCHEDULE:
+    standard = Assay(seed=166043) if controls else Assay()
+    if tuple(seeds) == c.SEEDS and assay == standard and fit == SCHEDULE:
         report = {
             "cases": list(CASES),
             "seeds": list(seeds),
             "fits": fits,
-            "summary": aggregate(fits),
+            "summary": aggregate(fits, modes=modes),
         }
+        if controls:
+            report["scene_blocks"] = scene_estimates(blocks)
         path = out / "summary.json"
         if audit:
             if report != load(path):
@@ -272,5 +322,10 @@ if __name__ == "__main__":
     p.add_argument("--device", default="cpu")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--audit", action="store_true")
+    p.add_argument(
+        "--controls",
+        action="store_true",
+        help="Repeat on new scenes with independent and reflected odor keys",
+    )
     torch.set_num_threads(2)
     study(**vars(p.parse_args()))

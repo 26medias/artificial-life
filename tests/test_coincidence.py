@@ -172,6 +172,46 @@ class CoincidenceTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ev.study(out, **params, **{kwarg: True})
 
+    def test_unpaired_scene_and_independent_change_of_odor_coordinates(self):
+        own, other = [
+            c.readings(c.SCENE, 8, 24, 0, k, "cpu") for k in ("together", "independent")
+        ]
+        self.assertTrue(torch.equal(own["light"], other["light"]))
+        self.assertFalse(torch.equal(own["odor"], other["odor"]))
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            fit = c.Training(worlds=4, batches=2)
+            args = {"seeds": (135,), "fit": fit}
+            c.study(root, **args, modes=("together", "independent"))
+            args.update(root=root, controls=True, assay=ev.Assay(batch=8, worlds=16))
+            out = root / "test"
+            rows = ev.study(out, **args)
+            self.assertEqual(rows, ev.study(out, **args, audit=True))
+            for k in ("light.light", "odor.odor"):
+                for metric in ev.MEASURES:
+                    key = k + "." + metric
+                    self.assertEqual(
+                        rows[0]["reflected"][key], rows[0]["together"][key]
+                    )
+            self.assertNotEqual(
+                rows[0]["reflected"]["light.odor.signed"],
+                rows[0]["together"]["light.odor.signed"],
+            )
+            blocks = {
+                m: [
+                    load(out / "controls" / f"{m}-135.json.gz")["observations"][
+                        "light.odor.ordinary"
+                    ]
+                ]
+                for m in ev.CONTROLS
+            }
+            check = ev.scene_estimates(blocks, repeats=10)
+            self.assertEqual(check["units"], 2)
+            self.assertEqual(
+                check["estimates"]["together"]["mean"][0],
+                rows[0]["together"]["light.odor.correct"][0],
+            )
+
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA required")
     def test_same_measurements_on_gpu(self):
         x = environment(c.SCENE, 32, 57)

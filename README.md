@@ -48,6 +48,14 @@ The [framework guide](FRAMEWORK.md) describes the runtime, sensing, learned modu
 
 The runtime separates the habitat, body, receptors, controller and inheritance. A single designed response can operate a rooted body, two different mobile bodies in 2D, an inertial body in 3D and a graph hopper. Learned controllers are tested on narrower sets of compatible sensors and actions. Changing a motor or receptor can break a learned strategy even when the software interfaces still work.
 
+## Can smell retrieve a memory formed through sight?
+
+Two sensory encoders learn from simultaneous scenes before any contact has consequences. An individual then sees two new materials. One helps it and the other hurts it. In a fresh scene, [smell alone retrieves the right outcome 72.8% of the time](research/coincidence.md). In a repeat, breaking the link between the senses drops accuracy to 49.7% while preserving every same-sense score.
+
+[![Recall through a second sense across different bodies and scenes](results/coincidence/evaluation/coincidence.png)](research/coincidence.md)
+
+[Sample a chemical trail](FRAMEWORK.md#read-a-moving-chemical-trail) · [Train shared memory keys](FRAMEWORK.md#share-memory-keys-between-senses) · [Compare controls](research/coincidence.md#test-the-link-separately)
+
 ## Can a body teach itself how to move?
 
 Every individual gets a motor attached at a different angle. It can sense the stock around it and its own energy. All action weights start at zero. After 320 ticks of practice we turn the motor halfway around without warning. In the last 80 ticks of the test, **12 of 1,024** full-retention learners gained energy. With 1% decay per update, **1,017** did. Keeping a memory also had a benefit. The full-retention learners gained more energy when the motor stayed put.
