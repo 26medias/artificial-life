@@ -8,7 +8,28 @@ An animal can **learn** which foods cause injury through its own encounters. A f
 
 **If yesterday’s food becomes poisonous, will a good memory help or hurt?** In this population experiment you can split the same world in two, make the switch in one copy and watch which families survive. Computation and save files stay on your device.
 
-### Read the scene
+## Follow one family
+
+[Meet Mica](https://26medias.github.io/artificial-life/nursery.html), the first of twelve swimmers. In the family tree, every branch is a birth. Each face is a living swimmer and each cross marks a death. Choose **Trace a life** or tap a face or cross. Try swimmer #14, Mica’s first child. One inherited connection changed. It had a child on step 24 and ran out of energy on step 30.
+
+Now go back to step 32. Three members of Mica’s family are alive. We recorded four continuations of this exact pond, including the memories and injuries of every animal. Choose one to see how the tree grows.
+
+| Change on step 32 | Mica’s family on step 160 | Whole pond on step 160 |
+| --- | ---: | ---: |
+| [Leave the food alone](https://26medias.github.io/artificial-life/nursery.html?family=leave#measurements) | 0 | 16 |
+| [Replace food faster](https://26medias.github.io/artificial-life/nursery.html?family=rich#measurements) | 7 | 15 |
+| [Swap which food hurts](https://26medias.github.io/artificial-life/nursery.html?family=swap#measurements) | 0 | 14 |
+| [Stop replacing food](https://26medias.github.io/artificial-life/nursery.html?family=stop#measurements) | 0 | 0 |
+
+**A full pond can hide the loss of a family.** With the usual food supply, every one of the sixteen places was occupied on step 80, but Mica’s last child had died two steps earlier. With faster replacement, a single great-grandchild was still alive on step 80. All seven survivors from the family on step 160 descended from that swimmer.
+
+This is one starting world. Both safe and harmful foods return faster in the second case. It changes who eats, who gets hurt and which pairs of animals compete for space. It doesn’t tell us that a particular mutation saved the family or that adding food generally improves survival.
+
+**Try your own change.** Each link in the table opens a live pair of ponds, paused at step 32. The first keeps its original settings. Change the food in the second or use **Visit** to feed an individual. Press **Play**. The peach faces mark Mica’s family in both ponds. They have the same kind of body as the other swimmers. When both ponds pause at step 160, compare the family counts. Press **Play** to continue or **Retry** to go back to the moment before the change.
+
+The tree above the lab is a recording. Its portraits and connecting lines show kinship. Below it, the lab computes each choice as you play. The creatures see local light patterns, with no access to your family chart. [Regenerate the tree](examples/family-tree.cjs) with `node examples/family-tree.cjs` to get the birth and death records and counts at every step.
+
+## Read the live scene
 
 Start [paused](https://26medias.github.io/artificial-life/nursery.html?seed=31415&brain=197011&paused=1). The twelve little swimmers are the first inhabitants. Find **#1** with its white ring. Press the single-step button six times and look at its memory. It has eaten one kind of food. It can use that experience the next time it sees something similar.
 

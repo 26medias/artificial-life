@@ -212,8 +212,39 @@ const VivariumArt = (() => {
   }
 
   // One soft-bodied form. The visible nucleus and cilia are illustrative.
-  function creature(c, b, r, angle, time, col, selected = false) {
+  function creature(
+    c,
+    b,
+    r,
+    angle,
+    time,
+    col,
+    selected = false,
+    portrait = false,
+  ) {
     c.save();
+    // A family portrait identifies the descendants in the illustrated example.
+    // These animals have exactly the same circular body as the other lineages.
+    if (portrait) {
+      const [meal, pain] = b.feedback;
+      glow(c, 0, 0, 3.2 * r, "#ffd56e", 0.56);
+      if (meal || pain)
+        dot(c, 0, 0, 1.7 * r, null, pain ? "#ff866f" : "#c7f8a2", 1.3);
+      c.scale(r / 21, r / 21);
+      PondArt.swimmer(
+        c,
+        1,
+        angle,
+        time,
+        b.id + time * 4.8,
+        0.4,
+        Boolean(meal),
+        Boolean(pain),
+        (time + b.id * 0.47) % 3.53 < 0.085,
+      );
+      c.restore();
+      return;
+    }
     c.rotate(angle);
     c.scale(r, r);
     const phase = b.id * 1.4 + time * 2.8,
@@ -453,7 +484,18 @@ const VivariumArt = (() => {
       place(agent, radius * 3.6, () => {
         if (opts.layer === "lineage")
           dot(c, 0, 0, radius * 1.72, tint(col, 0.28), col, 1.8);
-        creature(c, agent, radius, angle, t, col, selected);
+        const portrait =
+          opts.highlight === agent.family && opts.layer !== "lineage";
+        creature(
+          c,
+          agent,
+          portrait && w < 300 ? Math.max(radius, 4.2) : radius,
+          angle,
+          t,
+          col,
+          selected,
+          portrait,
+        );
       });
     }
     camera.headings = headings;
@@ -472,7 +514,7 @@ const VivariumArt = (() => {
       if (w > 300) {
         c.font = "bold 11px monospace";
         c.textAlign = "center";
-        const label = "#" + b.id,
+        const label = opts.highlight && b.id === 1 ? "Mica" : "#" + b.id,
           lw = c.measureText(label).width + 12;
         const cx = Math.max(lw / 2 + 4, Math.min(w - lw / 2 - 4, px)),
           cy = py - r < 23 ? py + r + 14 : py - r - 13;
@@ -517,7 +559,7 @@ const VivariumArt = (() => {
     return { x: W.wrap(a.center.x + dx), y: W.wrap(a.center.y + dy) };
   }
 
-  function detail(canvas, b) {
+  function detail(canvas, b, portrait = false) {
     const frame = prepare(canvas);
     if (!frame || !b) return;
     const { c, w, h } = frame;
@@ -540,7 +582,16 @@ const VivariumArt = (() => {
       c.stroke();
     }
     c.translate(0.045 * w, 0);
-    creature(c, b, w * 0.232, -0.55, 0.12 * b.age, "#b2ffdf");
+    creature(
+      c,
+      b,
+      w * (portrait ? 0.186 : 0.232),
+      -0.55,
+      0.12 * b.age,
+      "#b2ffdf",
+      false,
+      portrait,
+    );
     c.restore();
   }
   function history(canvas, s) {

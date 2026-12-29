@@ -1392,3 +1392,79 @@ td:first-child {
   height: 24px;
   border-radius: 7px;
 }
+
+/* Keep controls for the live habitat beside the habitat itself. */
+.mast {
+  max-width: 1090px;
+  justify-content: space-between;
+}
+.population-tools {
+  display: flex;
+  align-items: center;
+  padding-top: 14px;
+}
+.population-tools a {
+  font: 650 0.95rem var(--book-type);
+  text-decoration: none;
+  color: var(--book-green);
+}
+.population-tools a:hover {
+  text-decoration: underline;
+}
+.title .ec-measure-title {
+  font: 500 clamp(1.55rem, 2.8vw, 2.55rem)/1.1 var(--book-display);
+  letter-spacing: -0.045em;
+}
+.family-count {
+  margin: 0 0 12px;
+  font: 650 1rem/1.48 var(--book-type);
+  color: var(--book-green);
+}
+#tree-pair {
+  display: block;
+  padding: 12px 0 0;
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .mast nav {
+    display: flex;
+  }
+  .mast nav a:not([href="#measurements"]) {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .population-tools a {
+    max-width: 8rem;
+  }
+}
+
+.encounter canvas.ec-view {
+  cursor: pointer;
+}
+.trace-life {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  min-height: 46px;
+}
+.trace-life select {
+  background: white;
+  font: 650 0.93rem var(--book-type);
+  color: var(--book-green);
+  border-color: var(--book-stroke);
+  padding: 8px;
+  min-height: 42px;
+}
+.trace-life p {
+  font: 500 0.94rem/1.36 var(--book-type);
+  color: var(--book-sub);
+}
+@media (max-width: 440px) {
+  .trace-life {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

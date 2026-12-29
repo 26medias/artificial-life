@@ -8,13 +8,17 @@
       name="description"
       content="Explore a living population, enter as a visitor, then fork the same world and test what changes. A local artificial life experiment."
     />
-    <title>Population lab · Artificial Life</title>
+    <title>Mica’s family · Population lab · Artificial Life</title>
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="vivarium.css" />
     <script defer src="surface-eye.js"></script>
     <script defer src="living-world.js"></script>
+    <script defer src="pond-art.js"></script>
     <script defer src="vivarium-art.js"></script>
     <script defer src="vivarium.js"></script>
+    <link rel="stylesheet" href="encounter.css" />
+    <script defer src="encounter.js"></script>
+    <script defer src="nursery-scene.js"></script>
   </head>
   <body>
     <svg class="symbols" aria-hidden="true" viewBox="0 0 0 0">
@@ -86,11 +90,32 @@
         >
         <nav>
           <a href="vivarium.html">Pip’s pond</a
+          ><a href="index.html#experiments">Experiments</a
+          ><a href="#measurements">Population lab</a
           ><a
             href="https://github.com/26medias/artificial-life/blob/main/HOSTING.md"
             >Game integration ↗</a
           >
         </nav>
+      </div>
+    </header>
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Can you keep a <em>family alive?</em></h1>
+          <p>
+            Meet Mica, one of twelve founders. Each branch is a birth. Choose
+            what happens to the food on step 32 and see who’s still alive on
+            step 160.
+          </p>
+        </div>
+        <a href="#measurements">Run a live population ↓</a>
+      </div>
+    </article>
+    <div id="measurements" tabindex="-1"></div>
+    <main class="shell" id="main" aria-busy="true">
+      <section class="population-tools" aria-label="Live population controls">
+        <a href="#watch">↑ Back to Mica’s story</a>
         <div class="files">
           <button id="help" aria-label="How to use this vivarium">
             <svg><use href="#i-info" /></svg><span>Guide</span>
@@ -106,12 +131,10 @@
             <svg><use href="#i-plus" /></svg><span>New world</span>
           </button>
         </div>
-      </div>
-    </header>
-    <main class="shell" id="main" aria-busy="true">
+      </section>
       <section class="heading">
         <div class="title">
-          <h1>Population lab</h1>
+          <h2 class="ec-measure-title">Population lab</h2>
           <span id="status" class="badge">Starting</span>
         </div>
         <div class="clock">
@@ -150,6 +173,7 @@
           </div>
         </div>
       </section>
+      <p id="familyCount" class="family-count" hidden></p>
       <div id="branchTip" class="strip" hidden></div>
       <div class="workspace">
         <aside class="tools" aria-label="World controls">

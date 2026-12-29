@@ -67,6 +67,8 @@ Meet Pebble, born in a different experiment called [the colony](https://26medias
 
 Across [1,949 other families](research/warnings.md), copying the warning cut the share of newborns bitten from **15.29% to 5.64%** when danger stayed the same. After a switch, it rose from **5.59% to 8.21%**. We copied the memory ourselves. Whether a way of passing on warnings could evolve is a separate question.
 
+To see what happens over generations, [follow Mica’s family tree](https://26medias.github.io/artificial-life/nursery.html). Try changing the food supply. Even a pond that stays full can lose a whole family.
+
 ## What surprised us?
 
 **Forgetting can help.** Imagine waking up with your left and right controls reversed. In [one movement task](research/motor-learning.md), only 12 of 1,024 creatures gained more energy than they spent when they kept everything they had learned about moving. When those old habits faded by 1% each step, 1,017 did.

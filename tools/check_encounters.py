@@ -7,6 +7,12 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8738/"
 CASES = {
+    "nursery": {
+        "leave": "No descendants left.",
+        "rich": "Seven descendants alive.",
+        "swap": "Gone by step 142.",
+        "stop": "Nobody survived.",
+    },
     "colony": {
         "coral": "The warning helped.",
         "blue": "The warning backfired.",
@@ -73,6 +79,18 @@ def test_scene(page, name, outcomes):
     toggle.click()
     expect(toggle).to_have_accessible_name("Play")
     slider.press("Home")
+    if name == "nursery":
+        expect(at(".trace-life option")).to_have_count(2)
+        at(".ec-view").click()
+        expect(at(".trace-life select")).to_have_value("1")
+        expect(at(".trace-life p")).to_contain_text("Still alive.")
+        slider.press("End")
+        expect(at(".trace-life p")).to_contain_text("Died of injuries on step 38.")
+        at(".trace-life select").select_option("14")
+        expect(at(".trace-life p")).to_contain_text("One connection changed.")
+        expect(at(".trace-life p")).to_contain_text("Ran out of energy on step 30.")
+        slider.press("Home")
+        expect(at(".trace-life select")).to_have_value("0")
     for w in (1240, 1024, 912, 820, 667, 390, 320):
         page.set_viewport_size({"width": w, "height": 875})
         for key, result in outcomes.items():
@@ -80,6 +98,13 @@ def test_scene(page, name, outcomes):
             button.click()
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(at(".ec-current h2")).to_have_text(result)
+            if name == "nursery":
+                expect(at(".trace-life option")).to_have_count(
+                    {"leave": 7, "rich": 31, "swap": 17, "stop": 6}[key]
+                )
+                expect(at("#tree-pair")).to_have_attribute(
+                    "href", f"nursery.html?family={key}#measurements"
+                )
             if name == "colony":
                 expect(at(".birth-evidence .rate strong")).to_have_text(
                     ["15.29%", "5.64%"] if key == "coral" else ["5.59%", "8.21%"]
@@ -149,6 +174,23 @@ def test_scene(page, name, outcomes):
     at(".ec-links a").first.click()
     expect(at("#measurements")).to_be_attached()
     assert page.url.endswith("#measurements")
+    if name == "nursery":
+        for key in outcomes:
+            at(f'[data-setting="{key}"]').click()
+            with page.expect_popup() as popup:
+                at("#tree-pair").click()
+            branch = popup.value
+            control = branch.locator
+            expect(control("#tick")).to_have_text("Step 32")
+            expect(control("#pause")).to_have_text("Play")
+            expect(control("#familyCount")).to_contain_text("Unchanged 3 · Yours 3")
+            expect(control("#supply")).to_have_value(
+                {"stop": "0", "rich": "3"}.get(key, "2")
+            )
+            assert control("#reversed").is_checked() == (key == "swap")
+            control("#step").click()
+            expect(control("#tick")).to_have_text("Step 33")
+            branch.close()
     if name == "colony":
         expect(at("#who")).to_have_value("36")
         expect(at("#action-note")).to_contain_text("Pebble")

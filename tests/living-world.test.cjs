@@ -188,3 +188,30 @@ test("invalid saves, edits and mismatched model IDs fail before play", () => {
   assert.throws(() => edit(p.current, "bogus"));
   assert.equal(JSON.stringify(p), saved);
 });
+
+test("Mica's replay follows actual births and the living census in all four worlds", () => {
+  const saved = require("../docs/family-tree.json");
+  const { trace } = require("../examples/family-tree.cjs");
+  assert.deepEqual(trace(), saved);
+  for (const [key, record] of Object.entries(saved.traces)) {
+    const { alive, family, tree } = record;
+    assert.equal(family.length, saved.end + 1);
+    assert.equal(alive.length, family.length);
+    assert.equal(new Set(tree.map((n) => n.id)).size, tree.length);
+    for (let step = 0; step <= saved.end; step++) {
+      const members = tree.filter(
+        (n) => n.birth <= step && (!n.death || n.death > step),
+      );
+      assert.equal(members.length, family[step]);
+      assert.ok(family[step] <= alive[step]);
+      if (step <= saved.split) {
+        assert.equal(family[step], saved.traces.leave.family[step]);
+        assert.equal(alive[step], saved.traces.leave.alive[step]);
+      }
+      for (const child of members.filter((n) => n.parent && n.birth === step)) {
+        assert.ok(members.some((n) => n.id === child.parent));
+      }
+    }
+    assert.equal(family.at(-1), key === "rich" ? 7 : 0);
+  }
+});

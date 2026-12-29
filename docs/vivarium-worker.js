@@ -90,6 +90,21 @@ async function request(data) {
       data.op === "load"
         ? engine.restore(data.file, model)
         : engine.begin(model, data.seed);
+    // Recreate the point where the visitor can take over the recorded tree.
+    // The two worlds get their own full state, never the outcomes in the file.
+    if (data.op === "new" && data.family) {
+      const recipe = await (await fetch("family-tree.json")).json();
+      if (
+        recipe.seed !== data.seed ||
+        recipe.brain !== seed ||
+        !Object.hasOwn(recipe.choices, data.family)
+      )
+        throw new Error("Unknown family experiment.");
+      for (let i = 0; i < recipe.split; i++) engine.tick(next, model);
+      engine.fork(next);
+      const change = recipe.choices[data.family];
+      if (change) engine.apply(next.current, model, change);
+    }
     brain = model;
     pair = next;
   } else {

@@ -35,6 +35,10 @@ FILES = (
     "docs/type/fraunces-it.woff2",
     "docs/type/fraunces-OFL.txt",
     "docs/nursery.html",
+    "docs/nursery-scene.js",
+    "docs/family-tree.json",
+    "docs/encounter.css",
+    "docs/encounter.js",
     "docs/vivarium.js",
     "docs/vivarium-worker.js",
     "docs/vivarium-art.js",
@@ -44,6 +48,7 @@ FILES = (
     "examples/visitor.cjs",
     "examples/vivarium.cjs",
     "examples/pond.cjs",
+    "examples/family-tree.cjs",
     *(
         f"docs/brains/{n}.json"
         for n in (197011, 197017, 197029, 197037, 197049, 197061, 197071, 197079)
@@ -68,7 +73,7 @@ def entry(root, path):
         data = re.sub(r"\]\(([^)]+)\)", reference, data.decode()).encode()
         if path == "HOSTING.md":
             target = "README.md"
-    if path in ("docs/vivarium.html", "docs/nursery.html"):
+    if path in ("docs/vivarium.html", "docs/nursery.html", "docs/encounter.js"):
         data = data.replace(b'href="index.html', f'href="{SITE}'.encode())
     return target, data
 

@@ -19,12 +19,20 @@
   };
   const source = new URLSearchParams(location.search);
   const positive = (x) => /^\d+$/.test(x) && +x <= 0xffffffff;
-  const seed = positive(source.get("seed")) ? +source.get("seed") : 31415;
-  const policy = W.policies.includes(+source.get("brain"))
-    ? +source.get("brain")
-    : W.policies[0];
-  let playing = source.get("paused") !== "1",
-    rate = 1,
+  const family = ["leave", "swap", "rich", "stop"].includes(
+    source.get("family"),
+  )
+    ? source.get("family")
+    : null;
+  const seed =
+    !family && positive(source.get("seed")) ? +source.get("seed") : 31415;
+  const policy =
+    !family && W.policies.includes(+source.get("brain"))
+      ? +source.get("brain")
+      : W.policies[0];
+  let visible = false,
+    playing = !family && source.get("paused") !== "1",
+    rate = family ? 4 : 1,
     focus = 1,
     tool = "inspect",
     tab = "memory",
@@ -186,7 +194,7 @@
       $(id).value = v;
       set(id + "Text", v + "/" + max);
     }
-    A.detail($("detail"), b);
+    A.detail($("detail"), b, micaWorld() && b.family === 1);
     if (tab === "memory") {
       const rows = b.book.slice(0, 4).map(({ index, effect }) => {
         const row = el("div", undefined, "memoryRow");
@@ -327,10 +335,31 @@
     );
     if (!entries.length) $("log").append(el("li", "No recent visitor events."));
   }
+  const micaWorld = () => current.seed === 31415 && current.policy === 197011;
   function update() {
     if (!current) return;
     compare();
     const n = current.now;
+    const following = micaWorld();
+    $("familyCount").hidden = !following;
+    if (following) {
+      const count = n.families[1] ?? 0;
+      const comparison = control
+        ? "Unchanged " + (control.now.families[1] ?? 0) + " · Yours " + count
+        : count + " alive";
+      set(
+        "familyCount",
+        (layer === "lineage"
+          ? "Mica’s family · "
+          : "Mica’s family (peach faces) · ") +
+          comparison +
+          (family && control && !playing && n.tick === 32
+            ? " · Press Play to run both ponds to step 160."
+            : family && control && !playing && n.tick === 160
+              ? " · Press Play to continue or Retry to try a different change."
+              : ""),
+      );
+    }
     set("tick", "Step " + n.tick.toLocaleString("en-US"));
     set("count", n.living);
     set("families", Object.keys(n.families).length);
@@ -601,6 +630,14 @@
     current = data.current;
     control = data.control;
     origin = data.origin;
+    if (
+      op === "step" &&
+      family &&
+      micaWorld() &&
+      origin?.tick === 32 &&
+      current.tick === 160
+    )
+      play(false);
     if (op === "new" || op === "load" || op === "finish") {
       busy(false);
       pending = false;
@@ -633,6 +670,7 @@
         url.searchParams.set("seed", current.seed);
         url.searchParams.set("brain", current.policy);
         url.searchParams.delete("paused");
+        if (prior || op !== "new") url.searchParams.delete("family");
         history.replaceState(null, "", url);
       }
       viewMode();
@@ -684,7 +722,7 @@
   };
 
   function draw(now) {
-    if (!document.hidden && current && !loading) {
+    if (!document.hidden && visible && current && !loading) {
       if (playing && !pending && now >= due) {
         due = now + interval();
         step();
@@ -693,6 +731,7 @@
         const fraction =
           playing && at ? Math.min(1, (now - at) / interval()) : 1;
         const opts = {
+          highlight: micaWorld() ? 1 : null,
           time: now,
           fraction: Math.max(0, fraction),
           id: focus,
@@ -819,6 +858,7 @@
     b.onclick = () => {
       layer = b.dataset.layer;
       viewMode();
+      update();
     };
   for (const b of all("[data-tab]"))
     b.onclick = () => {
@@ -930,6 +970,14 @@
   });
   viewMode();
   transport();
-  fresh("new", { seed, policy });
+  // Keep a fresh population at step zero while a visitor watches the tree.
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    due = 0;
+    dirty = true;
+  }).observe(board);
+  if (!location.hash && (source.has("seed") || source.has("brain") || family))
+    main.scrollIntoView();
+  fresh("new", { seed, policy, family });
   requestAnimationFrame(draw);
 })();
