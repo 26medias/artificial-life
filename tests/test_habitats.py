@@ -7,6 +7,7 @@ from alife.core import Engine, Organism, SensorArray
 from alife.habitats import Anchor, Budget, Landscape, Thruster
 from alife.spatial import Box, Grid, circle
 from alife.spatial.sensors import Internal, Panorama, Receptors
+from examples import hopper
 from examples.transfer import LocalResponse, build
 
 
@@ -20,6 +21,22 @@ class HabitatTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         torch.set_num_threads(2)
+
+    def test_first_hop_in_the_build_guide(self):
+        first, empty = hopper.compare()
+        self.assertEqual(first["sites"], [9, 10, 11, 12, 13])
+        self.assertEqual((first["start"], first["end"], empty["end"]), (11, 10, 11))
+        self.assertEqual(first["start"], empty["start"])
+        stock = first["food"].copy()
+        stock[first["choice"]] = 0
+        self.assertEqual(stock, empty["food"])
+        self.assertAlmostEqual(first["weights"][1], 0.86, places=4)
+        for step in (first, empty):
+            self.assertEqual(step["sites"][step["choice"]], step["end"])
+            self.assertEqual(step["choice"], step["food"].index(max(step["food"])))
+            self.assertAlmostEqual(step["intake"], 0.0161)
+            self.assertAlmostEqual(step["cost"], 0.005)
+            self.assertAlmostEqual(step["remaining"], 0.5111)
 
     def test_same_policy_budget_balances_across_bodies(self):
         for kind in ["thrust", "network", "rotor", "anchored", "volume"]:

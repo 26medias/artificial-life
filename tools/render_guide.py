@@ -15,6 +15,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from examples.hopper import compare
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -83,7 +85,8 @@ def main():
         page.on("pageerror", lambda e: print("error", e))
         page.goto(url, wait_until="networkidle")
         page.wait_for_function("!!window.showFrame")
-        for name in ("organism", "brain"):
+        page.evaluate("drawHopper", compare())
+        for name in ("organism", "brain", "hopper"):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
         if args.movie or args.flock:
             movie = browser.new_page(viewport={"width": 960, "height": 490})

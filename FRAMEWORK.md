@@ -1,6 +1,10 @@
-# Headless framework
+# Building organisms with the Python framework
 
-[Mission](MISSION.md) · [Engine source](alife/core) · [Runnable example](examples/transfer.py) · [Research log](research/README.md)
+Artificial Life lets you give an organism senses, a body and a way to make decisions, then run it in a world you can change. **Headless** means the simulation works without drawing a picture. You can replay the same morning with one memory removed or run a thousand different worlds together.
+
+[Start with one hopper](BUILD_A_CREATURE.md) · [Architecture diagrams](README.md#how-a-creature-works) · [Glossary](GLOSSARY.md) · [Mission](MISSION.md) · [Engine source](alife/core) · [Research log](research/README.md)
+
+This page is a reference. If you’re new, run the first example below and follow one step. The table lets you jump to a particular change you want to make.
 
 | I want to… | Start with |
 |---|---|
@@ -44,6 +48,8 @@ print(step.state.groups["population"].size)
 ```
 
 Run a set of worlds together by increasing `worlds`. Set `engine.to("cuda")` **before** calling `start` for GPU execution. The runtime does not need a graphical display, browser or game loop.
+
+The four numbers in `[8, 16, 8, 1]` mean eight separate worlds, sixteen possible bodies per world, eight directions around each body and one food reading in each direction. To follow one creature, read the record at `[0, 0]` for the first world and first body. If it dies, a newborn can later take over that slot. Check `record.uid` before joining observations from different steps.
 
 ## Run a brain in another simulator
 

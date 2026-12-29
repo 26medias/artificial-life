@@ -111,6 +111,90 @@
       #organism {
         height: 576px;
       }
+      #hopper {
+        display: grid;
+        gap: 12px;
+        padding: 25px;
+        font-variant-numeric: tabular-nums;
+      }
+      #hopper section {
+        border-radius: 22px;
+        background: #e3ede2;
+        display: grid;
+        grid-template-columns: 235px repeat(5, 1fr);
+        align-items: center;
+        text-align: center;
+        padding: 0 18px 0 0;
+        min-height: 100px;
+      }
+      #hopper section:first-of-type {
+        background: #113f38;
+        color: #fffdfa;
+        min-height: 172px;
+      }
+      #hopper section:nth-of-type(3) {
+        background: #f9ebcb;
+      }
+      #hopper section:last-of-type {
+        background: #eae8f6;
+      }
+      #hopper h2 {
+        font-size: 25.5px;
+      }
+      #hopper p {
+        margin-top: 5px;
+        font-size: 18px;
+        line-height: 1.23;
+      }
+      #hopper aside {
+        padding: 16px 9px 16px 24px;
+        text-align: left;
+      }
+      #hopper strong {
+        font-weight: 730;
+        font-size: 22px;
+      }
+      #hopper span {
+        font-weight: 590;
+        font-size: 22px;
+      }
+      #hopper .top {
+        background: #fffef9;
+        border: 2px solid #408462;
+        color: #12553c;
+        border-radius: 13px;
+        padding: 14px 0;
+        margin-inline: 9px;
+        font-weight: 810;
+      }
+      #hopper .jump {
+        position: absolute;
+        left: 445px;
+        top: 41px;
+      }
+      #hopper .where {
+        grid-column: span 5;
+        display: flex;
+        gap: 18px;
+        text-align: left;
+        align-items: center;
+        padding-left: 28px;
+      }
+      #hopper .where strong {
+        font-size: 26px;
+        letter-spacing: -0.025em;
+      }
+      #hopper .where p {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.32;
+      }
+      #hopper .where i {
+        width: 2px;
+        height: 58px;
+        margin: 0 10px;
+        background: #cac7de;
+      }
       #habitat {
         position: absolute;
         top: 80px;
@@ -407,7 +491,146 @@
         <path d="M409 353V333H551V348" />
       </svg>
     </main>
+    <main id="hopper">
+      <svg width="0" height="0">
+        <defs>
+          <linearGradient id="pad" x1="0" x2=".3" y2="1">
+            <stop stop-color="#dbee79" />
+            <stop offset="1" stop-color="#78b250" />
+          </linearGradient>
+          <linearGradient id="shell" x1=".1" x2=".8" y2="1">
+            <stop stop-color="#ffdd7b" />
+            <stop offset="1" stop-color="#fc8554" />
+          </linearGradient>
+          <g id="leaf">
+            <ellipse
+              cy="81"
+              rx="59"
+              ry="21"
+              fill="none"
+              stroke="#49796a"
+              stroke-width="1.8"
+            />
+            <path
+              d="M-1 82L-44 93C-75 62 32 50 47 74C60 98-17 104-35 97Z"
+              fill="#5d8a4c"
+            />
+            <path
+              d="M-1 77L-44 88C-75 57 32 45 47 69C60 93-17 99-35 92Z"
+              fill="url(#pad)"
+            />
+            <path
+              d="M-10 78L32 68M0 76L-17 69M8 74L18 85"
+              stroke="#8bbe56"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </g>
+          <g
+            id="mite"
+            stroke="#462f38"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <ellipse cy="72" rx="24" ry="6" fill="#5c7e42" stroke="none" />
+            <path
+              d="M-9 59L-20 73H-24M6 61L7 74H3M15 57L27 69H23"
+              fill="none"
+              stroke-width="4"
+            />
+            <path d="M-15 40Q-18 19-32 17M-6 39Q0 16 14 19" fill="none" />
+            <g fill="#fac374">
+              <circle cx="-32" cy="17" r="4.6" />
+              <circle cx="14" cy="19" r="4.6" />
+            </g>
+            <path
+              d="M-27 53C-32 20 21 16 28 46S-19 73-27 53"
+              fill="url(#shell)"
+            />
+            <path
+              d="M-25 53Q-12 42 8 54Q12 70-13 65Q-22 64-25 53"
+              fill="#ffde96"
+              stroke="none"
+            />
+            <path
+              d="M7 32Q17 36 21 46"
+              stroke="#fff3b7"
+              fill="none"
+              stroke-width="4"
+            />
+            <g fill="#422838" stroke="none">
+              <ellipse cx="-20" cy="45" rx="4.7" ry="6.5" />
+              <ellipse cx="0" cy="46" rx="5.5" ry="7" />
+              <circle cx="-21" cy="43" r="2" fill="white" />
+              <circle cx="-1" cy="44" r="2" fill="white" />
+            </g>
+            <path d="M-15 53Q-12 57-8 53" fill="none" stroke-width="2.3" />
+          </g>
+        </defs>
+      </svg>
+      <section>
+        <aside>
+          <h2>Network</h2>
+          <p>Five sites in reach.<br />Only we can see the site numbers.</p>
+        </aside>
+      </section>
+      <svg
+        class="jump"
+        width="118"
+        height="54"
+        viewBox="0 0 118 54"
+        style="stroke: #ffe9a0"
+      >
+        <path d="M112 18Q56 -22 9 45" stroke-dasharray="5 9" />
+        <path d="M7 31L8 47L24 40" />
+      </svg>
+      <section>
+        <aside>
+          <h2>SensorArray</h2>
+          <p>Food at each site</p>
+        </aside>
+      </section>
+      <section>
+        <aside>
+          <h2>LocalResponse</h2>
+          <p>Weight for each port</p>
+        </aside>
+      </section>
+      <section>
+        <aside>
+          <h2>Hopper</h2>
+          <p>Follows the strongest signal</p>
+        </aside>
+        <div class="where"></div>
+      </section>
+    </main>
     <script>
+      function drawHopper([first, branch]) {
+        const [sites, food, choices] =
+          document.querySelectorAll("#hopper section");
+        for (const [i, site] of first.sites.entries()) {
+          const here = site === first.start;
+          const spot = document.createElement("div");
+          spot.innerHTML =
+            `<svg viewBox="-64 0 128 105" width="124" height="103"><use href="#leaf"/>` +
+            (here ? '<use href="#mite"/>' : "") +
+            `</svg><br><strong>Site ${site}</strong>`;
+          sites.appendChild(spot);
+          for (const [row, values] of [
+            [food, first.food],
+            [choices, first.weights],
+          ]) {
+            const el = document.createElement("span");
+            el.textContent = values[i].toFixed(4);
+            if (i === first.choice) el.className = "top";
+            row.appendChild(el);
+          }
+        }
+        document.querySelector("#hopper .where").innerHTML =
+          `<strong>Hop to site ${first.end}</strong><i></i><p>Empty that patch and try again.<br>The same hopper stays at site ${branch.end}.</p>`;
+      }
       const A = PondArt,
         L = PondLab;
       function pen(id) {

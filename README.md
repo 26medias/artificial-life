@@ -4,7 +4,7 @@
 
 Artificial Life is a research framework for building simulated organisms and finding out **why they behave the way they do**. Give a creature senses, a body that needs energy, and a brain that can learn from contact. Let it live. Then rewind to a decision and change one memory.
 
-[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Try more experiments](https://26medias.github.io/artificial-life/#experiments) · [Build a creature](FRAMEWORK.md) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
+[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Try more experiments](https://26medias.github.io/artificial-life/#experiments) · [Build a creature](BUILD_A_CREATURE.md) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
 
 [![Two copies of Pip face the same returning predator. The one that remembers a bite moves out of the way. The one missing only that memory gets bitten again.](results/guide/one-bite.gif)](https://26medias.github.io/artificial-life/vivarium.html)
 
@@ -77,11 +77,33 @@ Did flocking itself help them survive? That’s harder to establish. In [a separ
 
 These are experiments with simplified organisms. An escape is observable. Subjective fear, general intelligence and open-ended evolution remain open questions.
 
+## Build a different creature
+
+Imagine a hopper on a chain of lily pads. Its entire world is a network of 43 places. It can sense the food on five reachable pads, including the one under its feet. We can follow its first decision all the way through the [Python code](examples/hopper.py).
+
+[![A real first step. The world connects site 11 to sites 9 through 13. Five food readings become five weights. The body chooses the second connection and lands at site 10. When the food there is removed it stays where it is.](results/guide/hopper.png)](BUILD_A_CREATURE.md)
+
+Here’s how those parts fit together in the framework.
+
+```python
+world = Network(links(43, (-2, -1, 0, 1, 2)), {"population": 1})
+senses = SensorArray(local=PortReceptors(), internal=Internal("energy"))
+animal = Organism(
+    capacity=1, sensor=senses, controller=LocalResponse(), body=Hopper()
+)
+engine = Engine(world, {"population": animal})
+step = engine.step(engine.start(seed=1171))
+```
+
+The hopper uses a rule we wrote so you can check every number. A body with thrusters can use the **same controller** and combine the weights into a push. The body determines what the signals can actually do.
+
+[**Build it, change its brain and compare two lives →**](BUILD_A_CREATURE.md) · [See the shared interfaces](FRAMEWORK.md#what-belongs-where)
+
 ## Build or test a mechanism
 
 | Goal | Where to look |
 | --- | --- |
-| Assemble a body, senses and a brain | [First experiment](FRAMEWORK.md#run-a-first-experiment) · [Component interfaces](alife/core/components.py) |
+| Assemble a body, senses and a brain | [Hopper walkthrough](BUILD_A_CREATURE.md) · [Five bodies](FRAMEWORK.md#run-a-first-experiment) · [Component interfaces](alife/core/components.py) |
 | Use a trained brain in another simulation | [Python](examples/hosted.py) · [JavaScript](examples/visitor.cjs) · [Integration guide](HOSTING.md) |
 | Branch a life at a decision | [Change a memory](examples/experience.py) · [Pond comparison code](docs/pond-lab.js) |
 | Study a population | [Fork a living population](VIVARIUM.md) · [Run a headless colony](examples/community.py) · [Inheritance](alife/core/genetics.py) |
@@ -116,6 +138,7 @@ python -m examples.community
 Open `runs/community.json` in the [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html). The viewer reads the file locally. The same simulation works without a renderer.
 
 ```bash
+python -m examples.hopper                      # follow a single choice, then change one patch
 python -m examples.experience                  # branch one individual's memory
 python -m examples.hosted                      # run a trained brain in an external world
 python -m examples.branch_senses               # learn a link between two senses in motion
