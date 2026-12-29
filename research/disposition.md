@@ -83,7 +83,7 @@ Now include only worlds with living donors from **stable** histories. Treat thes
 
 Relative to zero, the expressed weights raised contact with **both** kinds of material. The rise was greater for the safe pair. Calling this inherited fear would obscure that distinction.
 
-In the original expressed copies the gap between ancestral groups was +62.32 points if the personal encounter agreed with the ancestral outcome. Contradict it and the gap was −49.80 points. The corresponding fresh results were +60.80 and −52.83. The private record can dominate an inherited difference in these tests. An inherited response in isolated copies may still hurt a family competing in a shared world. [Reciprocal contests](home-ground-design.md) test that separately.
+In the original expressed copies the gap between ancestral groups was +62.32 points if the personal encounter agreed with the ancestral outcome. Contradict it and the gap was −49.80 points. The corresponding fresh results were +60.80 and −52.83. The private record can dominate an inherited difference in these tests. An inherited response in isolated copies may still hurt a family competing in a shared world. In [contests between relatives](home-ground.md), reversing which colors predicted injury cost the inherited family about three percentage points of its share of time alive.
 
 ## Reproduce
 

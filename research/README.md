@@ -690,7 +690,9 @@ In vulnerable newborns the gap in contact with two kinds of ancestral materials 
 
 ## 106 · Does an inherited response help a family compete on familiar ground?
 
-[Experiment design](home-ground-design.md)
+Two families competed for the same food. One inherited a tendency to approach certain colors. Its rival had those connections switched off. When we reversed which foods caused injuries, the first family lost about three percentage points of its share of time alive. The result repeated in new worlds. A control with unpredictable food during evolution left the explanation open.
+
+[Study](home-ground.md) · [Design and replication plan](home-ground-design.md) · [Contests](../results/home-ground/) · [Fresh worlds](../results/home-ground-repeat/)
 
 ## 107 · When two visitors return, which one does a creature approach?
 

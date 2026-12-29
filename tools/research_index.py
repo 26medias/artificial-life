@@ -13,7 +13,7 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107, 105),
+        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107, 105, 106),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
@@ -28,7 +28,7 @@ PATHS = {
     ),
     "inheritance": (
         "Inheritance",
-        (11, 24, 37, 38, 39, 84, 85, 87, 91, 92, 105),
+        (11, 24, 37, 38, 39, 84, 85, 87, 91, 92, 105, 106),
         "Follow changes in memory capacity, appearance and the signals that reinforce a parent’s actions. Test descendants on fresh ground.",
     ),
     "hunger": (
@@ -142,6 +142,7 @@ TOPICS = {
         91,
         92,
         105,
+        106,
     ),
 }
 # Each preview opens on one documented trial. Estimates come from the report.
