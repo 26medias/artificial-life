@@ -41,6 +41,8 @@ These percentages describe one decision on two selected shores. With the origina
 
 This is an exploratory example. The fifth arm changes both the sensory input and the list of available actions. A single pair of runs can’t separate those effects. Extra arms and walking have no added energetic cost in this world. The network was [trained to survive with two openings](research/hunger.md). We designed these bodies ourselves. We haven’t shown that five arms are better in general or that a lineage would evolve a fifth arm.
 
+**How much do extra arms actually help?** In a [larger test](research/arms.md) we gave four arms twice as many ways to open. That produced almost the same initial chance of eating as eight arms. The eight-arm animals still lived six steps longer on slowly regrowing ground when they couldn’t move.
+
 ## What does a body file contain?
 
 Choose **Save body** and open `body.json` in a text editor. The example below is the five-arm animal.

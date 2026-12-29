@@ -43,7 +43,9 @@ The body, metabolism, inheritance and memory update rules are designed. The shar
 
 A single feeding rule can run a rooted organism, a swimmer or a hopper in a network of places. A trained brain can travel between some bodies too. It needs a way to interpret the new senses and send useful commands to the new body.
 
-[Build the hopper](BUILD_A_CREATURE.md) · [Move a trained brain](research/mosaic.md)
+[Build the hopper](BUILD_A_CREATURE.md) · [Move a trained brain](research/mosaic.md) · [Edit a body](https://26medias.github.io/artificial-life/build.html)
+
+**Can a new body make an animal look hungrier?** [Counting every feeding command twice](research/arms.md) raised the probability of eating on the first decision from 40.28% to 44.79%. That almost exactly matched a body with eight real arms. On slowly regrowing ground, however, the eight-arm animals lived 6.19 steps longer than the four-arm animals with the duplicate commands. Let them walk and that difference shrank to 0.97 steps.
 
 <details>
 <summary>Which parts we exchanged</summary>

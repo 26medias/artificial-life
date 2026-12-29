@@ -9,10 +9,8 @@ from pathlib import Path
 
 import torch
 
-from alife.core import Sensor
 from alife.experiments import roaming
 from alife.habitats import roaming as meadow
-from alife.spatial import circle
 from examples.record_roaming import FIT, SEED
 
 REACH = (0.8, 1.2, 1.8)
@@ -50,9 +48,6 @@ class BodyPlan:
     def mounts(self):
         return [i for i, a in enumerate(self.arms) if a == "1"]
 
-    def offsets(self):
-        return (circle(8) * self.reach)[self.mounts]
-
     @classmethod
     def load(cls, path):
         data = json.loads(path.read_text())
@@ -61,43 +56,9 @@ class BodyPlan:
         return cls(**data)
 
 
-def mount_noise(rng, key, *shape, dtype=torch.float32):
-    return 0.025 * rng.fork(key).normal(*shape, 4, 6, dtype=dtype)
-
-
-class MountedTips(Sensor):
-    """A tip retains the same measurement error when another tip is removed."""
-
-    def __init__(self, receptors, mounts):
-        super().__init__()
-        self.receptors = receptors
-        self.register_buffer("mounts", torch.tensor(mounts))
-
-    def forward(self, state, group, rng):
-        obs = self.receptors(state, group, rng)
-        sites = obs["sites"]
-        # Keep Nori's four original readings. Interleave a separate stream for
-        # the four new arms. The brain receives only the attached receptors.
-        first, extra = (
-            mount_noise(rng, key, *sites.shape[:2], dtype=sites.dtype)
-            for key in ("measurement", "between")
-        )
-        noise = torch.stack((first, extra), -2).flatten(-3, -2)
-        return {**obs, "sites": sites + noise.index_select(-2, self.mounts)}
-
-
 def assemble(plan, network):
     controller = network if plan.recall else roaming.Blocked(network)
-    engine = meadow.build(
-        controller,
-        offsets=plan.offsets(),
-        anchored=not plan.walk,
-        meal=roaming.h.MEAL,
-        noise=0.0,
-    )
-    animal = engine.groups["bodies"]
-    animal.sensor = MountedTips(animal.sensor, plan.mounts)
-    return engine
+    return meadow.mounted(controller, plan.mounts, reach=plan.reach, walk=plan.walk)
 
 
 @torch.inference_mode()

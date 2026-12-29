@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import torch
 
-from alife.core import Engine, Founders, Organism, Outcome, Resolution, select
+from alife.core import Engine, Founders, Organism, Outcome, Resolution, Sensor, select
 from alife.habitats.mosaic import ContactBody, Mosaic, Texture
 from alife.habitats.reserves import Meal
 from alife.habitats.resource import Budget
@@ -57,6 +57,57 @@ class Tips(Texture):
             **obs,
             "internal": read if self.internal else torch.full_like(read, 0.5),
         }
+
+
+def mount_noise(rng, key, *shape, dtype=torch.float32):
+    return 0.025 * rng.fork(key).normal(*shape, 4, 6, dtype=dtype)
+
+
+class MountedTips(Sensor):
+    """A tip retains the same measurement error when another tip is removed."""
+
+    def __init__(self, receptors, mounts):
+        super().__init__()
+        self.receptors = receptors
+        self.register_buffer("mounts", torch.tensor(mounts))
+
+    def forward(self, state, group, rng):
+        obs = self.receptors(state, group, rng)
+        sites = obs["sites"]
+        # Keep Nori's four original readings. Interleave a separate stream for
+        # the four new arms. The brain receives only the attached receptors.
+        first, extra = (
+            mount_noise(rng, key, *sites.shape[:2], dtype=sites.dtype)
+            for key in ("measurement", "between")
+        )
+        noise = torch.stack((first, extra), -2).flatten(-3, -2)
+        return {**obs, "sites": sites + noise.index_select(-2, self.mounts)}
+
+
+def mounted(brain, slots, *, reach=1.2, walk=False, regrowth=0.25):
+    """Attach feeding tips at selected positions on an eight-point ring.
+
+    A physical position keeps the same error stream when comparing two bodies.
+    The order of the slots sets the controller's categorical action order.
+    """
+    if (
+        not slots
+        or any(type(v) is not int or not 0 <= v < 8 for v in slots)
+        or len(slots) != len(set(slots))
+    ):
+        raise ValueError("Choose distinct slots from zero through seven")
+    if not 0 < reach < 4:
+        raise ValueError("Keep the reach below half the width of the field")
+    sim = build(
+        brain,
+        offsets=(circle(8) * reach)[list(slots)],
+        anchored=not walk,
+        regrowth=regrowth,
+        noise=0.0,
+    )
+    animal = sim.groups["bodies"]
+    animal.sensor = MountedTips(animal.sensor, list(slots))
+    return sim
 
 
 @dataclass(frozen=True)

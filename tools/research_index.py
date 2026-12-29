@@ -33,7 +33,7 @@ PATHS = {
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93, 107, 114),
+        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93, 107, 114, 115),
         "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
     "routes": (
@@ -43,12 +43,12 @@ PATHS = {
     ),
     "senses": (
         "Sight and smell",
-        (58, 59, 60, 61, 63, 64, 101, 103),
+        (58, 59, 60, 61, 63, 64, 101, 103, 115),
         "Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage.",
     ),
 }
 TOPICS = {
-    "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58, 103),
+    "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58, 103, 115),
     "Learning and memory": (
         3,
         7,
@@ -259,6 +259,8 @@ def render(root=ROOT):
             links["Change the approach →"] = "returns.html"
         if n == 114:
             links["Be the visitor →"] = "vivarium.html?firefly=Pip"
+        if n == 115:
+            links["Change the arms →"] = "build.html?arms=11111111"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

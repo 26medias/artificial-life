@@ -749,6 +749,6 @@ Imagine you are a light in a pond. You can feed a swimmer or sting it. When you 
 
 ## 115 · Do more arms help, or just more ways to choose a meal?
 
-Nori can wait or open one arm. Eight arms offer twice as many opportunities to eat as four arms. What happens if we double the options but keep the same body?
+A four-arm feeder with two ways to use each arm has almost the same initial chance of eating as a feeder with eight arms. On ground where meals take time to regrow, the eight-arm animal lives 6.19 steps longer. When it can walk to each meal, the advantage falls to 0.97 steps.
 
-[Experiment design](arms-design.md)
+[Study](arms.md) · [Design](arms-design.md) · [Build a creature](https://26medias.github.io/artificial-life/build.html?arms=11111111) · [Measurements](../results/arms/)

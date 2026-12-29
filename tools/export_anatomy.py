@@ -10,7 +10,8 @@ import torch
 
 from alife.core import RandomStream
 from alife.experiments import roaming as r
-from examples.body_plan import REACH, BodyPlan, assemble, mount_noise
+from alife.habitats.roaming import mount_noise
+from examples.body_plan import REACH, BodyPlan, assemble
 from tools.export_bloom import BATCH, FIT, SEED, STEPS, WORLDS, encode, histories
 
 OUTPUT = Path("docs/body-data.json")

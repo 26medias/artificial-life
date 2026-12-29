@@ -139,6 +139,9 @@ class Observer:
         self.texture = state.fields["texture"]
         self.log = []
 
+    def errors(self, sensor, values):
+        return sensor.fork("measurement").normal(*values.shape)
+
     def check_observation(self, record):
         obs = record.observations
         if set(obs) != {"sites", "internal", "feedback"}:
@@ -153,7 +156,7 @@ class Observer:
         pts = address((self.position.unsqueeze(-2) + self.offsets).remainder(8))
         j = torch.arange(len(field))[:, None, None]
         values = field.flatten(1, self.dim)[j, pts]
-        noise = sensor.fork("measurement").normal(*values.shape)
+        noise = self.errors(sensor, values)
         sites = values + 0.025 * noise
         internal = (
             self.before / 12 if sensed(self.arm) else torch.full_like(self.before, 0.5)
@@ -267,9 +270,12 @@ def sample(
     trace=None,
     monitor=None,
     active=None,
+    observer_type=Observer,
 ):
     state = sim.start(design.worlds, seed=seed)
-    observer = Observer(state, setting, arm, regrowth=regrowth, transport=transport)
+    observer = observer_type(
+        state, setting, arm, regrowth=regrowth, transport=transport
+    )
     if saved is not None:
         commands = decode(
             saved["commands"], design, setting, tips=observer.offsets.shape[-2]
