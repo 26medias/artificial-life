@@ -20,6 +20,8 @@
     <script defer src="pond-art.js"></script>
     <script defer src="encounter.js"></script>
     <script defer src="swimming.js"></script>
+    <script defer src="second-chances.js"></script>
+    <script defer src="signal-view.js"></script>
     <script defer src="swimming-view.js"></script>
     <script defer src="brain.js"></script>
   </head>
@@ -104,6 +106,7 @@
         <div class="learn-links">
           <a href="#watch">Watch the chase ↑</a>
           <a href="#training">Rewind training ↓</a>
+          <a href="#signals">Test an internal signal ↓</a>
         </div>
       </div>
       <noscript
@@ -212,7 +215,34 @@
         </p>
       </details>
       <section id="training" aria-labelledby="sw-title">
-        <div class="sw-intro">
+        <div
+          id="signals"
+          class="sw-tabs"
+          role="group"
+          aria-label="Two ways to change a brain"
+        >
+          <a href="#training" id="sw-rewind">Rewind training</a>
+          <a href="#signals" id="sw-wait">Test a signal</a>
+        </div>
+        <div class="sc-only sw-intro">
+          <p class="kicker">One brain · two starts</p>
+          <h2 id="sc-title">Can four seconds <em>change a life?</em></h2>
+          <p id="sc-intro"></p>
+        </div>
+        <div class="sc-only sc-controls">
+          <div
+            class="sw-presets"
+            role="group"
+            aria-label="When does one swimmer wait?"
+          >
+            <button type="button" id="sc-before">Wait before the bite</button>
+            <button type="button" id="sc-after">Wait after the bite</button>
+          </div>
+          <button type="button" id="sc-reset" aria-pressed="false">
+            Restore signal 4
+          </button>
+        </div>
+        <div class="sw-only sw-intro">
           <p class="kicker">Rewind the training</p>
           <h2 id="sw-title">When did the bite <em>start to matter?</em></h2>
           <p>
@@ -222,7 +252,7 @@
           </p>
         </div>
         <div
-          class="sw-presets"
+          class="sw-only sw-presets"
           role="group"
           aria-label="Choose a point in training"
         >
@@ -234,7 +264,7 @@
         <div class="sw-screen">
           <article>
             <div class="sw-head">
-              <h3>Remembers</h3>
+              <h3 id="sw-label0">Remembers</h3>
               <b id="sw-out0"></b>
             </div>
             <canvas
@@ -243,12 +273,15 @@
               role="img"
             ></canvas>
             <div class="sw-stroke">
-              <span>First push</span><b id="sw-motion0"></b>
+              <span id="sw-quantity0">First push</span><b id="sw-motion0"></b>
+            </div>
+            <div class="sc-only sc-pace" id="sc-pace0">
+              <span>Speed</span><b></b>
             </div>
           </article>
           <article>
             <div class="sw-head">
-              <h3>Forgets</h3>
+              <h3 id="sw-label1">Forgets</h3>
               <b id="sw-out1"></b>
             </div>
             <canvas
@@ -257,7 +290,10 @@
               role="img"
             ></canvas>
             <div class="sw-stroke">
-              <span>First push</span><b id="sw-motion1"></b>
+              <span id="sw-quantity1">First push</span><b id="sw-motion1"></b>
+            </div>
+            <div class="sc-only sc-pace" id="sc-pace1">
+              <span>Speed</span><b></b>
             </div>
           </article>
         </div>
@@ -281,7 +317,18 @@
           <button type="button" id="sw-next" disabled>Try halfway →</button>
         </section>
         <div class="sw-panel">
-          <div class="sw-slider">
+          <div class="sc-only sc-details">
+            <div>
+              <strong id="sc-speed">At release</strong>
+              <button type="button" id="sc-charge">Pause at the charge</button>
+            </div>
+            <p>
+              The biter aims, then charges on move 13. Compare how fast the
+              swimmers are moving then. You can drag the replay bar to look at
+              another move.
+            </p>
+          </div>
+          <div class="sw-only sw-slider">
             <div>
               <label for="sw-stage">Training updates</label
               ><b id="sw-count"></b>
@@ -326,7 +373,67 @@
             <a id="sw-share" href="#training">Link to this test</a>
           </div>
         </div>
-        <div class="sw-facts">
+        <div class="sc-only sc-readings">
+          <p class="kicker">Inside a stroke</p>
+          <h3>What changes between moves?</h3>
+          <p>
+            Every swimmer carries four signals. A small network uses three
+            recent frames and the old signals to decide how much to add. Some of
+            each signal fades away. The new levels help steer the swimmer and
+            feed back into the next decision.
+          </p>
+          <div class="sc-cards">
+            <section id="sc-read0"></section>
+            <section id="sc-read1"></section>
+          </div>
+          <p id="sc-note"></p>
+        </div>
+        <div class="sc-only sw-facts">
+          <div>
+            <h3>Was the warning too old?</h3>
+            <p>
+              Try waiting <strong>before</strong> the bite. The warning is just
+              as recent for both swimmers. We hold them still, with energy and
+              health at 65%. For four extra seconds one brain keeps taking in an
+              empty view and updating its internal signals.
+            </p>
+            <p>
+              Then choose <strong>Restore signal 4</strong>. Both swimmers now
+              wait. We give just one the value from the quick start, once, right
+              before the biter returns. From there the network controls it
+              again.
+            </p>
+          </div>
+          <div>
+            <h3>Does it happen to every brain?</h3>
+            <p id="sc-scope"></p>
+            <dl id="sc-totals">
+              <div>
+                <dt>Quick start</dt>
+                <dd id="sc-short"></dd>
+              </div>
+              <div>
+                <dt id="sc-long-name">Wait first</dt>
+                <dd id="sc-long"></dd>
+              </div>
+              <div>
+                <dt>Same wait, signal 4 restored</dt>
+                <dd id="sc-fixed"></dd>
+              </div>
+            </dl>
+            <p>
+              Only brain A lost escapes to the wait.
+              <button type="button" id="sc-counter">Try Pip</button>
+            </p>
+            <p>
+              <a
+                href="https://github.com/26medias/artificial-life/blob/main/research/second-chances.md"
+                >See where the difference came from ↗</a
+              >
+            </p>
+          </div>
+        </div>
+        <div class="sw-only sw-facts">
           <div>
             <h3>What changed?</h3>
             <p>

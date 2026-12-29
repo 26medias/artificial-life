@@ -12,7 +12,7 @@ Start with one creature. At each step, let it observe the scene, ask its brain f
 
 ## Try the kit
 
-The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try thirteen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
+The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try fourteen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
 node examples/pond.cjs        # watch what changes when Pip forgets a bite
@@ -21,6 +21,7 @@ node examples/decision.cjs    # examine a single choice
 node examples/vivarium.cjs    # follow several families
 node examples/family-tree.cjs # export Mica’s four family trees as JSON
 node examples/swimming.cjs    # try the same swimmer at 13 stages of training
+node examples/second-chances.cjs  # exchange four signals between two lives
 node examples/timing.cjs      # hide one bite memory at different times
 node examples/firefly.cjs     # return after giving a meal or inflicting a sting
 node examples/bloom.cjs       # give the same feeding brain two different bodies
@@ -35,6 +36,8 @@ For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimm
 In `brain.html`, choose **Rewind training**. Switch between the 13 saved networks or use [the Node example](examples/swimming.cjs). The file for each training run in `docs/brains/swimming/` holds the connections adjusted during survival training. [The loader](docs/swimming.js) pairs them with the matching trained eye. Start a fresh animal each time you switch networks.
 
 Open `anatomy.html` to [compare three bodies](https://26medias.github.io/artificial-life/anatomy.html) and inspect the readings, brain, movement and outcome side by side. The kit includes the records of both versions of each decision. The Python source links lead to the complete project.
+
+In `brain.html#signals`, [let a swimmer wait](POND.md#what-changes-while-a-swimmer-waits). Test a new host both just after spawning and after some ordinary activity. If you suspend an animal offscreen, decide whether its brain will continue to run. Even with an empty scene and fixed health and energy, each call can change its next move. Save the whole private state to resume it faithfully. [Exchange the signals between two lives](examples/second-chances.cjs) to see what that choice can cost.
 
 Open `build.html` to [assemble a creature](BODY_PLAN.md) and choose **Save body**. Put the file beside this README and run `node examples/body-plan.cjs body.json` to test it against Nori. The file selects the arms, their reach, how the body moves and whether the brain can look up past meals.
 

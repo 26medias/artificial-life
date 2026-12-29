@@ -15,8 +15,9 @@ Imagine that the moving shape hurt the creature once before. We initially have a
 3. **What did the bite change?** [Move just the record of the injury](recall.md) into a copy that had been fed instead. That copy escaped almost as often as the injured one. Moving the other internal changes together produced no escapes in that test.
 4. **What did it recognize?** [Send back two visitors](visitors.md), one who fed it and one who hurt it. Swap their appearances and the animals often follow the disguise. The experiment gives us a reason to be careful about saying they recognize a person.
 5. **What if the animal comes back to someone who hurt it?** [Return as a lone visitor](firefly.md). Sometimes hunger wins. The delay before the animal reaches you can tell you more than the fact that it came back.
+6. **Could a quiet wait matter?** [Give the animal four extra seconds before the bite](second-chances.md). Most escapes disappear for one brain even though its memory is just as recent. [Change one internal signal](https://26medias.github.io/artificial-life/brain.html?restore=4#signals) and the escapes come back.
 
-You can [try removing a bite memory yourself](../POND.md). The opening pond is an illustration with one trained brain. The five reports above describe separate experiments. To explore anatomy instead, [give a creature a new body](../BODY_PLAN.md) and see which choices change.
+You can [try removing a bite memory yourself](../POND.md). The opening pond is an illustration with one trained brain. The six reports above describe separate experiments. To explore anatomy instead, [give a creature a new body](../BODY_PLAN.md) and see which choices change.
 
 ## Pick a question
 
@@ -780,3 +781,9 @@ How many failed walks does it take to stop following a familiar path? Hazel need
 Halfway through training, all 1,792 swimmers in a controlled test escaped a returning predator. So did every copy that had forgotten the bite. By the end, removing the warning cost 497 escapes. Of seven brains that scored better after more training, two depended more on the warning, three depended less and two showed no change.
 
 [Study](swimming.md) · [Design](swimming-design.md) · [Rewind training](https://26medias.github.io/artificial-life/brain.html#training) · [Measurements](../results/swimming/)
+
+## 120 · Can four quiet seconds change a life?
+
+A swimmer escapes in all 256 tests. Give its brain four quiet seconds before the first encounter, leave the body still and repeat. Only 35 escape. We replace just one of four internal signals when the predator returns. All 256 escape again. Seven other brains escaped every time, even after the wait.
+
+[Study](second-chances.md) · [Design](second-chances-design.md) · [Test a signal](https://26medias.github.io/artificial-life/brain.html#signals) · [Measurements](../results/second-chances/)

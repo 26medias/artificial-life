@@ -67,6 +67,8 @@ Consider Pip, the swimmer in the [pond](POND.md). Three programs cooperate. Pyth
 
 The curves average contact loss in groups of 50 updates and survival in groups of 25. See [the result and training records](research/swimming.md) for the exact measurements, validation and the limitations of this transfer.
 
+**What can change when nothing moves?** In this swimmer, a neural regulator reads three snapshots of the senses and body and four old concentrations. It sets a release rate for each. The [update equation](research/second-chances.md#how-one-signal-changes) combines release with programmed decay, saturation and interaction. A new concentration influences both the current movement and the next update. [Change one signal in the working brain](https://26medias.github.io/artificial-life/brain.html?restore=4#signals) or see [how to copy one without changing the body or memories](docs/second-chances.js).
+
 ## Run a brain in another simulator
 
 For Node and browser hosts, [load the trained visual controller](HOSTING.md) and run `node examples/visitor.cjs`. The JavaScript host computes a full circular image, receives a movement and decides contact using both trajectories.

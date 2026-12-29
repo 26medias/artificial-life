@@ -90,6 +90,12 @@ def check(page, base):
     expect(el("play")).to_have_text("Play")
     el("time").press("Home")
     expect(el("out0")).to_have_text("Ready")
+    el("time").press("ArrowRight")
+    at_one = el("share").get_attribute("href")
+    assert "move=1" in at_one
+    page.goto(at_one, wait_until="networkidle")
+    expect(el("time")).to_have_value("1")
+    expect(el("play")).to_have_text("Play")
     el("play").click()
     expect(el("play")).to_have_text("Replay", timeout=12000)
     show(["Bitten"] * 2, 0)

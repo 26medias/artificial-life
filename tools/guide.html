@@ -9,6 +9,9 @@
     <script src="creature-brain.js"></script>
     <script src="pond-world.js"></script>
     <script src="pond-lab.js"></script>
+    <script src="pond-decision.js"></script>
+    <script src="swimming.js"></script>
+    <script src="second-chances.js"></script>
     <script src="pond-art.js"></script>
     <script src="flock-world.js"></script>
     <script src="encounter.js"></script>
@@ -554,6 +557,24 @@
       #engine .bottom {grid-column:1/-1;padding:13px 19px;background:#e5eddf;font-size:19px;
         display:flex;justify-content:space-between;border-radius:15px;line-height:1.37;}
       #engine .bottom b {font-weight:715;}
+      #endocrine {padding:210px 24px 24px;}
+      #endocrine > .node {top:24px;height:113px;gap:7px;}
+      #endocrine h2{font-size:24px;}
+      #endocrine .challenge{margin-bottom:14px;text-align:center;}
+      #endocrine h1{font-size:32px;margin-bottom:6px;}
+      #endocrine .challenge p{color:#395948;}
+      #endocrine .variants{display:flex;justify-content:space-between;}
+      #endocrine section{width:440px;border:2px solid #dadfd4;border-radius:20px;background:white;overflow:hidden;}
+      #endocrine section h2{text-align:center;font-size:23px; padding:16px 4px;}
+      #endocrine .signals{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 12px 6px;}
+      #endocrine .signals div{padding:9px 0;text-align:center;background:#e6eee5;border-radius:12px;}
+      #endocrine .signals div:last-child{background:#ffedc0;}
+      #endocrine section+section .signals div:last-child{background:#f1e6ff;}
+      #endocrine b{display:block;font-variant-numeric:tabular-nums;font-size:21px;}
+      #endocrine .equation{display:flex;justify-content:space-between;padding:9px 18px 15px;font-size:18px;align-items:center;}
+      #endocrine canvas{display:block;width:436px;height:143px;background:linear-gradient(#002d2b12,#0025226b),url(pond.webp) center/cover;}
+      #endocrine .end{padding:12px 4px;font-size:21px;text-align:center;font-weight:730;background:#ffdec9;}
+      #endocrine section+section .end{background:#d8edc8;}
       #swim {height:690px;}
       #swim .graph {width:438px;height:300px;top:50px;padding:16px 22px;}
       #swim .node h2 {font-size:27px;}
@@ -1136,6 +1157,86 @@
           DetourArt.display(el.querySelector("canvas"),trip,trip.rows.length,{
             color:i?"blue":"gold",companion:copies[1-i].trip,small:true});
           el.querySelector(".end").textContent=trip.arrived?"Ate on step "+trip.arrived:"No meal in "+trip.rows.length+" steps";
+        });
+      }
+    </script>
+    <main id="endocrine">
+      <div class="node" style="left:24px;width:276px">
+        <h2>Three recent frames</h2>
+        <p>Vision, recall, contact,<br>energy and health</p>
+      </div>
+      <div class="node mint" style="left:342px;width:276px">
+        <h2>Neural regulator</h2>
+        <p>How much of each<br>signal to release</p>
+      </div>
+      <div class="node gold" style="left:660px;width:276px">
+        <h2>Four slow signals</h2>
+        <p>Some of each remains.<br>New input tops it up.</p>
+      </div>
+      <svg viewBox="0 0 960 212" marker-end="url(#head)">
+        <path d="M300 80H338"/>
+        <path d="M618 80H655"/>
+        <path d="M798 137V181H480V142"/>
+      </svg>
+      <div class="cap" style="top:172px;left:32px">Each decision</div>
+      <p style="position:absolute;left:504px;top:152px;font-size:17px;color:#426258">Feed back into the next update</p>
+      <div class="challenge">
+        <h1>What if we change just signal 4?</h1>
+        <p>Both swimmers waited four seconds before the bite. Both remember it.</p>
+      </div>
+      <div class="variants">
+        <section>
+          <h2>Keep all four signals</h2>
+          <div class="signals"></div>
+          <div class="equation"></div>
+          <canvas></canvas>
+          <div class="end"></div>
+        </section>
+        <section>
+          <h2>Restore signal 4 from a fresh start</h2>
+          <div class="signals"></div>
+          <div class="equation"></div>
+          <canvas></canvas>
+          <div class="end"></div>
+        </section>
+      </div>
+    </main>
+    <script>
+      async function drawEndocrine(){
+        const model=await (await fetch("brains/197017.json")).json();
+        const data=await (await fetch("vision.wasm")).arrayBuffer();
+        const brain=CreatureBrain.compile(model,await WebAssembly.compile(data));
+        const pair=SecondChances.compare(brain,87,"before",true,{details:true,snapshot:PondArt.record});
+        if(pair[0].outcome!=="bite"||pair[1].outcome!=="miss"||
+            !pair[0].start.slice(0,3).every((s,i)=>s===pair[1].start[i]))
+          throw Error("The starting comparison has changed.");
+        document.querySelectorAll("#endocrine section").forEach((el,i)=>{
+          const r=pair[i];
+          const f=r.frames[0], next=f.reply.state.pool[3], drive=f.reply.drive[3];
+          const held=.96*r.start[3],added=.19*drive*(1-held);
+          if(Math.abs(held+added-next)>1e-6)throw Error("Check the accumulation rule");
+          el.querySelector(".signals").innerHTML=r.start.map((s,j)=>
+             "<div><small>Signal "+(j+1)+"</small><b>"+s.toFixed(3)+"</b></div>").join("");
+          el.querySelector(".equation").innerHTML="<div>Signal 4 after the first update</div><b>"+
+            next.toFixed(3)+"</b>";
+          // Keep a common physical scale and the same elapsed time. Crop
+          // the empty halves of the world to show the chase more clearly.
+          const canvas=el.querySelector("canvas");
+          canvas.width=872;canvas.height=286;
+          const c=canvas.getContext("2d");c.scale(2,2);
+          const x=p=>32+(p.x-.68)*90, y=p=>70+(p.y-2.4)*90;
+          const frames=r.samples.slice(0,14);
+          const last=frames.at(-1),p=last.bodies[0],h=last.hunter;
+          c.strokeStyle="#ff9989";c.lineWidth=2.5;c.setLineDash([8,7]);
+          c.beginPath();c.moveTo(x(h),y(h));c.lineTo(x(h)+385*Math.cos(h.phi),y(h)+385*Math.sin(h.phi));c.stroke();
+          c.setLineDash([]);c.strokeStyle="#d1fff8";c.lineWidth=3.2;
+          c.beginPath();frames.forEach(s=>c.lineTo(x(s.bodies[0]),y(s.bodies[0])));c.stroke();
+          draw(c,x(h),y(h),.97,c=>A.biter(c,h.phi,2.2,true));
+          draw(c,x(p),y(p),.80,c=>A.swimmer(c,1,p.phi,2.15,1,p.effort));
+          c.fillStyle="#fff9e4";c.font="630 17px 'DM Sans'";
+          c.fillText("Speed at the charge",17,129);
+          c.textAlign="right";c.fillText(r.frames[12].after.pip.speed.toFixed(2)+" units/s",419,129);
+          el.querySelector(".end").textContent=r.outcome==="bite"?"Bitten on move "+r.step:"Escapes";
         });
       }
     </script>

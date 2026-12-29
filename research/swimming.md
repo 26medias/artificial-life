@@ -82,7 +82,7 @@ Each row covers seven brains × 256 starts, with one pair of swimmers per start.
 
 ### A problem with giving a swimmer a fresh start
 
-A escaped every isolated return at the final stage. Yet this was the very network that escaped **none of 254 eligible returns** in [the earlier pond study](timing.md). The opening meal, first attack, starting pose, health, energy, internal signals and ponds differed. We [planned a test of those internal signals](second-chances-design.md) to see how much of this failure we could reproduce by changing one part of an animal’s state.
+A escaped every isolated return at the final stage. Yet this was the very network that escaped **none of 254 eligible returns** in [the earlier pond study](timing.md). The opening meal, first attack, starting pose, health, energy, internal signals and ponds differed. We [planned a test of those internal signals](second-chances-design.md) to see how much of this failure we could reproduce by changing one part of an animal’s state. In [the follow-up](second-chances.md), we could lose 221 escapes simply by adding four quiet seconds before the first encounter. [Try it with A and Pip](https://26medias.github.io/artificial-life/brain.html#signals).
 
 ## Reproduce
 

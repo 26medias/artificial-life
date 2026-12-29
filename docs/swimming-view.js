@@ -16,6 +16,7 @@ const SwimmingView = (() => {
     const s = params.get(key);
     return s && /^\d+$/.test(s) && +s <= max ? +s : fallback;
   }
+  const requestedMove = integer("move", null, 39);
   const initial = integer("updates", 0, 1200);
   stage.value = initial % 100 ? 0 : initial;
   pond.value = integer("test", 87, 4294967295);
@@ -45,6 +46,8 @@ const SwimmingView = (() => {
         fraction: real - n + 1,
         labels: false,
         trace: true,
+        chargeLine: SignalView.active,
+        escaped: real >= step && outcome === "miss",
       });
       const out = el("out" + i);
       const finished = real >= step;
@@ -68,6 +71,7 @@ const SwimmingView = (() => {
     const finished = pos >= end;
     play.textContent = running ? "Pause" : finished ? "Replay" : "Play";
     play.setAttribute("aria-label", play.textContent + " the return");
+    if (SignalView.active) return SignalView.show(i, finished, say);
     if (!finished) {
       say(
         "Will either one get away?",
@@ -103,7 +107,8 @@ const SwimmingView = (() => {
     }
   }
   function say(title, why) {
-    if (el("result").textContent === title) return;
+    if (el("result").textContent === title && el("why").textContent === why)
+      return;
     el("result").textContent = title;
     el("why").textContent = why;
   }
@@ -126,6 +131,14 @@ const SwimmingView = (() => {
   function setPlayback(at, active) {
     pos = at;
     running = active;
+    // Preserve the exact stroke in links made while paused.
+    const share = el("share"),
+      url = new URL(share.href);
+    const paused = !running && pos < end;
+    if (paused) url.searchParams.set("move", Math.floor(pos));
+    else url.searchParams.delete("move");
+    share.href = url.href;
+    share.textContent = paused ? "Link to this move" : "Link to this test";
     render();
     updateMotion();
   }
@@ -149,7 +162,7 @@ const SwimmingView = (() => {
     return profiles.get(seed);
   }
   function report(seed, n) {
-    if (!stats) return;
+    if (!stats || SignalView.active) return;
     const entries = stats[seed][n];
     for (const [i, key] of ["only", "erased", "both", "none"].entries()) {
       el(key).textContent = entries[i];
@@ -212,22 +225,28 @@ const SwimmingView = (() => {
     try {
       const [model, archive] = await load(seed);
       if (version !== id) return;
-      const brain = Swimming.compile(model, archive, n, wasm);
-      rows = Swimming.pair(brain, num("seed"), { snapshot: PondArt.record });
+      const signals = SignalView.active;
+      const brain = Swimming.compile(model, archive, signals ? 1200 : n, wasm);
+      rows = signals
+        ? SignalView.prepare(brain, num("seed"))
+        : Swimming.pair(brain, num("seed"), { snapshot: PondArt.record });
       end = Math.max(...rows.map((x) => x.step));
       time.max = end;
-      for (const [i, row] of rows.entries()) {
-        const p = row.samples[0],
-          angle = PondWorld.angle(p.hunter, p.bodies[0]);
-        const push =
-          Math.cos(angle) * row.first.x + Math.sin(angle) * row.first.y;
-        const magnitude = Math.abs(push);
-        const d = magnitude < 0.005 ? "< 0.01" : magnitude.toFixed(2);
-        el("motion" + i).textContent = d + (push < 0 ? " toward" : " away");
-      }
-      describe(archive, n);
+      if (!signals)
+        for (const [i, row] of rows.entries()) {
+          const p = row.samples[0],
+            angle = PondWorld.angle(p.hunter, p.bodies[0]);
+          const push =
+            Math.cos(angle) * row.first.x + Math.sin(angle) * row.first.y;
+          const magnitude = Math.abs(push);
+          const d = magnitude < 0.005 ? "< 0.01" : magnitude.toFixed(2);
+          el("motion" + i).textContent = d + (push < 0 ? " toward" : " away");
+        }
+      if (!signals) describe(archive, n);
       play.disabled = next.disabled = time.disabled = false;
-      setPlayback(motion.matches ? end : 0, !motion.matches);
+      if (id === 1 && requestedMove !== null)
+        setPlayback(Math.min(requestedMove, end), false);
+      else setPlayback(motion.matches ? end : 0, !motion.matches);
     } catch (e) {
       rows = null;
       console.error(e);
@@ -240,6 +259,7 @@ const SwimmingView = (() => {
   function start(model, module) {
     current = model;
     wasm = module;
+    SignalView.start({ run, read, pause: setPlayback });
     presets.forEach(
       (b) =>
         (b.onclick = () => {
@@ -250,7 +270,8 @@ const SwimmingView = (() => {
     stage.oninput = run;
     policy.onchange = run;
     next.onclick = () => {
-      stage.value = next.dataset.to;
+      if (SignalView.active) SignalView.next();
+      else stage.value = next.dataset.to;
       run();
     };
     pond.onchange = () => {

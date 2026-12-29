@@ -36,7 +36,7 @@ That ability to **change one cause and replay the consequences** makes this usef
 
 [**Explore the diagram →**](https://26medias.github.io/artificial-life/anatomy.html) Pick a beetle, a feeder or a hopper. A beetle can steer. A rooted feeder can open one of its mouths. The hopper chooses between five places. All three run through the same cycle.
 
-[A complete turn](#how-does-a-beetle-choose-a-direction) · [Two kinds of memory](#can-one-miss-change-the-next-trip) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Training](#how-did-pip-learn-to-swim) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
+[A complete turn](#how-does-a-beetle-choose-a-direction) · [Two kinds of memory](#can-one-miss-change-the-next-trip) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Training](#how-did-pip-learn-to-swim) · [Internal signals](#can-four-quiet-seconds-change-a-life) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
 
 [![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)](https://26medias.github.io/artificial-life/anatomy.html)
 
@@ -146,6 +146,16 @@ The two curves come from Pip’s actual training run. On the left, the eye gets 
 The first plot shows the prediction error averaged over groups of 50 updates. A lower number means better predictions. The second shows mean steps alive in groups of 25 updates. Those are training scores. In the [separate test](research/swimming.md), the biter can hurt without feeding, and the swimmer has to turn its body before it can swim away.
 
 </details>
+
+### Can four quiet seconds change a life?
+
+[**Try the same bite twice →**](https://26medias.github.io/artificial-life/brain.html#signals) This swimmer has a different brain from Pip’s. Let it wait four seconds **before** the first bite and it struggles to escape the second. How can the wait matter if the memory is just as fresh?
+
+[![A neural regulator reads three recent frames and four internal signals. Both swimmers wait four seconds. Giving one the fourth signal from a quick start increases its speed at the charge from 0.27 to 1.02 units per second. Only that swimmer escapes.](results/guide/endocrine.png)](https://26medias.github.io/artificial-life/brain.html?restore=4#signals)
+
+While the body is still, the brain keeps working. Each signal starts at zero and builds up at its own pace. Choose **Restore signal 4** and [**Pause at the charge**](https://26medias.github.io/artificial-life/brain.html?restore=4&move=13#signals). We changed one number at the start of the chase. Watch how much faster the swimmer on the right is moving by the time the biter lunges.
+
+In [256 fresh tests](research/second-chances.md) this brain escaped **256 times** with a quick start, **35** after the wait and **256** with that one change. [Try Pip](https://26medias.github.io/artificial-life/brain.html?network=197011#signals). Pip and six other brains escaped every time either way. Testing only freshly started brains would have hidden this difference.
 
 ## What does a baby inherit?
 

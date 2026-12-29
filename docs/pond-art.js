@@ -874,11 +874,22 @@ const PondArt = (() => {
         c.restore();
       }
       if (h.state === "rush") {
+        if (opt.chargeLine && !opt.escaped) {
+          c.save();
+          c.setLineDash([10, 10]);
+          c.beginPath();
+          c.moveTo(40, 0);
+          // A bearing cue, independent of the eventual contact point.
+          c.lineTo((chosen ? W.distance(chosen, h) + 0.6 : 2.5) * scale, 0);
+          paint(c, null, "#ffaf8ebd", 3 * zoom);
+          c.restore();
+        }
         const g = gradient(c, -170, 0, 0, 0, "#eb363000", "#f9684380");
         shape(c, "M8 -24 L-170 -9 L-117 0 L-180 14 L6 24", g);
       }
       c.scale(zoom, zoom);
       if (h.state === "leaving") c.globalAlpha = clamp(1 - h.left / 9);
+      if (opt.escaped) c.globalAlpha *= 0.32;
       halo(c, 0, 0, 92, "#ff392a99");
       biter(c, 0, t, h.state === "rush");
       c.restore();
@@ -926,6 +937,10 @@ const PondArt = (() => {
         if (!near || h.state !== "ready")
           tag(v, p, names(focus), "#fff9e6", "#183932", true, (48 * b.r) / 0.2);
       }
+    }
+    if (opt.escaped && chosen) {
+      const point = spot(chosen);
+      tag(v, point, "Safe", "#defa97", "#20412c", point.y > 123, 53, false);
     }
     for (const e of s.events) feedback(v, e, time, focus, names);
     if (opt.pointer) {

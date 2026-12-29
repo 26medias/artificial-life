@@ -147,6 +147,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Word in a report | What to picture |
 | --- | --- |
 | Hypothesis | A proposed explanation with a prediction that could fail. “Pip needs the bite memory to escape this attack” predicts a different result when the record is gone. |
+| Initial state or starting conditions | Everything the simulation and creature carry into the first decision you examine. Two animals in the same place can still have different memories, internal signals and speed. |
 | Baseline or control | A simpler or unchanged case that gives the comparison meaning. How often would an animal escape if it could not read a memory? |
 | Intervention or ablation | An intervention changes one thing. An ablation removes or disables something so we can test its contribution. |
 | Fork, branch or counterfactual | Copy a life at a decision and let the copies continue differently. The alternate history asks what would have happened if something changed. |
@@ -172,6 +173,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Conditional result | A result for a subset, such as creatures that survived long enough to meet a second visitor. |
 | Interval or bootstrap interval | A range showing how much an estimate varies under a sampling procedure. A bootstrap repeatedly resamples observed units, such as whole training runs. A narrow range across ponds can still hide big differences between brains. |
 | Unit of replication | What was independently repeated. Six brains each tested in a thousand worlds give six independently trained brains, even though there were six thousand trials. |
+| Ceiling effect | Everyone already scores at the top of the scale. If every swimmer escapes, extra speed might help without improving that score. |
 | Chance level | The score expected if a choice carries no useful information. For two equally likely alternatives, guessing gives 50% correct on average. Misses and more than two choices can change that reference. |
 
 ## Running the code

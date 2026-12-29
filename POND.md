@@ -44,6 +44,19 @@ The replay starts in a quiet pool. We hold a swimmer still, give it a view of a 
 
 Use **Training updates** to visit every saved version. Choose **Brain** to change the whole training run. Change the pond number to give the biter a new appearance and approach. Link to this test opens the selected brain, stage and pond. This exercise isolates a single encounter. See [the opening pond](#watch-the-first-20-seconds) to let the first experience unfold while the swimmer is free to move.
 
+## What changes while a swimmer waits?
+
+[Watch two copies of brain A](https://26medias.github.io/artificial-life/brain.html#signals). Both remember the bite. Choose **Wait before the bite** to give one swimmer four extra seconds of quiet before it ever sees the red jaws. The body stays still. The brain gets 48 more chances to update four private numbers.
+
+1. Choose **Pause at the charge**. How fast is each swimmer moving? Choose **Wait after the bite**. Does it matter which side of the injury the wait comes on?
+2. Choose **Restore signal 4**. This time both swimmers wait. Just before the return, give the second swimmer one number from its quicker start.
+3. Move back to the first stroke. Below the chase, read how much of signal 4 survived from the previous stroke and how much the brain added. Move ahead to see what happens after we stop intervening. While paused, use **Link to this move** to share [the instant the biter charges](https://26medias.github.io/artificial-life/brain.html?restore=4&move=13#signals).
+4. [Try Pip](https://26medias.github.io/artificial-life/brain.html?network=197011#signals). The same four seconds change the speed. Can both swimmers still get away?
+
+![Three recent snapshots of the senses and body feed a neural regulator. The fourth of four signals can alter how fast the swimmer is moving when the predator charges.](results/guide/endocrine.png)
+
+The [study](research/second-chances.md) started with a puzzle. One brain escaped every time in a short test and never in the living pond. The [Node example](examples/second-chances.cjs) lets you exchange all four signals between those two lives.
+
 ## Things you can change
 
 | Try this | Watch for |

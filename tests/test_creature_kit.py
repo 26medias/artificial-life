@@ -75,6 +75,7 @@ class Download(TestCase):
                 ("decision", "66.12%"),
                 ("pond", "forget: 'bite'"),
                 ("swimming", "13 stages of training"),
+                ("second-chances", "Pond 87 with network 197017"),
                 ("firefly", '"policy":197011'),
                 ("bloom", "Rooted, hide at 5"),
                 ("body-plan", "Rooted Nori"),
