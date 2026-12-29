@@ -23,16 +23,24 @@ function check(actual, expected, key, id) {
     );
   } else assert.equal(actual, expected, id + " " + key);
 }
-for (const { options, change, expected } of cases) {
+for (const { options, change, expected, plan } of cases) {
   assert.equal(expected.length, data.worlds.length);
   expected.forEach((life, i) => {
-    const world = sim.load(data, i);
+    const world = plan
+      ? require("../docs/body-plan.js").build(
+          data,
+          require("../docs/body-data.json"),
+          plan,
+          i,
+        )
+      : sim.load(data, i);
     const path = sim.run(world, brain, options);
     const rows =
       change !== null && path[change]
         ? sim.branch(world, brain, path, change)
         : path;
-    const id = JSON.stringify(options) + " world " + i + " change " + change;
+    const id =
+      JSON.stringify(plan || options) + " world " + i + " change " + change;
     lives++;
     life.forEach((e, t) => {
       assert.ok(rows[t], id + " ended at " + t);

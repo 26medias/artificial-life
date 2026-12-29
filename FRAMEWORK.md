@@ -4,6 +4,8 @@ Artificial Life lets you give an organism senses, a body and a way to make decis
 
 [Start with one hopper](BUILD_A_CREATURE.md) · [Architecture diagrams](README.md#how-a-creature-works) · [Glossary](GLOSSARY.md) · [Mission](MISSION.md) · [Engine source](alife/core) · [Research log](research/README.md)
 
+Try changing [a feeding animal’s anatomy](https://26medias.github.io/artificial-life/build.html). The [saved body plan](BODY_PLAN.md) selects receptors, movement and memory access. Its [Python host](examples/body_plan.py) assembles those parts with the same engine used below.
+
 This page is a reference. If you’re new, run the first example below and follow one step. The table lets you jump to a particular change you want to make.
 
 | I want to… | Start with |

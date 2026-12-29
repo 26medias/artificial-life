@@ -2,6 +2,8 @@
 
 [Artificial Life](README.md) · [Architecture](README.md#how-a-creature-works) · [Glossary](GLOSSARY.md) · [Complete example](examples/hopper.py)
 
+To start with a picture, [assemble a creature in your browser](https://26medias.github.io/artificial-life/build.html) and [take the design into Python](BODY_PLAN.md). To start with the code, follow the hopper below.
+
 Imagine a little animal on a chain of lily pads. It can sense how much food is on its own pad and the two pads on either side. It can hop to one of them in a single step. **Where does it go if the richest pad suddenly runs out?**
 
 Here you can check the entire decision by hand. We wrote a simple feeding rule so you can see exactly what the senses, brain, body and world each contribute. The [pond](POND.md) shows what changes with a trained neural network and a memory.

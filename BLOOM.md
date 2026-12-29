@@ -29,6 +29,10 @@ During a one-step change the brain can still write new memories. The next choice
 
 These are selected examples. Shore 3 is the first world in an extra batch where a rooted animal lived more than five steps, starved with recall and lived at least twelve steps longer without it. We noticed the timing effect while exploring that example. On shore 2 the walker starves first. For a wider test see [seven trained networks](research/roaming.md) and [different rates of regrowth](research/depletion.md).
 
+## Make your own body
+
+[Open the body diagram](https://26medias.github.io/artificial-life/build.html). Nori’s four arms are A, C, E and G. Add B between the first two. It never eats on shore 3, but its presence shifts the brain’s choices. [See why and save the body](BODY_PLAN.md) to run in your own world.
+
 ## Try it outside the browser
 
 Unzip the [creature kit](https://26medias.github.io/artificial-life/creature-kit.zip). The [example](examples/bloom.cjs) uses Node and requires no packages. The first number is the shore, the second is the step when the rooted copy loses access to memory.

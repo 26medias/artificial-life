@@ -4,7 +4,7 @@
 
 Artificial Life is a research framework for building simulated organisms and finding out **why they behave the way they do**. Give a creature senses, a body that needs energy, and a brain that can learn from contact. Let it live. Then rewind to a decision and change one memory.
 
-[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Try more experiments](https://26medias.github.io/artificial-life/#experiments) · [Build a creature](BUILD_A_CREATURE.md) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
+[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Build a creature](https://26medias.github.io/artificial-life/build.html) · [Architecture](#how-a-creature-works) · [Try more experiments](https://26medias.github.io/artificial-life/#experiments) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
 
 [![Two copies of Pip face the same returning predator. The one that remembers a bite moves out of the way. The one missing only that memory gets bitten again.](results/guide/one-bite.gif)](https://26medias.github.io/artificial-life/vivarium.html)
 
@@ -53,6 +53,12 @@ Meet Nori. Its brain learned to feed through two openings as food drifted past. 
 [**Change just step 5 →**](https://26medias.github.io/artificial-life/bloom.html?step=5#fork) Hide the memory for one decision and this copy survives all 48 steps. Choose **Later** once. Hiding it on step 6 instead costs Nori a step of life.
 
 This is a selected example. In [seven trained brains tested on fresh ground](research/roaming.md), access to memory cost rooted animals about six steps on average and helped walkers live about seven steps longer. [Try a shore where the walker dies first](https://26medias.github.io/artificial-life/bloom.html?shore=2) or [put the feeding network in your own simulation](BLOOM.md).
+
+### Can an unused arm change a life?
+
+[**Edit the body diagram →**](https://26medias.github.io/artificial-life/build.html) Tap the gold arm B to remove it. Both creatures now starve on step 14. Grow it back and one survives to step 48, even though it never opens B.
+
+The extra arm changes the odds of using the others. [Move the line through the possible choices](https://26medias.github.io/artificial-life/build.html?step=4#chance) and both can survive. On [shore 2](https://26medias.github.io/artificial-life/build.html?shore=2), the same new arm leads to a fatal first meal. [Save your design and run it in Python or JavaScript.](BODY_PLAN.md)
 
 ## Inside Pip’s brain
 
@@ -131,7 +137,7 @@ The hopper uses a rule we wrote so you can check every number. A body with thrus
 
 | Goal | Where to look |
 | --- | --- |
-| Assemble a body, senses and a brain | [Hopper walkthrough](BUILD_A_CREATURE.md) · [Five bodies](FRAMEWORK.md#run-a-first-experiment) · [Component interfaces](alife/core/components.py) |
+| Assemble a body, senses and a brain | [Interactive body diagram](https://26medias.github.io/artificial-life/build.html) · [Body files](BODY_PLAN.md) · [Hopper walkthrough](BUILD_A_CREATURE.md) · [Component interfaces](alife/core/components.py) |
 | Use a trained brain in another simulation | [Python](examples/hosted.py) · [JavaScript](examples/visitor.cjs) · [Integration guide](HOSTING.md) |
 | Branch a life at a decision | [Change a memory](examples/experience.py) · [Pond comparison code](docs/pond-lab.js) |
 | Study a population | [Fork a living population](VIVARIUM.md) · [Run a headless colony](examples/community.py) · [Inheritance](alife/core/genetics.py) |
@@ -150,7 +156,7 @@ For the examples below, a sparse checkout fetches the code and the fitted networ
 git clone --depth 1 --filter=blob:none --sparse https://github.com/26medias/artificial-life.git
 cd artificial-life
 git sparse-checkout set alife examples results/navigation/policies results/adaptation/policies \
-  results/origin/policies results/nocturnal/policies results/coincidence/encoders
+  results/origin/policies results/nocturnal/policies results/coincidence/encoders results/hunger/policies
 ```
 
 On Linux with Python 3.12, install the CPU build and run the paired population example.
@@ -167,6 +173,7 @@ Open `runs/community.json` in the [trajectory inspector](https://26medias.github
 
 ```bash
 python -m examples.hopper                      # follow a single choice, then change one patch
+python -m examples.body_plan                   # try a different body on 16 shores
 python -m examples.experience                  # branch one individual's memory
 python -m examples.hosted                      # run a trained brain in an external world
 python -m examples.branch_senses               # learn a link between two senses in motion

@@ -89,6 +89,19 @@ def main():
         page.evaluate("drawBodies")
         for name in ("organism", "brain", "hopper", "family", "bodies"):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
+        editor = browser.new_page(
+            viewport={"width": 1250, "height": 1500},
+            device_scale_factor=2,
+            reduced_motion="reduce",
+        )
+        editor.goto(
+            f"http://127.0.0.1:{server.server_port}/docs/build.html",
+            wait_until="networkidle",
+        )
+        editor.wait_for_function('document.getElementById("step").value === "4"')
+        for name, selector in (("build", ".work"), ("draw", "#chance")):
+            editor.locator(selector).screenshot(path=args.out / f"{name}.png")
+        editor.close()
         if args.movie or args.flock:
             movie = browser.new_page(viewport={"width": 960, "height": 490})
             movie.goto(url, wait_until="networkidle")

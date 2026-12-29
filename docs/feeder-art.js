@@ -1,4 +1,4 @@
-// Portrait of a four-tip body. The observer can see remaining food at each
+// Portrait of a feeding body. The observer can see remaining food at each
 // tip. The feeding policy receives local material measurements and reserves.
 "use strict";
 const FeederArt = (() => {
@@ -22,8 +22,10 @@ const FeederArt = (() => {
     g.addColorStop(1, "#06283900");
     circle(c, x, y, r, g);
   }
-  function branch(c, active, phase, base) {
+  function branch(c, active, phase, base, radius, size) {
     const opening = active ? 0.78 : 0;
+    c.save();
+    c.scale(radius / 92, size);
     const g = c.createLinearGradient(7, 3, 88, -4);
     g.addColorStop(0, "#28588b");
     g.addColorStop(0.6, base);
@@ -72,8 +74,10 @@ const FeederArt = (() => {
     c.strokeStyle = active ? "#fffad3" : "#2c426585";
     c.lineWidth = 3.5;
     c.stroke();
+    c.restore();
     c.save();
-    c.translate(92, 0);
+    c.translate(radius, 0);
+    c.scale(size, size);
     c.rotate(phase * 0.09);
     for (let i = 0; i < 12; i++) {
       c.rotate(tau / 12);
@@ -112,38 +116,49 @@ const FeederArt = (() => {
       base = "#48b8a9",
       labels = true,
       dead = false,
+      arms,
+      compact = false,
+      core = 1,
     },
   ) {
     c.save();
     c.lineJoin = "round";
     c.lineCap = "round";
     if (dead) c.globalAlpha = 0.26;
-    for (let j = 0; j < 4; j++) {
-      const a = angle + (j * tau) / 4;
-      const x = 92 * Math.cos(a),
-        y = 92 * Math.sin(a);
+    for (let j = 0; j < (arms?.length ?? 4); j++) {
+      const arm = arms?.[j];
+      const a = arm?.angle ?? angle + (j * tau) / 4;
+      const radius = arm?.radius ?? 92,
+        size = arm?.size ?? 1;
+      const x = radius * Math.cos(a),
+        y = radius * Math.sin(a);
       const active = opening === j + 1;
-      if (active) glow(c, x, y, 86, "#fff5a9df");
+      if (active) glow(c, x, y, 86 * size, "#fff5a9df");
       c.save();
       c.rotate(a);
-      branch(c, active, time * 3 + j * 1.9, base);
+      branch(c, active, time * 3 + j * 1.9, arm?.color ?? base, radius, size);
       c.restore();
       if (!labels) continue;
-      c.font = "bold 26px 'DM Sans',sans-serif";
+      c.font = "bold " + 26 * size + "px 'DM Sans',sans-serif";
       c.textAlign = "center";
       c.textBaseline = "middle";
       c.fillStyle = active ? "#ffe989" : "#eaffef";
-      c.fillText(String(j + 1), x, y + 1.25);
+      c.fillText(arm?.label ?? String(j + 1), x, y + 1.25);
+      if (!food) continue;
       // Every yellow segment represents one unit. The last may be partial.
       for (let k = 0; k < 5; k++) {
-        const phi = a + (k - 2) * 0.29;
-        const u = 140 * Math.cos(phi),
-          v = 140 * Math.sin(phi);
+        const dots = compact ? Math.min(1.08, size * 1.04) : 1;
+        const distance = radius + 48 * dots;
+        const phi = a + (k - 2) * (compact ? (17.5 * dots) / distance : 0.29);
+        const u = distance * Math.cos(phi),
+          v = distance * Math.sin(phi);
         const portion = Math.min(1, Math.max(0, food[j] - k));
-        circle(c, u, v, 8, "#0b303d", "#92c4b4", 1.4);
-        if (portion) circle(c, u, v, 7.3 * Math.sqrt(portion), "#ffdc67");
+        circle(c, u, v, 8 * dots, "#0b303d", "#92c4b4", 1.4);
+        if (portion)
+          circle(c, u, v, 7.3 * dots * Math.sqrt(portion), "#ffdc67");
       }
     }
+    c.scale(core, core);
     const g = c.createRadialGradient(-9, -8, 2, -1, 1, 35);
     g.addColorStop(0, "#f0fff3");
     g.addColorStop(0.39, base);

@@ -82,6 +82,11 @@ def reference(model, setting, arm, change=None):
     other = r.engine(
         model, setting, "immediate_blocked" if arm == "immediate" else "immediate"
     )
+    return histories(sim, other, change)
+
+
+def histories(sim, other=None, change=None):
+    """Only record measurements from steps taken while the animal was alive."""
     state = sim.start(BATCH, seed=SEED)
     rows = [[] for _ in range(WORLDS)]
     for t in range(STEPS):

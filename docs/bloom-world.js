@@ -1,4 +1,4 @@
-// Four feeding tips on a periodic 8 x 8 field. Only observe() talks to
+// Feeding tips on a periodic 8 x 8 field. Only observe() talks to
 // the policy. The host owns the ground, stores and movement after each meal.
 "use strict";
 const BloomWorld = (() => {
@@ -44,7 +44,10 @@ const BloomWorld = (() => {
     const cells = tips(world, s.position).map(address);
     const sites = cells.map((cell, i) =>
       Array.from({ length: 6 }, (_, k) =>
-        f(world.texture[cell * 6 + k] + world.noise[s.t * 24 + i * 6 + k]),
+        f(
+          world.texture[cell * 6 + k] +
+            world.noise[(s.t * cells.length + i) * 6 + k],
+        ),
       ),
     );
     return {
@@ -148,6 +151,6 @@ const BloomWorld = (() => {
     }
     return path;
   }
-  return { load, start, observe, tips, address, step, run, branch };
+  return { load, start, observe, tips, address, step, run, branch, array };
 })();
 if (typeof module !== "undefined") module.exports = BloomWorld;

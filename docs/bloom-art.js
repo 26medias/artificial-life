@@ -215,14 +215,26 @@ const BloomArt = (() => {
     const [u, v] = r.next.position;
     const dx = delta(u, x),
       dy = delta(v, y);
-    const scale = Math.min(w / 362, h / 374);
+    const arm = (i) => {
+      const [x, y] = world.offsets[i];
+      return { angle: Math.atan2(y, x), radius: Math.hypot(x, y) * unit };
+    };
+    const radius = arm(0).radius;
+    const arms = world.slots?.map((slot, i) => ({
+      ...arm(i),
+      label: String.fromCharCode(65 + slot),
+      size: Math.min(1.05, radius / 103),
+      color: slot % 2 ? "#e6a862" : "#48b8a9",
+    }));
+    const span = arms ? radius * 2 + 154 : 362;
+    const scale = Math.min(w / span, h / (span + 12));
     // Keep the frame still for a short stride when there is room. On narrow
     // screens the camera catches up sooner. The field wraps at both edges.
     const origin = world.position;
     const offset = (x, axis, space) =>
       space * Math.tanh((delta(x, origin[axis]) * unit) / space);
     const displace = (x, y, axis, span) => {
-      const space = Math.max(8, span / scale / 2 - 157);
+      const space = Math.max(8, span / scale / 2 - radius - 65);
       return (
         (1 - move) * offset(x, axis, space) + move * offset(y, axis, space)
       );
@@ -245,13 +257,18 @@ const BloomArt = (() => {
     if (r.walk) wake(c, rows, t, wx, wy, move);
     c.save();
     c.translate(sx, sy);
-    if (!r.walk) rooted(c, a);
+    if (!r.walk) {
+      c.save();
+      if (arms) c.scale(Math.min(1, radius / 130), Math.min(1, radius / 130));
+      rooted(c, a);
+      c.restore();
+    }
     if (r.action && p > 0.15 && p < 0.96) {
       const burst = bound((p - 0.15) / 0.81),
         color = r.damage ? "#ff847f" : "#ffdc79";
-      const angle = a + ((r.action - 1) * tau) / 4;
-      const ox = 92 * cos(angle) * (r.walk ? 1 - move : 1),
-        oy = 92 * sin(angle) * (r.walk ? 1 - move : 1);
+      const { angle, radius } = arm(r.action - 1);
+      const ox = radius * cos(angle) * (r.walk ? 1 - move : 1),
+        oy = radius * sin(angle) * (r.walk ? 1 - move : 1);
       c.save();
       c.globalAlpha = 1 - burst;
       circle(c, ox, oy, 31 + 64 * burst, null, color, 3 * (1 - burst));
@@ -267,11 +284,15 @@ const BloomArt = (() => {
       }
       c.restore();
     }
-    // Transfer the meal, then reveal the replenished ground at the four
+    // Transfer the meal, then reveal the replenished ground at the
     // new contact points. Stock is never passed into the neural controller.
     const settle = smooth((p - 0.74) / 0.26);
+    const old = BloomWorld.tips(world, r.before.position);
     const food = BloomWorld.tips(world, r.next.position).map((point, i) => {
-      const initial = i + 1 === r.action ? r.food[i] * (1 - take) : r.food[i];
+      const emptied =
+        r.action &&
+        BloomWorld.address(old[i]) === BloomWorld.address(r.contact);
+      const initial = emptied ? r.food[i] * (1 - take) : r.food[i];
       const left = initial * (1 - (r.walk && r.action ? move : 0));
       return (
         left * (1 - settle) + r.next.stock[BloomWorld.address(point)] * settle
@@ -279,6 +300,9 @@ const BloomArt = (() => {
     });
     FeederArt.body(c, {
       angle: a,
+      arms,
+      compact: !!arms,
+      core: arms ? Math.min(1, radius / 82) : 1,
       opening: r.action,
       energy: r.before.stores[0] + take * (r.after[0] - r.before.stores[0]),
       food,
@@ -287,9 +311,9 @@ const BloomArt = (() => {
     });
     if (r.action && take > 0 && take < 1) {
       for (let k = 0; k < r.received; k++) {
-        const b = a + ((r.action - 1) * tau) / 4;
-        const phi = b + (k - 2) * 0.29 * (1 - take);
-        const rad = (1 - take) * 140 + take * 15;
+        const b = arm(r.action - 1).angle;
+        const phi = b + (k - 2) * (arms ? 0.125 : 0.29) * (1 - take);
+        const rad = (1 - take) * (radius + 48) + take * 15;
         circle(
           c,
           rad * cos(phi),

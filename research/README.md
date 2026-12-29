@@ -14,8 +14,9 @@ Imagine that the moving shape hurt the creature once before. We initially have a
 2. **Would it get away?** [Let the same object come back](escape.md). Animals with the four-picture eye often escaped after being hurt once. Faster approaches still caught many of them.
 3. **What did the bite change?** [Move just the record of the injury](recall.md) into a copy that had been fed instead. That copy escaped almost as often as the injured one. Moving the other internal changes together produced no escapes in that test.
 4. **What did it recognize?** [Send back two visitors](visitors.md), one who fed it and one who hurt it. Swap their appearances and the animals often follow the disguise. The experiment gives us a reason to be careful about saying they recognize a person.
+5. **What if the animal comes back to someone who hurt it?** [Return as a lone visitor](firefly.md). Sometimes hunger wins. The delay before the animal reaches you can tell you more than the fact that it came back.
 
-You can [try removing a bite memory yourself](../POND.md). The pond is an illustration with one trained brain. The four reports above describe separate experiments, with different brains and different tests.
+You can [try removing a bite memory yourself](../POND.md). The opening pond is an illustration with one trained brain. The five reports above describe separate experiments. To explore anatomy instead, [give a creature a new body](../BODY_PLAN.md) and see which choices change.
 
 ## Pick a question
 

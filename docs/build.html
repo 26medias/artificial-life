@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build a creature · Artificial Life</title>
+    <meta
+      name="description"
+      content="Give a living simulation a new body. Try a fifth feeding arm, change how it moves, and find out why an unused arm can change a life."
+    />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="build.css" />
+    <script defer src="feeding-brain.js"></script>
+    <script defer src="bloom-world.js"></script>
+    <script defer src="feeder-art.js"></script>
+    <script defer src="bloom-art.js"></script>
+    <script defer src="body-plan.js"></script>
+    <script defer src="build.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" alt="" width="28" height="28" />Artificial
+          Life</a
+        >
+        <nav aria-label="Project">
+          <a href="bloom.html">Meet Nori</a><a href="#chance">Inside a choice</a
+          ><a href="#shores">All shores</a><a href="#take">Get the code</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro" id="builder">
+        <div>
+          <h1>Build a <em>creature.</em></h1>
+          <p>
+            Nori eats through four arms. Give a copy of that brain a new body.
+            Can a fifth arm change its life
+            <strong>without ever taking a bite?</strong>
+          </p>
+        </div>
+        <div class="group">
+          <button id="reset">Start over</button>
+          <button id="copy">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10 14l4-4m-6.5 1.5-3 3a4 4 0 1 0 5.6 5.6l3-3M10.9 6.9l3-3a4 4 0 1 1 5.6 5.6l-3 3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              /></svg
+            >Copy link
+          </button>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div id="loading" role="status">Growing the two bodies…</div>
+      <noscript
+        >The body builder uses JavaScript.
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/BODY_PLAN.md"
+          >Read the illustrated example.</a
+        ></noscript
+      >
+      <div id="app" hidden>
+        <div class="work">
+          <section class="panel edit" aria-labelledby="planTitle">
+            <div class="blueprint">
+              <div class="row">
+                <h2 id="planTitle">Your body</h2>
+                <span id="count"></span>
+              </div>
+              <div id="diagram" role="group" aria-label="Add or remove arms">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <p id="instructions">
+                Tap an arm to remove it or <b>+</b> to grow one.
+              </p>
+            </div>
+            <div id="quick">
+              <div>
+                <b id="spot"></b>
+                <p id="quickResult" aria-live="polite"></p>
+              </div>
+              <a href="#lifeTitle">Watch ↓</a>
+            </div>
+            <div class="settings">
+              <div class="row">
+                <b id="presets">Arms</b>
+                <div class="set" aria-labelledby="presets" role="group">
+                  <button data-arms="10001000">2</button
+                  ><button data-arms="10101010">4</button
+                  ><button data-arms="11101010">5</button
+                  ><button data-arms="11111111">8</button>
+                </div>
+              </div>
+              <div class="row">
+                <b id="reachLabel">Reach</b>
+                <div class="set" aria-labelledby="reachLabel" role="group">
+                  <button data-reach="0.8">Short</button
+                  ><button data-reach="1.2">Usual</button
+                  ><button data-reach="1.8">Long</button>
+                </div>
+              </div>
+              <label
+                ><span>Move to each meal</span
+                ><input type="checkbox" role="switch" id="walk"
+              /></label>
+              <label
+                ><span>Read contact memories</span
+                ><input type="checkbox" role="switch" id="recall" checked
+              /></label>
+            </div>
+          </section>
+          <section class="panel watch" aria-labelledby="lifeTitle">
+            <div class="row location">
+              <h2 id="lifeTitle">Two lives</h2>
+              <div class="group">
+                <button id="other" type="button">Try shore 2</button
+                ><select id="shore" aria-label="Choose a shore"></select>
+              </div>
+            </div>
+            <div class="pair" id="pair" aria-label="A life with each body">
+              <figure id="parent">
+                <figcaption><b>Nori</b><span>4 arms</span></figcaption>
+                <div class="result"></div>
+                <canvas
+                  role="img"
+                  aria-label="Four-arm feeding creature"
+                ></canvas>
+                <p class="receipt"></p>
+                <div class="meters"></div>
+              </figure>
+              <figure id="child">
+                <figcaption>
+                  <b>Your design</b><span id="childCount"></span>
+                </figcaption>
+                <div class="result"></div>
+                <canvas
+                  role="img"
+                  aria-label="Creature with your design"
+                ></canvas>
+                <p class="receipt"></p>
+                <div class="meters"></div>
+              </figure>
+            </div>
+            <div class="transport">
+              <button id="play" class="primary">Play</button>
+              <button id="prev" class="arrow" aria-label="Previous step">
+                ‹
+              </button>
+              <label for="step" id="now">Step 4</label>
+              <input
+                id="step"
+                type="range"
+                min="1"
+                max="48"
+                value="4"
+                aria-label="Step in both lives"
+              />
+              <button id="next" class="arrow" aria-label="Next step">›</button>
+            </div>
+            <div class="story">
+              <p id="story" aria-live="polite"></p>
+              <a id="explain" href="#chance">See how ↓</a>
+            </div>
+            <p class="help">
+              Gold beads show food at each tip. An animal spends two energy per
+              step. If energy or health reaches zero, it dies. A trial ends at
+              48 steps.
+            </p>
+          </section>
+        </div>
+
+        <section id="chance" class="section" aria-labelledby="choiceTitle">
+          <div class="row heading">
+            <div>
+              <p class="eyebrow" id="onShore"></p>
+              <h2 id="choiceTitle">How did they choose?</h2>
+            </div>
+            <div class="group">
+              <label for="decision">Look at</label
+              ><select id="decision"></select>
+            </div>
+          </div>
+          <p class="lead" id="reason"></p>
+          <ol id="flow" aria-label="How your creature works">
+            <li>
+              <svg viewBox="0 0 100 62" id="tips" aria-hidden="true"></svg>
+              <div>
+                <h3 id="senseCount">Touch</h3>
+                <p id="senses"></p>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 100 62" aria-hidden="true">
+                <path
+                  d="M17 13H64M17 31H64M17 49H64"
+                  stroke="#99b8a7"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M17 13H53M17 31H31M17 49H46"
+                  stroke="#185d4f"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M82 12v37m-8-9 8 9 8-9"
+                  fill="none"
+                  stroke="#bd7739"
+                  stroke-width="3"
+                />
+              </svg>
+              <div>
+                <h3>Body &amp; memory</h3>
+                <p id="stores"></p>
+              </div>
+            </li>
+            <li>
+              <svg id="network" viewBox="0 0 100 62" aria-hidden="true"></svg>
+              <div>
+                <h3>One trained brain</h3>
+                <p id="choices"></p>
+              </div>
+            </li>
+            <li>
+              <svg id="act" viewBox="0 0 100 62" aria-hidden="true"></svg>
+              <div>
+                <h3 id="chosen"></h3>
+                <p id="effect"></p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="panel lottery">
+            <h3>What if chance went the other way?</h3>
+            <p>
+              The brain gives each option a share of the bar. Both copies use
+              the same random number. Wherever the line lands, that’s the
+              action. Drag it to change this one decision.
+            </p>
+            <div id="bars">
+              <div class="track" id="nori">
+                <b>Nori</b>
+                <div class="parts"></div>
+                <div class="answer"></div>
+              </div>
+              <div class="track" id="yours">
+                <b>Yours</b>
+                <div class="parts"></div>
+                <div class="answer"></div>
+              </div>
+              <div class="track" id="test">
+                <label for="draw" id="drawValue">Draw</label
+                ><input
+                  id="draw"
+                  type="range"
+                  min="0"
+                  max="9999"
+                  step="1"
+                  value="7000"
+                  aria-label="Move the decision line"
+                /><button id="restore">Original draw</button>
+              </div>
+            </div>
+            <p id="after" aria-live="polite"></p>
+            <p id="odds"></p>
+            <details>
+              <summary>How are those chances calculated?</summary>
+              <p>
+                We keep the entire life up to this step. The brain assigns a
+                probability to waiting and to opening each arm. Every number
+                inside one segment of the bar makes the same choice. We play out
+                one full future for each segment, using the original later
+                draws. For each body, we add up the widths of the segments that
+                keep it alive through step 48.
+              </p>
+              <p>
+                The percentages describe changing a single draw. Changing
+                earlier draws could lead to a completely different situation.
+                The experiment above and the sixteen shores below keep their
+                original draws.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section id="shores" class="section" aria-labelledby="shoresTitle">
+          <div class="row heading">
+            <div>
+              <p class="eyebrow">Same bodies, different ground</p>
+              <h2 id="shoresTitle">Would it work elsewhere?</h2>
+            </div>
+            <a href="#builder">Edit the body ↑</a>
+          </div>
+          <p id="score" class="lead"></p>
+          <p id="key">
+            Pick a shore to watch it. Each pair of bars shows steps lived by
+            Nori and your design. A small circle at the end means the animal was
+            still alive at step 48.
+          </p>
+          <div class="key"><span>Nori</span><span>Your design</span></div>
+          <div id="trials" role="group" aria-label="Results by shore"></div>
+          <p class="caution">
+            These sixteen places use one trained brain. They let you test an
+            idea quickly. Arm length, extra arms and walking carry no additional
+            energy cost here. Real bodies face trade-offs that this world leaves
+            out.
+          </p>
+        </section>
+
+        <section id="take" class="section" aria-labelledby="getTitle">
+          <div>
+            <p class="eyebrow">Use your design</p>
+            <h2 id="getTitle">Take this creature with you.</h2>
+            <p>
+              Save the body as a small file. Use it in the
+              <a href="https://26medias.github.io/artificial-life/creature-kit.zip" download>offline kit</a> or run it in
+              <a
+                href="https://github.com/26medias/artificial-life/blob/main/examples/body_plan.py"
+                >Python</a
+              >. The same trained weights work with every shape here.
+            </p>
+            <div class="group">
+              <button id="save" class="primary">Save body</button
+              ><button id="load">Load body</button
+              ><input
+                type="file"
+                id="file"
+                accept=".json,application/json"
+                hidden
+              />
+            </div>
+          </div>
+          <div>
+            <pre><code id="plan"></code></pre>
+            <p>
+              Inside the unpacked kit, put the file beside the README and run
+              <code>node examples/body-plan.cjs body.json</code>.
+            </p>
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/BODY_PLAN.md"
+              >How the body connects to the brain ↗</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="index.html#experiments">More experiments</a
+      ><a href="bloom.html">Nori’s first meal</a
+      ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+    </footer>
+  </body>
+</html>
