@@ -4,6 +4,8 @@
 
 A headless PyTorch framework for studying artificial life. Assemble bodies, receptors, memory, neural regulators and learning rules. Run many worlds in parallel. Branch a life at a decision, change one part and measure what follows.
 
+[**What can we learn from a simulated life?**](RESEARCH.md) Follow three claims that changed under testing, see where they fit in prior research and check the limits of the evidence.
+
 [**Enter the vivarium**](https://26medias.github.io/artificial-life/vivarium.html) · [Explore recorded lives](https://26medias.github.io/artificial-life/) · [Mission](MISSION.md) · [Framework guide](FRAMEWORK.md) · [Findings by question](FINDINGS.md) · [All studies and data](research/README.md)
 
 In the [live world](VIVARIUM.md), steer a visitor, change the food supply or follow a family. Fork the population before an intervention and watch both histories unfold. The [same visual brains](HOSTING.md) run in other JavaScript simulations without a GPU.

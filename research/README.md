@@ -1,6 +1,6 @@
 # Research log
 
-[Search the studies](https://26medias.github.io/artificial-life/#studies) · [Project mission](../MISSION.md) · [Framework guide](../FRAMEWORK.md)
+[Search the studies](https://26medias.github.io/artificial-life/#studies) · [Research context](../RESEARCH.md) · [Project mission](../MISSION.md) · [Framework guide](../FRAMEWORK.md)
 
 This log tracks the evidence for each capability and the limits of that evidence. Previous studies remain available as task-specific baselines in [conditioning](../METHODS.md) and [reversal learning](../REVERSAL.md).
 
