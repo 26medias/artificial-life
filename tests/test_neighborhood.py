@@ -121,6 +121,33 @@ class Geometry(unittest.TestCase):
 
 
 class Trials(unittest.TestCase):
+    def test_shift_changes_only_where_the_writer_looks_for_current_evidence(self):
+        from tools.inspect_neighborhood import DISTANCES, Shift, generate, measure
+
+        codes = torch.arange(64).view(1, 1, 64, 1).float()
+        neighborhood = CircularMean(4)
+        moved = Shift(neighborhood, 16)(codes)
+        self.assertEqual(moved[0, 0, 0, 0].item(), 16)
+        self.assertEqual(moved[0, 0, 55, 0].item(), 7)
+        self.assertTrue(Shift(neighborhood, 0)(codes).equal(neighborhood(codes)))
+        with self.assertRaises(ValueError):
+            Shift(neighborhood, 64)
+        brain = e.w.create(SEED, e.SCENE, radius=4)
+        normal = a.sample(
+            brain, SHORT, SEED + 1000, scenes=test.SCENES, strides=test.STRIDES
+        )
+        sweep = generate(brain, SEED, SHORT, normal, "cpu")
+        values = measure(sweep, normal, SHORT)
+        self.assertEqual(len(values["magnitude.gap"]), len(DISTANCES))
+        self.assertEqual(values["magnitude.gap"][0], values["gap"][7])
+        self.assertEqual(values["magnitude.gap"][-1], values["gap"][-1])
+        self.assertEqual(
+            values["magnitude.gap"][1], (values["gap"][6] + values["gap"][8]) / 2
+        )
+        sweep["0"] = sweep["32"]
+        with self.assertRaisesRegex(ValueError, "original"):
+            measure(sweep, normal, SHORT)
+
     def test_pairing_archive_and_controls(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
