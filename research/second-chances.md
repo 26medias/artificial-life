@@ -8,7 +8,12 @@ The biggest clue was something that could happen in an empty pool. Let this swim
 
 ## Change one number
 
-[![After a four-second wait, the same three recent frames and four internal signals drive the two swimmers. We replace just the last signal in one swimmer. At the charge, that swimmer is almost four times as fast.](../results/guide/endocrine.png)](https://26medias.github.io/artificial-life/brain.html?restore=4#signals)
+<a href="https://26medias.github.io/artificial-life/brain.html?restore=4#signals">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/guide/narrow/endocrine.png">
+    <img src="../results/guide/endocrine.png" alt="After a four-second wait, the same three recent frames and four internal signals drive the two swimmers. We replace just the last signal in one swimmer. At the charge, that swimmer is almost four times as fast.">
+  </picture>
+</a>
 
 1. [Open pond 87 with both swimmers waiting](https://26medias.github.io/artificial-life/brain.html?restore=4#signals). Each remembers the bite. When the biter returns, we give the right swimmer one number from a copy that skipped the wait. The rest of the brain and the world begin identical.
 2. Choose **Pause at the charge**. The red jaws are about to follow the dashed line. The swimmer on the left is moving at 0.27 units per second. The one on the right has reached 1.02. Resume the chase. Only the one on the right gets away.

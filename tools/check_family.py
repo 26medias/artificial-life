@@ -25,10 +25,18 @@ def check(page, base, *, homepage=True, illustrate=False):
         return page.locator(f'[data-swimmer="{key}"]')
 
     def capture(name, key):
-        if illustrate:
-            p(key).screenshot(
-                path=Path("results/firstborn") / f"{name}.png", animations="disabled"
+        if not illustrate:
+            return
+        # Capture the resting view after the keyboard controls have been used.
+        page.evaluate("document.activeElement.blur()")
+        out = Path("results/firstborn")
+        for folder, width, height in (("", 1400, 920), ("narrow", 410, 1800)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.evaluate(
+                "() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))"
             )
+            assert p(key).evaluate("d => d.scrollHeight <= d.clientHeight + 1")
+            p(key).screenshot(path=out / folder / f"{name}.png", animations="disabled")
 
     def tape():
         p("settings").click()

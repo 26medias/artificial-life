@@ -4,7 +4,12 @@
 
 The biter is about to charge. Pip remembers the last bite. Another swimmer, Moss, moves out of the way. The jaws are in plain sight. **Why would Pip steer toward them?**
 
-[![Moss moves a little aside and Pip requests a push toward the biter. Farther aside, the same three directions see the biter, yet Pip asks to move away.](../results/guide/sight.png)](https://26medias.github.io/artificial-life/vivarium.html?eye=4)
+<a href="https://26medias.github.io/artificial-life/vivarium.html?eye=4">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/guide/narrow/sight.png">
+    <img src="../results/guide/sight.png" alt="Moss moves a little aside and Pip requests a push toward the biter. Farther aside, the same three directions see the biter, yet Pip asks to move away.">
+  </picture>
+</a>
 
 The answer begins with the rest of the picture. The red lines reach **exactly the same three parts of the eye** in both views. Watch the blue lines. Those are readings from Moss. Change where those readings fall and the brain can change how much weight it gives the red ones. The gold arrow shows the brain’s request. Pip’s nose still points left in both pictures. A swimmer takes time to turn.
 

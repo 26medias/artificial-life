@@ -336,78 +336,122 @@
         height: 116px;
         padding: 16px 158px 16px 24px;
       }
+      /* GitHub displays playback controls in the top right. Put the
+         treatment and outcome under each scene, away from the controls. */
       #movie {
         width: 920px;
-        height: 384px;
-        padding: 21px 18px 14px;
+        height: 452px;
+        padding: 0 18px 18px;
       }
       #movie > div {
         display: grid;
         gap: 16px;
         grid-template-columns: 1fr 1fr;
       }
+      #movie header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 105px;
+        font: 560 38px/1.1 var(--pond-display);
+        letter-spacing: -0.04em;
+      }
+      #movie header canvas { width: 93px; height: 90px; }
+      #movie header span { margin-right: 52px; }
       #movie article {
         position: relative;
+        text-align: center;
       }
       #movie h2 {
-        font-size: 25px;
-        letter-spacing: -0.037em;
+        font-size: 36px;
+        margin-top: 14px;
       }
-      #movie canvas {
+      #movie article canvas {
         display: block;
         background: url(pond.webp) center/100% 100%;
         width: 100%;
         aspect-ratio: 19/12;
-        margin-top: 12px;
         border-radius: 16px;
       }
       #movie .end {
         position: absolute;
-        right: 10px;
-        top: 0;
-        font-size: 17px;
-        padding: 4px 12px;
+        right: 14px;
+        bottom: 70px;
+        font-size: 30px;
+        padding: 3px 16px;
         font-weight: 760;
-        border-radius: 10px;
+        border-radius: 12px;
         background: #e1efcc;
-        color: #305c25;
+        color: #214b19;
       }
       #movie article + article .end {
-        background: #f9decf;
-        color: #892527;
-      }
-      #movie footer {
-        margin-top: 15px;
-        text-align: center;
-        color: #37564b;
-        font-weight: 560;
-        font-size: 18px;
+        background: #fce5d7;
+        color: #8c2327;
       }
       #warning {
-        padding:18px 20px;
-        width:920px;
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:14px 16px;
+        padding: 18px 20px;
+        width: 920px;
+        height: 462px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 16px;
       }
-      #warning h1,#warning footer { grid-column:1/-1; text-align:center; }
-      #warning h1 {font-size:30px;}
-      #warning h2 {font-size:23px;}
-      #warning header {display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;height:30px;}
-      #warning b {font-size:17px;border-radius:15px;padding:4px 12px;background:#e1efcc;color:#305c25;}
-      #warning b.hit {background:#f9decf;color:#892527;}
-      #warning canvas {width:100%;aspect-ratio:19/12;display:block;border-radius:16px;background:url(pond.webp) center/cover;}
-      #warning footer{font-weight:650;font-size:20px;}
+      #warning h1, #warning footer { grid-column: 1/-1; }
+      #warning h1 {
+        display: flex;
+        align-items: center;
+        font-size: 37px;
+        height: 72px;
+      }
+      #warning h2 { font-size: 34px; }
+      #warning article {
+        display: flex;
+        flex-direction: column-reverse;
+        position: relative;
+        text-align: center;
+        gap: 14px;
+      }
+      #warning b {
+        position: absolute;
+        right: 12px;
+        bottom: 65px;
+        font-size: 28px;
+        border-radius: 12px;
+        padding: 3px 14px;
+        background: #e1efcc;
+        color: #214b19;
+      }
+      #warning b.hit { background: #fce5d7; color: #8c2327; }
+      #warning canvas {
+        width: 100%;
+        aspect-ratio: 19/12;
+        display: block;
+        border-radius: 16px;
+        background: url(pond.webp) center/cover;
+      }
+      #warning footer { font-weight: 640; font-size: 30px; text-align: center; }
       #flock {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
         width: 792px;
-        height: 446px;
-        padding: 19px 20px;
+        height: 526px;
+        padding: 0 20px 18px;
+        text-align: center;
+      }
+      #flock h1 {
+        grid-column: 1/-1;
+        padding-top: 24px;
+        text-align: left;
+        font-size: 35px;
+      }
+      #flock article {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 13px;
       }
       #flock h2 {
-        font-size: 25px;
+        font-size: 32px;
       }
       #flock canvas {
         display: block;
@@ -522,11 +566,25 @@
       #detour .key b::before {content:"";display:inline-block;width:20px;height:4px;background:#07735d;vertical-align:middle;margin-right:8px;}
       #detour .key b + b::before {background:#b45232;margin-left:9px;}
       #detour .total {position:absolute; top:31px; right:28px; font-size:19px; font-weight:655; color:#335447;}
-      #forest {background:#082e29; display:flex;gap:2px; width:960px; padding:0;}
-      #forest section {width:479px;color:#fffcdf;position:relative;}
+      #forest {
+        background: #082e29;
+        color: #fffcdf;
+        display: grid;
+        gap: 2px;
+        grid-template-columns: 1fr 1fr;
+      }
+      #forest h1 {
+        grid-column: 1/-1;
+        font-size: 38px;
+        height: 104px;
+        padding: 30px 22px;
+      }
+      #forest section {width:479px;display:flex;flex-direction:column-reverse;}
+      #forest .caption {height: 72px;}
+      #forest section + section .caption {background: #13423c;}
       #forest canvas {width:479px;height:306px;display:block;background:#153d2b url(moss.webp) center/cover;}
-      #forest .caption { display:flex; gap:11px; align-items:center;padding:14px 19px; font-size:19px; font-weight:540; }
-      #forest .caption b { display:block;color:#ffdf6e; font:580 26px/1.12 var(--pond-display); margin-right:auto; }
+      #forest .caption { display:flex; gap:11px; align-items:center;padding:15px 19px; font-size:30px; font-weight:540; }
+      #forest .caption b { display:block;color:#ffdf6e; font:580 36px/1.12 var(--pond-display); margin-right:auto; }
       #forest section+section .caption b { color: #a2f4ff; }
       #forest .caption em { display:block; font-weight:670; font-style:normal; }
 
@@ -666,19 +724,23 @@
       </defs>
     </svg>
     <main id="movie">
+      <header>
+        <canvas id="movie-pip" width="186" height="180"></canvas><span>Pip</span>
+        <canvas id="movie-biter" width="186" height="180"></canvas><span>The biter</span>
+      </header>
       <div>
         <article>
+          <canvas></canvas><span class="end" hidden></span>
           <h2>Remembers the bite</h2>
-          <span class="end" hidden></span><canvas></canvas>
         </article>
         <article>
-          <h2>Forgets the bite</h2>
-          <span class="end" hidden></span><canvas></canvas>
+          <canvas></canvas><span class="end" hidden></span>
+          <h2>Bite memory erased</h2>
         </article>
       </div>
-      <footer>The same predator returns. Only one memory is different.</footer>
     </main>
     <main id="flock">
+      <h1>What makes a flock?</h1>
       <article>
         <h2>Neighbors visible</h2>
         <canvas></canvas>
@@ -1049,6 +1111,7 @@
     </main>
     <main id="poster" style="width:462px"><canvas style="background:#153d2b url(moss.webp) center/cover;display:block;width:462px;height:260px;"></canvas></main>
     <main id="forest">
+      <h1>Can they reach the berry?</h1>
       <section>
         <div class="caption"><b>Bean</b><em></em></div>
         <canvas></canvas>
@@ -1119,7 +1182,7 @@
             const zoom=progress**2*(3-2*progress);
             const companion={rows:[],last:{x:-1.42-6.54*zoom,y:-1.46-1.68*zoom}};
             art.display(panel.querySelector("canvas"),walk,cursor,{name,color,companion});
-            panel.querySelector("em").textContent=done?(walk.arrived?"Meal on step "+walk.arrived:"No meal in 120 steps"):"Step "+Math.round(cursor)+" of 120";
+            panel.querySelector("em").textContent=done?(walk.arrived?"Meal on step "+walk.arrived:"Out of energy"):"Step "+Math.round(cursor)+" of 120";
           }
         };
         showForest(120);
@@ -1701,6 +1764,10 @@
         for (let i = 0; i < 240; i++) life.step();
         const encounter = life.forBody(1),
           pair = L.compare(encounter, brain, A.record);
+        draw(pen("movie-pip"), 53, 46, 1.03, c =>
+          A.swimmer(c, 1, -0.41, 1.2, -1.2, 0.53),
+        );
+        draw(pen("movie-biter"), 48, 46, 0.92, c => A.biter(c, 3.46, 5));
         window.showFrame = function (time) {
           const section = document.getElementById("movie");
           for (const [k, row] of pair.entries()) {
@@ -1717,10 +1784,6 @@
             tag.hidden = time < impact;
             tag.textContent = row.result.type === "miss" ? "Escaped" : "Bitten";
           }
-          section.querySelector("footer").textContent =
-            time < 39
-              ? "The same predator returns. Only one memory is different."
-              : "Pip escapes only with the memory of the first bite.";
         };
         window.showFrame(0);
         const weights = await fetch("flock-weights.json").then((r) => r.json());
@@ -1744,7 +1807,7 @@
     <main id="warning">
       <h1></h1>
       <article>
-        <header><h2>No warning for Moss</h2><b></b></header>
+        <header><h2>No warning</h2><b></b></header>
         <canvas></canvas>
       </article>
       <article>
@@ -1765,7 +1828,7 @@
         window.showWarning=(n)=>{
           const wide=n>=116;
           const time=Math.min(39,Math.max(0,(wide?n-132:n)*0.44));
-          page.querySelector("h1").textContent=wide?"2. Start Moss a little farther aside.":"1. Can a warning help Moss escape?";
+          page.querySelector("h1").textContent=wide?"2. Move Moss farther aside":"1. Can a warning help Moss?";
           for(const [i,row] of pairs[+wide].entries()){
             const el=page.querySelectorAll("article")[i],end=row.frames.length-1,
               at=Math.min(time,end),frame=Math.ceil(at),done=at>=end,hit=row.outcome==="second";
@@ -1780,8 +1843,8 @@
             label.textContent=hit?"Moss bitten":"Both safe";
           }
           page.querySelector("footer").textContent=time<39
-            ? "The biter aims at Pip. Only one Moss remembers a bite."
-            :wide?"The warning now puts Moss in danger.":"Here the warning saves Moss.";
+            ? "The biter aims at Pip. Watch blue Moss."
+            :wide?"Now the warning gets Moss bitten.":"The warning saves Moss.";
         };
       }
     </script>

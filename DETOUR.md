@@ -15,7 +15,12 @@ On a keyboard, focus the clearing. Use the arrow keys to position a white circle
 
 ## Follow one signal
 
-[![On step 9, six readings feed four neurons which also use their previous values. A final neuron requests a 27.5 degree left turn. Hiding touch changes that to 2.4 degrees right.](results/guide/detour.png)](https://26medias.github.io/artificial-life/detour.html#inside)
+<a href="https://26medias.github.io/artificial-life/detour.html#inside">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/detour.png">
+    <img src="results/guide/detour.png" alt="On step 9, six readings feed four neurons which also use their previous values. A final neuron requests a 27.5 degree left turn. Hiding touch changes that to 2.4 degrees right.">
+  </picture>
+</a>
 
 On [Bean’s ninth step](https://26medias.github.io/artificial-life/detour.html#inside), both feelers report wood. The body hasn’t bumped into it yet. The two **Δ** readings compare the smell at the tips with the smell at the body. The right one is stronger. Why turn left?
 
@@ -37,7 +42,12 @@ This is training before the walk. The four private values change during a trip a
 
 Bean forgets at the start of every trip. [Hazel](https://26medias.github.io/artificial-life/again.html) can carry three numbers across that boundary. The second network has the same kind of steering circuit as Bean and 36 extra connections. We trained all 85 numbers together from random starts. We chose this particular beetle to illustrate what changes when a miss becomes a false meal.
 
-[![The real miss changes three values and the steering of the next walk. Reporting a meal produces a different path through identical wood.](results/guide/hazel.png)](https://26medias.github.io/artificial-life/again.html#brain)
+<a href="https://26medias.github.io/artificial-life/again.html#brain">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/hazel.png">
+    <img src="results/guide/hazel.png" alt="The real miss changes three values and the steering of the next walk. Reporting a meal produces a different path through identical wood.">
+  </picture>
+</a>
 
 1. **Finish a walk.** The host pays one unit of energy per attempt. It supplies one bit when the beetle eats or its 120 attempts run out. It never reports the direction the beetle went or tells it which way to go next.
 2. **Update three values together.** Each new value combines the three old ones with the report. Each has eight learned coefficients, four for the ordinary sum and four for the part whose sign changes with the report. This takes 24 connections.

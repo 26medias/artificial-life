@@ -152,8 +152,13 @@ def main():
             wait_until="networkidle",
         )
         editor.wait_for_function('document.getElementById("step").value === "4"')
-        for name, selector in (("build", ".work"), ("draw", "#chance")):
-            editor.locator(selector).screenshot(path=out / f"{name}.png")
+        for size, directory in ((1250, out), (410, out / "narrow")):
+            editor.set_viewport_size({"width": size, "height": 1500})
+            editor.evaluate(
+                "() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))"
+            )
+            for name, selector in (("build", ".work"), ("draw", "#chance")):
+                editor.locator(selector).screenshot(path=directory / f"{name}.png")
         editor.close()
         if args.movie or args.flock or args.forest or args.warning:
             movie = browser.new_page(viewport={"width": 960, "height": 490})

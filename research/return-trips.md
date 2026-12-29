@@ -6,7 +6,12 @@ For four trips the bottom path leads to a berry. Before trip 5 we make that log 
 
 Some did. To find out why, we gave a second copy of the same beetle a false report of dinner. No extra food. No change to its legs. Just a different signal to the three numbers it could remember.
 
-[![Hazel's real miss changes three memory values. The next trip goes around the top and reaches food in 103 steps. Telling the same brain it ate produces a second walk around the bottom and another missed meal.](../results/guide/hazel.png)](https://26medias.github.io/artificial-life/again.html#memory)
+<a href="https://26medias.github.io/artificial-life/again.html#memory">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/guide/narrow/hazel.png">
+    <img src="../results/guide/hazel.png" alt="Hazel&#x27;s real miss changes three memory values. The next trip goes around the top and reaches food in 103 steps. Telling the same brain it ate produces a second walk around the bottom and another missed meal.">
+  </picture>
+</a>
 
 [Watch both copies.](https://26medias.github.io/artificial-life/again.html#memory) The real miss changes the first turn from 26.7° left to 5.6° left. The copies can’t even touch the logs yet. Both start with identical readings of scent and touch. The difference comes from the report of the previous trip.
 

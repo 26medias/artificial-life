@@ -10,7 +10,12 @@ Imagine a little animal on a chain of lily pads. It can sense how much food is o
 
 Here you can check the entire decision by hand. We wrote a simple feeding rule so you can see exactly what the senses, brain, body and world each contribute. The [pond](POND.md) shows what changes with a trained neural network and a memory.
 
-![A hopper is on site 11. Its five local readings peak at 0.1856 on site 10. The controller gives the second port most of the weight and the body hops there. Empty that patch and it stays at site 11.](results/guide/hopper.png)
+<a href="https://26medias.github.io/artificial-life/anatomy.html?animal=hopper#inside">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/hopper.png">
+    <img src="results/guide/hopper.png" alt="A hopper is on site 11. Its five local readings peak at 0.1856 on site 10. The controller gives the second port most of the weight and the body hops there. Empty that patch and it stays at site 11.">
+  </picture>
+</a>
 
 The site numbers and lily pads help **us** follow the movement. The animal receives five amounts of food in a fixed order and a reading of its own energy. It gets no map, site numbers or hint about which action to take.
 

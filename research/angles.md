@@ -8,7 +8,12 @@ Its body has two arms. At the end of each is a mouth that can feel the surface u
 
 The brain can remember that a patch was harmless. It has no sense for how much food has grown back. What happens to families with this body when we slow the regrowth of food?
 
-[![The same brain controls two opposite arms. At the third bite, one patch has regrown 2.19 food and the other 1.17. Each step costs two. Longer lives give an animal more chances to pass on its arm angle.](../results/guide/inheritance.png)](https://26medias.github.io/artificial-life/lineage.html)
+<a href="https://26medias.github.io/artificial-life/lineage.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/guide/narrow/inheritance.png">
+    <img src="../results/guide/inheritance.png" alt="The same brain controls two opposite arms. At the third bite, one patch has regrown 2.19 food and the other 1.17. Each step costs two. Longer lives give an animal more chances to pass on its arm angle.">
+  </picture>
+</a>
 
 ## How to see it happen
 

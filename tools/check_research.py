@@ -115,6 +115,7 @@ with sync_playwright() as driver:
     ):
         page.set_viewport_size({"width": width, "height": 940})
         page.goto(url)
+        expect(page.locator(".pd-how")).to_be_visible()
         page.locator(f'[data-trial="{key}"]').click()
         expect(page.locator(f'[data-trial="{key}"]')).to_have_attribute(
             "aria-pressed", "true"

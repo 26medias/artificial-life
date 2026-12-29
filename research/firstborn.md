@@ -4,7 +4,12 @@
 
 Moss has just had a baby. A red biter is already on the way. Moss remembers being hurt. Dew has never seen a biter. **What if we give Dew just that one memory?**
 
-[![Three generations in the opening pond. At the moment Dew hatches, Moss has two memories including one of a bite. Dew has none.](../results/firstborn/dew.png)](https://26medias.github.io/artificial-life/vivarium.html?family=Dew)
+<a href="https://26medias.github.io/artificial-life/vivarium.html?family=Dew">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/firstborn/narrow/dew.png">
+    <img src="../results/firstborn/dew.png" alt="Three generations in the opening pond. At the moment Dew hatches, Moss has two memories including one of a bite. Dew has none.">
+  </picture>
+</a>
 
 Choose **Try a warning**. Watch the purple baby in each pond. Dew gets bitten at the age of 1½ seconds. With a copy of Moss’s bite memory, Dew moves out of the way. Everyone escapes.
 
@@ -22,7 +27,12 @@ We ran 1,609 families through the next attack twice. Once with a newborn’s usu
 
 A baby was **helped** if it only made it through with the warning. A baby was **hurt** if it only made it through without it. For the other 1,246 babies the answer stayed the same. A warning helped most often by preventing a bite altogether. **In 61 families, it shifted the bite from the baby to the parent.**
 
-[![One parent and child face the same attack twice. With an empty memory, Moss gets bitten. With a warning, Moss escapes and the biter catches Pip.](../results/firstborn/transfer.png)](https://26medias.github.io/artificial-life/vivarium.html?family=Moss&pond=47091)
+<a href="https://26medias.github.io/artificial-life/vivarium.html?family=Moss&amp;pond=47091">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/firstborn/narrow/transfer.png">
+    <img src="../results/firstborn/transfer.png" alt="One parent and child face the same attack twice. With an empty memory, Moss gets bitten. With a warning, Moss escapes and the biter catches Pip.">
+  </picture>
+</a>
 
 [**Watch the bite switch swimmers →**](https://26medias.github.io/artificial-life/vivarium.html?family=Moss&pond=47091) Choose **Try a warning**. The red ring marks who gets hurt. This illustration uses the development brain, the same one as the opening pond. The numbers in the table come from seven **other** brains.
 

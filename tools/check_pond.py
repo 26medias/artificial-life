@@ -36,6 +36,7 @@ def check(page, base):
     p = lambda name: page.locator("#pd-" + name)  # noqa: E731
     page.goto(base + "vivarium.html?still=1", wait_until="networkidle")
     expect(p("progress")).to_be_hidden()
+    expect(page.locator(".pd-how")).to_be_visible()
     expect(p("event")).to_have_text("Pip is hungry.")
     expect(p("contacts")).to_contain_text("Unknown")
     expect(p("toggle")).to_have_accessible_name("Play")
@@ -116,6 +117,7 @@ def check(page, base):
     expect(p("toggle")).to_have_accessible_name("Play")
     assert edited == save(page, "restored")
     page.set_viewport_size({"width": 390, "height": 844})
+    expect(page.locator(".pd-how")).to_be_visible()
     picture(page, "restored")
     p("toggle").click()
     expect(p("clock")).to_contain_text("Live")

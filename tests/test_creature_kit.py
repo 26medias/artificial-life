@@ -34,7 +34,10 @@ class Download(TestCase):
                 "BODY_PLAN.md",
                 "DETOUR.md",
             ):
-                for ref in re.findall(r"\]\(([^)]+)\)", kit.read(name).decode()):
+                page = re.sub(r"```.*?```", "", kit.read(name).decode(), flags=re.S)
+                refs = re.findall(r"\]\(([^)]+)\)", page)
+                refs.extend(re.findall(r'\b(?:href|src|srcset)="([^"]+)"', page))
+                for ref in refs:
                     url = urlsplit(ref)
                     if not url.scheme and url.path:
                         self.assertIn(url.path, names)

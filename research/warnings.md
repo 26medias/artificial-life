@@ -8,7 +8,12 @@ A coral visitor bit a parent. We gave its newborn a copy of that warning, then l
 
 ## Watch one family
 
-[![A coral visitor bites a parent. Its newborn Pebble inherits a movement network and a slightly different sight range. The parent's alarm and memory stay private.](../results/guide/family.png)](https://26medias.github.io/artificial-life/colony.html)
+<a href="https://26medias.github.io/artificial-life/colony.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/guide/narrow/family.png">
+    <img src="../results/guide/family.png" alt="A coral visitor bites a parent. Its newborn Pebble inherits a movement network and a slightly different sight range. The parent&#x27;s alarm and memory stay private.">
+  </picture>
+</a>
 
 Try [switching danger to blue](https://26medias.github.io/artificial-life/colony.html?danger=blue). Pebble on the right starts with the warning. The visitor that hurts it changes, and so does which copy gets hurt.
 

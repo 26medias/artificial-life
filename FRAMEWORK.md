@@ -55,7 +55,12 @@ The four numbers in `[8, 16, 8, 1]` mean eight separate worlds, sixteen possible
 
 ## Where does the code run?
 
-[![A beetle’s recorded decisions and a trained swimming network follow different paths from Python into the browser.](results/guide/code-map.png)](README.md#where-does-the-code-run)
+<a href="README.md#where-does-the-code-run">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/code-map.png">
+    <img src="results/guide/code-map.png" alt="A beetle’s recorded decisions and a trained swimming network follow different paths from Python into the browser.">
+  </picture>
+</a>
 
 **Follow a beetle through a recorded decision.** In [examples/anatomy.py](examples/anatomy.py), `record` asks [Engine.step](alife/core/runtime.py) to advance a world with one beetle. Its [antennae, legs and habitat](alife/habitats/detour.py) work with a steering controller. We run another copy with the touch readings hidden. [The file](docs/anatomy.json) contains both decisions, the resulting states and each next observation. The [viewer](docs/anatomy.js) reads the measurements and lets you compare the two cases. It also has recordings of a feeder and a hopper. To change the experiment, edit the example and run `python -m examples.anatomy --out docs/anatomy.json` in the full checkout.
 
@@ -67,7 +72,12 @@ To give an animal a new body, start with the [engine components](#what-belongs-w
 
 Consider Pip, the swimmer in the [pond](POND.md). Three programs cooperate. Python fits the network, an exporter keeps the parts needed for decisions, and a small JavaScript host runs the network inside each animal. Other experiments can stay in Python for the entire life.
 
-![The optical encoder learns from four images, then stays fixed during survival training. The final model is exported. The host allocates new internal state for each life.](results/guide/swim.png)
+<a href="https://26medias.github.io/artificial-life/brain.html#training">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/swim.png">
+    <img src="results/guide/swim.png" alt="The optical encoder learns from four images, then stays fixed during survival training. The final model is exported. The host allocates new internal state for each life.">
+  </picture>
+</a>
 
 1. [Predict contact](alife/experiments/looming.py). At every decision, four panoramas of 64 directions with six light readings per direction pass through a circular convolutional network. Its 16 values per direction and five contact scores per direction carry forward. The image reconstruction and touch signature outputs helped train the eye. We leave them out of the browser.
 2. [Learn to survive](alife/learning/risk.py). The [controller](alife/neural/risk.py) combines those 21 visual features and three recalled contact measurements for each direction. A neural regulator uses attention to pool information from the view. It receives three successive frames of pooled features, contact feedback and internal needs, together with the previous four concentrations. Its outputs drive [separate equations for accumulation and decay](alife/neural/regulation.py). Steering also gets direct access to the local features. The controller learns how to use these paths.
@@ -116,7 +126,12 @@ The [tests](tests/test_host.py) compare the host with the native engine using id
 
 ## What belongs where
 
-[![Each column shows one Python Engine step. Read down to see which sensor, controller, body and habitat turn a beetle, feed Nori or move a hopper. The step contains both a record of the decision and a new state.](results/guide/engine.png)](https://26medias.github.io/artificial-life/anatomy.html#build)
+<a href="https://26medias.github.io/artificial-life/anatomy.html#build">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/engine.png">
+    <img src="results/guide/engine.png" alt="One Python Engine step per animal. Follow the sensor, controller, body and habitat that turn a beetle, feed Nori or move a hopper. The step contains both a record of the decision and a new state.">
+  </picture>
+</a>
 
 [Choose a component and follow one step.](https://26medias.github.io/artificial-life/anatomy.html) The examples show how different classes implement the same four interfaces. An `Organism` supplies the first three plus an optional genome. All the organisms in one world share a habitat. The engine holds their requests until every group has finished choosing.
 

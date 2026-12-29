@@ -6,7 +6,12 @@ Nori is a little animal that feeds through the tips of its arms. A tip can feel 
 
 We gave a copy of Nori a fifth arm. On one shore **it never ate through that arm, yet it lived 34 steps longer**. Give it the very same arm on [the next shore](https://26medias.github.io/artificial-life/build.html?shore=2) and it dies on its first bite.
 
-[![Body editor and two runs on shore 3. The four-arm animal opens G. Its five-arm twin opens E. The new arm B never opens.](results/guide/build.png)](https://26medias.github.io/artificial-life/build.html)
+<a href="https://26medias.github.io/artificial-life/build.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/build.png">
+    <img src="results/guide/build.png" alt="Body editor and two runs on shore 3. The four-arm animal opens G. Its five-arm twin opens E. The new arm B never opens.">
+  </picture>
+</a>
 
 ## Try the change yourself
 
@@ -21,7 +26,12 @@ Letters keep each arm’s identity when you add or remove another. Nori’s orig
 
 On shore 3, B and A reach **the same patch**. The new arm adds a slightly different reading of that surface and a new action. The brain scores every arm with the same trained network. The total probability has to fit in one bar, so even a new option that goes unused can shift which other arm gets picked.
 
-[![Five local receptors feed a system with bodily readings and contact memory. The brain scores six options. The same draw at 70.33% falls in the G segment in the original and the E segment in the edited copy.](results/guide/draw.png)](https://26medias.github.io/artificial-life/build.html?step=4#chance)
+<a href="https://26medias.github.io/artificial-life/build.html?step=4#chance">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/draw.png">
+    <img src="results/guide/draw.png" alt="Five local receptors feed a system with bodily readings and contact memory. The brain scores six options. The same draw at 70.33% falls in the G segment in the original and the E segment in the edited copy.">
+  </picture>
+</a>
 
 On step 4 the host draws a number from zero to one. Think of it as a mark **70.33%** along the bar.
 
@@ -115,7 +125,12 @@ The last command compares 27 plans across 16 shores with the Python engine. The 
 
 [**Give two arms to 64 creatures →**](https://26medias.github.io/artificial-life/lineage.html#families) Keep the number of arms fixed this time. The angle between them is the only trait children inherit. At birth they have a 4% chance of growing a different shape.
 
-[![One inheritance cycle. A body determines where its tips can sample. The trained brain alternates arms, and changing the regrowth rate changes how long the body lives. Each step lived gives the parent another chance to pass on its angle.](results/guide/inheritance.png)](https://26medias.github.io/artificial-life/lineage.html)
+<a href="https://26medias.github.io/artificial-life/lineage.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/inheritance.png">
+    <img src="results/guide/inheritance.png" alt="One inheritance cycle. A body determines where its tips can sample. The trained brain alternates arms, and changing the regrowth rate changes how long the body lives. Each step lived gives the parent another chance to pass on its angle.">
+  </picture>
+</a>
 
 One child of a 90° parent grew opposite arms. You can [watch its first life](https://26medias.github.io/artificial-life/lineage.html?tree=quarter&born=1&member=55#families), then choose **Follow descendants**. Count the white rings. Do all its relatives have the same shape?
 

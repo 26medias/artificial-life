@@ -46,16 +46,20 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             resource("../../elsewhere", ROOT)
 
-    def test_readme_diagrams_have_readable_alternatives(self):
-        readme = (ROOT / "README.md").read_text()
-        diagrams = re.findall(r"<picture>(.*?)</picture>", readme, re.S)
-        self.assertTrue(diagrams)
-        for diagram in diagrams:
+    def test_diagrams_have_readable_alternatives(self):
+        docs = [*ROOT.glob("*.md"), *(ROOT / "research").glob("*.md")]
+        diagrams = [
+            (doc, figure)
+            for doc in docs
+            for figure in re.findall(r"<picture>(.*?)</picture>", doc.read_text(), re.S)
+        ]
+        self.assertIn(ROOT / "README.md", {doc for doc, _ in diagrams})
+        for doc, diagram in diagrams:
             image = dict(re.findall(r'(\w+)="([^"]*)"', diagram))
-            with self.subTest(figure=image.get("src")):
+            with self.subTest(document=doc.name, figure=image.get("src")):
                 self.assertTrue(image["alt"].strip())
                 self.assertIn("max-width", image["media"])
-                wide, narrow = (ROOT / image[k] for k in ("src", "srcset"))
+                wide, narrow = (doc.parent / image[k] for k in ("src", "srcset"))
                 self.assertEqual(wide.name, narrow.name)
                 for path, portrait in ((wide, False), (narrow, True)):
                     with path.open("rb") as png:

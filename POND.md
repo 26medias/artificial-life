@@ -32,7 +32,12 @@ The ring around Pip has 64 marks. Two of them receive light from the fruit. Each
 2. **A little aside**. The biter now lights up three eye directions. Their combined weight in the steering network is 4%.
 3. **Farther aside**. The same three readings now get 67%. Watch the arrow swing away. Take the biter away again. The request changes by 50°.
 
-![Two placements of Moss. Three red lines reach Pip’s eye in each picture. The gold arrow changes direction.](results/guide/sight.png)
+<a href="https://26medias.github.io/artificial-life/vivarium.html?eye=4">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/sight.png">
+    <img src="results/guide/sight.png" alt="Two placements of Moss. Three red lines reach Pip’s eye in each picture. The gold arrow changes direction.">
+  </picture>
+</a>
 
 Attention measures the share of weight the steering network gives each direction. An action can change through several parts of the network, including the way the eye encodes adjacent directions. To test the effect of an object, remove it and ask the whole network again. The [controlled comparison](research/line-of-sight.md) tests two angles on each side of a returning predator. It measures one decision. A turn can take multiple strokes.
 
@@ -66,9 +71,14 @@ This comparison changes one decision on Pip’s original path. Both calculations
 
 [Try First swim, Halfway and Near the end](https://26medias.github.io/artificial-life/brain.html#training). First swim loads the eye after its own training but before the rest of the network has learned to move. Halfway uses the connections after 600 updates. Near the end uses the ones after 1,100. In each case the research code saved a complete working network.
 
-![Two stages of training produce a small shared network. Each new individual gets its own body and fresh private memories.](results/guide/swim.png)
+<a href="https://26medias.github.io/artificial-life/brain.html#training">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/swim.png">
+    <img src="results/guide/swim.png" alt="Two stages of training produce a small shared network. Each new individual gets its own body and fresh private memories.">
+  </picture>
+</a>
 
-The falling line on the left means the eye got better at predicting touch. The rising line on the right means the swimmers survived longer in training. These plots show Pip’s run. We also tested [seven other brains](research/swimming.md). The number of encounters in which a bite memory saved the animal could fall even as training survival improved.
+The falling line in the first plot means the eye got better at predicting touch. The rising line in the second plot means the swimmers survived longer in training. These plots show Pip’s run. We also tested [seven other brains](research/swimming.md). The number of encounters in which a bite memory saved the animal could fall even as training survival improved.
 
 The replay starts in a quiet pool. We hold a swimmer still, give it a view of a biter and the sensation of an injury, then let the biter come back. Two copies get to swim. Only one retains the record of the bite. A push of 1.00 away means the request points directly away at full strength. A push of zero can still send the body sideways. Notice the delay between requesting a turn and swimming along the new path.
 
@@ -83,7 +93,12 @@ Use **Training updates** to visit every saved version. Choose **Brain** to chang
 3. Move back to the first stroke. Below the chase, read how much of signal 4 survived from the previous stroke and how much the brain added. Move ahead to see what happens after we stop intervening. While paused, use **Link to this move** to share [the instant the biter charges](https://26medias.github.io/artificial-life/brain.html?restore=4&move=13#signals).
 4. [Try Pip](https://26medias.github.io/artificial-life/brain.html?network=197011#signals). The same four seconds change the speed. Can both swimmers still get away?
 
-![Three recent snapshots of the senses and body feed a neural regulator. The fourth of four signals can alter how fast the swimmer is moving when the predator charges.](results/guide/endocrine.png)
+<a href="https://26medias.github.io/artificial-life/brain.html?restore=4#signals">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/endocrine.png">
+    <img src="results/guide/endocrine.png" alt="Three recent snapshots of the senses and body feed a neural regulator. The fourth of four signals can alter how fast the swimmer is moving when the predator charges.">
+  </picture>
+</a>
 
 The [study](research/second-chances.md) started with a puzzle. One brain escaped every time in a short test and never in the living pond. The [Node example](examples/second-chances.cjs) lets you exchange all four signals between those two lives.
 

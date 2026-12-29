@@ -25,7 +25,12 @@ Pip was the development case. The main comparison uses **seven other brains**, A
 
 ## What did they learn?
 
-[![The two training stages, the exported network and a swimmer that acquires its own memory of a bite.](../results/guide/swim.png)](../FRAMEWORK.md#how-a-trained-brain-reaches-a-simulation)
+<a href="../FRAMEWORK.md#how-a-trained-brain-reaches-a-simulation">
+  <picture>
+    <source media="(max-width: 680px)" srcset="../results/guide/narrow/swim.png">
+    <img src="../results/guide/swim.png" alt="The two training stages, the exported network and a swimmer that acquires its own memory of a bite.">
+  </picture>
+</a>
 
 The [eye](looming.md) learned to predict contact from four images. Then we froze it. We gave each new animal a way to record what it touched, a network to adjust four internal signals and a way to steer. We rewarded [staying alive](risk.md) with a small bonus for exploring different actions. Some meals injured the animal as well as feeding it.
 
