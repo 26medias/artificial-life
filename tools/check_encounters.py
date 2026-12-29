@@ -105,6 +105,19 @@ def test_scene(page, name, outcomes):
             button.click()
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(at(".ec-current h2")).to_have_text(result)
+            if name == "brain":
+                rates = {
+                    "never": "24.9%",
+                    "first": "25.7%",
+                    "aim": "26.3%",
+                    "rush": "50.8%",
+                    "gap": "34.2%",
+                }
+                expect(at("#all-fixed")).to_have_text("58.6%")
+                expect(at("#all-var")).to_have_text(rates[key])
+                expect(at("#pip-var")).to_have_text(
+                    "90.2%" if key == "rush" else "0.0%"
+                )
             if name == "nursery":
                 expect(at(".trace-life option")).to_have_count(
                     {"leave": 7, "rich": 31, "swap": 17, "stop": 6}[key]

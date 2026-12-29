@@ -253,9 +253,30 @@
       ],
     }[mode];
   }
+  let counts;
+  function evidence(mode) {
+    if (!counts) return;
+    const pip = counts.networks["197011"];
+    for (const [suffix, key] of [
+      ["fixed", "full"],
+      ["var", mode],
+    ]) {
+      const rates = [
+        ["pip", (100 * pip.escapes[key]) / pip.eligible],
+        ["all", counts.meanEscapePercent[key]],
+      ];
+      for (const [row, rate] of rates) {
+        const el = $(row + "-" + suffix);
+        el.style.setProperty("--rate", rate + "%");
+        el.textContent = rate.toFixed(1) + "%";
+      }
+    }
+    $("chosen-time").textContent = "Your timing · " + choices.get(mode);
+  }
   const player = Encounter.mount({
     steps: phases,
     choices: schedules,
+    select: evidence,
     initial: choices.has(params.get("use")) ? params.get("use") : "never",
     question: "When can your copy use the warning?",
     render(sceneData) {
@@ -274,6 +295,16 @@
       "<strong>Watch the yellow arrows.</strong> They show the direction and strength of each steering request. A white trail shows where the body actually went. These 39 moves take 3¼ seconds in <a href='vivarium.html'>Pip’s pond</a>. We’ve slowed them down here. The biter aims for one second before charging in a straight line.",
     more: "Trace a single decision",
   });
+  fetch("timing.json")
+    .then((r) => r.json())
+    .then((data) => {
+      counts = data;
+      evidence(player.choice);
+    })
+    .catch(() => {
+      $("chosen-time").textContent =
+        "The study has the escape rates for all six choices.";
+    });
 
   // One actual, fixed history. The first diagram always shows the very same
   // light in both readings. The change below is local to a single stroke.

@@ -48,6 +48,44 @@
         <a href="#measurements">Look inside a decision ↓</a>
       </div>
     </article>
+    <section class="wrap repeat" aria-labelledby="again-title">
+      <div>
+        <h2 id="again-title">How often did they escape?</h2>
+        <p>
+          We tried 256 new ponds per brain. We counted only swimmers that still
+          had a bite record on the return. The second row averages seven other
+          trained brains.
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/timing.md"
+            >Read the study ↗</a
+          >
+        </p>
+      </div>
+      <div id="repeat-values" aria-live="polite" aria-atomic="true">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Brain</th>
+              <th scope="col">Always on</th>
+              <th scope="col">Your timing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Pip</th>
+              <td id="pip-fixed">—</td>
+              <td id="pip-var">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Other brains</th>
+              <td id="all-fixed">—</td>
+              <td id="all-var">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="chosen-time"></p>
+      </div>
+    </section>
 
     <main id="measurements" class="wrap" aria-labelledby="inside">
       <div class="scene-intro">

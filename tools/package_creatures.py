@@ -21,6 +21,7 @@ FILES = (
     "docs/brain.html",
     "docs/brain.css",
     "docs/brain.js",
+    "docs/timing.json",
     "docs/pond-decision.js",
     "docs/surface-eye.js",
     "docs/vision.wasm",

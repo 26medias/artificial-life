@@ -457,3 +457,69 @@ main strong {
   left: max(94px, calc(31.58% + 3px));
   transform: translateX(-50%);
 }
+
+.repeat {
+  display: grid;
+  grid-template-columns: 1fr minmax(375px, 46%);
+  align-items: center;
+  gap: 50px;
+  padding: 0 0 26px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--book-stroke);
+}
+.repeat h2 {
+  font: 500 1.7rem/1.1 var(--book-display);
+  letter-spacing: -0.04em;
+}
+.repeat p {
+  color: var(--book-sub);
+  margin-top: 8px;
+  font-size: 0.94rem;
+}
+.repeat table {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  border-spacing: 6px;
+  table-layout: fixed;
+}
+.repeat th {
+  text-align: left;
+}
+.repeat th:not(:first-child),
+.repeat td {
+  text-align: center;
+}
+.repeat td {
+  background: linear-gradient(
+    to right,
+    #e9eadd var(--rate),
+    #fffdf9 var(--rate)
+  );
+  border-radius: 6px;
+  padding: 6px;
+  font-weight: 650;
+}
+.repeat td:last-child {
+  background: linear-gradient(
+    to right,
+    #bfe6d1 var(--rate),
+    #eef6ea var(--rate)
+  );
+}
+.repeat #chosen-time {
+  text-align: right;
+  color: var(--book-green);
+  font-size: 0.89rem;
+  font-weight: 600;
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .repeat {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .repeat table {
+    font-size: 0.88rem;
+  }
+}

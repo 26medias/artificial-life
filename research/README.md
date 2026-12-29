@@ -729,4 +729,6 @@ We copied a parent's last bite warning into a newborn. When the same color could
 
 ## 113 · When does a bite memory matter?
 
-[Experiment design](timing-design.md)
+We hid a bite warning for one second. Across seven other trained brains, 50.8% escaped on average when the gap came while the biter aimed. Only 34.2% escaped when it came as the charge started. One brain never escaped even with the warning. [Try the same sight with a different memory](https://26medias.github.io/artificial-life/brain.html#measurements).
+
+[Study](timing.md) · [Design](timing-design.md) · [Measurements](../results/timing/)

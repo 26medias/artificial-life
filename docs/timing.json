@@ -1,0 +1,306 @@
+{
+  "networks": {
+    "197011": {
+      "eligible": 254,
+      "excluded": 2,
+      "escapes": {
+        "full": 226,
+        "never": 0,
+        "first": 0,
+        "aim": 0,
+        "rush": 229,
+        "gap": 0
+      },
+      "rushVsGap": {
+        "firstOnly": 229,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 25,
+        "points": 90.15748031496064
+      },
+      "fullVsNever": {
+        "firstOnly": 226,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 28,
+        "points": 88.97637795275591
+      },
+      "fullVsAim": {
+        "firstOnly": 226,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 28,
+        "points": 88.97637795275591
+      },
+      "angles": 254,
+      "medianDegrees": 4.653967070036735,
+      "medianStrengthChange": 0.4139575624606538
+    },
+    "197017": {
+      "eligible": 254,
+      "excluded": 2,
+      "escapes": {
+        "full": 0,
+        "never": 0,
+        "first": 0,
+        "aim": 0,
+        "rush": 0,
+        "gap": 0
+      },
+      "rushVsGap": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 254,
+        "points": 0.0
+      },
+      "fullVsNever": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 254,
+        "points": 0.0
+      },
+      "fullVsAim": {
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 254,
+        "points": 0.0
+      },
+      "angles": 254,
+      "medianDegrees": 176.0681622926041,
+      "medianStrengthChange": 0.15646890777300249
+    },
+    "197029": {
+      "eligible": 256,
+      "excluded": 0,
+      "escapes": {
+        "full": 174,
+        "never": 0,
+        "first": 0,
+        "aim": 0,
+        "rush": 163,
+        "gap": 130
+      },
+      "rushVsGap": {
+        "firstOnly": 37,
+        "secondOnly": 4,
+        "both": 126,
+        "neither": 89,
+        "points": 12.890625
+      },
+      "fullVsNever": {
+        "firstOnly": 174,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 82,
+        "points": 67.96875
+      },
+      "fullVsAim": {
+        "firstOnly": 174,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 82,
+        "points": 67.96875
+      },
+      "angles": 247,
+      "medianDegrees": 3.5006175967736946,
+      "medianStrengthChange": 0.5565393318019772
+    },
+    "197037": {
+      "eligible": 256,
+      "excluded": 0,
+      "escapes": {
+        "full": 232,
+        "never": 173,
+        "first": 188,
+        "aim": 221,
+        "rush": 236,
+        "gap": 222
+      },
+      "rushVsGap": {
+        "firstOnly": 14,
+        "secondOnly": 0,
+        "both": 222,
+        "neither": 20,
+        "points": 5.46875
+      },
+      "fullVsNever": {
+        "firstOnly": 64,
+        "secondOnly": 5,
+        "both": 168,
+        "neither": 19,
+        "points": 23.046875
+      },
+      "fullVsAim": {
+        "firstOnly": 13,
+        "secondOnly": 2,
+        "both": 219,
+        "neither": 22,
+        "points": 4.296875
+      },
+      "angles": 256,
+      "medianDegrees": 4.912123424785578,
+      "medianStrengthChange": 0.10596032003689726
+    },
+    "197049": {
+      "eligible": 255,
+      "excluded": 1,
+      "escapes": {
+        "full": 177,
+        "never": 155,
+        "first": 154,
+        "aim": 158,
+        "rush": 175,
+        "gap": 159
+      },
+      "rushVsGap": {
+        "firstOnly": 21,
+        "secondOnly": 5,
+        "both": 154,
+        "neither": 75,
+        "points": 6.2745098039215685
+      },
+      "fullVsNever": {
+        "firstOnly": 35,
+        "secondOnly": 13,
+        "both": 142,
+        "neither": 65,
+        "points": 8.627450980392156
+      },
+      "fullVsAim": {
+        "firstOnly": 23,
+        "secondOnly": 4,
+        "both": 154,
+        "neither": 74,
+        "points": 7.450980392156863
+      },
+      "angles": 255,
+      "medianDegrees": 4.314507666136189,
+      "medianStrengthChange": 0.14143233108646436
+    },
+    "197061": {
+      "eligible": 256,
+      "excluded": 0,
+      "escapes": {
+        "full": 184,
+        "never": 0,
+        "first": 0,
+        "aim": 0,
+        "rush": 159,
+        "gap": 6
+      },
+      "rushVsGap": {
+        "firstOnly": 153,
+        "secondOnly": 0,
+        "both": 6,
+        "neither": 97,
+        "points": 59.765625
+      },
+      "fullVsNever": {
+        "firstOnly": 184,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 72,
+        "points": 71.875
+      },
+      "fullVsAim": {
+        "firstOnly": 184,
+        "secondOnly": 0,
+        "both": 0,
+        "neither": 72,
+        "points": 71.875
+      },
+      "angles": 256,
+      "medianDegrees": 0.6463908729304875,
+      "medianStrengthChange": 0.2644969308308322
+    },
+    "197071": {
+      "eligible": 256,
+      "excluded": 0,
+      "escapes": {
+        "full": 168,
+        "never": 110,
+        "first": 106,
+        "aim": 82,
+        "rush": 110,
+        "gap": 85
+      },
+      "rushVsGap": {
+        "firstOnly": 48,
+        "secondOnly": 23,
+        "both": 62,
+        "neither": 123,
+        "points": 9.765625
+      },
+      "fullVsNever": {
+        "firstOnly": 90,
+        "secondOnly": 32,
+        "both": 78,
+        "neither": 56,
+        "points": 22.65625
+      },
+      "fullVsAim": {
+        "firstOnly": 89,
+        "secondOnly": 3,
+        "both": 79,
+        "neither": 85,
+        "points": 33.59375
+      },
+      "angles": 256,
+      "medianDegrees": 0.8808442813362696,
+      "medianStrengthChange": 0.2160446846210804
+    },
+    "197079": {
+      "eligible": 256,
+      "excluded": 0,
+      "escapes": {
+        "full": 115,
+        "never": 8,
+        "first": 12,
+        "aim": 9,
+        "rush": 67,
+        "gap": 11
+      },
+      "rushVsGap": {
+        "firstOnly": 60,
+        "secondOnly": 4,
+        "both": 7,
+        "neither": 185,
+        "points": 21.875
+      },
+      "fullVsNever": {
+        "firstOnly": 109,
+        "secondOnly": 2,
+        "both": 6,
+        "neither": 139,
+        "points": 41.796875
+      },
+      "fullVsAim": {
+        "firstOnly": 107,
+        "secondOnly": 1,
+        "both": 8,
+        "neither": 140,
+        "points": 41.40625
+      },
+      "angles": 256,
+      "medianDegrees": 177.20777260493293,
+      "medianStrengthChange": 0.3565660725046137
+    }
+  },
+  "trainingRuns": 7,
+  "meanEscapePercent": {
+    "full": 58.632484243697476,
+    "never": 24.922312675070028,
+    "first": 25.703343837535012,
+    "aim": 26.262254901960784,
+    "rush": 50.81954656862745,
+    "gap": 34.24238445378151
+  },
+  "meanPoints": 16.57716211484594,
+  "interval": [
+    5.69546568627451,
+    32.034751400560225
+  ]
+}

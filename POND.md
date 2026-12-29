@@ -30,7 +30,7 @@ The first pond was chosen to make the difference easy to see. After you interven
 
 This comparison changes one decision on Pip’s original path. Both calculations begin with the same recent sights and internal state. Scrub to decision 1. The difference in aim is less than 1° there, although the strengths are quite different.
 
-[Change the timing across the chase](https://26medias.github.io/artificial-life/brain.html). Now each decision affects the swimmer’s next view. A copy that can use the warning only while the biter aims gets bitten on move 27. Restore the warning when the biter charges instead, and this particular swimmer escapes. The [test plan](research/timing-design.md) explains how we check whether that timing matters in other ponds.
+[Change the timing across the chase](https://26medias.github.io/artificial-life/brain.html). Now each decision affects the swimmer’s next view. A copy that can use the warning only while the biter aims gets bitten on move 27. Restore the warning when the biter charges instead, and this particular swimmer escapes. In [256 new ponds](research/timing.md), we hid the warning for one second at a time. Across seven other trained brains, 50.8% escaped on average when the interruption came during aiming and 34.2% when it came as the charge began. One of those brains never escaped under any of the six settings.
 
 ## Things you can change
 

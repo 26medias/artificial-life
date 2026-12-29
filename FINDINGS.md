@@ -191,6 +191,8 @@ One visitor gave a meal. A second visitor caused an injury. When they [returned 
 
 ### Avoiding a second collision
 
+**When does the memory help?** We hid one bite memory for one second. Across seven trained brains, an average of 50.8% escaped if the interruption came while the biter aimed. Just 34.2% escaped if it came as the charge started. [Freeze a decision](https://26medias.github.io/artificial-life/brain.html#measurements) · [See the timing comparison](research/timing.md)
+
 First the creature has to see an approach coming. Then it needs a reason to dodge. With four pictures and a record of an earlier injury, many creatures escaped. A faster return or a near miss could expose a costly mistake.
 
 [Test the eye](https://26medias.github.io/artificial-life/vision.html) · [When dodging hurts](research/passing.md)
