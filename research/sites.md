@@ -89,7 +89,7 @@ The planned tests also included opposite diagonal sites, sites at right angles a
 
 The original comparison reuses eleven trained pairs. The intervals resample those pairs 32,768 times and are pointwise. We include all misses. The additional approaches reuse the same policies. The five selected policies were identified by an extreme outcome. Results for them are descriptive.
 
-The nutrient locations in the volume lie on a plane and the body can leave it. The test supplies past intake, makes both sites easy to reach and uses sudden reserve changes. A simple designed strategy can solve the main arrangement perfectly. High scores say little about finding unknown resources, surviving, naturally choosing such routes or learning path integration without help. [Other controller architectures](comparators-design.md) address some of these limits.
+The nutrient locations in the volume lie on a plane and the body can leave it. The test supplies past intake, makes both sites easy to reach and uses sudden reserve changes. A simple designed strategy can solve the main arrangement perfectly. High scores say little about finding unknown resources, surviving, naturally choosing such routes or learning path integration without help. [Other controller architectures](comparators.md) address some of these limits.
 
 ## Reproduce
 

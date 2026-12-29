@@ -54,7 +54,7 @@ Leave calibration and measurement intact. Remove only the two projections onto t
 | Volume | Reverse | 1.70% | 0% | 0% | 0% |
 | Volume | Uniform | 7.01% | 0.09% | 0.001% | <0.001% |
 
-After erasure even discovery suffered. Random movement found both nutrients more often than the impaired policies but seldom kept both reserves positive. The intervention changes all subsequent experience. It tests whether these **fitted policies** depend on the features. Training from birth without them is a [separate comparison](comparators-design.md).
+After erasure even discovery suffered. Random movement found both nutrients more often than the impaired policies but seldom kept both reserves positive. The intervention changes all subsequent experience. It tests whether these **fitted policies** depend on the features. Training from birth without them is a [separate comparison](comparators.md).
 
 ## Every start
 

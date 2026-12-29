@@ -711,7 +711,9 @@ A creature has eaten two different foods in two places. When we changed which fo
 
 ## 109 · Does a navigator need help keeping track of its steps?
 
-[Experiment design](comparators-design.md)
+One animal found both foods in thirteen moves. Another took 550 moves to find its first meal, then ate 45 more times. Which brain kept both stores from running empty? Across eleven comparisons the best results came from tracking **direction as well as distance** since a meal. We built the movement record into that brain. Training taught it how to use the record.
+
+[Study](comparators.md) · [Design](comparators-design.md) · [Measurements](../results/comparators/)
 
 ## 110 · Can incoming motion hide a learned ability to respond to need?
 

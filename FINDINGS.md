@@ -380,6 +380,10 @@ Often the animal kept going and found another copy of the same meal. When we rem
 
 What if a creature [trains with only one of each supply](research/homing.md)? Keeping the same initial weights and number of experiences raised its mean lower store on a fresh open plane from 1.19% to **44.13%**. Every one of the eleven follow-up pairs improved, even on the original repeating ground. In three dimensions the average rose from 0.02% to 13.55%.
 
+[What if we put four different brains in the same body?](research/comparators.md) One tracked how far each meal was and which way it lay. Another could track distances only. The first kept both food stores above zero on **68%** of steps in the second half of a long trip. The second did so on less than 0.1%. We supplied the machinery for tracking motion. Training determined what each brain did with that information.
+
+[![The first creature eats almost immediately, then misses out for hundreds of steps. The fourth is slow to find food but returns to it repeatedly.](results/comparators/journey.png)](research/comparators.md)
+
 When the same creature needs a different nutrient, [does it change direction](research/sites.md)? Five fixed-trained brains kept moving to the site ahead even when they needed the other one. With both sites to the sides, they reached the right one in 71.52% of returns and the wrong one in 4.53%. [Try the test on your own policy](PROBES.md).
 
 [What if we change just one reading of the last movement?](research/heading.md) In a new group of 24 brains we kept the actual path and gave the network the feeling of coming in sideways at its first choice. Both copies reached their own needed site in 83% of pairs, up from 51%. Changing only the record of the last command gave 44%.

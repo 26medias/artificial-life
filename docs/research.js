@@ -12,7 +12,7 @@
   const url = new URL(location.href);
   const flocking = "6 18 42 43 44 62 65 70 72 74 75 82";
   const endocrine = "8 12 20 23 28 29 34 35 47 53 55 64 77 78 79 80 88 89 92";
-  const navigation = "21 94 95 96 97 98 99 100 102 104 108 110 111";
+  const navigation = "21 94 95 96 97 98 99 100 102 104 108 109 110 111";
   const avoidance =
     "9 10 13 20 25 46 53 55 57 59 77 88 89 101 103 105 107 112 113";
   const terms = {
@@ -26,8 +26,8 @@
     route: navigation,
     routes: navigation,
     homing: navigation,
-    odometry: "100 102 104 108 110 111",
-    hunger: "78 79 80 81 83 84 85 86 87 88 89 90 93 107 108 110 111",
+    odometry: "100 102 104 108 109 110 111",
+    hunger: "78 79 80 81 83 84 85 86 87 88 89 90 93 107 108 109 110 111",
     pebble: "112",
     newborn: "11 24 37 38 39 85 87 91 92 105 106 112",
     imitation: "40 41 101 103",
