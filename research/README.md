@@ -670,3 +670,7 @@ With two visitors on opposite paths, a vulnerable creature made first contact wi
 ## 109 · What does an explicit displacement record buy a learner?
 
 [Experiment design](comparators-design.md)
+
+## 110 · Can incoming motion hide a learned ability to respond to need?
+
+[Experiment design](heading-design.md)

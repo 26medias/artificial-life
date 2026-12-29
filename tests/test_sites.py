@@ -16,9 +16,25 @@ from alife.experiments import sites as study
 from alife.neural.odometry import MotionController
 from alife.probes import sites as p
 from tests.test_tiles import models
+from tools import inspect_release as release
 
 
 class Host(unittest.TestCase):
+    def test_direction_control_changes_only_the_guided_approach(self):
+        variants = release.approach(823, 17)
+        for f, r, s in zip(*variants.values(), strict=True):
+            self.assertEqual(f.guide[:-4], r.guide[:-4])
+            self.assertEqual(sorted(f.guide), sorted(r.guide))
+            for t in (r, s):
+                self.assertEqual(f, replace(t, guide=f.guide))
+            for t, expected in ((f, 0), (r, 1), (s, 2)):
+                self.assertEqual(t.arrival([t.guide[-1]] * p.MOVES), expected)
+                self.assertEqual(sum(sum(obs.intake) for obs in t.guide_frames(0)), 2)
+        with self.assertRaises(ValueError):
+            release.variations(
+                p.draw(random.Random(18), shape="corner"), random.Random(18)
+            )
+
     def test_arrivals_origin_and_intake_follow_executed_commands(self):
         for d in (2, 3):
             for shape in p.SHAPES:

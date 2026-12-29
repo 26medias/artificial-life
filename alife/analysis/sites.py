@@ -200,7 +200,7 @@ def outcomes(row):
     return out
 
 
-def inspect(trials, archives, *, independent=False):
+def inspect(trials, archives, *, independent=False, locations=False):
     expected = {f"{a}.{b}" for a in FITS for b in ARMS} | set(p.MODES)
     if set(archives) != expected:
         raise ValueError("Missing trained or designed policy")
@@ -223,6 +223,9 @@ def inspect(trials, archives, *, independent=False):
             if not other.equal(who):
                 raise ValueError("Independent arrival geometry disagrees")
         row = outcomes(who)
+        if locations:
+            row["first_site"] = float((who == 0).double().mean())
+            row["second_site"] = float((who == 1).double().mean())
         if hide and (row["score"] or row["both"] or row["opposite"]):
             raise ValueError("A reserve-independent policy scored a preference")
         for name, value in row.items():
