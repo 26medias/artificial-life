@@ -24,7 +24,14 @@ class Download(TestCase):
                     url = urlsplit(ref)
                     if not url.scheme and url.path:
                         self.assertIn(url.path, names)
-            for path in ("docs/vivarium.html", "docs/nursery.html", "docs/pond.css"):
+            for path in (
+                "docs/vivarium.html",
+                "docs/nursery.html",
+                "docs/brain.html",
+                "docs/brain.css",
+                "docs/pond.css",
+                "docs/encounter.css",
+            ):
                 page = kit.read(path).decode()
                 refs = re.findall(r'(?:src|href)="([^"]+)"', page)
                 refs.extend(re.findall(r'url\("?([^)"\s]+)"?\)', page))

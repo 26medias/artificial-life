@@ -12,16 +12,18 @@ Start with one creature. At each step, let it observe the scene, ask its brain f
 
 ## Try the kit
 
-The kit contains eight trained brains, the code that runs them, four examples you can run without graphics and two browser worlds. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
+The kit contains eight trained brains, the code that runs them, six examples you can run without graphics, two browser worlds and an interactive brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
 node examples/pond.cjs        # watch what changes when Pip forgets a bite
 node examples/visitor.cjs     # let a visitor return after feeding or hurting an animal
 node examples/decision.cjs    # examine a single choice
 node examples/vivarium.cjs    # follow several families
+node examples/family-tree.cjs # export Mica’s four family trees as JSON
+node examples/timing.cjs      # hide one bite memory at different times
 ```
 
-For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimmer](POND.md) or `nursery.html` to [compare populations](VIVARIUM.md#run-locally). All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
+For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimmer](POND.md), `brain.html` to [step through one decision](POND.md#inside-a-decision) or `nursery.html` to [compare populations](VIVARIUM.md#run-locally). All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
 
 ## Try a return
 

@@ -219,6 +219,7 @@ const CreatureBrain = (() => {
         draw,
         connections = null,
         blockRecall = false,
+        omitRecord = null,
         diagnostics = false,
       } = {},
     ) {
@@ -233,6 +234,10 @@ const CreatureBrain = (() => {
       )
         throw new RangeError("Use a motor draw in [0, 1)");
       const book = write(state.book, obs, data.match);
+      // An experimental interruption affects reading only. If new evidence
+      // replaces the entry, the new one has its own identity and is readable.
+      const readable =
+        omitRecord === null ? book : book.filter((e) => e !== omitRecord);
       const z = encode(state.panoramas, image);
       const local = new Array(rays),
         attention = zeros(rays).fill(-Infinity);
@@ -254,7 +259,7 @@ const CreatureBrain = (() => {
         const normalized = unit(light);
         const recalled = blockRecall
           ? [0, 0, 0]
-          : recall(book, normalized, data.scale);
+          : recall(readable, normalized, data.scale);
         const latent = z.subarray(r * 16, r * 16 + 16);
         const x = Array.from(latent, (v) => Math.tanh(v / 2));
         for (const v of predict(latent)) x.push(Math.tanh(v / 6));
@@ -316,7 +321,14 @@ const CreatureBrain = (() => {
       const next = { panoramas, history, pool, book };
       const result = { action, probabilities, state: next, attention: focus };
       if (diagnostics)
-        Object.assign(result, { drive, glandAttention, records, bias, logits });
+        Object.assign(result, {
+          drive,
+          glandAttention,
+          records,
+          bias,
+          logits,
+          encoded: Array.from(z),
+        });
       return result;
     }
     return { initial, validate, step, commands, axes, seed: data.seed };

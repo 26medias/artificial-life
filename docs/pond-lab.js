@@ -66,7 +66,8 @@ const PondLab = (() => {
     approach(s) {
       const { target, id } = s.hunter;
       if (
-        !s.recall || get(s,target).feedback[1]>0 ||
+        !s.recall ||
+        get(s, target).feedback[1] > 0 ||
         !get(s, target).memory.book.some((e) => matches(e, s.hunter))
       )
         return;
@@ -196,6 +197,15 @@ const PondLab = (() => {
       throw Error("This pond has out-of-order events.");
     return life;
   }
-  return { Life, get, compareSteps, compare, restoreSteps, tapeFormat };
+  return {
+    Life,
+    get,
+    matches,
+    forget,
+    compareSteps,
+    compare,
+    restoreSteps,
+    tapeFormat,
+  };
 })();
 if (typeof module !== "undefined") module.exports = PondLab;

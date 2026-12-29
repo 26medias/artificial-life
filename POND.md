@@ -18,6 +18,20 @@ Let the pond run once without touching it. If you prefer reduced motion, press *
 
 The first pond was chosen to make the difference easy to see. After you intervene, events can take a different course. The comparison becomes available after a biter returns to a swimmer that remembers being hurt. If the first attack misses, there’s no bite to remember yet.
 
+## Inside a decision
+
+[Open Pip’s working brain](https://26medias.github.io/artificial-life/brain.html#measurements). The biter has appeared for a second time. Pip gets twelve chances to move while the biter aims. On decision 13 the biter charges. Freeze that instant and try **Hide it**.
+
+1. **Eye.** Three of the 64 directions pick up the biter. Each one measures the same six bands of light with or without the warning. The trained visual encoder reads four frames together.
+2. **Memory.** A touch left behind a light pattern and the injury Pip sustained. The current pattern matches. Blocking this one lookup leaves the fruit memory in place.
+3. **Signals.** Four internal levels change gradually. They help the brain carry information from one decision to the next. You can see each level before and after the update.
+4. **Steering.** The same view leads to two requests about 150° apart. The arrow shows the weighted sum of eight compass directions and resting. The percentage measures how strong the combined push is, relative to putting all the weight on a single direction.
+5. **Body.** A swimmer can turn only about 25° in a stroke. Look at the direction of Pip’s nose, then the yellow arrow. Moving takes time.
+
+This comparison changes one decision on Pip’s original path. Both calculations begin with the same recent sights and internal state. Scrub to decision 1. The difference in aim is less than 1° there, although the strengths are quite different.
+
+[Change the timing across the chase](https://26medias.github.io/artificial-life/brain.html). Now each decision affects the swimmer’s next view. A copy that can use the warning only while the biter aims gets bitten on move 27. Restore the warning when the biter charges instead, and this particular swimmer escapes. The [test plan](research/timing-design.md) explains how we check whether that timing matters in other ponds.
+
 ## Things you can change
 
 | Try this | Watch for |

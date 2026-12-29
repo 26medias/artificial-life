@@ -18,6 +18,10 @@ FILES = (
     "VIVARIUM.md",
     "POND.md",
     "docs/creature-brain.js",
+    "docs/brain.html",
+    "docs/brain.css",
+    "docs/brain.js",
+    "docs/pond-decision.js",
     "docs/surface-eye.js",
     "docs/vision.wasm",
     "docs/living-world.js",
@@ -48,6 +52,7 @@ FILES = (
     "examples/visitor.cjs",
     "examples/vivarium.cjs",
     "examples/pond.cjs",
+    "examples/timing.cjs",
     "examples/family-tree.cjs",
     *(
         f"docs/brains/{n}.json"
@@ -73,8 +78,16 @@ def entry(root, path):
         data = re.sub(r"\]\(([^)]+)\)", reference, data.decode()).encode()
         if path == "HOSTING.md":
             target = "README.md"
-    if path in ("docs/vivarium.html", "docs/nursery.html", "docs/encounter.js"):
+    if path in (
+        "docs/vivarium.html",
+        "docs/nursery.html",
+        "docs/brain.html",
+        "docs/encounter.js",
+    ):
         data = data.replace(b'href="index.html', f'href="{SITE}'.encode())
+        data = data.replace(
+            b'href="glossary.html', f'href="{SITE}glossary.html'.encode()
+        )
     return target, data
 
 

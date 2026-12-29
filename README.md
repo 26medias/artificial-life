@@ -44,7 +44,9 @@ The [Python framework](alife/core/) runs many worlds together using PyTorch, a l
 
 Pip’s eye measures light in 64 directions. A **visual encoder** turns four recent images into a compact description of motion. **Contact memory** supplies a different kind of information. Has anything that looked like this touched me before? What happened?
 
-![Pip’s neural controller. A visual encoder and contact memory provide information for each direction. A neural regulator uses recent sensory and body signals to adjust four slowly changing concentrations. These influence the steering network together with the view and recalled contacts.](results/guide/brain.png)
+[![Pip’s neural controller. A visual encoder and contact memory provide information for each direction. A neural regulator uses recent sensory and body signals to adjust four slowly changing concentrations. These influence the steering network together with the view and recalled contacts.](results/guide/brain.png)](https://26medias.github.io/artificial-life/brain.html#measurements)
+
+[**Step through the working brain →**](https://26medias.github.io/artificial-life/brain.html#measurements) Start on decision 13, when the biter charges. Choose **Hide it**. The same light reaches the eye, yet the brain’s steering request swings about 150°. Select **Body** to see why the swimmer can’t turn that far in one stroke. On [the first decision](https://26medias.github.io/artificial-life/brain.html?step=1#measurements), both versions aim almost exactly the same way.
 
 The internal signals work a little like hormones. A small neural network adjusts them, and each fades over time. A change in hunger can therefore influence how the swimmer responds to the same sight. The [training experiment](research/risk.md) rewarded survival. We didn’t tell the network which way to turn when it saw a particular color.
 

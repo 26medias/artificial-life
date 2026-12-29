@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta
+      name="description"
+      content="Look through a swimmer’s eye. Hide a bite memory for one second or a single decision and see how a neural network changes the next stroke."
+    />
+    <title>Inside Pip’s brain · Artificial Life</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="brain.css" />
+    <script defer src="surface-eye.js"></script>
+    <script defer src="creature-brain.js"></script>
+    <script defer src="pond-world.js"></script>
+    <script defer src="pond-lab.js"></script>
+    <script defer src="pond-decision.js"></script>
+    <script defer src="pond-art.js"></script>
+    <script defer src="encounter.js"></script>
+    <script defer src="brain.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" alt="" width="28" height="28" />Artificial
+          Life</a
+        >
+        <nav>
+          <a href="vivarium.html">Pip’s pond</a>
+          <a href="#measurements">Inside the brain</a>
+          <a href="index.html#experiments">Experiments</a>
+          <a href="glossary.html">Glossary</a>
+        </nav>
+      </div>
+    </header>
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">When does Pip need <em>a memory?</em></h1>
+          <p>
+            A biter hurt Pip and has come back. The top swimmer can always read
+            the memory of the bite. Choose when the bottom swimmer can use it.
+          </p>
+        </div>
+        <a href="#measurements">Look inside a decision ↓</a>
+      </div>
+    </article>
+
+    <main id="measurements" class="wrap" aria-labelledby="inside">
+      <div class="scene-intro">
+        <div>
+          <p class="kicker">Inside Pip’s brain</p>
+          <h2 id="inside">What makes Pip <em>turn?</em></h2>
+          <p>
+            Freeze Pip at one moment in the chase. Keep the same sights, hunger,
+            injury and recent history. Let the brain make just
+            <strong>one decision</strong> with or without the warning.
+          </p>
+        </div>
+        <a href="#watch">Watch the chase ↑</a>
+      </div>
+      <noscript
+        >Enable JavaScript to run Pip’s brain. You can also
+        <a href="https://github.com/26medias/artificial-life#inside-pips-brain"
+          >read the illustrated guide</a
+        >.</noscript
+      >
+      <div class="choice" id="moment">
+        <div class="moments">
+          <label for="brain-step"
+            >Decision <output id="at">13</output> of 39</label
+          >
+          <input
+            id="brain-step"
+            aria-label="Pip’s decision"
+            type="range"
+            min="1"
+            max="39"
+            step="1"
+            value="13"
+          />
+          <div class="marks">
+            <button data-tick="1">First sight</button
+            ><button data-tick="13">Charge</button
+            ><button data-tick="39">Escape</button>
+          </div>
+        </div>
+        <div
+          class="switcher"
+          role="group"
+          aria-label="Read the bite memory for this decision"
+        >
+          <button id="with" aria-pressed="true">Use the warning</button>
+          <button id="without" aria-pressed="false">Hide it</button>
+        </div>
+      </div>
+
+      <div
+        class="path"
+        role="group"
+        aria-label="Choose a part of the creature to explore"
+      >
+        <button data-part="eye" aria-pressed="false">
+          <span>1 · Eye</span><canvas aria-hidden="true"></canvas
+          ><strong></strong>
+        </button>
+        <button data-part="book" aria-pressed="false">
+          <span>2 · Memory</span><canvas aria-hidden="true"></canvas
+          ><strong></strong>
+        </button>
+        <button data-part="pool" aria-pressed="false">
+          <span>3 · Signals</span><canvas aria-hidden="true"></canvas
+          ><strong></strong>
+        </button>
+        <button data-part="motor" aria-pressed="true">
+          <span>4 · Steering</span><canvas aria-hidden="true"></canvas
+          ><strong></strong>
+        </button>
+        <button data-part="body" aria-pressed="false">
+          <span>5 · Body</span><canvas aria-hidden="true"></canvas
+          ><strong></strong>
+        </button>
+      </div>
+      <p class="reading">
+        Select any part to explore it. The steering network combines sight and
+        memory with the four slow signals.
+      </p>
+      <section class="focus" aria-labelledby="part-name">
+        <div class="scope">
+          <canvas
+            id="inside-view"
+            role="img"
+            aria-describedby="detail-key"
+            width="1100"
+            height="600"
+          ></canvas>
+          <div class="scope-key" id="detail-key"></div>
+        </div>
+        <div class="scope-notes" aria-live="polite" aria-atomic="true">
+          <p id="station" class="kicker"></p>
+          <h3 id="part-name">Loading Pip’s brain…</h3>
+          <p id="explanation"></p>
+          <p id="difference"></p>
+          <button type="button" id="next-part">Next part →</button>
+        </div>
+      </section>
+      <details class="raw">
+        <summary>See the numbers behind this decision</summary>
+        <p>
+          The trained network runs locally. Only the availability of one bite
+          record differs here. The diagram follows the same code as
+          <a href="vivarium.html">the live pond</a>.
+        </p>
+        <div id="raw-content"></div>
+        <p>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/docs/creature-brain.js"
+            >Read the neural controller ↗</a
+          >
+          ·
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/docs/pond-decision.js"
+            >See how we pause a decision ↗</a
+          >
+        </p>
+      </details>
+      <div id="more">
+        <h2>How much was learned?</h2>
+        <p>
+          We wrote the optics, memory storage and body mechanics. We also
+          programmed the biter’s charge. Training in other worlds taught this
+          brain to steer and adjust four internal signals. In this pond, Pip’s
+          connections stay fixed. The record of what hurt Pip comes from its own
+          life.
+        </p>
+        <p>
+          <a
+            href="https://github.com/26medias/artificial-life#how-a-creature-works"
+            >See the architecture diagrams ↗</a
+          >
+          ·
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/POND.md"
+            >How the pond works ↗</a
+          >
+          · <a href="index.html#experiments">Other experiments →</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

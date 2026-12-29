@@ -581,6 +581,7 @@ const PondWorld = (() => {
     resolve,
     sense,
     retina,
+    command,
     decide,
     muscles,
     known,

@@ -7,6 +7,13 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8738/"
 CASES = {
+    "brain": {
+        "never": "The warning helped.",
+        "first": "One move wasn’t enough.",
+        "aim": "A good start, then a bite.",
+        "rush": "Both got away.",
+        "gap": "A late warning.",
+    },
     "nursery": {
         "leave": "No descendants left.",
         "rich": "Seven descendants alive.",
@@ -174,6 +181,48 @@ def test_scene(page, name, outcomes):
     at(".ec-links a").first.click()
     expect(at("#measurements")).to_be_attached()
     assert page.url.endswith("#measurements")
+    if name == "brain":
+        at('[data-tick="13"]').click()
+        motor = at('[data-part="motor"]')
+        expect(motor).to_contain_text("45% down left")
+        expect(at("#part-name")).to_contain_text("150°")
+        at("#without").click()
+        expect(motor).to_contain_text("59% right")
+        expect(at('[data-part="book"]')).to_contain_text("Bite hidden")
+        at(".raw summary").click()
+        expect(at("#raw-content tbody")).to_have_count(4)
+        expect(at("#raw-content table").first.locator("td").nth(2)).to_have_text(
+            "0.909"
+        )
+        expect(at("#raw-content table").first.locator("td").nth(3)).to_have_text(
+            "0.000"
+        )
+        for width in (1240, 912, 750, 600, 390, 320):
+            page.set_viewport_size({"width": width, "height": 890})
+            for key in ("eye", "book", "pool", "body", "motor"):
+                part = at(f'[data-part="{key}"]')
+                part.click()
+                expect(part).to_have_attribute("aria-pressed", "true")
+                expect(at("#explanation")).not_to_be_empty()
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth<=innerWidth"
+                ), (width, key)
+        at('[data-tick="1"]').click()
+        expect(motor).to_contain_text("47% left")
+        at("#with").click()
+        expect(motor).to_contain_text("83% left")
+        at("#brain-step").press("End")
+        expect(at("#at")).to_have_text("39")
+        at("#next-part").click()
+        expect(at('[data-part="body"]')).to_have_attribute("aria-pressed", "true")
+        page.goto(
+            BASE + "brain.html?use=rush&step=4&part=eye&warning=off#measurements",
+            wait_until="networkidle",
+        )
+        expect(at('[data-setting="rush"]')).to_have_attribute("aria-pressed", "true")
+        expect(at("#without")).to_have_attribute("aria-pressed", "true")
+        expect(at('[data-part="eye"]')).to_have_attribute("aria-pressed", "true")
+        expect(at("#at")).to_have_text("4")
     if name == "nursery":
         for key in outcomes:
             at(f'[data-setting="{key}"]').click()
