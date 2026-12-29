@@ -3,11 +3,37 @@ const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const test = require("node:test");
 const R = require("../docs/recording.js");
+const Guide = require("../docs/recording-guide.js");
 function read(name) {
   return JSON.parse(
     readFileSync(resolve(__dirname, "../docs/records", name), "utf8"),
   );
 }
+
+test("every bundled comparison has a question, a playable start and captions for both lives", () => {
+  const index = readFileSync(resolve(__dirname, "../docs/index.html"), "utf8");
+  for (const { file } of read("catalog.json")) {
+    const story = Guide.get(file);
+    assert.ok(story, file);
+    assert.ok(story.title.endsWith("?") && story.watch.length > 50, file);
+    assert.ok(index.includes('id="study-' + story.study + '"'), file);
+    for (const { frames } of read(file).panels) {
+      assert.ok(
+        frames.some((row) => row[0] === story.start),
+        file,
+      );
+      for (const frame of frames) {
+        const lines = Guide.read(story, frame);
+        assert.equal(lines.length, 2);
+        for (const line of lines) {
+          assert.ok(line.length > 0);
+          assert.doesNotMatch(line, /NaN|undefined|Infinity/, file);
+        }
+      }
+    }
+  }
+  assert.equal(Guide.get("local"), null);
+});
 
 test("paired spatial records have synchronized times and matching initial bodies", () => {
   const catalog = read("catalog.json");
@@ -129,7 +155,8 @@ test("paired spatial records have synchronized times and matching initial bodies
         assert.deepEqual(a.frames[t][3], b.frames[t][3]);
         assert.deepEqual(a.rings[t].slice(3), b.rings[t].slice(3));
         assert.deepEqual(a.rings[t][0], b.rings[t][0]);
-        const x = a.frames[t][2][0], y = b.frames[t][2][0];
+        const x = a.frames[t][2][0],
+          y = b.frames[t][2][0];
         assert.deepEqual(x.slice(0, 6), y.slice(0, 6));
         assert.equal(x[6] === y[6], t < 11);
       }
@@ -696,22 +723,29 @@ test("a changed meal alters the choice only on the following draw", () => {
   }
   const offset = (k) => 5 + clip.properties.indexOf(k);
   for (const i of [32, 64]) {
-    assert.equal(a.frames[i][2][0][offset("Shared draw (%)")],
-      b.frames[i][2][0][offset("Shared draw (%)")]);
+    assert.equal(
+      a.frames[i][2][0][offset("Shared draw (%)")],
+      b.frames[i][2][0][offset("Shared draw (%)")],
+    );
     for (const pane of [a, b]) {
       const [, [chance, rough], [body]] = pane.frames[i];
       assert.equal(rough, Number(chance > body[offset("Shared draw (%)")]));
     }
   }
   assert.equal(a.frames[32][1][2], a.frames[32][2][0][offset("Actual meal")]);
-  assert.equal(a.frames[32][2][0][offset("Actual meal")],
-    b.frames[32][2][0][offset("Actual meal")]);
+  assert.equal(
+    a.frames[32][2][0][offset("Actual meal")],
+    b.frames[32][2][0][offset("Actual meal")],
+  );
   assert.ok(a.frames[32][1][2] > b.frames[32][1][2]);
   assert.equal(a.frames[32][1][1], b.frames[32][1][1]);
   assert.equal(a.frames[64][1][2], b.frames[64][1][2]);
   assert.equal(a.frames[64][1][1], 1);
   assert.equal(b.frames[64][1][1], 0);
-  assert.notDeepEqual(a.frames[65][2][0].slice(1, 3), b.frames[65][2][0].slice(1, 3));
+  assert.notDeepEqual(
+    a.frames[65][2][0].slice(1, 3),
+    b.frames[65][2][0].slice(1, 3),
+  );
   assert.ok(a.frames.at(-1)[1][3] > b.frames.at(-1)[1][3]);
 });
 

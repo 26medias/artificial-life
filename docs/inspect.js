@@ -12,9 +12,12 @@
     "rate",
     "focus",
     "trails",
+    "symbols",
+    "watch-now",
     "metric",
   ];
   let data,
+    story,
     panels = [],
     frame = 0,
     playing = false,
@@ -214,13 +217,16 @@
         channel === null ? panel.layers[frame][1] : panel.rings[frame][channel];
       samples = rows[current[2].indexOf(focus)];
     }
-    const description = projected
-      ? "Positions and recorded rays for " + spec.name
-      : local
-        ? "Local readings of " + spec.name
-        : mode === "map"
-          ? "Positions and " + data.field.name
-          : "Positions and headings";
+    const description =
+      mode === "portrait"
+        ? "Four feeding tips, remaining food and selected opening"
+        : projected
+          ? "Positions and recorded rays for " + spec.name
+          : local
+            ? "Local readings of " + spec.name
+            : mode === "map"
+              ? "Positions and " + data.field.name
+              : "Positions and headings";
     canvas.setAttribute(
       "aria-label",
       panel.title +
@@ -250,10 +256,36 @@
             spec.name,
             samples[highlighted].toFixed(5),
           ].join(" · ");
-    if (local && !projected) {
+    if (mode === "portrait") {
+      const animal = current[2][0];
+      const food = panel.layers[frame][1][0] ?? [0, 0, 0, 0];
+      FeederArt.portrait(ctx, w, h, {
+        angle: panel.frames[0][2][0][4],
+        dead: !animal,
+        opening: animal?.[5] ?? 0,
+        energy: current[1][0],
+        food,
+        time: frame * 0.25,
+        base: index ? "#a790e5" : "#47bfb2",
+      });
+      canvas.style.cursor = "default";
+      canvas.setAttribute(
+        "aria-label",
+        panel.title +
+          (animal
+            ? ". Open tip " +
+              (animal[5] || "none") +
+              ". Food units by tip " +
+              food.map(number).join(", ")
+            : ". Out of energy"),
+      );
+    } else if (local && !projected) {
       probes(ctx, w, h, samples, spec, highlighted);
     } else {
       Scene.draw(ctx, view, {
+        ...($("symbols").checked || projected
+          ? {}
+          : RecordingGuide.appearance(story)),
         data,
         panel,
         frame,
@@ -274,6 +306,11 @@
         highlighted,
         sampleColor: (x) => sampleColor(x, spec),
       });
+    }
+    if (story) {
+      const [main, detail] = RecordingGuide.read(story, current);
+      panel.interpret.firstElementChild.textContent = main;
+      panel.interpret.lastElementChild.textContent = detail;
     }
     panel.count.textContent =
       current[2].length === 1 ? "1 body" : current[2].length + " bodies";
@@ -351,29 +388,37 @@
     if (!data) return;
     const n = panels[0].frames.length;
     frame = Math.max(0, Math.min(n - 1, frame));
+    $("symbol-label").hidden = !story || story.study === 80 || viewMode().local;
     panels.forEach(map);
     if (data.field || data.rings) {
       const { mode, local, spec, projected, relative } = viewMode();
-      $("field-title").textContent = mode === "off" ? "" : spec.name;
+      $("field-title").textContent =
+        mode === "off" || mode === "portrait" ? "" : spec.name;
       if (spec) {
         $("field-low").textContent = number(spec.range[0]);
         $("field-high").textContent = number(spec.range[1]);
       }
-      $("field-help").textContent = projected
-        ? selected === null
-          ? "Select a body to see its rays"
-          : "Solid hits · dotted blanks · " +
-            (relative ? "0° ahead" : "0° right")
-        : local
-          ? relative
-            ? "Select a reading · 0° ahead"
-            : "Select a reading · clockwise from right"
-          : mode === "map"
-            ? "Observer view · all cells"
-            : "Field hidden";
-      document.querySelector(".scale").hidden = mode === "off";
+      $("field-help").textContent =
+        mode === "portrait"
+          ? "The open tip glows. Each gold dot shows one unit of food. Only you see the supply."
+          : projected
+            ? selected === null
+              ? "Select a body to see its rays"
+              : "Solid hits · dotted blanks · " +
+                (relative ? "0° ahead" : "0° right")
+            : local
+              ? relative
+                ? "Select a reading · 0° ahead"
+                : "Select a reading · clockwise from right"
+              : mode === "map"
+                ? "Observer view · all cells"
+                : "Field hidden";
+      document.querySelector(".scale").hidden =
+        mode === "off" || mode === "portrait";
     }
-    $("tick").textContent = "Tick " + panels[0].frames[frame][0];
+    const tick = panels[0].frames[frame][0];
+    $("tick").textContent = "Tick " + tick;
+    $("cursor").setAttribute("aria-valuetext", "Step " + tick);
     $("cursor").value = frame;
     $("previous").disabled = frame === 0;
     $("next").disabled = frame === n - 1;
@@ -444,8 +489,23 @@
     pause();
     data = value;
     loaded = source;
+    story = RecordingGuide.get(source);
+    $("question").textContent = story?.title ?? data.name;
+    $("watch").textContent =
+      story?.watch ??
+      "Select a body or drag the playhead to a decision. The two panels show the same moment.";
+    $("watch-now").hidden = !story;
+    $("read-study").parentElement.hidden = !story;
+    $("illustrated").hidden = !story || story.study === 80;
+    if (story) {
+      $("read-study").textContent = "Read study " + story.study + " →";
+      $("read-study").href = "index.html#study-" + story.study;
+    }
+    for (const el of document.querySelectorAll("[data-file]"))
+      el.setAttribute("aria-pressed", String(el.dataset.file === loaded));
     $("field-controls").hidden = !data.field && !data.rings;
     const choices = [];
+    if (story?.study === 80) choices.push(option("Feeding tips", "portrait"));
     if (data.field) choices.push(option("Full field", "map"));
     if (data.field?.tips)
       choices.push(
@@ -460,14 +520,25 @@
     $("field-mode").replaceChildren(...choices);
     $("project").checked = true;
     $("field-mode").value =
-      data.optics && !data.initialField ? "ring-0" : data.field ? "map" : "off";
+      story?.study === 80
+        ? "portrait"
+        : data.optics && !data.initialField
+          ? "ring-0"
+          : data.field
+            ? "map"
+            : "off";
     bearings();
     selected = null;
     $("panels").replaceChildren();
     const ids = new Set();
-    panels = data.panels.map((entry) => {
+    panels = data.panels.map((entry, i) => {
       const root = $("panel").content.firstElementChild.cloneNode(true);
-      root.querySelector("h2").textContent = entry.title;
+      root.querySelector("h2").textContent =
+        story?.study === 6
+          ? ["Direct hits in training", "Crowds blocked hits"][i]
+          : entry.title;
+      const interpret = root.querySelector(".interpret");
+      interpret.hidden = !story;
       const canvas = root.querySelector("canvas");
       canvas.setAttribute(
         "aria-label",
@@ -499,7 +570,8 @@
       );
       canvas.addEventListener("click", (event) => {
         const rect = canvas.getBoundingClientRect();
-        const { local, spec, projected } = viewMode();
+        const { local, spec, projected, mode } = viewMode();
+        if (mode === "portrait") return;
         if (local && !projected) {
           const index = Recording.probeAt(
             event.clientX - rect.left - rect.width / 2,
@@ -527,6 +599,7 @@
       });
       return {
         canvas,
+        interpret,
         title: entry.title,
         layers: entry.layers,
         rings: entry.rings,
@@ -561,17 +634,30 @@
         ),
     );
     $("error").hidden = true;
-    $("note").textContent = data.note;
+    $("note").textContent =
+      story?.study === 80
+        ? "The central ring shows energy before each decision. A full ring holds 12 units. After a meal the patch refills a quarter of its missing food per step. Choose Full field to see the ground or Opening probability to see the brain’s preferences."
+        : data.note;
     $("state").textContent =
       panels[0].frames.length +
       " frames · " +
-      (data.periodic ? "Periodic" : "Non-wrapping view");
+      (data.periodic ? "Opposite edges meet" : "Fixed window");
     $("definitions").hidden = source === "local" && !data.guide?.length;
     $("guide").replaceChildren(...(data.guide || []).map((s) => label("p", s)));
     $("movement").hidden = Boolean(data.guide?.length);
     $("metric").replaceChildren(...data.metrics.map((s, i) => option(s, i)));
     $("landmarks").replaceChildren(
-      ...(data.landmarks || []).map(([tick, name]) => {
+      ...(
+        data.landmarks ||
+        (story?.study === 6
+          ? [
+              [0, "Shared start"],
+              [32, "32 steps"],
+              [144, "Later"],
+              [192, "End"],
+            ]
+          : [])
+      ).map(([tick, name]) => {
         const b = label("button", name);
         b.type = "button";
         b.onclick = () =>
@@ -586,6 +672,8 @@
     showFamilies();
     $("rate").value = panels[0].frames.length < 60 ? "3" : "12";
     controls.forEach((id) => ($(id).disabled = false));
+    for (const el of document.querySelectorAll("[data-file]"))
+      el.disabled = false;
     $("cursor").max = panels[0].frames.length - 1;
     frame =
       data.startTick === undefined
@@ -633,10 +721,18 @@
     }
   }
   $("recording").onchange = (e) => load(e.target.value);
+  for (const el of document.querySelectorAll("[data-file]")) {
+    el.disabled = true;
+    el.onclick = () => {
+      $("recording").value = el.dataset.file;
+      load(el.dataset.file);
+    };
+  }
   $("metric").onchange = draw;
   $("focus").onchange = (e) =>
     follow(e.target.value === "" ? null : Number(e.target.value));
   $("trails").onchange = draw;
+  $("symbols").onchange = draw;
   $("field-mode").onchange = () => {
     bearings();
     draw();
@@ -665,6 +761,14 @@
     last = performance.now();
     $("play").textContent = "Pause";
     draw();
+  };
+  $("watch-now").onclick = () => {
+    if (!story) return;
+    seek(panels[0].frames.findIndex((row) => row[0] === story.start));
+    $("play").click();
+    const area = $("panels").getBoundingClientRect();
+    if (area.bottom > innerHeight || area.top < 0)
+      $("panels").scrollIntoView({ block: "center" });
   };
   function animate(now) {
     if (playing) {

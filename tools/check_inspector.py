@@ -22,6 +22,23 @@ with sync_playwright() as p:
     catalog = json.loads(Path("docs/records/catalog.json").read_text())
     expect(page.locator("#recording option")).to_have_count(len(catalog))
     expect(page.locator(".world")).to_have_count(2)
+    expect(page.locator("#question")).to_contain_text("flock")
+    expect(page.locator(".interpret").first).to_contain_text("Moving in step")
+    expect(page.locator("#read-study")).to_have_attribute("href", "index.html#study-6")
+    page.locator("#watch-now").click()
+    page.wait_for_function("document.querySelector('#cursor').valueAsNumber<44")
+    page.locator("#play").click()
+    page.locator("#landmarks").get_by_text("Later").click()
+    expect(page.locator("#tick")).to_have_text("Tick 144")
+
+    def snapshot():
+        return page.locator(".world").first.evaluate("el=>el.toDataURL()")
+
+    pixels = snapshot()
+    page.locator("#symbols").check()
+    assert snapshot() != pixels
+    page.locator("#symbols").uncheck()
+    assert snapshot() == pixels
     print(page.locator(".measures").all_text_contents())
     page.screenshot(path=out / "desktop.png", full_page=True)
     page.locator(".world").first.click(position={"x": 140, "y": 190})
@@ -53,6 +70,8 @@ with sync_playwright() as p:
     page.set_input_files("#import", out / "pair.json")
     expect(page.locator("#error")).to_be_hidden()
     expect(page.locator("#recording")).to_have_value("local")
+    expect(page.locator("#watch-now")).to_be_hidden()
+    expect(page.locator(".interpret").first).to_be_hidden()
     page.select_option("#recording", "scrambled-3037.json")
     expect(page.locator("#definitions")).to_be_visible()
     page.locator("#trails").check()
@@ -333,8 +352,17 @@ with sync_playwright() as p:
     expect(page.locator(".measures").first).to_contain_text("18")
     expect(page.locator(".body").last).to_contain_text("Next integrity")
     page.screenshot(path=out / "risk.png", full_page=True)
-    page.select_option("#recording", "roaming.json")
+    page.locator('button[data-file="roaming.json"]').click()
     expect(page.locator("#tick")).to_have_text("Tick 4")
+    expect(page.locator("#field-mode")).to_have_value("portrait")
+    expect(page.locator(".interpret").first).to_contain_text("Opens tip 4")
+    expect(page.locator(".interpret").last).to_contain_text("Opens tip 2")
+    closeup = snapshot()
+    page.select_option("#field-mode", "map")
+    assert snapshot() != closeup
+    page.select_option("#field-mode", "portrait")
+    assert snapshot() == closeup
+    page.screenshot(path=out / "feeder.png", full_page=True)
     page.select_option("#field-mode", "ring-0")
     page.select_option("#bearing", "3")
     expect(page.locator(".reading").first).to_contain_text("0.97751")

@@ -4,10 +4,16 @@
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Trajectory inspector · Artificial Life</title>
+    <title>Watch two lives · Artificial Life</title>
+    <meta
+      name="description"
+      content="Compare two recorded lives, rewind to the choice that made them different and follow what one creature saw."
+    />
     <link rel="stylesheet" href="inspect.css" />
     <script src="recording.js" defer></script>
     <script src="scene.js" defer></script>
+    <script src="recording-guide.js" defer></script>
+    <script src="feeder-art.js" defer></script>
     <script src="inspect.js" defer></script>
   </head>
   <body>
@@ -35,34 +41,38 @@
           >Artificial Life</a
         >
         <nav>
-          <a href="index.html#studies">Studies</a
-          ><a
-            href="https://github.com/26medias/artificial-life/blob/main/FRAMEWORK.md"
-            >Framework ↗</a
-          >
+          <a href="index.html#experiments">Experiments</a>
+          <a href="glossary.html">Glossary</a>
         </nav>
       </div>
     </header>
     <main class="wrap">
-      <div class="title">
+      <div class="examples" role="group" aria-label="Featured comparisons">
+        <span>Recorded lives</span>
+        <button type="button" data-file="free-3001.json">
+          Flock or crowd?
+        </button>
+        <button type="button" data-file="encounter-contact-503.json">
+          A second chance
+        </button>
+        <button type="button" data-file="motor-reversal.json">
+          Reversed controls
+        </button>
+        <button type="button" data-file="roaming.json">A rooted life</button>
+        <button type="button" data-file="community-503.json">Newborns</button>
+      </div>
+      <section class="title" aria-labelledby="question">
         <div>
-          <h1>Trajectory inspector</h1>
-          <p>
-            Compare two recorded worlds. Select a body to follow its decisions.
+          <h1 id="question">Compare two recorded lives</h1>
+          <p id="watch">
+            Choose a recording and watch the same moment in both worlds.
           </p>
         </div>
-        <div class="files">
-          <button id="open" type="button">Open JSON</button
-          ><input
-            id="import"
-            type="file"
-            accept=".json,application/json"
-            hidden
-          />
-          <button id="save" type="button" disabled>Download</button>
-        </div>
-      </div>
-      <div class="bar">
+        <button id="watch-now" class="primary" type="button" disabled>
+          <span aria-hidden="true">▶</span> Watch the moment
+        </button>
+      </section>
+      <div class="bar" id="stage">
         <label
           >Recording
           <select id="recording" aria-label="Recording"></select
@@ -74,6 +84,9 @@
         <label class="trail-label"
           ><input id="trails" type="checkbox" checked /> Trails</label
         >
+        <label class="trail-label" id="symbol-label">
+          <input id="symbols" type="checkbox" /> Arrows
+        </label>
         <span id="state" role="status">Loading…</span>
       </div>
       <p id="error" role="alert" hidden></p>
@@ -158,8 +171,23 @@
         <div id="landmarks" role="group" aria-label="Jump to an event"></div>
       </div>
       <p id="note"></p>
+      <p class="source">
+        <a id="read-study" href="index.html#studies">Explore the studies</a> · A
+        recording shows one example. Check the study for how often it happened.
+      </p>
       <details id="definitions">
         <summary>How to read these recordings</summary>
+        <p id="legend">
+          The controls replay positions and decisions saved during a simulation.
+          Use the timeline to go back to an exact step. Click a creature to
+          follow it. The numbers always describe that step.
+        </p>
+        <p id="illustrated">
+          The pointed end of a creature shows its heading. A ring marks the one
+          you picked. Choose Arrows for the geometric symbols used in the notes
+          below. The drawings and trails are for you. When you show the
+          measurements from an eye, each ray uses its recorded reading.
+        </p>
         <div id="guide"></div>
         <div id="movement">
           <p>
@@ -190,6 +218,18 @@
           </p>
         </div>
       </details>
+      <div class="files">
+        <div>
+          <h2>Use your own recording</h2>
+          <p>
+            Open a compatible JSON file on this device or download the current
+            pair. Local files stay in your browser.
+          </p>
+        </div>
+        <button id="open" type="button">Open JSON</button>
+        <input id="import" type="file" accept=".json,application/json" hidden />
+        <button id="save" type="button" disabled>Download</button>
+      </div>
     </main>
     <template id="panel">
       <article>
@@ -199,6 +239,7 @@
           <small></small>
         </div>
         <canvas class="world" role="img"></canvas>
+        <div class="interpret" hidden><strong></strong><span></span></div>
         <div class="reading" hidden></div>
         <dl class="measures"></dl>
         <div class="body"></div>
