@@ -10,6 +10,9 @@
     <script src="pond-world.js"></script>
     <script src="pond-lab.js"></script>
     <script src="pond-art.js"></script>
+    <script src="flock-world.js"></script>
+    <script src="encounter.js"></script>
+    <script src="flock-view.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -227,6 +230,25 @@
         font-weight: 560;
         font-size: 18px;
       }
+      #flock {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        width: 792px;
+        height: 446px;
+        padding: 19px 20px;
+      }
+      #flock h2 {
+        font-size: 25px;
+      }
+      #flock canvas {
+        display: block;
+        width: 368px;
+        height: 368px;
+        border-radius: 16px;
+        margin-top: 12px;
+        background: url(pond.webp) center/cover;
+      }
     </style>
   </head>
   <body>
@@ -257,6 +279,16 @@
       </div>
       <footer>The same predator returns. Only one memory is different.</footer>
     </main>
+    <main id="flock">
+      <article>
+        <h2>Neighbors visible</h2>
+        <canvas></canvas>
+      </article>
+      <article>
+        <h2>Neighbors hidden</h2>
+        <canvas></canvas>
+      </article>
+    </main>
     <main id="organism">
       <div
         class="area"
@@ -267,9 +299,7 @@
       <div id="habitat">
         <canvas id="scene" width="514" height="422"></canvas>
         <h2>4. World</h2>
-        <p>
-          Resolve movement, meals and injuries for all creatures.
-        </p>
+        <p>Resolve movement, meals and injuries for all creatures.</p>
         <p>The new scene feeds the next decision.</p>
       </div>
       <div class="node steps" style="top: 80px">
@@ -435,6 +465,21 @@
               : "Pip escapes only with the memory of the first bite.";
         };
         window.showFrame(0);
+        const weights = await fetch("flock-weights.json").then((r) => r.json());
+        const paths = ["see", "mask"].map((vision) => {
+          const s = FlockWorld.create(weights, { vision });
+          const frames = [FlockView.capture(s)];
+          for (let t = 0; t < 96; t++) {
+            FlockWorld.step(s);
+            frames.push(FlockView.capture(s));
+          }
+          return frames;
+        });
+        window.showGroup = (t) =>
+          document.querySelectorAll("#flock canvas").forEach((canvas, i) => {
+            FlockView.paint(canvas, paths[i], t, { compact: true });
+          });
+        window.showGroup(0);
       }
       start();
     </script>

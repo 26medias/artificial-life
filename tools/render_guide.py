@@ -23,7 +23,7 @@ class Serve(SimpleHTTPRequestHandler):
         pass
 
 
-def animation(page, out):
+def animation(page, target, element, frame, count):
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         from imageio_ffmpeg import get_ffmpeg_exe
@@ -31,9 +31,9 @@ def animation(page, out):
         ffmpeg = get_ffmpeg_exe()
     with tempfile.TemporaryDirectory() as d:
         directory = Path(d)
-        screen = page.locator("#movie")
-        for n in range(99):
-            page.evaluate("n=>showFrame(n*0.4)", n)
+        screen = page.locator(element)
+        for n in range(count):
+            page.evaluate(frame, n)
             screen.screenshot(path=directory / f"{n:03d}.png")
         # Fixed palette and ordered dithering keep a static pond still. Two
         # longer frames give a reader time to see the start and the outcome.
@@ -55,7 +55,7 @@ def animation(page, out):
                 "-final_delay",
                 "195",
                 "-y",
-                str(out / "one-bite.gif"),
+                str(target),
             ],
             check=True,
         )
@@ -64,6 +64,7 @@ def animation(page, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--movie", action="store_true")
+    parser.add_argument("--flock", action="store_true")
     parser.add_argument("--out", type=Path, default=ROOT / "results/guide")
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
@@ -84,11 +85,22 @@ def main():
         page.wait_for_function("!!window.showFrame")
         for name in ("organism", "brain"):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
-        if args.movie:
-            movie = browser.new_page(viewport={"width": 960, "height": 430})
+        if args.movie or args.flock:
+            movie = browser.new_page(viewport={"width": 960, "height": 490})
             movie.goto(url, wait_until="networkidle")
-            movie.wait_for_function("!!window.showFrame")
-            animation(movie, args.out)
+            movie.wait_for_function("!!window.showGroup")
+            if args.movie:
+                animation(
+                    movie,
+                    args.out / "one-bite.gif",
+                    "#movie",
+                    "n=>showFrame(n*0.4)",
+                    99,
+                )
+            if args.flock:
+                animation(
+                    movie, args.out / "flock.gif", "#flock", "n=>showGroup(n*0.8)", 121
+                )
         browser.close()
         server.shutdown()
 

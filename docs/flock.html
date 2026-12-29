@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8f1" />
+    <title>Can they flock without a leader? · Artificial Life</title>
+    <meta
+      name="description"
+      content="Meet fourteen simulated creatures with local senses. Scatter the group, add a hunter and test whether they need to see each other to travel together."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="pond.webp" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="flock.css" />
+    <script src="flock-world.js" defer></script>
+    <script src="pond-art.js" defer></script>
+    <script src="encounter.js" defer></script>
+    <script src="flock-view.js" defer></script>
+    <script src="flock.js" defer></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-pause" viewBox="0 0 18 18">
+        <path d="M5.5 3.5v11m7-11v11" stroke-width="3.2" />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 18 18">
+        <path
+          d="M4.8 3.2l10 5.8-10 5.8Z"
+          stroke-width="2.3"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="icon-back" viewBox="0 0 18 18">
+        <path d="M3 7a6.7 6.7 0 1 1 0 5M2 2.4v5h5" />
+      </symbol>
+      <symbol id="icon-split" viewBox="0 0 18 18">
+        <path
+          d="M2 9h3c4 0 4-5 8-5h3m-2.5-2.5L16 4l-2.5 2.5M5 9c4 0 4 5 8 5h3m-2.5-2.5L16 14l-2.5 2.5"
+        />
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 18 18">
+        <path d="M1 9Q9 -2 17 9Q9 20 1 9Z" />
+        <circle cx="9" cy="9" r="2.6" />
+      </symbol>
+      <symbol id="icon-scatter" viewBox="0 0 18 18">
+        <path
+          d="M2 2l5 5M2 6V2h4m5 5 5-5m-4 0h4v4M7 11l-5 5m4 0H2v-4m9-1 5 5m0-4v4h-4"
+        />
+      </symbol>
+    </svg>
+    <a class="skip" href="#school">Skip to the swimmers</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="37" height="37" alt="" />Artificial
+          Life</a
+        >
+        <nav>
+          <a href="vivarium.html">Pond</a
+          ><a href="index.html#experiments">Experiments</a
+          ><a href="#research">Evidence</a
+          ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="encounter">
+      <div class="ec-hero">
+        <div>
+          <h1>Can they flock <em>without a leader?</em></h1>
+          <p>
+            Each swimmer has the same brain and its own view of the world. See
+            if they find a common direction.
+          </p>
+        </div>
+        <div class="transport">
+          <button type="button" id="play" disabled>
+            <svg><use href="#icon-pause" /></svg><span>Pause</span>
+          </button>
+          <button type="button" id="restart" disabled>
+            <svg><use href="#icon-back" /></svg>Restart
+          </button>
+        </div>
+      </div>
+      <noscript
+        >Enable JavaScript for this live experiment or
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/pressures.md"
+          >read the measurements</a
+        >.</noscript
+      >
+      <p id="loading" role="status">Loading the steering networks…</p>
+      <div id="experiment" hidden>
+        <div class="arena">
+          <div class="tank">
+            <div class="water">
+              <canvas
+                id="school"
+                width="1100"
+                height="1100"
+                tabindex="0"
+                role="img"
+                aria-label="Fourteen swimmers"
+                aria-describedby="status hint"
+              ></canvas>
+            </div>
+            <p id="hint">
+              <canvas
+                width="66"
+                height="66"
+                id="tooth"
+                aria-hidden="true"
+              ></canvas
+              ><span>Tap the water to send in a hunter.</span
+              ><button type="button" id="recall" hidden>Remove</button>
+            </p>
+          </div>
+          <section class="readings" aria-label="Change the experiment">
+            <div id="status">
+              <div class="ec-label" id="activity">14 swimmers</div>
+              <h2 id="result">Finding each other</h2>
+              <p id="meaning">
+                Watch the pale trails. When many bend the same way, the group is
+                beginning to turn together.
+              </p>
+            </div>
+            <div class="checks" aria-label="Three conditions for flocking">
+              <span id="close">Close together</span
+              ><span id="aligned">Same direction</span
+              ><span id="moving">Steady travel</span>
+            </div>
+            <div class="acts">
+              <button type="button" id="hide" aria-pressed="false">
+                <svg><use href="#icon-eye" /></svg><span>Hide neighbors</span>
+              </button>
+              <button type="button" id="scatter">
+                <svg><use href="#icon-scatter" /></svg>Scatter
+              </button>
+              <button type="button" id="compare">
+                <svg><use href="#icon-split" /></svg>Compare two copies
+              </button>
+            </div>
+            <div class="choice">
+              <h3 id="selection">What shaped their brains?</h3>
+              <div class="training" role="group" aria-labelledby="selection">
+                <button type="button" data-policy="both" aria-pressed="true">
+                  Both
+                </button>
+                <button type="button" data-policy="starve" aria-pressed="false">
+                  Hunger
+                </button>
+                <button
+                  type="button"
+                  data-policy="capture"
+                  aria-pressed="false"
+                >
+                  Pursuit
+                </button>
+              </div>
+              <p id="learned">
+                We selected brains that survived hunger and pursuit. There was
+                no reward for flocking.
+              </p>
+            </div>
+            <div class="switches">
+              <button type="button" id="eye" aria-pressed="false">
+                One swimmer’s view</button
+              ><button type="button" id="more">Settings</button>
+            </div>
+            <p id="notice" role="status" class="sr-only"></p>
+          </section>
+        </div>
+        <section id="research">
+          <div class="story">
+            <div>
+              <h2>Who tells them <em>where to go?</em></h2>
+              <p>
+                Nobody has a map. Each animal samples light, motion and the food
+                under it in 24 directions. Its tiny neural network has just 50
+                numbers that control how those readings become a turn. All
+                fourteen use the same numbers.
+              </p>
+              <p>
+                Choose <strong>One swimmer’s view</strong>. The bright rays show
+                light from nearby bodies. Hide neighbors and you’ll see those
+                rays disappear. The swimmer can still feel the surface, bump
+                into other swimmers and see the hunter.
+              </p>
+            </div>
+            <div>
+              <h2>Try separating two skills</h2>
+              <p>
+                Choose <strong>Hunger</strong>. Staying close can help open a
+                patch of food, even if everyone faces a different way. Try
+                <strong>Pursuit</strong>. Now the swimmers can point the same
+                way while spread far apart. Each button starts the same world
+                with a different trained brain.
+              </p>
+              <p>
+                Try <strong>Both</strong>, then <strong>Scatter</strong>. We
+                turn each swimmer in a random direction. Watch whether they
+                manage to regroup. The world wraps around at its edges. The
+                hunter can tag swimmers here, but everyone stays alive.
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>How often do groups actually flock?</summary>
+            <p>
+              The opening uses a brain that often flocks. Here’s a wider test
+              across seven trained brains per condition, each run in the same 32
+              fresh worlds without a hunter. This counts the fraction of the
+              last 96 of 192 steps on which all three conditions were met.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Earlier selection</th>
+                  <th>Close</th>
+                  <th>Aligned</th>
+                  <th>Flocking</th>
+                </tr>
+              </thead>
+              <tbody id="scores">
+                <tr>
+                  <td>Hunger and pursuit</td>
+                  <td>98.98%</td>
+                  <td>56.63%</td>
+                  <td>53.05%</td>
+                </tr>
+                <tr>
+                  <td>Both, neighbors hidden</td>
+                  <td>9.72%</td>
+                  <td>0.00%</td>
+                  <td>0.00%</td>
+                </tr>
+                <tr>
+                  <td>Both, false motion</td>
+                  <td>52.35%</td>
+                  <td>0.01%</td>
+                  <td>0.00%</td>
+                </tr>
+                <tr>
+                  <td>Hunger alone</td>
+                  <td>99.81%</td>
+                  <td>0.06%</td>
+                  <td>0.00%</td>
+                </tr>
+                <tr>
+                  <td>Pursuit alone</td>
+                  <td>0.00%</td>
+                  <td>100.00%</td>
+                  <td>0.00%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              We call the group close when the average distance to the nearest
+              swimmer is below 0.35 in a world four units wide. A group is
+              aligned when the average of its direction arrows has length above
+              0.90. For steady travel, the average over 16 steps must exceed
+              0.80. Each arrow starts one unit long.
+            </p>
+            <p>
+              These are measurements of the browser model. The
+              <a
+                href="https://github.com/26medias/artificial-life/blob/main/research/pressures.md"
+                >earlier Python study</a
+              >
+              found 53.65% with both pressures. Other brains trained without
+              seeing neighbors survived about as long. That leaves open whether
+              flocking itself helped the swimmers survive.
+            </p>
+            <p>
+              <a
+                href="https://github.com/26medias/artificial-life/blob/main/FLOCKING.md"
+                >Reproduce the comparison ↗</a
+              >
+              ·
+              <a href="inspect.html?record=surface-peers.json"
+                >Inspect a recorded group →</a
+              >
+            </p>
+          </details>
+          <div class="end">
+            <a href="index.html#experiments">← More experiments</a
+            ><a
+              href="https://github.com/26medias/artificial-life/blob/main/GLOSSARY.md"
+              >Reader’s glossary ↗</a
+            >
+          </div>
+        </section>
+      </div>
+      <dialog id="test" aria-labelledby="ctitle">
+        <div class="row">
+          <h2 id="ctitle">Do they need to see each other?</h2>
+          <button type="button" class="close" aria-label="Close comparison">
+            ×
+          </button>
+        </div>
+        <p>
+          We copied your group just now. Both copies start in the same places
+          with identical movement noise. Only one can see other swimmers.
+        </p>
+        <div class="pair">
+          <figure>
+            <h3>Neighbors visible</h3>
+            <div class="water">
+              <canvas
+                id="with"
+                width="700"
+                height="700"
+                role="img"
+                aria-label="Group that sees other swimmers"
+              ></canvas>
+            </div>
+            <figcaption id="count0"></figcaption>
+          </figure>
+          <figure>
+            <h3>Neighbors hidden</h3>
+            <div class="water">
+              <canvas
+                id="without"
+                width="700"
+                height="700"
+                role="img"
+                aria-label="Group that cannot see other swimmers"
+              ></canvas>
+            </div>
+            <figcaption id="count1"></figcaption>
+          </figure>
+        </div>
+        <div class="ec-play">
+          <button type="button" id="run" class="ec-toggle">Pause</button
+          ><input
+            type="range"
+            id="moment"
+            min="0"
+            max="192"
+            value="0"
+            step="1"
+            aria-label="Comparison step"
+          /><output id="step" for="moment"></output>
+        </div>
+        <p id="conclusion" role="status"></p>
+      </dialog>
+      <dialog id="settings" aria-labelledby="stitle">
+        <div class="row">
+          <h2 id="stitle">Flock settings</h2>
+          <button type="button" class="close" aria-label="Close settings">
+            ×
+          </button>
+        </div>
+        <form id="configure">
+          <label
+            >Starting world
+            <input
+              type="number"
+              min="1"
+              max="999999"
+              required
+              value="1"
+              id="world"
+          /></label>
+          <label
+            >Trained brain
+            <select id="brain"></select
+          ></label>
+          <label
+            >Movement of neighbors
+            <select id="vision">
+              <option value="see">As it happens</option>
+              <option value="mask">Neighbors hidden</option>
+              <option value="scramble">Random directions</option>
+            </select></label
+          >
+          <label
+            >Speed<select id="speed">
+              <option value="6">Slow</option>
+              <option value="11" selected>Normal</option>
+              <option value="18">Fast</option>
+            </select></label
+          >
+          <p>
+            One brain often flocks. Try another to see how different the same
+            world can look. The first run of training was used to develop the
+            experiment.
+          </p>
+          <button type="submit">Restart with these settings</button>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>

@@ -166,6 +166,8 @@ Can the body set its own scale? A [running average of recent meals](research/rel
 
 ## Can groups discover flocking?
 
+[Scatter a group in the live experiment](https://26medias.github.io/artificial-life/flock.html) · [Read a swimmer’s eye and repeat the test](FLOCKING.md)
+
 **Yes, under some survival pressures.** When we [combined hunger and pursuit](research/pressures.md), groups traveled close together in the same direction on **53.65%** of measured steps in a separate test without a hunter. With either pressure alone it was less than .01%. Each candidate brain steered the whole group. Only time alive counted toward selection.
 
 [![How the two pressures affected alignment, group travel and survival](results/pressures/pressures.png)](research/pressures.md)
@@ -313,6 +315,10 @@ A chemical trace can also serve as [private memory](research/field-memory.md). S
 A different path to the behavior uses [reinforcement learning](research/signaling.md). Partners with the same trained weights nearly always agreed on which material would help. Changing partners often reversed the result. Whether individuals [retained the ability to emit](research/signal-maintenance.md) depended on the cost of emission and which individuals grew up together.
 
 ## Browser experiments
+
+[**Meet Pip**](https://26medias.github.io/artificial-life/vivarium.html) · [A guide to the pond](POND.md) · [Watch a flock form](https://26medias.github.io/artificial-life/flock.html)
+
+Start by changing just one memory in Pip. Then try a different kind of brain. The fourteen swimmers in the flock don’t store a bite memory. Each senses its own surroundings and can choose which way to turn.
 
 [**Test a trained eye**](https://26medias.github.io/artificial-life/vision.html) · [Prediction accuracy and limits](research/looming.md) · [Browser checks](tests/eye.test.cjs)
 

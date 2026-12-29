@@ -65,7 +65,13 @@ Some [other creatures](research/motor-learning.md) also update the connections i
 
 ### Can they discover flocking?
 
-Sometimes. In [one experiment](research/pressures.md), a group trained to survive hunger and pursuit traveled close together in the same direction 53.65% of the time by our measure. We gave them local vision and no reward for lining up. In [a separate experiment with competing families](research/turnover.md), descendants lived longer while traveling together **less** than comparison groups. Surviving near others and moving as a flock can lead to very different results.
+[![Fourteen swimmers start in identical positions. With neighboring swimmers visible, they form a traveling group. With the same brains but their neighbors hidden, they scatter.](results/guide/flock.gif)](https://26medias.github.io/artificial-life/flock.html)
+
+[**Scatter the flock →**](https://26medias.github.io/artificial-life/flock.html) · [How the 50-weight brain works](FLOCKING.md#follow-a-turn)
+
+Sometimes. The swimmers above have a much simpler brain than Pip’s. We selected groups for surviving hunger and pursuit. There was no reward for lining up. In [the original study](research/pressures.md), they traveled close together in the same direction on **53.65%** of measured steps. [Scrambling the motion they saw](FLOCKING.md#how-often-does-it-happen) was enough to break up the flocks.
+
+Did flocking itself help them survive? That’s harder to establish. In [a separate experiment with competing families](research/turnover.md), descendants lived longer while traveling together **less** than comparison groups.
 
 [Explore the findings by question](FINDINGS.md) · [See what the evidence supports](RESEARCH.md) · [Read the long-term mission](MISSION.md)
 

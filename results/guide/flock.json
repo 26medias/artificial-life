@@ -1,0 +1,82 @@
+[
+  {
+    "name": "both",
+    "together": 11407,
+    "aligned": 12177,
+    "close": 21284,
+    "steps": 21504,
+    "perBrain": [
+      1380,
+      338,
+      3040,
+      1561,
+      1370,
+      1927,
+      1791
+    ]
+  },
+  {
+    "name": "masked",
+    "together": 0,
+    "aligned": 0,
+    "close": 2091,
+    "steps": 21504,
+    "perBrain": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "scrambled",
+    "together": 0,
+    "aligned": 3,
+    "close": 11257,
+    "steps": 21504,
+    "perBrain": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hunger",
+    "together": 0,
+    "aligned": 13,
+    "close": 21464,
+    "steps": 21504,
+    "perBrain": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "pursuit",
+    "together": 0,
+    "aligned": 21504,
+    "close": 0,
+    "steps": 21504,
+    "perBrain": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

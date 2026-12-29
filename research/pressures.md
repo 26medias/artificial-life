@@ -1,5 +1,7 @@
 # Can two survival pressures favor sustained travel together?
 
+[**Try it with fourteen live swimmers**](https://26medias.github.io/artificial-life/flock.html) · [How to read their movement](../FLOCKING.md) · [Glossary](../GLOSSARY.md)
+
 **Yes, in a search for one controller shared by a group.** After selection for time alive under both hunger and pursuit, 14 bodies traveled close together in the same direction on 53.65% of measured steps in a separate test without a hunter. Selection under either pressure alone gave less than .01% on average. Scrambling the motion seen on other bodies abolished the behavior. The same group could still feel the ground and the effects of its neighbors on it.
 
 The groups gained time alive from seeing each other. Yet a different controller selected from the start without that view lived about as long. The result shows a way to discover coordinated movement. It leaves open how much of the survival gain comes from that movement and how much from other uses of vision.
