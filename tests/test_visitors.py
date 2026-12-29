@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
@@ -10,6 +11,7 @@ from alife.analysis.measurements import decode, encode
 from alife.experiments import visitors as e
 from alife.habitats import visitors as v
 from tests.test_risk import model
+from tools import inspect_visitors as alone
 
 
 class Visits(TestCase):
@@ -124,6 +126,39 @@ class Visits(TestCase):
         data[0, 0, -1, 1, 0, 0] = data[0, 0, -1, 1, 0, 0] % 9 + 1
         with self.assertRaisesRegex(ValueError, "identities"):
             a.recover(encode(data), self.case)
+
+    def test_projection_precedes_contact_and_excludes_absent_visitor(self):
+        case = replace(
+            self.case,
+            axis=torch.tensor([[[1.0, 0.0]]], dtype=torch.double).expand_as(
+                self.case.axis
+            ),
+        )
+        code = torch.full((1, v.STEPS, case.count), 2)
+        code[:, 3] += 10
+        code[:, 4:] = 0
+        u = alone.projected(code, case)
+        torch.testing.assert_close(u, torch.ones_like(u))
+        hit = a.contacts_at_first_hit(code, case, ("straight",), only=0)
+        self.assertTrue((hit == 1).all())
+        with self.assertRaises(ValueError):
+            a.contacts_at_first_hit(code, case, ("straight",), only=1)
+        code.fill_(6)
+        u = alone.projected(code, case)
+        torch.testing.assert_close(u, -torch.ones_like(u))
+        code[:, 1] = 12
+        with self.assertRaises(ValueError):
+            alone.projected(code, case)
+
+    def test_visitors_alone_share_the_original_histories(self):
+        runs = alone.solos(self.brain, self.case)
+        row = alone.inspect(self.commands, runs, self.case)
+        self.assertEqual(len(row), len(a.NEED) * len(alone.ARMS) * 5)
+        self.assertTrue(all(-1 <= v <= 1 for v in row.values()))
+        with self.assertRaises(ValueError):
+            alone.inspect(self.commands, runs[:1], self.case)
+        with self.assertRaises(ValueError):
+            alone.inspect(self.commands, runs[::-1], self.case)
 
     def test_archive_binding_and_exact_replay(self):
         p = e.SEEDS[0]

@@ -657,4 +657,6 @@ When the incoming material and a neighboring body never appeared at the same bea
 
 ## 107 · When two visitors return, which one does a creature approach?
 
-[Experiment design](visitors-design.md)
+With two visitors on opposite paths, a vulnerable creature made first contact with its previous feeder in 77.85% of returns. After the two exchanged appearances the same figure fell to 15.01%. One brain showed the opposite effect, even though it avoided every lone approach by the visitor that had hurt it.
+
+[Study](visitors.md) · [Design](visitors-design.md) · [Measurements](../results/visitors/) · [Use in another simulation](../HOSTING.md)

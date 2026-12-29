@@ -13,7 +13,7 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55, 101, 103, 88),
+        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
@@ -33,7 +33,7 @@ PATHS = {
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93),
+        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93, 107),
         "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
     "routes": (
@@ -73,6 +73,7 @@ TOPICS = {
         96,
         97,
         98,
+        107,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79, 89),
     "Movement and survival": (

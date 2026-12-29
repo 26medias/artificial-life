@@ -59,7 +59,9 @@ The research body moves up to .065 per choice, sees to 2.2 and has radius .085. 
 
 ## What would count as a convincing reaction?
 
-Fork before an encounter. Give a meal in one history and injury in the other. Match the bodies' later needs and the visitor path. Repeat with a changed appearance, changed host ID, blocked recall and many fresh scenes. This separates an optical association from an immediate response to depleted health. [The two-visitor protocol](research/visitors-design.md) tests these distinctions in a choice between approaching surfaces.
+Fork before an encounter. Give a meal in one history and injury in the other. Match the bodies' later needs and the visitor path. Repeat with a changed appearance, changed host ID, blocked recall and many fresh scenes. This separates an optical association from an immediate response to depleted health.
+
+In the [two-visitor test](research/visitors.md), the previous feeder reached a vulnerable creature first in 77.85% of returns. Exchanging appearances reduced that to 15.01%. One of seven follow-up brains did the reverse. In 83.54% of its tests, this brain switched direction along the axis between the two visitors in the first three steps. Check movement as well as collision outcomes, and test the actual brain and scene you ship.
 
 This controller was trained on short encounters in an open plane. It has no concepts of factions, dialogue or the player's goals. It cannot identify two people with identical sensory histories. A more complex host may need further training, a different action space or new receptors. Evaluate whether reactions look plausible to people separately from testing how they were produced.
 

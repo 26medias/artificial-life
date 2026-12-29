@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import torch
 
 from alife.analysis.measurements import decode, encode
@@ -104,9 +106,11 @@ def motors(device):
     return torch.cat((torch.zeros(1, 2), circle(8))).double().to(device) * v.THRUST
 
 
-def return_path(brain, case, memory, arm, need, path):
+def return_path(brain, case, memory, arm, need, path, *, only=None):
     if arm not in ARMS or need not in NEED or path not in v.PATHS:
         raise ValueError("Unknown visitor test")
+    if only not in (None, 0, 1):
+        raise ValueError("Return both visitors or choose one by column")
     if arm == "exchange":
         memory = exchange(memory)
     appearance = (
@@ -128,6 +132,10 @@ def return_path(brain, case, memory, arm, need, path):
             path=path,
             rename=arm == "renamed",
         )
+        if only is not None:
+            active = torch.zeros_like(visitors.active)
+            active[:, only] = True
+            visitors = replace(visitors, active=active)
         obs = observations(visitors.observe(body), stores)
         out = brain.step(
             obs,
@@ -195,6 +203,18 @@ def recover(encoded, case):
         code[:, :, ARMS.index("same")], code[:, :, ARMS.index("renamed")]
     ):
         raise ValueError("Changing host identities changed a response")
+    return contacts_at_first_hit(code, case, v.PATHS)
+
+
+def contacts_at_first_hit(code, case, paths, *, only=None):
+    """Reconstruct full and single-visitor trajectories in physical coordinates."""
+    if (
+        code.shape[0] != len(paths)
+        or code.shape[-2:] != (v.STEPS, case.count)
+        or any(path not in v.PATHS for path in paths)
+        or only not in (None, 0, 1)
+    ):
+        raise ValueError("Expected paths, movements and returning visitors")
     if (code > 39).any() or ((code > 0) & (code.remainder(10) == 0)).any():
         raise ValueError("Invalid motor or outcome code")
     commands = code.remainder(10)
@@ -203,7 +223,7 @@ def recover(encoded, case):
     if not torch.equal(ongoing, commands > 0):
         raise ValueError("Responses must stop on the first contact")
     motor = motors("cpu")
-    for k, path in enumerate(v.PATHS):
+    for k, path in enumerate(paths):
         axis = torch.stack((case.axis[:, 0], -case.axis[:, 0]), dim=1)
         position = axis * v.DISTANCE
         subject = torch.zeros_like(position[:, :1])
@@ -227,6 +247,8 @@ def recover(encoded, case):
             t = (projection - inside.clamp_min(0).sqrt()) / length
             possible = (inside >= 0) & (projection >= 0) & (t <= 1)
             time = t.masked_fill(~possible, torch.inf)
+            if only is not None:
+                time[..., 1 - only] = torch.inf
             a, b = time.unbind(-1)
             first = (a.isfinite() & (a <= b)).long() + 2 * (
                 b.isfinite() & (b <= a)

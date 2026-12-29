@@ -98,6 +98,12 @@ The same learned controller [found a stationary meal](research/scatter.md) in 31
 
 With [eight competitors](research/visible-rivals.md), we changed who could consume a meal separately from what reached each eye. When competitors were invisible, sharing the supply shortened life by 1.66 decisions. With shared food, making the competitors visible cost another 0.31 decisions. This controller trained alone.
 
+### Can a creature learn how a player treated it?
+
+One visitor gave a meal. A second visitor caused an injury. When they [returned from opposite sides](research/visitors.md), the previous feeder reached the vulnerable creature first in 77.85% of returns. Exchange their appearances and this dropped to 15.01%. Swapping their host identifiers had no effect. One of the seven follow-up brains showed the opposite result even though it avoided every solitary return by the one that had hurt it.
+
+[Steer a visitor](https://26medias.github.io/artificial-life/vivarium.html) · [Put the brain in another simulation](HOSTING.md)
+
 ### Avoiding a second collision
 
 An approaching surface hurts the body once. When the same material returns, [a body with a four-image eye avoids 85.9% of direct impacts](research/escape.md). With a single image at a time it avoids 24.0%. Both can remember the past and neither receives the surface's speed or distance. Suppressing two private forms of associative memory erases avoidance. Silencing the hormone system after the injury leaves avoidance intact.
