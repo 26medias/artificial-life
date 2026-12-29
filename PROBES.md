@@ -1,8 +1,12 @@
-# Test whether an agent can redirect a return
+# Can an agent change where it’s going?
 
 **Two copies of one agent remember the same meals. One needs the first nutrient. The other needs the second. Where do they go?**
 
-The agent gets six free choices on empty ground. We record whether it crosses the old site of the nutrient it now needs before crossing the other one. Merely following the most recent path can look like a return. A balanced test of both needs scores that rule at zero.
+Imagine passing a fruit tree and a water hole on a walk. Later, thirst and hunger might send you back in different directions. In this test the two sites have gone empty, so a creature cannot simply follow a smell.
+
+An **agent** is whatever makes the decisions. You can test a trained brain, a rule you wrote, or the examples here. The agent gets six free moves. We record whether it crosses the old site of the nutrient it now needs before crossing the other one. Merely following the most recent path can look like a return. A balanced test of both needs scores that rule at zero.
+
+[Try it with Fern in the browser](https://26medias.github.io/artificial-life/returns.html) · [Look up a term](https://26medias.github.io/artificial-life/glossary.html) · [About Artificial Life](https://github.com/26medias/artificial-life)
 
 [**Download the small Python kit**](https://26medias.github.io/artificial-life/return-test.zip) · [Read the study](https://github.com/26medias/artificial-life/blob/main/research/sites.md) · [Exact design](https://github.com/26medias/artificial-life/blob/main/research/sites-design.md)
 

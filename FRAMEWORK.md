@@ -418,6 +418,8 @@ Run `python -m http.server 8703 --bind 127.0.0.1 -d docs` from the repository ro
 
 The [index builder](tools/research_index.py) takes the questions, summaries and source links from the [research log](research/README.md). To publish another result, assign it a topic, optionally link a recording and run `python -m tools.research_index`. Use `--check` to check the generated page without changing it. With the server running, `python tools/check_research.py` tests the controls and the handoff to the inspector at desktop and mobile sizes.
 
+The [browser glossary](https://26medias.github.io/artificial-life/glossary.html) reads from [GLOSSARY.md](GLOSSARY.md). After editing its tables, run `python -m tools.glossary` and `python -m unittest tests.test_research`. To rebuild the README diagrams, install the [figure dependencies](requirements-figures.txt), Playwright and Google Chrome, then run `python -m tools.render_guide`. Add `--movie --flock` to regenerate both animations with FFmpeg.
+
 ### Inspect the surroundings and the receptor readings
 
 Open [the motor comparison](https://26medias.github.io/artificial-life/inspect.html?record=motor-reversal.json). Jump to **Motor turns**, then choose **Receptors**. The two arrays still agree. Advance one tick to see the first new consequences. These are recorded local measurements. The full-field view is available to an observer. The controller never has access to that map.

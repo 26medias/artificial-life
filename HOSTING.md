@@ -4,6 +4,8 @@ Imagine a player who feeds one animal and hurts another. On the next visit, the 
 
 Your game or simulation is the **host**. It supplies light, touch and bodily state. The creature supplies movement. You can [see this loop in a diagram](README.md#how-a-creature-works) or [try it in the pond](https://26medias.github.io/artificial-life/vivarium.html) by choosing **Be a firefly**.
 
+Start with one creature. At each step, let it observe the scene, ask its brain for a movement, move its body within your world’s limits and record actual contacts. Those contacts will become part of its next observation. Give each new individual a separate state, even when they share the same trained network. [Look up the words used here.](https://26medias.github.io/artificial-life/glossary.html)
+
 [Run a visitor encounter](examples/visitor.cjs) · [Browser and Node runtime](docs/creature-brain.js) · [Optics and contact](docs/surface-eye.js) · [Python host interface](FRAMEWORK.md#run-a-brain-in-another-simulator)
 
 [**Download the creature kit**](https://26medias.github.io/artificial-life/creature-kit.zip) · [Open the living population](https://26medias.github.io/artificial-life/nursery.html) · [Save and inspect one decision](#inspect-a-decision)

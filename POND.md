@@ -4,6 +4,8 @@
 
 You’re looking at a small animal in a simulated world. You can change the world. Pip controls its own movement. The question is whether something that happens to Pip now changes a decision later.
 
+[See how the brain works](https://github.com/26medias/artificial-life#inside-pips-brain) · [Look up a term](https://26medias.github.io/artificial-life/glossary.html) · [Follow the research](https://26medias.github.io/artificial-life/?path=injury#studies)
+
 ## Watch the first 20 seconds
 
 Let the pond run once without touching it. If you prefer reduced motion, press **Play**.

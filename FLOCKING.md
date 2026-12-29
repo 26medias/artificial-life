@@ -1,6 +1,6 @@
 # Fourteen swimmers, no leader
 
-[Open the living group](https://26medias.github.io/artificial-life/flock.html) · [See both copies from the start](results/guide/flock.gif) · [Read the selection experiment](research/pressures.md) · [Run without graphics](examples/flock.cjs)
+[Open the living group](https://26medias.github.io/artificial-life/flock.html) · [See both copies from the start](results/guide/flock.gif) · [Read the selection experiment](research/pressures.md) · [Run without graphics](examples/flock.cjs) · [Glossary](GLOSSARY.md#evolution)
 
 Look at a crowd from a distance. It can be hard to tell the difference between a queue, a huddle and a flock. All three have some kind of order. In this experiment we ask whether the animals can **stay close, point the same way and keep going together** without anyone teaching them those three things.
 

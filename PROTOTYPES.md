@@ -1,13 +1,16 @@
-# Browser experiments
+# The first three creature experiments
 
-[Project overview](README.md) · [General framework](FRAMEWORK.md) · [Research log](research/README.md)
+[Project overview](README.md) · [General framework](FRAMEWORK.md) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
 
-These early experiments are preserved with their original policies and results. They use a specialized 2D simulator. Current headless experiments use the modular PyTorch runtime.
+**Does a bite teach an animal what to avoid?** These are the original experiments that led to the modular framework. They follow an animal from its first lesson to a change in what’s dangerous and finally to life in a crowd.
 
+| Try it | What to look for | How we built it |
+| --- | --- | --- |
+| [One bite](https://26medias.github.io/artificial-life/conditioning.html) | The visitor comes back. Does the animal sacrifice a meal to get away? | [What training taught it](METHODS.md) |
+| [A change of danger](https://26medias.github.io/artificial-life/reversal.html) | Yesterday’s safe visitor can bite today. An animal that keeps its distance can miss the evidence it needs to change its mind. | [Which experiences reach memory](REVERSAL.md) |
+| [The colony](https://26medias.github.io/artificial-life/colony.html) | Follow one animal, then look at what its children start life knowing. | [How to run and change this world](ECOSYSTEM.md) |
 
-[Living colony](https://26medias.github.io/artificial-life/colony.html) · [Conditioning lab](https://26medias.github.io/artificial-life/conditioning.html) · [Reversal study](https://26medias.github.io/artificial-life/reversal.html) · [Game API](ECOSYSTEM.md#embed-a-single-forager)
-
-The earlier prototype uses an NPC controller and a persistent 2D ecosystem to study memory, internal signals and competition. These experiments have their own task-specific interfaces. They remain available for reproduction and comparison.
+These use the original two-dimensional simulator. It chooses which food and visitor to present to the movement network. That gives the animal a head start. In [Pip’s pond](POND.md) the controller sees light from around the body and has to use that view to steer. If you’re bringing creatures into your own simulation, start with [the newer host interface](HOSTING.md).
 
 [![A selected forager after a bite, showing its view, alarm, stress and learned associations](results/colony.png)](https://26medias.github.io/artificial-life/colony.html)
 

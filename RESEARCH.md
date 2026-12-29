@@ -1,20 +1,24 @@
 # What can we learn from a simulated life?
 
-**Watch a behavior, propose two ways to produce it, then build a test where the predictions differ.** A creature heads toward the spot where it was fed. It might remember that particular place. It could also be crossing a landscape where many places yield the same meal. Those explanations lead to different predictions when the food disappears.
+[Artificial Life](README.md) · [Try an experiment](https://26medias.github.io/artificial-life/#experiments) · [Glossary](GLOSSARY.md) · [Research log](research/README.md)
 
-The main research product is a set of **experiments other people can inspect and change**. The observations below concern particular agents in particular environments. We have not established a universal principle of learning, subjective emotion or open-ended evolution. These are project reports. Independent reproductions would matter more than another run on the same machine.
+**If a creature keeps finding food, has it learned the way back?** Imagine an orchard that repeats forever. A straight walk brings you to an identical tree. You can keep eating without ever having to remember a place.
+
+We build simulated organisms to test explanations like these. In a simulation we can rewind an animal’s life, remove the other trees and let it continue with exactly the same memories. We can also change those memories and leave the trees alone. Each change makes a different explanation testable.
+
+The most useful results so far are **experiments other people can inspect and change**. They concern particular brains and environments. Whether the same findings hold for other ways of learning, more complex bodies or real animals is open. Independent reproductions would help establish that.
 
 ## Three claims that changed under testing
 
-| Observation | Competing explanation | Discriminating test and outcome |
+| What we saw | What else could explain it | How we checked |
 |---|---|---|
-| A movement record helps the creature eat again. | It uses the record to travel onward and intercept equivalent sources. | [Keep track of the physical source](research/tiles.md). On a repeated plane 82.79% of subsequent meals came from another copy. Restricting availability undermined most controllers. One follow-up repeatedly returned to exactly the same pair. |
-| A creature treats two returning visitors differently. | It recognizes a particular person, responds to a sensory association or reacts to its own lost health. | [Restore both reserves, swap appearances and exchange memories](research/visitors.md). The former feeder arrived first in 77.85% of vulnerable returns. Exchanging appearances reduced that to 15.01%. A negative result for one brain led to an additional test of steering in the presence of a lone visitor. |
-| The creature learns to move after its motor changes. | Its old policy can persist even when recent experience contradicts it. | [Change only the rate of forgetting](research/motor-learning.md). After a reversal, 12 of 1,024 learners with full retention finished gaining energy. With 1% decay the count was 1,017. [Learning when to forget](research/consolidation.md) asks how far that lesson transfers. |
+| A record of its movements helps an animal eat again. | It uses that record to keep going and find a copy of its last meal. | [Track each tree separately](research/tiles.md). In a repeating landscape, 82.79% of later meals came from a different copy. One brain repeatedly returned to the same two sources. |
+| A creature treats two returning visitors differently. | A familiar appearance might stand in for recognizing an individual. | [Exchange appearances](research/visitors.md). When the creature was vulnerable, the previous feeder made contact first in 77.85% of trials. After the swap that fell to 15.01%. One brain responded in the opposite direction. |
+| The animal struggles after its controls reverse. | It might be holding on to old habits even as it learns new ones. | [Change how fast habits fade](research/motor-learning.md). When nothing faded, 12 of 1,024 animals finished gaining energy. With 1% decay per step the count was 1,017. |
 
-The first example has an important qualification. On a mathematical torus a site reached after one circuit **is the same site**. Viewing the same path in unbounded coordinates asks a different question, relevant to moving an agent from periodic training to an open world. A successful circuit can solve the training task perfectly well.
+There are two ways to count trees in that first example. Imagine a small map where leaving the right edge brings you back on the left. Walk around it once and you’re at **the same tree**. Spread copies of the map across an endless table and the identical walk takes you to **the next copy**. Both descriptions are correct. The difference matters if you want to move the creature from a repeating map into an open world.
 
-To test whether an agent can change its destination, we [removed both supplies after a guided trip](research/sites.md) and changed its need. Five policies appeared to ignore their reserves until we varied the direction in which they arrived. The [portable test](PROBES.md) lets you apply the same comparison to a new agent using just the Python standard library.
+To test whether a creature can change its destination, we [removed both supplies after a guided trip](research/sites.md) and changed which food it needed. Five brains seemed to ignore hunger until we changed the direction they arrived from. You can [try that turn](https://26medias.github.io/artificial-life/returns.html) or [run the same test on another agent](PROBES.md) with just the Python standard library.
 
 ## Where this fits
 

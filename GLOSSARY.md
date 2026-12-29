@@ -95,6 +95,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Frozen policy | Network weights stay fixed during a test. Private memories and other internal state can still change. |
 | Conditioning | A response changes after a cue is linked to a consequence. A new color can become a warning after one bite. |
 | Reinforcement learning or RL | Learning from the consequences of actions. A creature might learn which movements help it stay alive without receiving a correct direction at each step. |
+| PPO | Proximal policy optimization. A reinforcement learning method that limits the incentive to make a very large change to an action’s probability in one round of training. |
 | Reward and return | Reward is feedback from a step. In reinforcement learning, return is the combined reward over time. In navigation reports a “return” often means a physical trip back to a site. |
 | Actor and critic | The actor proposes actions. The critic estimates how well things are likely to go, helping the actor learn from unexpectedly good or bad outcomes. |
 | Credit assignment | Deciding which earlier choices deserve credit or blame for an outcome that arrives later. |

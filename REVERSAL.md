@@ -1,8 +1,10 @@
-# Reversal learning under partial feedback
+# When the dangerous visitor changes
 
-[Interactive results and memory playground](https://26medias.github.io/artificial-life/reversal.html) · [Data](results/reversal.json) · [Training and evaluation](alife/reversal.py)
+[Try the switch](https://26medias.github.io/artificial-life/reversal.html) · [First bite experiment](METHODS.md) · [Glossary](GLOSSARY.md) · [Data](results/reversal.json) · [Training and evaluation](alife/reversal.py)
 
-**Can a forager update a useful association when the world changes?** The cost of persistent avoidance is asymmetric. An animal can miss a meal by avoiding a harmless visitor. It can also miss the evidence that would have changed its mind.
+**What if the best way to avoid danger keeps you from finding out it’s gone?** Imagine a creature bitten by a coral visitor. It learns to stay away. Now the blue visitor becomes dangerous and the coral one becomes safe. Nobody tells the animal about the switch.
+
+That switch is a **reversal**. The animal can learn about it only from a touch. Staying away might save it from a bite, but it can also cost a meal and a chance to discover that the old danger has passed. This is what we mean by **partial feedback**. Here we compare ways of updating memory while keeping the trained movement networks fixed.
 
 ## Design
 

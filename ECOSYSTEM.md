@@ -1,6 +1,10 @@
-# Living colony · Simulator and game integration
+# The original living colony
 
-[Open the pond](https://26medias.github.io/artificial-life/colony.html) · [World engine](docs/ecology.js) · [Controller](docs/controller.js) · [Population data](results/population.csv)
+[Open the colony](https://26medias.github.io/artificial-life/colony.html) · [How to read a result](GLOSSARY.md) · [World engine](docs/ecology.js) · [Controller](docs/controller.js) · [Population data](results/population.csv)
+
+Here you can follow a little animal through a crowd. It competes for food, senses visitors and can have offspring. Let it learn which visitor hurts, save the world and change which visitor can bite. Load the save and try the same change with its ability to recall injuries switched off.
+
+This was an early test of putting a brain trained in a simple encounter into a much busier world. We wrote rules for which food and visitor the brain should pay attention to. That makes this a useful starting point for understanding the [original experiments](PROTOTYPES.md). To build a new simulation around an animal that receives a whole view, see the [current creature kit](HOSTING.md).
 
 ## Run a world
 

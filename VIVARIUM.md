@@ -2,6 +2,8 @@
 
 Start with [Pip in the pond](POND.md) to see how one animal remembers a bite. This guide takes you to the larger population experiment. Here you can watch what happens to whole families when the world changes. The two worlds use different bodies and save formats.
 
+An animal can **learn** which foods cause injury through its own encounters. A family can **evolve** if heritable differences change who leaves offspring. A newborn inherits a starting brain and gets no list of the meals that hurt its parent. [A guide to the terms](https://26medias.github.io/artificial-life/glossary.html#evolution) explains how to tell these processes apart.
+
 [Open the population lab](https://26medias.github.io/artificial-life/nursery.html) · [Start paused with the example seed](https://26medias.github.io/artificial-life/nursery.html?seed=31415&brain=197011&paused=1) · [Run the same host without a browser](examples/vivarium.cjs) · [Use these brains in another game](HOSTING.md)
 
 **If yesterday’s food becomes poisonous, will a good memory help or hurt?** In this population experiment you can split the same world in two, make the switch in one copy and watch which families survive. Computation and save files stay on your device.

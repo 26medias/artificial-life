@@ -1,4 +1,12 @@
-# Experiment 01 · One bite later
+# One bite later
+
+[Watch the encounter](https://26medias.github.io/artificial-life/conditioning.html) · [Early experiments](PROTOTYPES.md) · [Glossary](GLOSSARY.md) · [What happens if danger changes?](REVERSAL.md)
+
+There’s a meal nearby and a visitor closing in. It can be blue or coral. For this animal’s entire life, just one of those colors can hurt it. The animal has no way to know which one until it gets bitten.
+
+**Does the first bite help it escape the next one?** We give a trained creature a personal record of the color that hurt it. We can turn off its ability to read that record and replay the approach. The visitor’s pursuit and the rule for writing a memory are programmed. The network learned how to move.
+
+This report documents the early conditioning prototype. Later experiments ask a harder question. Can an animal learn to dodge when it has to [work out motion from images](research/escape.md)? [Pip](POND.md) uses another brain trained to weigh hunger against injury.
 
 ## Task
 
@@ -40,7 +48,7 @@ alarm'  = 1 − (1 − 0.80 × alarm)  × (1 − a)
 stress' = 1 − (1 − 0.95 × stress) × (1 − 0.2 × b)
 ```
 
-These are functional proxies. No biological calibration is implied. The genome holds speed, metabolism and alarm retention fixed across this experiment. Evolution, individual gradient updates and more complex memory remain future work.
+Alarm and stress are names for signals in this model. We have no evidence that the animal feels them. The genome holds speed, metabolism and alarm retention fixed across this experiment. Later work separately studies [inherited differences](research/inheritance.md), [changes to neural weights within one life](research/motor-learning.md) and [larger memories](research/retention.md).
 
 ## Training
 
