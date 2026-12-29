@@ -35,3 +35,11 @@ Also separate eligible approaches according to the absolute cosine of the angle 
 For the exchanged body compare the actual mean lower reserve over the eight movements with its value if the body simply executed the eight original commands, keeping the exchanged initial levels. That latter path would have precisely the original contacts because depletion does not change the body mechanics. Integrate its physical stores separately. This is a secondary functional comparison. A contact with the appropriate nutrient could come too late, or exchange a small short-term improvement for a larger loss.
 
 Reconstruct each copy's unwrapped path, first entry movements and resulting stores independently of the engine from recorded commands, initial conditions and disturbances. Verify the effects and positions against simulation digests. Show results on the second body separately. Use 32,768 paired resamples of whole fitted policies with seed 897201 for pointwise descriptive 95% intervals. Only the named unmodified plane comparison is primary. Repeated opportunities and simulations sharing a controller are dependent. No result here establishes that the creature planned its trip in advance.
+
+## Excluded development run
+
+With 227101, 175 of 256 planar lives supplied 4,739 eligible opportunities out of 12,288 scheduled forks. The intact paired score was +53.62 points. Omitting the two recent motor features for one choice raised it to +93.59. Removing both projections onto the displacement records for the full eight choices gave −0.32. Hiding current reserves gave exactly zero.
+
+The exchanged copy averaged 58.32% in its lower store compared with 52.08% under the original movements. On the volume, 110 lives supplied 2,079 opportunities. The intact score was +39.20 points and the lower store advantage was 5.18 points. We reproduced the [pilot record](../results/diversion/227101.json.gz) on CPU and kept the protocol above.
+
+[Branch and reconstruct](../alife/analysis/diversion.py) · [Run the comparison](../alife/experiments/diversion.py) · [Checks](../tests/test_diversion.py)
