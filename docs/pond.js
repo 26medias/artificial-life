@@ -469,6 +469,9 @@
       $("avatar").parentElement.style.background = A.palette(focus)[1] + "ac";
       priorFocus = focus;
     }
+    $("look").disabled = !b;
+    $("look").hidden = !b;
+    set("viewName", n + "’s view");
     $("choose").hidden = s.bodies.length < 2;
     set("name", n);
     set(
@@ -798,6 +801,12 @@
     e.onclick = () => {
       if (!restoring) e.closest("dialog").close();
     };
+  function inspectSight(offset = null) {
+    if (!brain || !world || !selected()) return;
+    show("eye");
+    SightView.open(brain, world, focus, names, offset);
+  }
+  $("look").onclick = () => inspectSight();
   $("about").onclick = $("explain").onclick = () => show("guide");
   $("settings").onclick = () => {
     if (!world) return;
@@ -1182,6 +1191,9 @@
       choose("light");
       show("lights");
       FireflyView.open(brain, world.seed, reduced, params);
+    } else if (params.has("eye")) {
+      const n = Number(params.get("eye"));
+      inspectSight(n >= 0 && n <= 12 ? n : 0);
     }
     requestAnimationFrame(loop);
   }

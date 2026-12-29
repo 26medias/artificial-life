@@ -12,7 +12,7 @@ const SurfaceEye = (() => {
     subject,
     objects,
     axes,
-    { side = 0, reach = 2.2, depths = null } = {},
+    { side = 0, reach = 2.2, depths = null, sources = null } = {},
   ) {
     if (
       !Number.isFinite(reach) ||
@@ -23,6 +23,13 @@ const SurfaceEye = (() => {
     )
       throw new Error("Use a positive reach and 64 pairs of ray directions");
     validPosition(subject);
+    // Optional observer trace of the surfaces that contributed light.
+    // Never append this information to the animal's sensory image.
+    if (sources) {
+      if (!Array.isArray(sources) || sources.length !== 64)
+        throw Error("Use 64 observer slots");
+      sources.fill(null);
+    }
     const image = new Float32Array(384);
     const range = new Float64Array(64).fill(reach);
     for (const p of objects) {
@@ -50,6 +57,7 @@ const SurfaceEye = (() => {
         const depth = Math.max(0, along - Math.sqrt(det));
         if (depth < range[i]) {
           range[i] = depth;
+          if (sources) sources[i] = p;
           image.set(p.material, 6 * i);
         }
       }

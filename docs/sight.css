@@ -1,0 +1,369 @@
+/* A human view onto one real decision. The live pond stays paused. */
+#pd-look {
+  position: absolute;
+  top: 16px;
+  right: 17px;
+  min-height: 36px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  padding: 0 14px;
+  color: #fffde9;
+  background: #0b3833e6;
+  border: 1px solid #c8f7db75;
+  backdrop-filter: blur(8px);
+  gap: 8px;
+}
+#pd-look svg {
+  width: 20px;
+  height: 20px;
+  color: #d8fa8b;
+}
+#pd-look:hover:enabled {
+  background: #184e44;
+  border-color: #cde788;
+}
+#pd-eye {
+  max-width: min(95vw, 1090px);
+  padding: clamp(20px, 2.2vw, 31px);
+  scrollbar-gutter: stable;
+}
+#pd-eye button {
+  white-space: normal;
+}
+#pd-eye .pd-dlg-head {
+  align-items: center;
+}
+#pd-eye .pd-dlg-head h2 {
+  text-wrap: pretty;
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+}
+.eye-switch,
+.eye-options {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.eye-switch {
+  padding: 4px;
+  background: #e5ebdf;
+  border-radius: 100px;
+  width: fit-content;
+  margin: 15px 0 18px;
+}
+#pd-eye .eye-switch button {
+  min-height: 35px;
+  padding-inline: 19px;
+  color: var(--pine);
+  border-color: transparent;
+}
+#pd-eye .eye-switch button[aria-pressed="true"] {
+  background: var(--pine);
+  color: #fff;
+}
+.eye-layout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(20px, calc(5vw - 14px), 38px);
+}
+.eye-layout > * {
+  min-width: 0;
+}
+.eye-water {
+  border-radius: 18px;
+  background: #095052 url("pond.webp") center/cover;
+  overflow: hidden;
+  position: relative;
+}
+#eye-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 19/12;
+  user-select: none;
+  touch-action: manipulation;
+}
+#pd-eye[data-demo="true"] #eye-canvas {
+  cursor: grab;
+  touch-action: none;
+}
+#pd-eye[data-demo="false"] #eye-canvas {
+  cursor: pointer;
+}
+#pd-eye[data-demo="true"] #eye-canvas:active {
+  cursor: grabbing;
+}
+.eye-key {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 10px;
+  background: #082e2de3;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 13px;
+  font-size: 0.82rem;
+  color: white;
+  white-space: nowrap;
+  pointer-events: none;
+  font-weight: 580;
+}
+.eye-key i {
+  position: relative;
+  width: 19px;
+  height: 3px;
+  background: #ffe173;
+}
+.eye-key i::after {
+  position: absolute;
+  content: "";
+  right: -1px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(-45deg);
+  border: solid #ffe173;
+  border-width: 0 3px 3px 0;
+}
+.eye-options {
+  margin: 13px 0 12px;
+}
+#pd-eye .eye-options button {
+  border-radius: 12px;
+  flex: 1;
+  padding: 6px;
+  font-size: 0.92rem;
+  min-height: 42px;
+}
+#pd-eye .eye-options [aria-pressed="true"] {
+  background: #e2edd4;
+  border-color: #82a972;
+  color: #194c32;
+}
+#eye-arc label {
+  display: inline-block;
+  width: 42%;
+  font-size: 0.88rem;
+  color: var(--sub);
+}
+#eye-slide {
+  width: 56%;
+  margin: 0;
+  vertical-align: middle;
+  height: 22px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#eye-pick {
+  margin: 13px 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#eye-pick label {
+  font-size: 0.95rem;
+  font-weight: 625;
+}
+#eye-object {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font: inherit;
+  min-width: 155px;
+  max-width: 100%;
+}
+#pd-eye #eye-tip {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+#pd-eye .eye-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#pd-eye .eye-right h3 {
+  font: 520 clamp(1.48rem, 2.25vw, 2rem)/1.1 var(--display);
+  margin: 2px 0 10px;
+  letter-spacing: -0.032em;
+}
+#pd-eye .eye-right p {
+  margin-top: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#eye-counts {
+  font-size: 0.925rem;
+  font-variant-numeric: tabular-nums;
+}
+#eye-counts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+#eye-counts div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+#eye-counts b {
+  white-space: nowrap;
+}
+#pd-eye #eye-take {
+  color: var(--pine);
+  background: white;
+}
+#pd-eye #eye-take[aria-pressed="true"],
+#pd-eye #eye-take:hover:enabled {
+  background: #e1ebd5;
+  border-color: #7fa286;
+}
+#pd-eye #eye-effect {
+  font-size: 0.945rem;
+}
+#pd-eye .eye-right button {
+  align-self: flex-start;
+  min-height: 42px;
+}
+#pd-eye .eye-right button.pd-primary {
+  margin-top: 1px;
+}
+#eye-how {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-top: 19px;
+  padding: 12px 0;
+}
+#eye-how summary {
+  color: var(--pine);
+  font-weight: 680;
+  cursor: pointer;
+}
+#eye-how p {
+  font-size: 0.93rem;
+  margin: 9px 0;
+}
+#eye-how a {
+  color: var(--pine);
+  text-decoration: underline;
+}
+.eye-inside {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+.eye-inside div {
+  background: var(--leaf);
+  border-radius: 12px;
+  padding: 13px 16px;
+}
+#eye-how .eye-inside p {
+  margin: 4px 0 0;
+}
+#pd-eye .pd-links {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+#pd-eye .eye-return {
+  width: auto;
+  padding-inline: 15px;
+}
+@media (max-width: 880px) {
+  #pd-eye {
+    max-width: min(94vw, 638px);
+    scrollbar-gutter: auto;
+  }
+  .eye-layout {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .eye-inside {
+    grid-template-columns: 1fr;
+  }
+  #pd-eye .eye-right {
+    gap: 11px;
+  }
+  #pd-eye .eye-right h3 {
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 610px) {
+  #pd-look {
+    top: 8px;
+    right: 8px;
+    font-size: 12px;
+    min-height: 30px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  #pd-look svg {
+    width: 16px;
+    height: 16px;
+  }
+  #pd-eye {
+    border-radius: 18px;
+    padding: 16px 14px;
+    max-height: 96svh;
+  }
+  #pd-eye .pd-dlg-head h2 {
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+  }
+  #pd-eye .pd-kicker {
+    font-size: 0.69rem;
+  }
+  .eye-switch {
+    margin: 12px 0;
+    width: 100%;
+    gap: 4px;
+  }
+  #pd-eye .eye-switch button {
+    min-height: 36px;
+    flex: 1;
+    padding-inline: 5px;
+    font-size: 0.87rem;
+  }
+  #pd-eye .eye-options button {
+    font-size: 0.81rem;
+  }
+  #eye-arc label {
+    width: auto;
+    font-size: 0.8rem;
+  }
+  #eye-slide {
+    width: 100%;
+    height: 30px;
+  }
+  .eye-key {
+    top: 6px;
+    font-size: 11px;
+    padding: 3px 11px;
+  }
+  #pd-eye #eye-tip {
+    font-size: 0.805rem;
+  }
+  .eye-options {
+    margin: 10px 0 7px;
+  }
+  #eye-object {
+    flex: 1;
+  }
+  #pd-eye .eye-right p,
+  #pd-eye #eye-effect {
+    font-size: 0.94rem;
+  }
+  #eye-counts {
+    font-size: 0.875rem;
+  }
+  #pd-eye .eye-right button {
+    width: 100%;
+  }
+  #pd-eye .pd-links {
+    justify-content: center;
+  }
+}

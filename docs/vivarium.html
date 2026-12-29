@@ -18,6 +18,7 @@
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <!-- pond assets -->
     <link rel="stylesheet" href="pond.css" />
+    <link rel="stylesheet" href="sight.css" />
     <link rel="preload" as="image" href="pond.webp" />
     <script defer src="surface-eye.js"></script>
     <script defer src="creature-brain.js"></script>
@@ -26,6 +27,9 @@
     <script defer src="pond-art.js"></script>
     <script defer src="firefly-world.js"></script>
     <script defer src="firefly-view.js"></script>
+    <script defer src="pond-sight.js"></script>
+    <script defer src="sight-art.js"></script>
+    <script defer src="sight-view.js"></script>
     <script defer src="pond.js"></script>
     <!-- /pond assets -->
   </head>
@@ -179,6 +183,13 @@
               <span id="pd-clock"
                 ><i></i><span>Live</span><time>0:00</time></span
               >
+              <button id="pd-look" aria-haspopup="dialog" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12C7 3 17 3 22 12C17 21 7 21 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span id="pd-viewName">Pip’s view</span>
+              </button>
               <div id="pd-progress" role="status">
                 <span>Waking up Pip…</span
                 ><button id="pd-reload" hidden>Reload</button>
@@ -324,6 +335,121 @@
           </p></noscript
         >
       </section>
+
+      <dialog id="pd-eye" aria-labelledby="eye-title">
+        <div class="pd-dlg-head">
+          <div>
+            <div id="eye-where" class="pd-kicker">Pond paused</div>
+            <h2 id="eye-title">What can Pip see?</h2>
+          </div>
+          <button class="pd-close" aria-label="Close eye view">
+            <svg><use href="#pd-x" /></svg>
+          </button>
+        </div>
+        <div class="eye-switch" role="group" aria-label="Choose a scene">
+          <button id="eye-now">Your pond</button>
+          <button id="eye-demo">Hide the biter</button>
+        </div>
+        <div class="eye-layout">
+          <div class="eye-left">
+            <div class="eye-water">
+              <canvas
+                id="eye-canvas"
+                role="img"
+                aria-label="Pond through a swimmer’s eyes"
+              ></canvas>
+              <div class="eye-key">
+                <i></i><span id="eye-legend">Next push</span>
+              </div>
+            </div>
+            <div id="eye-arc">
+              <div class="eye-options" role="group" aria-label="Move Moss">
+                <button data-eye="0">In front</button>
+                <button data-eye="4">A little aside</button>
+                <button data-eye="12">Farther aside</button>
+              </div>
+              <label for="eye-slide">Move Moss around Pip</label>
+              <input
+                type="range"
+                id="eye-slide"
+                min="0"
+                max="12"
+                step="0.125"
+                value="0"
+              />
+            </div>
+            <div id="eye-pick">
+              <label for="eye-object">What would you like to test?</label>
+              <select id="eye-object"></select>
+            </div>
+            <p id="eye-tip"></p>
+          </div>
+          <div class="eye-right">
+            <div id="eye-change" role="status" aria-atomic="true">
+              <h3 id="eye-event"></h3>
+              <p id="eye-detail"></p>
+            </div>
+            <div id="eye-counts">
+              <div>
+                <span id="eye-light-label">In view</span><b id="eye-light"></b>
+              </div>
+              <div>
+                <span>Share of steering attention</span><b id="eye-score"></b>
+              </div>
+            </div>
+            <button id="eye-take" aria-pressed="false">
+              Take the biter away
+            </button>
+            <p id="eye-effect"></p>
+            <button id="eye-next" class="pd-primary">Move Moss aside →</button>
+          </div>
+        </div>
+        <details id="eye-how">
+          <summary>How does light become a turn?</summary>
+          <div class="eye-inside">
+            <div>
+              <strong>1 · Eye</strong>
+              <p id="eye-raw"></p>
+            </div>
+            <div>
+              <strong>2 · Brain</strong>
+              <p id="eye-net"></p>
+            </div>
+            <div>
+              <strong>3 · Body</strong>
+              <p id="eye-body"></p>
+            </div>
+          </div>
+          <p id="eye-note"></p>
+          <p>
+            Each mark on the ring is one direction. Color tells you which
+            surface supplied the light. The swimmer gets six measurements for
+            each direction. It has no names or map. The smaller the gap between
+            objects, the easier it is for a nearer surface to block one behind
+            it.
+          </p>
+          <p>
+            Attention is how the brain weights different directions while
+            steering. Removing a surface tests its effect through the whole
+            brain. We change just this view. The previous three pictures,
+            memories and body are the same.
+          </p>
+          <p>
+            <a href="brain.html#measurements"
+              >Follow a bite through the network ↗</a
+            >
+            ·
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/line-of-sight.md"
+              >See the test with eight brains ↗</a
+            >
+          </p>
+        </details>
+        <div class="pd-links">
+          <button class="pd-close eye-return">Back to your pond</button>
+          <a id="eye-link" href="vivarium.html?eye=0">Link to this view</a>
+        </div>
+      </dialog>
 
       <dialog id="pd-trial" aria-labelledby="pd-question">
         <div class="pd-dlg-head">

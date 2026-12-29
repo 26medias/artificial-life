@@ -76,6 +76,7 @@ class Download(TestCase):
                 ("pond", "forget: 'bite'"),
                 ("swimming", "13 stages of training"),
                 ("second-chances", "Pond 87 with network 197017"),
+                ("sight", "Pip and Moss at the charge"),
                 ("firefly", '"policy":197011'),
                 ("bloom", "Rooted, hide at 5"),
                 ("body-plan", "Rooted Nori"),

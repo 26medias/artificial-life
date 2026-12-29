@@ -27,6 +27,7 @@ You can [try removing a bite memory yourself](../POND.md). The opening pond is a
 | Training | [When did Pip learn to swim?](https://26medias.github.io/artificial-life/brain.html#training) | [Give an early brain exactly the same warning.](swimming.md) Could it escape without it? |
 | Growing up | [Can an animal learn how to steer its own body?](motor-learning.md) | Reverse the controls. Does remembering the old way make things worse? |
 | Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
+| Attention | [Can another swimmer hide a predator?](https://26medias.github.io/artificial-life/vivarium.html?eye=0) | [Put both in plain sight.](line-of-sight.md) Does it matter where the neighbor is? |
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
 | Detours | [Will a beetle walk away from food to eat?](https://26medias.github.io/artificial-life/detour.html) | [Make its usual route too long.](detours.md) Can it turn the other way? |
 | Memory | [Watch Hazel miss a meal.](https://26medias.github.io/artificial-life/again.html) Will the next trip be different? | [Give the same brain a false report of dinner.](return-trips.md) Was the miss responsible? |
@@ -787,3 +788,9 @@ Halfway through training, all 1,792 swimmers in a controlled test escaped a retu
 A swimmer escapes in all 256 tests. Give its brain four quiet seconds before the first encounter, leave the body still and repeat. Only 35 escape. We replace just one of four internal signals when the predator returns. All 256 escape again. Seven other brains escaped every time, even after the wait.
 
 [Study](second-chances.md) · [Design](second-chances-design.md) · [Test a signal](https://26medias.github.io/artificial-life/brain.html#signals) · [Measurements](../results/second-chances/)
+
+## 121 · Can a neighbor change a response without blocking the view?
+
+The same three parts of Pip’s eye see the biter. Move just the blue swimmer and Pip’s request swings from toward the jaws to away from them. In all seven other trained brains, the returning predator had a smaller effect on steering with a visible neighbor than alone. Moving the neighbor farther aside increased the effect in four brains and reduced it in three.
+
+[Study](line-of-sight.md) · [Design](line-of-sight-design.md) · [Move Moss](https://26medias.github.io/artificial-life/vivarium.html?eye=0) · [Measurements](../results/line-of-sight/)

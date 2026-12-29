@@ -18,6 +18,24 @@ Let the pond run once without touching it. If you prefer reduced motion, press *
 
 The first pond was chosen to make the difference easy to see. After you intervene, events can take a different course. The comparison becomes available after a biter returns to a swimmer that remembers being hurt. If the first attack misses, there’s no bite to remember yet.
 
+## What can this swimmer see?
+
+[**Open the pond paused**](https://26medias.github.io/artificial-life/vivarium.html?still=1). Choose **Pip’s view** at the top of the water. The gold arrow points toward the fruit. Choose **Take the fruit away** and the request almost disappears. The fruit will still be there when you close the panel.
+
+The ring around Pip has 64 marks. Two of them receive light from the fruit. Each direction measures six parts of the light. The colors and names on the drawing help you identify the source. The network receives only the measurements. Try this again when several animals have gathered around a meal. Choose a swimmer to follow first, then open that individual’s view and tap the object you want to remove.
+
+### Can one animal hide another?
+
+[Try hiding the biter](https://26medias.github.io/artificial-life/vivarium.html?eye=0). This is a separate copy of pond 87. We add Moss only for the stroke when the biter starts its second charge.
+
+1. **In front**. Moss covers the jaws. Choose **Take the biter away**. Pip gets exactly the same picture either way.
+2. **A little aside**. The biter now lights up three eye directions. Their combined weight in the steering network is 4%.
+3. **Farther aside**. The same three readings now get 67%. Watch the arrow swing away. Take the biter away again. The request changes by 50°.
+
+![Two placements of Moss. Three red lines reach Pip’s eye in each picture. The gold arrow changes direction.](results/guide/sight.png)
+
+Attention measures the share of weight the steering network gives each direction. An action can change through several parts of the network, including the way the eye encodes adjacent directions. To test the effect of an object, remove it and ask the whole network again. The [controlled comparison](research/line-of-sight.md) tests two angles on each side of a returning predator. It measures one decision. A turn can take multiple strokes.
+
 ## Inside a decision
 
 [Open Pip’s working brain](https://26medias.github.io/artificial-life/brain.html#measurements). The biter has appeared for a second time. Pip gets twelve chances to move while the biter aims. On decision 13 the biter charges. Freeze that instant and try **Hide it**.

@@ -12,11 +12,12 @@ Start with one creature. At each step, let it observe the scene, ask its brain f
 
 ## Try the kit
 
-The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try fourteen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
+The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try fifteen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
 node examples/pond.cjs        # watch what changes when Pip forgets a bite
 node examples/visitor.cjs     # let a visitor return after feeding or hurting an animal
+node examples/sight.cjs       # remove one surface and ask for the next move again
 node examples/decision.cjs    # examine a single choice
 node examples/vivarium.cjs    # follow several families
 node examples/family-tree.cjs # export Mica’s four family trees as JSON
@@ -99,6 +100,24 @@ Every visible surface, including another body, can obscure a more distant one. `
 Decide from a single scene snapshot. Apply all movements together. Add `vx` and `vy`, the displacements over one step, to each moving surface including the body. `SurfaceEye.entry(a, b, side)` gives the first contact time between zero and one or infinity for a miss. The optional side is the width of a periodic square. For a shared meal resolve the first eligible recipient, then make it unavailable. Deliver sensory consequences on the *next* decision. A game can use its own collision engine.
 
 The research body moves up to .065 per choice, sees to 2.2 and has radius .085. A resource has radius .115 and drifts by .105–.155. During one step, charge one energy unit and repair one unit of integrity. A meal supplies 14 and injury costs 18. Clip to capacities of 24 and 28 after applying all changes. Reaching zero in either store ends life. These scales affect which encounters are possible. In a game, choose a fixed decision rate independent of rendering, then scale space and motion together.
+
+## Inspect a swimmer in its surroundings
+
+[Open a live eye](POND.md#what-can-this-swimmer-see) or run [the example](examples/sight.cjs). Start from the state between steps. `upcoming` copies it, advances the clock and includes automatic arrivals before the animals decide. `inspect` calls the trained brain twice. The second pass leaves one surface out of the current view. It traces the rays again so light from behind that surface can get through.
+
+```js
+const S = require("./docs/pond-sight.js")
+const brain = require("./examples/timing.cjs").compile(197011)
+const pond = new (require("./docs/pond-lab.js").Life)(brain, 87)
+const next = S.upcoming(pond.world, brain)
+const report = S.inspect(next, 1, brain)
+console.log(report.surfaces.map(row => [row.key, row.indices, row.weight]))
+if (report.item) {
+  console.log(report.view.command, report.without.command)
+}
+```
+
+Pass a fourth argument such as `report.item.key` to choose an individual surface. If you omit it, the inspector picks the one with the greatest total steering attention. A dark scene can have no surface to compare. `view.command` is the requested push. `view.heading` is the predicted angle in radians after the next limited turn. The inspector makes no claim about later collisions. The [source trace](docs/surface-eye.js) is separate from the sensory image. Keep the live world and private state untouched until you call the usual step.
 
 ## Inspect a decision
 

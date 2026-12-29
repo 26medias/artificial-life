@@ -13,6 +13,8 @@
     <script src="swimming.js"></script>
     <script src="second-chances.js"></script>
     <script src="pond-art.js"></script>
+    <script src="pond-sight.js"></script>
+    <script src="sight-art.js"></script>
     <script src="flock-world.js"></script>
     <script src="encounter.js"></script>
     <script src="flock-view.js"></script>
@@ -590,6 +592,18 @@
       #swim .bridge p {width:346px;line-height:1.22;}
       #swim .bridge strong {font:600 19px monospace;background:#fffce7;color:#0a443a;
         border-radius:10px;padding:12px 17px;}
+      #sight{padding:20px 24px 25px;}
+      #sight h1{text-align:center;font-size:32px;}
+      #sight .subtitle{text-align:center;color:#3a5f53;margin:8px 0 16px}
+      #sight .eyes{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+      #sight section{border:1px solid #c6d5c7;border-radius:18px;overflow:hidden;background:white;}
+      #sight section h2{text-align:center;padding:13px;font-size:24px;}
+      #sight section canvas{width:100%;display:block;aspect-ratio:19/12;background:#115e56 url("pond.webp") center/cover;}
+      #sight section .row{display:flex;align-items:center;justify-content:space-between;padding:11px 17px;font-size:18px;}
+      #sight section .weight {background:#eef1e9;}
+      #sight section .weight b {font-size:21px;}
+      #sight .push{text-align:center;padding:12px;font-size:20px;background:#ffe4c7;color:#613512;font-weight:700;}
+      #sight section+section .push{background:#e0efc9;color:#295530;}
     </style>
   </head>
   <body>
@@ -1636,6 +1650,33 @@
         window.showGroup(0);
       }
       start();
+    </script>
+    <main id="sight">
+      <h1>Same view of the biter. Why does the arrow turn?</h1>
+      <p class="subtitle">Moss moves around Pip. The red lines show the biter’s light. Gold shows Pip’s request.</p>
+      <div class="eyes"></div>
+    </main>
+    <script>
+      async function drawSight(){
+        const data=await (await fetch("vision.wasm")).arrayBuffer();
+        const model=await (await fetch("brains/197011.json")).json();
+        const brain=CreatureBrain.compile(model,await WebAssembly.compile(data));
+        const scene=PondSight.encounter(brain);
+        const boxes=document.querySelector("#sight .eyes");
+        boxes.replaceChildren();
+        for(const offset of [4,12]){
+          const s=PondSight.place(scene,offset),r=PondSight.inspect(s,1,brain,scene.key);
+          if(r.item.indices.join()!=="0,62,63" || (r.toward>0)!==(offset===4))
+            throw Error("Check the eye for the example in pond 87");
+          const panel=document.createElement("section");
+          panel.innerHTML="<h2>"+(offset===4?"Moss moves a little aside":"Moss moves farther aside")+"</h2><canvas></canvas>"+
+            '<div class="row"><span>Eye directions lit by the biter</span><b>'+r.item.indices.length+' of 64</b></div>'+
+            '<div class="row weight"><span>Their share of steering attention</span><b>'+Math.round(100*r.item.weight)+'%</b></div>'+
+            '<div class="push">Push '+(r.toward>0?"toward":"away from")+" the biter</div>";
+          boxes.append(panel);
+          SightArt.paint(panel.querySelector("canvas"),s,r,{scene,offset});
+        }
+      }
     </script>
   </body>
 </html>

@@ -296,15 +296,18 @@ const PondWorld = (() => {
   }
   // A receptor has finite width. Of three samples that fall on it retain
   // the nearest. A fruit at the far end can otherwise fall between rays.
-  function retina(b, brain, optical) {
+  function retina(b, brain, optical, trace = null) {
+    const sources = trace ? new Array(64) : null;
+    if (trace) trace.length = 64;
     const depth = new Float64Array(64).fill(Infinity),
       depths = new Float64Array(64);
     const image = new Float32Array(384);
     for (const axes of lens(brain)) {
-      const band = eye.sense(b, optical, axes, { reach: 8.8, depths });
+      const band = eye.sense(b, optical, axes, { reach: 8.8, depths, sources });
       for (let k = 0; k < 64; k++)
         if (depths[k] < depth[k]) {
           depth[k] = depths[k];
+          if (trace) trace[k] = sources[k];
           for (let j = k * 6; j < k * 6 + 6; j++) image[j] = band[j];
         }
     }
@@ -327,9 +330,9 @@ const PondWorld = (() => {
     else
       b.neutral = [{ key: p.material.slice(), n: 1 }, ...b.neutral.slice(0, 3)];
   }
-  function sense(s, b, brain, optical = surfaces(s)) {
+  function sense(s, b, brain, optical = surfaces(s), trace = null) {
     return {
-      spectrum: adapt(retina(b, brain, optical), b),
+      spectrum: adapt(retina(b, brain, optical, trace), b),
       internal: [b.energy, b.health],
       lastTouch: b.lastTouch.slice(),
       feedback: b.feedback.slice(),
@@ -495,11 +498,15 @@ const PondWorld = (() => {
     }
     if (s.tick >= s.raidAt) raid(s);
   }
-  function advance(s, brain, onApproach = null) {
+  function beginStep(s, brain) {
     if (s.policy !== brain.seed)
       throw Error("Use the brain that belongs to this pond.");
     s.tick++;
     weather(s);
+    return s;
+  }
+  function advance(s, brain, onApproach = null) {
+    beginStep(s, brain);
     if (onApproach && s.hunter?.age === 0) onApproach(s);
     return resolve(s, brain);
   }
@@ -589,6 +596,7 @@ const PondWorld = (() => {
   return {
     create,
     apply,
+    beginStep,
     advance,
     resolve,
     sense,
