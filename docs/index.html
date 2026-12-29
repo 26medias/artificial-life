@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="discovery.css">
     <script src="encounter.js" defer></script>
     <script src="visitor-view.js" defer></script>
+    <script src="feeder-art.js" defer></script>
+    <script src="motion-view.js" defer></script>
     <script src="discovery.js" defer></script>
     <script src="recording.js" defer></script>
     <script src="scene.js" defer></script>
@@ -497,6 +499,11 @@
             <h3>Step inside a brain <span>→</span></h3>
             <p>Freeze Pip mid-chase. Hide a single memory and watch the steering change.</p>
           </a>
+          <a href="bloom.html">
+            <canvas data-still="bloom" aria-hidden="true"></canvas>
+            <h3>Give Nori a way to walk <span>→</span></h3>
+            <p>One brain, two bodies. How can remembering a good meal lead to starvation?</p>
+          </a>
           <a href="colony.html">
             <canvas data-still="warning" aria-hidden="true"></canvas>
             <h3>Pass on a warning <span>→</span></h3>
@@ -517,6 +524,16 @@
             <h3>Find the way back <span>→</span></h3>
             <p>Two copies of Fern need different foods. Will they turn the same way?</p>
           </a>
+          <a href="aperture.html">
+            <canvas data-still="eye" aria-hidden="true"></canvas>
+            <h3>Move an eye <span>→</span></h3>
+            <p>Two floats look identical to Dot. Can a new point of view reveal which is closer?</p>
+          </a>
+          <a href="reversal.html">
+            <canvas data-still="switch" aria-hidden="true"></canvas>
+            <h3>Switch who bites <span>→</span></h3>
+            <p>Clover has learned to avoid the coral visitor. Now the blue one bites. Can Clover adapt?</p>
+          </a>
           <a href="flock.html">
             <canvas data-still="group" aria-hidden="true"></canvas>
             <h3>Scatter a flock <span>→</span></h3>
@@ -527,13 +544,13 @@
           <div>
             <h3>Through a creature’s eyes</h3>
             <a href="vision.html">Will an object hit or miss? <span>→</span></a>
-            <a href="aperture.html">Move an eye to tell near from far <span>→</span></a>
+            <a href="bloom.html?step=5#choice">What does an arm feel? <span>→</span></a>
             <a href="routes.html">Look inside a remembered path <span>→</span></a>
           </div>
           <div>
             <h3>Learning from danger</h3>
             <a href="conditioning.html">Watch one bite change a choice <span>→</span></a>
-            <a href="reversal.html">Switch which visitor bites <span>→</span></a>
+            <a href="brain.html?step=13#measurements">Hide a memory for one stroke <span>→</span></a>
             <a href="vivarium.html?pond=10014">Watch a warning fail <span>→</span></a>
           </div>
           <div>
@@ -1066,6 +1083,7 @@
             <a href="https://github.com/26medias/artificial-life/blob/main/research/roaming.md">Read study ↗</a>
             <a href="https://github.com/26medias/artificial-life/blob/main/research/roaming-design.md">Design ↗</a>
             <a href="https://github.com/26medias/artificial-life/tree/main/results/roaming">Data ↗</a>
+            <a href="bloom.html">Change Nori’s body →</a>
             <a href="inspect.html?record=roaming.json">Replay →</a>
           </div>
         </details>

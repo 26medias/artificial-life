@@ -52,6 +52,64 @@
       c.scale(1.35, 1.35);
       A.biter(c, Math.PI, 1, 0.6);
       c.restore();
+    } else if (canvas.dataset.still === "bloom") {
+      for (const x of [123, 357]) {
+        halo(c, x, 100, 109, "130,232,213");
+        c.save();
+        c.translate(x, 100);
+        c.scale(0.72, 0.72);
+        if (x === 123) {
+          for (let i = 0; i < 4; i++) {
+            c.rotate(Math.PI / 2);
+            line(0, 0, 0, 49, "#d0e5ad");
+            dot(c, 0, 49, 6, "#d0e5ad");
+          }
+        }
+        FeederArt.body(c, {
+          angle: -Math.PI * 0.77,
+          energy: x === 123 ? 2 : 10,
+          opening: x === 123 ? 4 : 2,
+          food: x === 123 ? [5, 5, 5, 1.25] : [5, 4, 5, 2],
+        });
+        c.restore();
+      }
+      line(227, 98, 250, 98, "#d5ead4");
+      trail(
+        c,
+        [
+          [239, 88],
+          [250, 98],
+          [239, 108],
+        ],
+        "#d5ead4",
+        3,
+        [],
+      );
+    } else if (canvas.dataset.still === "eye") {
+      for (const [cx, cy, r] of [
+        [269, 44, 28],
+        [391, 137, 56],
+      ]) {
+        for (const dy of [-r, r]) line(86, 103, cx, cy + dy, "#fff4c4b3");
+        MotionView.float(c, cx, cy, r, 0.5);
+      }
+      MotionView.observer(c, 89, 98, 54, 0.35);
+    } else if (canvas.dataset.still === "switch") {
+      for (const sign of [-1, 1]) {
+        const x = 239 + sign * 158;
+        line(x, 99, 239, 99, "#ffd9a9ab");
+        VisitorView.visitor(
+          c,
+          x,
+          99,
+          sign < 0 ? 0 : Math.PI,
+          42,
+          sign < 0,
+          0.05,
+          sign > 0,
+        );
+      }
+      visitor(225, 99, 1, -Math.PI + 0.16, 1.36);
     } else if (canvas.dataset.still === "warning") {
       line(128, 97, 352, 118, "#fffcdcc2");
       visitor(103, 87, 1, 0.29, 1.48);

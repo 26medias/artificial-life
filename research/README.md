@@ -21,6 +21,7 @@ You can [try removing a bite memory yourself](../POND.md). The pond is an illust
 
 | If you’re curious about… | Start here | Then try to rule out an easier explanation |
 | --- | --- | --- |
+| Bodies | [Give a stationary animal a way to walk.](https://26medias.github.io/artificial-life/bloom.html) Why does it stop starving? | [Change how fast food grows back.](depletion.md) Can an animal starve while eating? |
 | Growing up | [Can an animal learn how to steer its own body?](motor-learning.md) | Reverse the controls. Does remembering the old way make things worse? |
 | Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
@@ -539,13 +540,13 @@ We let hunger build until waiting another step would be fatal. Five of seven bra
 
 We took a brain trained to open two feeding inlets and let it move a body with four feeding tips. Knowing its own energy and condition bought it nearly twelve extra steps of life. Remembering old meals helped while moving, yet hurt when the body was stuck in place.
 
-[Study](roaming.md) · [Design](roaming-design.md) · [Measurements](../results/roaming/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json)
+[Study](roaming.md) · [Design](roaming-design.md) · [Measurements](../results/roaming/) · [Let Nori walk](https://26medias.github.io/artificial-life/bloom.html) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json)
 
 ## 81 · Can remembering a safe meal lead to starvation?
 
 A stationary feeder kept returning to a harmless patch faster than the food grew back. At one refill rate, 37% starved after a string of safe meals in one spot. Block the memory and that fell to 0.1%. Moving fresh food past the feeder eliminated these deaths.
 
-[Study](depletion.md) · [Design](depletion-design.md) · [Measurements](../results/depletion/)
+[Study](depletion.md) · [Design](depletion-design.md) · [Measurements](../results/depletion/) · [Change a single decision](https://26medias.github.io/artificial-life/bloom.html?step=5#fork)
 
 ## 82 · Is it easier to travel with copies of yourself than with relatives?
 

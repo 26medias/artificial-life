@@ -8,6 +8,8 @@
 
 [Design](roaming-design.md) · [Body and environment](../alife/habitats/roaming.py) · [Tests](../alife/experiments/roaming.py) · [Data](../results/roaming/summary.json) · [Watch two copies](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json)
 
+**[Give one copy a way to walk](https://26medias.github.io/artificial-life/bloom.html).** Nori is the four-tip feeder from the example below. After the first meal the walker can reach new ground. Try [shore 2](https://26medias.github.io/artificial-life/bloom.html?shore=2) to see a walker starve first. The [guide](../BLOOM.md) explains the body, the brain and how to run both without a browser.
+
 **Can remembering a meal lead to starvation?** [Watch step 4 in a rooted body](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json&tick=4). Both versions just ate five units at tip 4. The left copy remembers that meal and tries the same tip. It gets just 1.25 units there and spends two to stay alive. The right copy tries a different patch. Press **Watch the moment** to follow the two copies. The glowing tips show their choices. Only the observer can see how much food is left. This example was chosen because the two outcomes differ.
 
 ![Time alive, gain from measuring reserves and gain from remembering contacts. Recall hurt the anchored body on slowly replenishing ground.](../results/roaming/roaming.png)

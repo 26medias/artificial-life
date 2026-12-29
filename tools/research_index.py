@@ -246,6 +246,8 @@ def render(root=ROOT):
             links["Move the eye →"] = "aperture.html"
         if n == 65:
             links["Scatter a flock →"] = "flock.html"
+        if n == 80:
+            links["Change Nori’s body →"] = "bloom.html"
         if n == 94:
             links["Inspect routes →"] = "routes.html"
         if n == 101:

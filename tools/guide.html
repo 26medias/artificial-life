@@ -19,6 +19,9 @@
     <script src="controller.js"></script>
     <script src="ecology.js"></script>
     <script src="colony-family.js"></script>
+    <script src="feeding-brain.js"></script>
+    <script src="bloom-world.js"></script>
+    <script src="feeder-art.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -388,6 +391,38 @@
         margin-top: 12px;
         background: url(pond.webp) center/cover;
       }
+      #bodies {
+        height: 548px;
+      }
+      #bodies .node {
+        height: 113px;
+        top: 26px;
+      }
+      #bodies .panel {
+        position: absolute;
+        top: 194px;
+        width: 443px;
+        text-align: center;
+      }
+      #bodies .panel canvas {
+        display: block;
+        border-radius: 20px;
+        margin-bottom: 14px;
+        width: 443px;
+        height: 204px;
+      }
+      #bodies .panel h2 {
+        font-size: 26px;
+      }
+      #bodies .panel p {
+        margin: 8px auto 0;
+        max-width: 404px;
+        line-height: 1.35;
+        color: #354f49;
+      }
+      #bodies .panel strong {
+        color: #165648;
+      }
     </style>
   </head>
   <body>
@@ -724,7 +759,160 @@
         <p>No record of a bite at birth.</p>
       </div>
     </main>
+    <main id="bodies">
+      <div class="node" style="left: 28px; width: 248px">
+        <h2>Four feeding arms</h2>
+        <p>Each tip feels the ground beneath it.</p>
+      </div>
+      <div class="node mint" style="left: 334px; width: 292px">
+        <h2>Same trained brain</h2>
+        <p>Uses surface readings, past meals and current needs.</p>
+      </div>
+      <div class="node gold" style="left: 684px; width: 248px">
+        <h2>Open arm 4</h2>
+        <p>Both take five food from the same patch.</p>
+      </div>
+      <svg width="960" height="548" aria-hidden="true">
+        <path d="M280 82H327 M631 82H677 M808 144V166H249V188 M711 166V188" />
+        <path
+          d="M317 73L327 82L317 91 M667 73L677 82L667 91 M240 179L249 188L258 179 M702 179L711 188L720 179"
+        />
+      </svg>
+      <div class="panel" style="left: 28px">
+        <canvas id="anchored" width="886" height="408"></canvas>
+        <h2>Rooted body</h2>
+        <p>
+          Nori tries arm 4 again. Only <strong id="leftMeal"></strong> has grown
+          back. One step costs two.
+        </p>
+      </div>
+      <div class="panel" style="left: 489px">
+        <canvas id="walking" width="886" height="408"></canvas>
+        <h2>Walking body</h2>
+        <p>
+          Nori can now reach a fresh patch. Arm 3 finds
+          <strong id="rightMeal"></strong>, but this meal hurts.
+        </p>
+      </div>
+    </main>
     <script>
+      async function drawBodies() {
+        await document.fonts.ready;
+        const request = (path) => fetch(path).then((r) => r.json());
+        const world = BloomWorld.load(await request("bloom-data.json"));
+        const brain = FeedingBrain.compile(await request("feeding-brain.json"));
+        for (const walk of [false, true]) {
+          const rows = BloomWorld.run(world, brain, { walk });
+          const [meal, next] = rows.slice(3, 5);
+          if (
+            meal.action !== 4 ||
+            meal.received !== 5 ||
+            next.action !== (walk ? 3 : 4) ||
+            next.damage !== (walk ? 5 : 0) ||
+            next.received !== (walk ? 5 : 1.25)
+          )
+            throw Error("Example feeding history changed");
+          document.getElementById(walk ? "rightMeal" : "leftMeal").textContent =
+            next.received + " food";
+          const c = pen(walk ? "walking" : "anchored");
+          const hue = c.createLinearGradient(0, 0, 435, 170);
+          hue.addColorStop(0, "#0a3341");
+          hue.addColorStop(1, "#11566a");
+          c.fillStyle = hue;
+          c.fillRect(0, 0, 443, 204);
+          for (let j = 0; j < 105; j++) {
+            c.fillStyle = "#c1fbe333";
+            c.beginPath();
+            c.arc(
+              (j * 123) % 443,
+              (j * 35) % 204,
+              1 + (j % 6) * 0.21,
+              0,
+              2 * Math.PI,
+            );
+            c.fill();
+          }
+          // Local view along arm four, in the same frame on the two sides.
+          const x = 117;
+          const reach = 92,
+            y = 102;
+          const body = (offset, opacity = 1, labels = true) => {
+            c.save();
+            c.translate(x + offset, y);
+            c.globalAlpha = opacity;
+            FeederArt.body(c, {
+              angle: Math.PI / 2,
+              opening: 4,
+              energy: meal.after[0],
+              food: meal.food,
+              labels: false,
+            });
+            c.restore();
+            if (labels) {
+              c.font = "bold 24px 'DM Sans'";
+              c.textAlign = "center";
+              c.textBaseline = "middle";
+              for (const [j, u, v] of [
+                [1, 0, reach],
+                [2, -reach, 0],
+                [3, 0, -reach],
+                [4, reach, 0],
+              ]) {
+                c.fillStyle = j === 4 ? "#ffdd75" : "#e8ffff";
+                c.fillText(String(j), x + offset + u, y + v);
+              }
+            }
+          };
+          c.save();
+          c.translate(17, 35);
+          c.scale(0.66, 0.66);
+          if (walk) body(0, 0.24, false);
+          body(walk ? reach : 0);
+          c.restore();
+          const p = 17 + x * 0.66,
+            d = reach * 0.66;
+          c.lineCap = "round";
+          c.lineJoin = "round";
+          c.strokeStyle = "#ffd777";
+          c.lineWidth = 3;
+          c.beginPath();
+          if (walk) {
+            c.moveTo(p - 4, 137);
+            c.quadraticCurveTo(p + d / 2, 156, p + d, 137);
+            c.lineTo(p + d - 10, 137);
+            c.moveTo(p + d, 137);
+            c.lineTo(p + d - 3, 147);
+          } else {
+            for (let j = 0; j < 4; j++) {
+              const a = Math.PI / 4 + (j * Math.PI) / 2;
+              c.moveTo(p + 20 * Math.cos(a), 102 + 20 * Math.sin(a));
+              c.lineTo(p + 38 * Math.cos(a), 102 + 38 * Math.sin(a));
+              c.arc(
+                p + 38 * Math.cos(a),
+                102 + 38 * Math.sin(a),
+                4,
+                0,
+                Math.PI * 2,
+              );
+            }
+          }
+          c.stroke();
+          c.font = "bold 17px 'DM Sans'";
+          c.fillStyle = "#b2ead7";
+          c.fillText("AFTER MEAL 1", 257, 53);
+          c.font = "bold 22px 'DM Sans'";
+          c.fillStyle = "#fff3bb";
+          c.fillText(
+            walk ? "Pulled to arm 4" : "Stays in place",
+            walk ? 253 : 245,
+            91,
+          );
+          c.font = "500 19px 'DM Sans'";
+          c.fillStyle = "#e6ffff";
+          c.fillText(walk ? "New ground" : "Same ground", 257, 126);
+          c.fillText("under the tips", 257, 152);
+        }
+      }
       function drawHopper([first, branch]) {
         const [sites, food, choices] =
           document.querySelectorAll("#hopper section");

@@ -6,7 +6,7 @@
 
 **At a quarter replenishment, 36.83% of anchored bodies starved at the end of a run of harmless meals from one cell.** With recall blocked, the figure was 0.10%. When the body moved to each meal, it was 0.42% with recall. Moving the food beneath the stationary body eliminated this kind of death at the same replenishment rate.
 
-[Study design](depletion-design.md) · [Paired example](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json&tick=4) · [Experiment](../alife/experiments/depletion.py) · [48 decisions](../results/depletion/summary.json) · [192 decisions](../results/depletion/extended/summary.json)
+[Try two speeds of regrowth](https://26medias.github.io/artificial-life/bloom.html) · [Study design](depletion-design.md) · [Paired example](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json&tick=4) · [Experiment](../alife/experiments/depletion.py) · [48 decisions](../results/depletion/summary.json) · [192 decisions](../results/depletion/extended/summary.json)
 
 ![Recall changes from a liability to an advantage as replenishment increases for a stationary body. Moving and transported settings change much less. Starvation during repeated harmless meals falls to zero at maintenance.](../results/depletion/depletion.png)
 

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>What if Nori could walk? · Artificial Life</title>
+    <meta
+      name="description"
+      content="Two creatures share a trained brain. Both can remember a good meal. Give one a way to move and see when that same memory becomes a trap."
+    />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="bloom.css" />
+    <script defer src="feeding-brain.js"></script>
+    <script defer src="bloom-world.js"></script>
+    <script defer src="feeder-art.js"></script>
+    <script defer src="bloom-art.js"></script>
+    <script defer src="bloom.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" alt="" width="28" height="28" />Artificial
+          Life</a
+        >
+        <nav>
+          <a href="index.html#experiments">Experiments</a
+          ><a href="#choice">Inside a choice</a
+          ><a href="index.html#studies">Research log</a
+          ><a href="glossary.html">Glossary</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <article class="encounter" id="watch" aria-labelledby="question">
+        <div class="ec-hero">
+          <div>
+            <h1 id="question">What if Nori could <em>walk?</em></h1>
+            <p>
+              Two copies of Nori share a trained brain. Both can eat through any
+              of four arms. One stays rooted. The other pulls itself to the
+              place it eats.
+            </p>
+          </div>
+          <a href="#choice">Look inside a choice ↓</a>
+        </div>
+        <noscript
+          >Enable JavaScript to run the brain, or
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/roaming.md"
+            >read the illustrated study</a
+          >.</noscript
+        >
+        <div id="arena">
+          <div class="twins">
+            <figure id="root">
+              <figcaption>
+                <h2>Rooted</h2>
+                <div class="gauges"></div>
+              </figcaption>
+              <canvas
+                role="img"
+                aria-label="The anchored copy of Nori"
+                width="530"
+                height="322"
+              ></canvas>
+              <p class="receipt"></p>
+            </figure>
+            <figure id="stride">
+              <figcaption>
+                <h2>Walking</h2>
+                <div class="gauges"></div>
+              </figcaption>
+              <canvas
+                role="img"
+                aria-label="The walking copy of Nori"
+                width="530"
+                height="322"
+              ></canvas>
+              <p class="receipt"></p>
+            </figure>
+          </div>
+          <div class="controls">
+            <button id="play" type="button" disabled>Play</button>
+            <div class="scrub">
+              <button
+                id="back"
+                aria-label="Previous step"
+                title="Previous step"
+              >
+                ‹
+              </button>
+              <label for="step" id="stepName">Step 4</label>
+              <input
+                id="step"
+                type="range"
+                min="1"
+                max="48"
+                value="4"
+                aria-label="Step through both lives"
+              />
+              <button id="forward" aria-label="Next step" title="Next step">
+                ›
+              </button>
+            </div>
+            <button id="restart" title="Back to the first step">
+              ↺ Restart
+            </button>
+          </div>
+          <div class="story">
+            <p id="story" aria-live="polite" aria-atomic="true">
+              Loading the trained brain…
+            </p>
+            <a id="peek" href="#choice">Why this arm? ↓</a>
+          </div>
+        </div>
+        <div class="experiment">
+          <div>
+            <h2>Change one thing</h2>
+            <p>
+              Replay both lives with the same starting conditions and chances.
+            </p>
+          </div>
+          <div class="options">
+            <div role="group" aria-label="Change the experiment">
+              <button data-mode="ordinary" aria-pressed="true">Original</button>
+              <button data-mode="blocked" aria-pressed="false">
+                Hide memories
+              </button>
+              <button data-mode="full" aria-pressed="false">
+                Refill faster
+              </button>
+            </div>
+            <label
+              >Shore
+              <select id="shore" aria-label="Choose a shore"></select
+            ></label>
+          </div>
+        </div>
+        <p class="guide" id="intervention">
+          A gold bead is one unit of food. Each step costs two. A quarter of the
+          missing food grows back after every step. Nori feels the surface under
+          each tip but can’t sense what’s left.
+        </p>
+      </article>
+      <section class="wrap" id="choice" aria-labelledby="decision">
+        <div class="head">
+          <div>
+            <p class="kicker" id="when">Shore 3 · Step 5</p>
+            <h2 id="decision">Why go back for more?</h2>
+          </div>
+          <a id="jump" href="#watch">Watch this step ↑</a>
+        </div>
+        <div class="evidence">
+          <div>
+            <div class="switches">
+              <label
+                >Body
+                <select id="which">
+                  <option value="0">Rooted</option>
+                  <option value="1">Walking</option>
+                </select></label
+              >
+              <label
+                >Step
+                <input
+                  id="decisionStep"
+                  type="number"
+                  min="1"
+                  max="48"
+                  value="5"
+              /></label>
+              <button id="sample">First repeat</button>
+            </div>
+            <div id="detail">
+              <table aria-label="What the brain can read before eating">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Feels</th>
+                    <th>Past contact</th>
+                    <th>Chance</th>
+                    <th>Food</th>
+                  </tr>
+                </thead>
+                <tbody id="readings"></tbody>
+              </table>
+              <div class="key">
+                <p>
+                  Six stripes show surface readings. A high percentage means the
+                  surface closely matches a past meal. Nori can still make
+                  mistakes. Only you can see the food column.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="explain">
+            <h3 id="why"></h3>
+            <p id="calculation"></p>
+            <p id="thought"></p>
+            <a id="linkDecision" href="#choice">Link to this choice ↗</a>
+          </div>
+        </div>
+        <div id="fork">
+          <div>
+            <p class="kicker">Change one decision</p>
+            <h3 id="future">How long can one choice matter?</h3>
+            <p id="branchText"></p>
+            <div class="switches">
+              <button id="earlier">‹ Earlier</button>
+              <label id="at" for="forkStep">Step 5</label>
+              <button id="later">Later ›</button>
+            </div>
+            <input id="forkStep" type="range" min="1" max="48" value="5" />
+          </div>
+          <div class="trace">
+            <div class="legend"><b id="original"></b><b id="altered"></b></div>
+            <svg id="energy" role="img" viewBox="0 0 480 162"></svg>
+            <p id="forkCaption"></p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="study">
+        <div>
+          <p class="kicker">Beyond one example</p>
+          <h2>Does walking always help?</h2>
+          <p>
+            <a href="bloom.html?shore=2">Try shore 2.</a> The walker runs out of
+            energy first. Shore 3 was picked because hiding a memory changes the
+            rooted animal’s fate. You can try all 16 shores here with one brain.
+          </p>
+          <p>
+            In a separate test, we gave seven trained brains (including this
+            one) 1,024 new shores per condition. Remembering past contacts
+            usually helped the walker. On average it
+            <strong>shortened</strong> the rooted animal’s life.
+          </p>
+        </div>
+        <div>
+          <table id="results">
+            <caption>
+              Average steps alive out of 48 with slow regrowth
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Body</th>
+                <th scope="col">Can recall</th>
+                <th scope="col">Recall hidden</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Rooted</th>
+                <td>24.21</td>
+                <td>30.04</td>
+              </tr>
+              <tr>
+                <th scope="row">Walking</th>
+                <td>36.66</td>
+                <td>29.89</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            We built the four arms and the movement into the bodies. This brain
+            learned to feed in a current with only
+            <strong>two</strong> openings. Here it updates its own memories
+            while the trained connections stay fixed.
+          </p>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/roaming.md"
+            >Read the experiment and its limits ↗</a
+          >
+        </div>
+      </section>
+      <footer class="wrap">
+        <a href="index.html#experiments">More experiments</a
+        ><a href="inspect.html?record=roaming.json&amp;tick=4"
+          >Inspect the original recording</a
+        ><a
+          href="https://github.com/26medias/artificial-life/blob/main/BLOOM.md"
+          >Use this brain in your world ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

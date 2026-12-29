@@ -12,7 +12,7 @@ Start with one creature. At each step, let it observe the scene, ask its brain f
 
 ## Try the kit
 
-The kit contains eight trained brains, the code that runs them, six examples you can run without graphics, two browser worlds and an interactive brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
+The kit includes eight trained movement networks and a [feeding network](BLOOM.md) that can run inside two different bodies. You can try seven examples without graphics, visit three worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
 node examples/pond.cjs        # watch what changes when Pip forgets a bite
@@ -21,9 +21,10 @@ node examples/decision.cjs    # examine a single choice
 node examples/vivarium.cjs    # follow several families
 node examples/family-tree.cjs # export Mica’s four family trees as JSON
 node examples/timing.cjs      # hide one bite memory at different times
+node examples/bloom.cjs       # give the same feeding brain two different bodies
 ```
 
-For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimmer](POND.md), `brain.html` to [step through one decision](POND.md#inside-a-decision) or `nursery.html` to [compare populations](VIVARIUM.md#run-locally). All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
+For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimmer](POND.md), `brain.html` to [step through one decision](POND.md#inside-a-decision), `nursery.html` to [compare populations](VIVARIUM.md#run-locally) or `bloom.html` to [change the body](BLOOM.md). All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
 
 ## Try a return
 

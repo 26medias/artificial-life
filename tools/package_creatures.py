@@ -17,6 +17,16 @@ FILES = (
     "HOSTING.md",
     "VIVARIUM.md",
     "POND.md",
+    "BLOOM.md",
+    "docs/bloom.html",
+    "docs/bloom.css",
+    "docs/bloom.js",
+    "docs/bloom-art.js",
+    "docs/bloom-data.json",
+    "docs/bloom-world.js",
+    "docs/feeding-brain.js",
+    "docs/feeding-brain.json",
+    "docs/feeder-art.js",
     "docs/creature-brain.js",
     "docs/brain.html",
     "docs/brain.css",
@@ -54,6 +64,7 @@ FILES = (
     "examples/vivarium.cjs",
     "examples/pond.cjs",
     "examples/timing.cjs",
+    "examples/bloom.cjs",
     "examples/family-tree.cjs",
     *(
         f"docs/brains/{n}.json"
@@ -83,9 +94,13 @@ def entry(root, path):
         "docs/vivarium.html",
         "docs/nursery.html",
         "docs/brain.html",
+        "docs/bloom.html",
         "docs/encounter.js",
     ):
         data = data.replace(b'href="index.html', f'href="{SITE}'.encode())
+        data = data.replace(
+            b'href="inspect.html', f'href="{SITE}inspect.html'.encode()
+        )
         data = data.replace(
             b'href="glossary.html', f'href="{SITE}glossary.html'.encode()
         )

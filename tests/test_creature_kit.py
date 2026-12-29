@@ -19,7 +19,7 @@ class Download(TestCase):
             names = kit.namelist()
             self.assertEqual(len(names), len(set(names)))
             self.assertEqual(sum(x.startswith("docs/brains/") for x in names), 8)
-            for name in ("README.md", "VIVARIUM.md", "POND.md"):
+            for name in ("README.md", "VIVARIUM.md", "POND.md", "BLOOM.md"):
                 for ref in re.findall(r"\]\(([^)]+)\)", kit.read(name).decode()):
                     url = urlsplit(ref)
                     if not url.scheme and url.path:
@@ -29,6 +29,8 @@ class Download(TestCase):
                 "docs/nursery.html",
                 "docs/brain.html",
                 "docs/brain.css",
+                "docs/bloom.html",
+                "docs/bloom.css",
                 "docs/pond.css",
                 "docs/encounter.css",
             ):
@@ -48,6 +50,7 @@ class Download(TestCase):
                 ("visitor", "Injury same miss"),
                 ("decision", "66.12%"),
                 ("pond", "forget: 'bite'"),
+                ("bloom", "Rooted, hide at 5"),
             ):
                 out = subprocess.check_output(
                     ["node", Path("examples") / (name + ".cjs")],

@@ -40,6 +40,18 @@ The world knows where everything is. Each creature has to sense its surroundings
 
 The [Python framework](alife/core/) runs many worlds together using PyTorch, a library for training neural networks. An experiment can run on a CPU or a GPU without drawing anything. The pond is a small JavaScript world that runs a trained brain in your browser. Other experiments use [smell](research/rewiring.md), [different bodies](research/mosaic.md) or [a network of connected places](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds).
 
+## One brain, two bodies
+
+Meet Nori. Its brain learned to feed through two openings as food drifted past. We gave the same network four feeding arms and changed what happens when one opens. **Can the body turn a useful memory into a trap?**
+
+[![The same neural network opens arm 4. One body stays rooted and touches the depleted patch again. The other pulls itself to the patch, bringing fresh ground within reach.](results/guide/bodies.png)](https://26medias.github.io/artificial-life/bloom.html)
+
+[**Watch both bodies →**](https://26medias.github.io/artificial-life/bloom.html) Nori can recognize the surface of a patch but can’t sense how much food is left. The rooted copy keeps returning to a harmless meal until it starves with full health.
+
+[**Change just step 5 →**](https://26medias.github.io/artificial-life/bloom.html?step=5#fork) Hide the memory for one decision and this copy survives all 48 steps. Choose **Later** once. Hiding it on step 6 instead costs Nori a step of life.
+
+This is a selected example. In [seven trained brains tested on fresh ground](research/roaming.md), access to memory cost rooted animals about six steps on average and helped walkers live about seven steps longer. [Try a shore where the walker dies first](https://26medias.github.io/artificial-life/bloom.html?shore=2) or [put the feeding network in your own simulation](BLOOM.md).
+
 ## Inside Pip’s brain
 
 Pip’s eye measures light in 64 directions. A **visual encoder** turns four recent images into a compact description of motion. **Contact memory** supplies a different kind of information. Has anything that looked like this touched me before? What happened?
