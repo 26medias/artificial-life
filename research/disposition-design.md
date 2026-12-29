@@ -1,6 +1,6 @@
 # Can a newborn respond to a danger that only its ancestors encountered?
 
-A [moving learner](risk-design.md) used experience of a material and signals from its own body to guide its next choice. A [competition test](visible-rivals-design.md) let several such bodies share a finite meal supply. Now let those bodies have children, live alongside their descendants, compete for replenishing supplies and die. Can a population come to avoid particular appearances before anyone in a new generation has personal experience of them? Can one encounter counteract that tendency?
+A [moving learner](risk.md) used experience of a material and signals from its own body to guide its next choice. A [competition test](visible-rivals.md) let several such bodies share a finite meal supply. Now let those bodies have children, live alongside their descendants, compete for replenishing supplies and die. Can a population come to avoid particular appearances before anyone in a new generation has personal experience of them? Can one encounter counteract that tendency?
 
 ## Keep three kinds of change separate
 

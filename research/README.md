@@ -561,7 +561,9 @@ After recovery, a previously hungry body took a familiar risky meal 14.93 percen
 
 ## 90 · Can a body find food when nothing aims at it?
 
-[Experiment design](scatter-design.md)
+On ground with stationary food, 31.98% of lives included a meal. Without vision, 20.37% did. Sight added 3.89 steps of life. Memory added 0.66 steps, of which 0.28 depended on a stable link between appearance and injury.
+
+[Study](scatter.md) · [Design](scatter-design.md) · [Measurements](../results/scatter/)
 
 ## 91 · Does an inherited way of valuing an experience help a lineage compete?
 
@@ -577,7 +579,9 @@ Under alternating food supply, inherited connections from a slow regulator chang
 
 ## 93 · What changes when a solitary learner can see its competitors?
 
-[Experiment design](visible-rivals-design.md)
+When neighbors were invisible, sharing the food shortened life by 1.66 decisions. When food was shared, seeing the other bodies shortened it by another 0.31 decisions. With private food, seeing them cost 0.55 decisions.
+
+[Study](visible-rivals.md) · [Design](visible-rivals-design.md) · [Measurements](../results/visible-rivals/)
 
 ## 94 · Can an organism learn routes before it needs them?
 

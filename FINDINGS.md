@@ -92,6 +92,12 @@ After one injury, a [moving learner](research/risk.md) touched the same material
 
 [Restoring the reserves](research/after-hunger.md) left a difference of 14.93 points in the willingness to take a familiar risky meal. Three identical sensory frames later the difference was only 1.21 points. By then, exchanging just four internal concentrations made each copy repeat the other's movements.
 
+### What if nothing comes to the body?
+
+The same learned controller [found a stationary meal](research/scatter.md) in 31.98% of lives. Without vision it found one in 20.37%. Even with vision, 93.28% died of starvation. With drifting food, a body that stayed still reached a meal in 64.98% of lives. How often an organism eats can tell us as much about the environment as about its ability to search.
+
+With [eight competitors](research/visible-rivals.md), we changed who could consume a meal separately from what reached each eye. When competitors were invisible, sharing the supply shortened life by 1.66 decisions. With shared food, making the competitors visible cost another 0.31 decisions. This controller trained alone.
+
 ### Avoiding a second collision
 
 An approaching surface hurts the body once. When the same material returns, [a body with a four-image eye avoids 85.9% of direct impacts](research/escape.md). With a single image at a time it avoids 24.0%. Both can remember the past and neither receives the surface's speed or distance. Suppressing two private forms of associative memory erases avoidance. Silencing the hormone system after the injury leaves avoidance intact.

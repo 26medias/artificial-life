@@ -33,7 +33,7 @@ PATHS = {
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89),
+        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93),
         "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
     "routes": (
@@ -91,6 +91,7 @@ TOPICS = {
         66,
         80,
         88,
+        90,
         99,
     ),
     "Social behavior": (
@@ -109,6 +110,7 @@ TOPICS = {
         72,
         75,
         82,
+        93,
         101,
     ),
     "Evolution": (

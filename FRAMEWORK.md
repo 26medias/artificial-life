@@ -461,7 +461,7 @@ The inspector accepts optional record-specific reading instructions in `guide`, 
 
 ### Move a trained controller into an unfamiliar field
 
-The [relative importance of hunger and injury](research/risk.md) can depend on how food approaches a body. The training habitat regularly launches new surfaces. The [scattered field](research/scatter-design.md) contains a finite supply, with no aiming or replacement. Both accept the same trained network.
+The [relative importance of hunger and injury](research/risk.md) can depend on how food approaches a body. The training habitat regularly launches new surfaces. The [scattered field](research/scatter.md) contains a finite supply, with no aiming or replacement. Both accept the same trained network.
 
 ```python
 from pathlib import Path
@@ -504,7 +504,7 @@ with torch.inference_mode():
 print(state.groups["residents"].size.tolist())
 ```
 
-With `supply="private"` each body can consume each surface once. Each copy disappears only for the body that took it. An optical sensor can implement this with `Panorama.availability(state, group, objects)`. Return a boolean `[world, observer, surface]` array. The ray caster filters out unavailable objects before testing for the nearest intersection. Inactive surfaces and the observer's own surface stay excluded. The [control study](research/visible-rivals-design.md) crosses this intervention with the three appearances. The [isolation test](tests/test_visible_rivals.py) replays the same individuals on their own.
+With `supply="private"` each body can consume each surface once. Each copy disappears only for the body that took it. An optical sensor can implement this with `Panorama.availability(state, group, objects)`. Return a boolean `[world, observer, surface]` array. The ray caster filters out unavailable objects before testing for the nearest intersection. Inactive surfaces and the observer's own surface stay excluded. The [control study](research/visible-rivals.md) crosses this intervention with the three appearances. The [isolation test](tests/test_visible_rivals.py) replays the same individuals on their own.
 
 ## Competing populations and private movement
 
