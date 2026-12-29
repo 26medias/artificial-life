@@ -32,3 +32,11 @@ For each contest count decisions made alive by each side, including a terminal d
 The **primary measure** is the original side's share at 512 steps on home minus reversed ground for stable ancestors competing against zeros. Compute this difference within each source world. A world without donors contributes zero to the difference and has no defined share. Show the number of occupied sources and the conditional shares separately. A positive difference would indicate that the original relationship changes competition in favor of the expressed weights. It need not imply an absolute advantage at home. Compare each share with 50% to distinguish those claims.
 
 Use the same analysis for the silent comparison, unfamiliar ground, and random ancestors as secondary tests. Consider how much of a pattern survives when home materials are unavailable. Keep the first policy for development and report all others even if no donor survives. Average across worlds and then give each of the seven follow-up policies equal weight. Use 32,768 paired resamples of whole policies, seed 258201, for descriptive pointwise 95% limits. The contest measures a consequence of inheritance. It does not establish that any particular contact decision caused the trait to spread during evolution.
+
+## Development with policy 197011
+
+The [paired contests](../results/home-ground/) passed their accounting, command, inheritance and label checks. Of 96 sources with stable effects, 76 supplied donors. With the original connections against zero, the originals accounted for 45.89% of decisions among occupied sources on home ground, 45.53% on reversed ground and 43.78% on unfamiliar ground. The primary contrast including empty worlds was **+0.28 percentage points**. The original connections lost overall to zero on both familiar grounds in this fit. Against their silent copies they obtained 52.78% at home and 49.92% after reversal.
+
+The random-effect sources supplied 88 sets of donors and gave a home minus reversed contrast of +0.54 points against zero. Both sides were exactly balanced after reciprocal placement of identical pairs in all six tests. Report the seven other fits without changing the procedure and exclude this one from estimates.
+
+[Reproduce the contests](../alife/experiments/home_ground.py) · [Recover the groups and scores](../alife/analysis/home_ground.py)
