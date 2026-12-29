@@ -39,3 +39,9 @@ Exchanging appearances changed the score to −83.89 points. Exchanging only the
 Keep the plan and scoring unchanged for the other seven controllers. The development fit will be excluded from all follow-up estimates.
 
 [Procedure](../alife/analysis/visitors.py) · [Host](../alife/habitats/visitors.py) · [Runner](../alife/experiments/visitors.py)
+
+## After the follow-up
+
+In the seven follow-ups, six controllers had a positive score with a vulnerable body. Fit 197061 was the exception at −8.50 points. With the same paths in a hungry body it scored +96.09. A [single return with a different training consequence](risk.md) had also distinguished this fit.
+
+Add a **post hoc** check. Take the straight approaches from all eight fits with the ordinary pairing, the training-like injury with food, and blocked recall. Measure the average of the first three motor commands projected onto the initial direction of the feeder. One unit would mean full speed toward it, minus one full speed away. The two visitors are still too far away to make contact on any of those movements. Then leave out one of the visitors on return only. Do this for each visitor separately, keeping both earlier encounters. Measure the projection toward the remaining visitor and count contacts through the eighth movement. This separates a response directed toward one surface from a relative choice when two share the scene. Treat all comparisons as descriptive.
