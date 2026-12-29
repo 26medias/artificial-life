@@ -29,6 +29,7 @@ def trial(
     policies=d.n.POLICIES,
     root=d.n.r.ROOT,
     source=d.DESIGN,
+    seed_offset=0,
     ticks=TICKS,
     device="cpu",
     capture=0,
@@ -44,15 +45,16 @@ def trial(
     original = populations / path.name
     if original.resolve() == path.resolve():
         raise ValueError("Keep the original populations separate")
-    cfg = d.settings(policy, regime, source, policies, root)
+    cfg = d.settings(policy, regime, source, policies, root, seed_offset=seed_offset)
     raw, history = d.read(original, cfg, source)
-    seed = policy + 90500
+    seed = policy + 90500 + seed_offset
     census = d.condition("stable", design)
-    founders = test.sample(history, design.founders, policy + 80500)
+    sampling = policy + 80500 + seed_offset
+    founders = test.sample(history, design.founders, sampling)
     settings = {
         "population": cfg,
         "source": hashlib.sha256(original.read_bytes()).hexdigest(),
-        "sampling": policy + 80500,
+        "sampling": sampling,
         "contest": d.n.settings(policy, seed, census.scene, design, policies, root),
         "opponents": list(test.OPPONENTS),
         "grounds": list(test.GROUNDS),
@@ -138,5 +140,6 @@ if __name__ == "__main__":
     cli = d.n.parser(__doc__)
     cli.set_defaults(out=OUT)
     cli.add_argument("--populations", type=Path, default=POPULATIONS)
+    cli.add_argument("--seed-offset", type=int, default=0)
     cli.add_argument("--seeds", type=int, nargs="+", choices=d.SEEDS, default=d.SEEDS)
     study(**vars(cli.parse_args()))

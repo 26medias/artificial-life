@@ -170,3 +170,18 @@ class LocalCompetition(TestCase):
             self.assertEqual(results, study.study(reproduce=True, **opts))
             with self.assertRaises(ValueError):
                 study.study(audit=True, **{**opts, "ticks": (8,)})
+            with self.assertRaisesRegex(ValueError, "population"):
+                study.study(audit=True, seed_offset=300000, **opts)
+            repeat = {
+                **opts,
+                "populations": path / "fresh",
+                "out": path / "retest",
+                "seed_offset": 300000,
+            }
+            d.study(
+                out=repeat["populations"], design=DESIGN, seed_offset=300000, **shared
+            )
+            fresh = study.study(**repeat)
+            self.assertEqual(fresh, study.study(audit=True, **repeat))
+            with self.assertRaises(ValueError):
+                study.study(audit=True, **{**repeat, "out": opts["out"]})

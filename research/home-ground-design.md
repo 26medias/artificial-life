@@ -40,3 +40,9 @@ The [paired contests](../results/home-ground/) passed their accounting, command,
 The random-effect sources supplied 88 sets of donors and gave a home minus reversed contrast of +0.54 points against zero. Both sides were exactly balanced after reciprocal placement of identical pairs in all six tests. Report the seven other fits without changing the procedure and exclude this one from estimates.
 
 [Reproduce the contests](../alife/experiments/home_ground.py) · [Recover the groups and scores](../alife/analysis/home_ground.py)
+
+## Repeat with fresh donor histories
+
+After the first seven follow-ups the primary contrast was +3.16 points [0.21, 6.36]. The expressed side's mean share at home conditional on donors was 51.61% [49.20, 53.88], and the home advantage relative to a silent copy was less clear. The [replication of the newborn test](disposition-check.md) already had fresh population histories, in which the newborn effect was smaller.
+
+Use these additional [populations](../results/disposition-check/populations/) to repeat the **full** reciprocal contest. Add the same 300,000 offset to the donor and contest seeds as in the population repeat. Change no other settings. Keep the original primary measure and estimates, report all seven follow-up fits and show both sets of results side by side. These are independent samples of worlds for the same fitted policies. A second observation with these weights is not an additional training fit.
