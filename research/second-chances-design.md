@@ -38,3 +38,19 @@ For A the primary prediction is fewer escapes **in isolation after replacing the
 For transfer, estimate the same primary difference for each of B through G and average them with equal weight. Show the spread over networks. For these six compute a descriptive 95% interval from 32,768 bootstrap samples of whole networks with replacement, NumPy default generator seed 363021. The new ponds remain fixed. Report Pip and A separately. All other comparisons are exploratory.
 
 The swaps may produce combinations that never occur in an ordinary life. We can measure a causal effect of changing an initial signal under these conditions. We cannot assume that signal naturally encodes fear or that changing it removes every difference between histories.
+
+## Follow-up planned after the first exchanges
+
+Network A escaped all 255 eligible isolated returns. With concentrations from pond life it escaped 38 times, and with only concentration 4 replaced it escaped 41 times. Other networks are still being evaluated. In one further check with A, keeping the body still in pond 87 for more steps after the first bite was enough to turn an escape into a bite. The fourth concentration rose from 0.114 after eight decisions to 0.835 after 64. Pip and B showed a rise too, but still escaped there.
+
+This suggests another explanation. The injury may have happened very recently, or we may simply be testing a brain whose slow signals are still changing after being initialized to zero. Give each animal four additional seconds of experience **before** the first bite. The warning will still be just as recent on return. Alternatively give the same extra time **after** the bite. Only the second case makes the warning older.
+
+Run all eight final networks on 256 new isolated returns each (44001–44256). Use the same appearance, attacker placement and physical state for all three lengths of preparation. Keep the host clock, energy, health, current body, empty view outside the brief encounter and place fixed throughout preparation. Only the controller gets extra decisions. Its regulator continues to read the body and update the concentrations. Include every world.
+
+- Ordinary. One encounter view then seven empty views, the first with injury feedback.
+- Wait before. Add 48 empty decisions before the ordinary sequence.
+- Wait after. Add 48 empty decisions after the ordinary sequence.
+
+Verify that the approaching biter, body, contact entry, previous images and three frames of regulator input match across preparations. The concentrations may differ. For the two longer preparations, also replace the fourth concentration alone with its value from the short history at the start of the return. Leave the other concentrations as they are. Measure escape and the first push away from the biter.
+
+The main prediction for A is that simply waiting **before** the first encounter reduces escapes compared with the ordinary preparation. Compare the two long preparations and report the effect of restoring the fourth concentration for both. Keep these tests separate from the original exchanges. Include all other brains as descriptive checks. A difference after waiting before the injury cannot be explained by the age of this memory alone. The design does not establish a biological meaning for a concentration, or show that learning to keep time was useful in training.
