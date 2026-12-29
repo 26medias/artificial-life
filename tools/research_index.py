@@ -38,7 +38,7 @@ PATHS = {
     ),
     "routes": (
         "Route memory",
-        (94, 95, 96, 97),
+        (94, 95, 96, 97, 98),
         "Explore with full stores. Then empty one and see which experiences help a body find its way. Test when a more detailed memory leads it astray.",
     ),
     "senses": (
@@ -72,6 +72,7 @@ TOPICS = {
         95,
         96,
         97,
+        98,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66, 80),

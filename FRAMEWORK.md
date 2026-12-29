@@ -1516,3 +1516,26 @@ a, b = history.split(state.worlds, dim=1)
 Here `measure(before, step)` returns a tensor with worlds on its first axis. History stacks those tensors along time. `engine` must accept the combined batch. The initial states must have identical channel names, tensor shapes, seed and tick. Start and end on a block boundary. Every named random draw must have the full world dimension first. A draw for world 0 is copied to its counterpart at world `n`. The initial states and the dynamics determine what the bodies experience. They have no access to one another's readings or actions. The implementation assumes independent worlds and a fixed request pattern. Use the same block size when comparing runs. Changing that size changes the random draws.
 
 For another reinforcement signal, reuse [choose_for_duration](alife/neural/repertoire.py) with your own reading and initialize it with `initial_choices`. Pass one scalar per individual at each decision. The reading belongs to the preceding action. The first choice receives zero feedback and a partial final interval has no update. The supply law and lower-store rule belong to this example.
+
+### Choose when to try another movement
+
+[ExploringRoutes](alife/neural/exploration.py) adds a regulator to a route planner. It selects a probability of sampling all commands uniformly. Otherwise the body chooses uniformly among the highest scoring ones. The [experiment](research/exploration.md) gives each individual its own schedule, then replays the same sequences after exchanging them between individuals.
+
+Use `mix_commands` on any tensor of scores with a final axis for actions. Supply one independent uniform draw per score and a separate draw per individual for the choice of distribution. Compare the two individuals below. Both select uniformly, but only the second one leaves the highest scoring set.
+
+```python
+import torch
+from alife.neural.exploration import mix_commands
+
+scores = torch.tensor([[3., 3., 0.], [3., 3., 0.]])
+rate = torch.tensor([.3, .3])
+chance = torch.tensor([.2, .2])
+draws = torch.tensor([[.1, .9, .2], [.1, .2, .9]])
+movement, info = mix_commands(scores, rate, chance, draws)
+assert movement.tolist() == [1, 2]
+assert info["uniform"].all()
+assert info["departure"].tolist() == [False, True]
+torch.testing.assert_close(info["probability"][0], torch.tensor([.45, .45, .10]))
+```
+
+Use `info["log_prob"]` for the chosen movement in a policy gradient. It includes both ways to select that command. If all commands tie, changing the rate cannot change the distribution. Keep the command actually issued in the private transition memory. Reuse the same draws across interventions to separate motor randomness from the effect of changing the rate.

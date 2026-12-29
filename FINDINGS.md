@@ -196,6 +196,8 @@ Choosing a memory by how well it predicted the next sensation led to a meal in *
 
 With both stores draining from birth, [learning from the lower store](research/sustenance.md) improved it by 0.80 percentage points over choosing a memory uniformly. One fixed choice did better on average. When every site had a distinct texture, 45.75% of the bodies using the current sensation alone repeatedly entered one nutrient site and never reached the other. [Try removing a preference without deleting the routes](FRAMEWORK.md#choose-a-memory-from-its-consequences).
 
+The body can also learn [when to ignore a familiar route](research/exploration.md). With distinct textures on a plane, letting the individual time its own random movements raised the lower store by 4.36 percentage points over reassigning those decisions between individuals. A fixed one-in-four probability still gave slightly higher reserves. [Try the movement selector](FRAMEWORK.md#choose-when-to-try-another-movement).
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.

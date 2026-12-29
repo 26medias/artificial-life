@@ -601,7 +601,9 @@ Learning which memory to use raised the lower of two stores from 40.10% to 40.89
 
 ## 98 · Can a body learn when to leave a familiar route?
 
-[Experiment design](exploration-design.md)
+Giving the body control over when to try a random movement raised the lower store from 54.89% to 59.25% of capacity on a plane with distinct textures, compared with reassigning its schedule. A fixed one-in-four probability gave 60.51%. With four textures, the planner did better without the learned switches.
+
+[Study](exploration.md) · [Design](exploration-design.md) · [Measurements](../results/exploration/)
 
 ## 99 · Can a body find its way back between grid points?
 
