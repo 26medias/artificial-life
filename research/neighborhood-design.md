@@ -28,3 +28,17 @@ On fresh scenes show the same offer to copies of each individual, varying which 
 - Vary the delay and the resolution of the eye. With a different number of rays, preserve the same approximate angular span. Separately test a .18 shift and the original aligned arrangement, with no further training.
 
 Document the development result and fix the remaining comparisons before starting eleven fresh pairs. The observer can exploit the way materials and coatings are arranged. This task tests a relation in space and time. It does not require understanding what another organism feels.
+
+## Development
+
+In [2,048 pairs of new scenes](../results/neighborhood/evaluation/247101.json.gz) the [point writer](../results/neighborhood/policies/point/247101.json.gz) opened with a probability near 50% in both conditions. The mean absolute difference within a pair was .00000024. With the [neighborhood](../results/neighborhood/policies/local/247101.json.gz) it opened with probability **83.68%** after an intact recipient and **31.47%** after a damaged one. That gives a difference of 52.21 percentage points and a sampled net gain of .2615 per offer. Training used paired outcomes in both cases.
+
+Scrambling the bearings reduced the gap for the neighborhood to **−9.48 points**. The largest change in an individual point writer probability was about .00000006. Hiding the change or clearing the matrix removed discrimination for both. The neighborhood retained a gap of 49.16 points with the approach paths aligned. One success cannot establish how often this happens. We have already seen other systems where development was unusually favorable.
+
+## Fixed follow-up
+
+Train both writers from each of 247102–247112 without changing the settings. Exclude development from the estimates. Keep every fit. For each controller first average the intact minus damaged probability over the 2,048 fresh pairs. The primary measure is **neighborhood minus point** on that score at .22 separation, averaged equally over the eleven matched starts. Give descriptive pointwise 95% intervals from 32,768 resamples of whole starts using seed 248201.
+
+Keep all interventions above as secondary measurements. Report opening rates, sampled net gain, how often the direction holds across starts, the change in the gap when bearings are scrambled and the largest absolute change in a point writer prediction. Use the same eyes and motor draws for the two controllers. Keep all conclusions conditional on matched training and this scene. The experiment does not test transfer to arbitrary spatial layouts or spontaneous learning in an independently sampled population.
+
+[Training](../alife/experiments/neighborhood.py) · [Optical memory](../alife/neural/transitions.py) · [Tests](../alife/experiments/evaluate_neighborhood.py)
