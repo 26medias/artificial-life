@@ -54,3 +54,17 @@ On the primary arrangement hiding current need gave zero for both. Erasing the p
 This is one previously strong fit after repeated training. Exclude it from the follow-ups and retain the unchanged plan. The host with only the Python standard library and a batched implementation independently agreed on which of the two sites was reached first for every recorded path. The second execution reproduced the commands.
 
 [Portable task and reference agents](../alife/probes/sites.py) · [Batched adapter](../alife/analysis/sites.py) · [Study runner](../alife/experiments/sites.py)
+
+## Follow-up after seeing the results
+
+In the primary test, fits 227104, 227106, 227107, 227108 and 227110 after fixed training reached the older site first every time, even when the other nutrient was lower. **The last guided step points straight at the older site.** An animal continuing in a straight line would give exactly this result, even without remembering the older contact. This is a post hoc diagnostic of the same policies. Keep the original comparison.
+
+Use 512 fresh situations per fit on the plane, with seeds 720,000 above each fit. Start with the same opposite sites and guided approach. After the second meal, use four guided steps to reach release in place of two. A positive step points toward the older site, a negative step toward the newer one. In a third path use an orthogonal direction for the detour.
+
+- Forward finish. Take one negative step and then three positive ones.
+- Reverse finish. Take three positive steps and then one negative one.
+- Side finish. Take one orthogonal step, two positive steps and the inverse of the orthogonal step.
+
+The first two use identical command counts. The first path passes through the second site again while it is empty. In all three the two recorded intakes are the only supplies. Match all arrival times, endpoints, errors, command quantiles, needs and assignments. Retain all the original conditions and follow-ups. Add a controller that repeats its last executed command. Its path must reach the older site, the newer site and neither site respectively, independent of need, barring a deflection by the disturbance.
+
+Measure first arrivals at **each physical site** as well as the signed need score. Report the five selected fits separately from the others as an exploratory description. A directional effect in this test can reflect the entire guided route. It cannot isolate the effect of the final command on its own.

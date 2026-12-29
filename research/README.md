@@ -664,3 +664,7 @@ With two visitors on opposite paths, a vulnerable creature made first contact wi
 ## 108 · Can current need redirect a return to one of two specific places?
 
 [Experiment design](sites-design.md)
+
+## 109 · What does an explicit displacement record buy a learner?
+
+[Experiment design](comparators-design.md)
