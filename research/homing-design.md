@@ -34,3 +34,24 @@ Test that the ground changes no commands through the first missing intake, even 
 The primary comparison is the difference between training methods in mean lower store on moves 385–768 **on the plane with single supplies from birth and intact directions**. Subtract repeated training from fixed training. Include every individual, including those that never find anything. Separately measure how often individuals encounter both supplies at all, how often they receive both during the second half, and the fraction of late movements with two positive stores.
 
 Report all starts. Estimate differences within each fit first. Give each of the eleven follow-up starts equal weight, and use 32,768 paired resamples of starts with seed 857201 for descriptive pointwise 95% intervals. Treat all other results as secondary. A difference would concern the training distribution. The fixed version changes source density, the consequences of going far away and the difficulty of a first discovery together. High intake alone does not establish navigation by remembered displacement. The interventions test whether those directional records matter.
+
+## Development and follow-up
+
+The [fixed-supply policy](../results/homing/policies/227101.json.gz) completed the 600 batches without changing the training procedure. Both methods started at 227101. The comparison policy had performed unusually well on repeating ground. Here is the [new test](../results/homing/evaluation/227101.json.gz) on the same 96 starting worlds per body and method. The lower store and the time with both positive use movements 385–768.
+
+| Test ground | Training | Ever reached both | Reached both in second half | Lower store | Both positive |
+|---|---|---:|---:|---:|---:|
+| Fixed plane | Fixed | 78.12% | 78.12% | 50.44% | 76.77% |
+| Fixed plane | Repeated | 14.58% | 14.58% | 9.07% | 14.25% |
+| Fixed volume | Fixed | 42.71% | 42.71% | 26.37% | 36.52% |
+| Fixed volume | Repeated | 0% | 0% | 0% | 0% |
+| Repeated plane | Fixed | 100% | 100% | 66.06% | 98.97% |
+| Repeated plane | Repeated | 100% | 100% | 62.63% | 97.03% |
+| Repeated volume | Fixed | 100% | 100% | 63.80% | 92.24% |
+| Repeated volume | Repeated | 100% | 100% | 52.00% | 75.85% |
+
+On the fixed plane the primary difference was 41.37 points. Erasing only the displacement projections in the new policy reduced the lower store from 50.44% to .02% and the proportion ever reaching both supplies from 78.12% to 11.46%. Uniform movements found both in 28.12% of histories but retained only .02% in the lower store. Conditional results among those who found both could miss the largest effect of a policy.
+
+Keep the entire plan unchanged. Use the remaining starts 227102–227112 and exclude every development result above. The small tests compared the same random input streams with and without fixed supplies. They also checked ordinary against captured training and evaluation. The development trajectories passed an independent CPU reconstruction.
+
+[Training](../alife/experiments/homing.py) · [Evaluation](../alife/experiments/evaluate_homing.py) · [Physical validation](../alife/analysis/homing.py)
