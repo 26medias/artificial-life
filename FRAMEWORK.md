@@ -132,6 +132,21 @@ Checkpoints include shared weights, dynamic world fields, bodies, genes, ages, i
 
 The runtime gives each phase a named random stream derived from the seed and tick. Fork a stream for independent subcomponents. Keep stochastic behavior on those streams, avoid global random draws and batch-wide normalization across worlds. Replaying a branch requires the same shapes, implementation, software and device. Parallel floating-point reductions can give small differences, especially when several agents withdraw from the same cell on GPU. Do not assume bitwise agreement across devices.
 
+### Walk around an obstacle
+
+One ground animal is small enough to [see every neuron](DETOUR.md#follow-one-signal). Run `python -m examples.detour`. The example uses `build(world, weights, 120).double()` from [the clearing](alife/habitats/detour.py). The animal gets 120 attempts to turn and move. Every world has one starting position and one individual. Use `engine.start(worlds=n)` to run `n` independent fields together.
+
+| Engine component | What reaches it |
+| --- | --- |
+| `Antennae` | The animal's pose and last blocked step, rectangles and scent sources. [Sample the summed field and test the full length of a feeler.](alife/spatial/barriers.py) |
+| [`Turning`](alife/neural/turning.py) | Six readings plus four private values. The network requests one turn. The four new values stay with that animal. |
+| `Legs` | The turn request and current heading. Set a new heading and propose a displacement. |
+| `Clearing` | Resolve that displacement against solid wood. Spend energy, test the mouth against food locations and issue the `ate` and `blocked` events. A blocked step still turns the body. |
+
+Pass `start[n, 3]` for x, y and heading, `wood[n, logs, 4]` for center x, center y and two half-extents, `air[n, sources, 3]` for x, y and emission and `meals[n, foods, 2]` for edible locations. Use one type and device for field tensors, network weights and the engine. `sample` in [the search code](alife/experiments/detours.py) produces single precision training fields and double precision extended fields. [Test fields](alife/experiments/evaluate_detours.py) use double precision throughout.
+
+Stop reading an individual at its first `ate` or death. When a meal ends one trial ahead of others, the batch keeps its position, meal flag and remaining energy. An engine call still computes neural updates for living slots. The specialized search loop records first arrivals only. There are no interactions between parallel copies.
+
 ## Reference energy accounting
 
 [ResourceWorld](alife/habitats/resource.py) replenishes a scalar stock, moves all participants and distributes available resources to competing bodies in proportion to requests at each site. Intake, metabolic loss, overflow and death are recorded separately from the allocation of offspring. An accepted birth transfers stores between bodies. The accounting test compares initial field plus body energy with final field plus body energy, adding external replenishment and subtracting losses. It exercises births, deaths, empty rows and full populations.

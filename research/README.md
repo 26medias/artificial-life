@@ -26,6 +26,7 @@ You can [try removing a bite memory yourself](../POND.md). The opening pond is a
 | Growing up | [Can an animal learn how to steer its own body?](motor-learning.md) | Reverse the controls. Does remembering the old way make things worse? |
 | Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
+| Detours | [Will a beetle walk away from food to eat?](https://26medias.github.io/artificial-life/detour.html) | [Make its usual route too long.](detours.md) Can it turn the other way? |
 | Inheritance | [What can a newborn avoid before its first injury?](disposition.md) | Compare copies with different inherited connections and no personal memories. |
 | Evolution | [Can a useful arm shape disappear?](angles.md) | [Let every parent have an equal chance.](https://26medias.github.io/artificial-life/lineage.html?setting=neutral#families) How much can a family grow through luck? |
 | Navigation | [Does another meal mean an animal remembered a place?](tiles.md) | [Move the point of arrival.](sites.md) Can it change course when it needs a different food? |
@@ -762,6 +763,6 @@ Opposite arms let a creature move back and forth between two meals. If the food 
 
 ## 117 · Can a reliable detour hide a one-sided habit?
 
-A small land animal can smell food through a wall. Will it turn away from the meal to reach it? Extend one side of the barrier and see whether it can take the other route.
+Bean smells a berry through wood. To eat, the beetle has to turn away from the smell, walk around the end of the log and come back. We trained 24 new brains on meals alone. Every one got around every ordinary barrier. Then we made just one log too long to follow. With their usual route open they found 12,288 meals. When only the other route was short they found none.
 
-[Design](detours-design.md)
+[Study](detours.md) · [Design](detours-design.md) · [Move the logs](https://26medias.github.io/artificial-life/detour.html) · [Measurements](../results/detours/)

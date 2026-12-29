@@ -23,6 +23,8 @@
     <script src="bloom-world.js"></script>
     <script src="angles-world.js"></script>
     <script src="feeder-art.js"></script>
+    <script src="detour-world.js"></script>
+    <script src="detour-art.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -447,6 +449,63 @@
       #inheritance .crop strong {color:#ffde8a;font-size:23px; display:block; font-weight:740}
       #inheritance .crop .total {display:block;position:absolute;bottom:15px;font-weight:630; color:#adf6db}
       #inheritance .crop + .crop .total {color:#ffcaa9}
+
+      #detour {
+        height: 550px;
+        font-variant-numeric: tabular-nums;
+      }
+      #detour h1 { position:absolute; left:28px; top:22px; font-size:34px }
+      #detour .cap { top:92px; }
+      #detour .circuit { position:absolute; left:264px; top:116px; width:446px; height:261px; }
+      #detour .circuit div {
+        position:absolute;
+        height: 35px;
+        width: 180px;
+        padding: 0 11px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        border-radius: 11px;
+        border:1px solid #b7cdc3;
+        background:white;
+        font-size:18px;
+        font-weight:570;
+      }
+      #detour .circuit .senseTouch { background:#ffe395; border-color:#ecb84e; }
+      #detour .circuit .unit {
+        background:#145748;
+        color:white;
+        width:118px;
+        height:46px;
+        left:292px;
+        border-radius:24px;
+        padding:0 14px;
+      }
+      #detour .unit b { color:#faf8ce; }
+      #detour .prior {left:264px; top:388px; height:57px; width:409px; flex-direction:row; gap:15px; align-items:center; justify-content:space-between; font-size:18px; padding:7px 10px; }
+      #detour .prior b {display:block; font-weight:690;}
+      #detour .prior .state { font-weight:750; font-size:18px; display:flex; gap:14px; }
+      #detour .motor {left:760px; top:167px; width:173px; height:157px; padding: 13px 15px; text-align:center; align-items:center;}
+      #detour .motor h2 {font-size:28px;}
+      #detour .motor p {font-size:18px; max-width:142px;}
+      #detour .scene {position:absolute; left:27px; top:118px; width:219px; }
+      #detour .scene canvas {width:219px; height:210px; border-radius:18px; display:block; background:#153d2b url(moss.webp) center/cover;}
+      #detour .scene p {margin-top:11px;font-size:18px;line-height:1.3;}
+      #detour .alternate { position:absolute;left:26px;right:26px;top:464px;height:66px;display:flex;align-items:center;justify-content:space-between; padding: 0 19px;background:#0a352d;color:#fffde8;border-radius:16px; font-size:20px;}
+      #detour .alternate b {color:#acefff;font-size:21px;}
+      #detour .alternate span::before {content:"";display:inline-block;width:32px;border-top:4px dashed #acefff;vertical-align:middle;margin-right:13px;}
+      #detour .key {position:absolute;top:362px;left:708px;line-height:1.4;font-size:17.5px; color:#354840;}
+      #detour .key b {font-size:18px;}
+      #detour .key b::before {content:"";display:inline-block;width:20px;height:4px;background:#07735d;vertical-align:middle;margin-right:8px;}
+      #detour .key b + b::before {background:#b45232;margin-left:9px;}
+      #detour .total {position:absolute; top:31px; right:28px; font-size:19px; font-weight:655; color:#335447;}
+      #forest {background:#082e29; display:flex;gap:2px; width:960px; padding:0;}
+      #forest section {width:479px;color:#fffcdf;position:relative;}
+      #forest canvas {width:479px;height:306px;display:block;background:#153d2b url(moss.webp) center/cover;}
+      #forest .caption { display:flex; gap:11px; align-items:center;padding:14px 19px; font-size:19px; font-weight:540; }
+      #forest .caption b { display:block;color:#ffdf6e; font:580 26px/1.12 var(--pond-display); margin-right:auto; }
+      #forest section+section .caption b { color: #a2f4ff; }
+      #forest .caption em { display:block; font-weight:670; font-style:normal; }
     </style>
   </head>
   <body>
@@ -819,6 +878,111 @@
         </p>
       </div>
     </main>
+    <main id="detour">
+      <h1>Bean’s first contact with wood</h1>
+      <div class="total">Step 9 &nbsp;·&nbsp; 44 connections + 5 biases</div>
+      <div class="cap" style="left:28px">One body</div>
+      <div class="cap" style="left:264px">Six readings</div>
+      <div class="cap" style="left:539px">Four neurons</div>
+      <div class="cap" style="left:764px">One command</div>
+      <div class="scene">
+        <canvas></canvas>
+        <p>Both feelers touch wood before the body hits it. The scent is stronger at the right tip.</p>
+      </div>
+      <svg width="960" height="550" aria-hidden="true"><rect x="538" y="113" width="151" height="247" rx="27" fill="#dceadb" stroke="none"/><g class="weights"></g>
+        <path d="M612 383V364 M604 372L612 364L620 372" stroke-width="2.5"/>
+        <path d="M743 245H756 M747 237L756 245L747 253" stroke-width="2.5"/>
+      </svg>
+      <div class="circuit"></div>
+      <div class="node mauve prior">
+        <b>From step 8</b>
+        <div class="state"></div>
+      </div>
+      <div class="node gold motor">
+        <h2></h2>
+        <p>The legs turn, then attempt one step.</p>
+      </div>
+      <div class="key"><b>Positive</b><b>Negative</b><br>Thicker lines mean<br>stronger connections.</div>
+      <div class="alternate"><span>Hide touch for this step. Keep the same history and scent.</span><b></b></div>
+    </main>
+    <main id="poster" style="width:462px"><canvas style="background:#153d2b url(moss.webp) center/cover;display:block;width:462px;height:260px;"></canvas></main>
+    <main id="forest">
+      <section>
+        <div class="caption"><b>Bean</b><em></em></div>
+        <canvas></canvas>
+      </section>
+      <section>
+        <div class="caption"><b>Fig</b><em></em></div>
+        <canvas></canvas>
+      </section>
+    </main>
+    <script>
+      async function drawDetour() {
+        const d=await (await fetch("detours.json")).json();
+        const D=DetourWorld, art=DetourArt;
+        const w=d.fields.pocket[18];
+        const net=D.compile(d.controllers["350102"].mixed);
+        const trip=D.run(w,net);
+        const i=trip.rows.findIndex(r=>r.readings[3]+r.readings[4]>0);
+        const r=trip.rows[i], other=D.step(w,r.before,net,"no_touch");
+        if(i!==8||r.readings[3]+r.readings[4]!==2||trip.arrived!==79||r.readings[2]<=r.readings[1]) throw Error("Different first touch");
+        const angle=row=>{
+          const a=row.decision.turn*D.anatomy.turn*180/Math.PI;
+          return Math.abs(a).toFixed(1)+"° "+(a>0?"right":"left");
+        };
+        const el=s=>document.querySelector("#detour "+s);
+        art.closeup(el("canvas"),trip,i,"gold",other);
+        el(".motor h2").textContent=angle(r);
+        el(".alternate b").textContent="Turn "+angle(other);
+        const fmt=a=>a.toFixed(2).replace("-","−");
+        el(".state").innerHTML=r.before.hidden.map(n=>"<span>"+fmt(n)+"</span>").join("");
+        const labels=["Body scent","Left scent Δ","Right scent Δ","Left touch","Right touch","Blocked"];
+        const chip=(cls,y,name,n)=>{
+          const div=document.createElement("div");
+          div.innerHTML=name+"<b>"+n+"</b>";
+          div.className=cls;
+          div.style.top=y+"px";
+          el(".circuit").appendChild(div);
+        };
+        const wire=(a,b,c,d,weight)=>{
+          const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+          p.setAttribute("d","M"+a+" "+b+"L"+c+" "+d);
+          p.setAttribute("stroke",weight>=0?"#08755f":"#b45232");
+          p.setAttribute("opacity",.7);
+          p.setAttribute("stroke-width",.7+Math.abs(weight)*1.25);
+          el("g.weights").appendChild(p);
+        };
+        labels.forEach((l,j)=>chip(j>2&&r.readings[j]?"senseTouch":"",3+43*j,l,
+          j<3?fmt(r.readings[j]):r.readings[j]?"Yes":"No"));
+        r.decision.hidden.forEach((v,j)=>{
+          const y=3+63*j;
+          chip("unit",y,"N"+(j+1),fmt(v));
+          for(let k=0;k<6;k++)wire(444,136.5+k*43,556,y+139,net.weights[j*11+k]);
+          wire(674,y+139,742,245,net.weights[44+j]);
+        });
+        art.display(document.querySelector("#poster canvas"),trip,50,{small:true});
+        const paths=[];
+        for (const [slot,seed,name,color] of [[0,350102,"Bean","gold"],[1,350101,"Fig","blue"]]) {
+          const walk=D.run(d.fields.lower[18],D.compile(d.controllers[seed].mixed));
+          if(walk.arrived!==(slot===0?0:72)) throw Error("Walking histories changed");
+          const panel=document.querySelectorAll("#forest section")[slot];
+          paths.push({walk,panel,name,color});
+        }
+        window.showForest=t=>{
+          for (const {walk,panel,name,color} of paths) {
+            const cursor=Math.min(t,walk.rows.length),done=cursor===walk.rows.length;
+            // Keep identical framing. Pull back once as the long log
+            // comes into view so both routes stay visible at the end.
+            const progress=Math.min(1,Math.max(0,(t-33)/8));
+            const zoom=progress**2*(3-2*progress);
+            const companion={rows:[],last:{x:-1.42-6.54*zoom,y:-1.46-1.68*zoom}};
+            art.display(panel.querySelector("canvas"),walk,cursor,{name,color,companion});
+            panel.querySelector("em").textContent=done?(walk.arrived?"Meal on step "+walk.arrived:"No meal in 120 steps"):"Step "+Math.round(cursor)+" of 120";
+          }
+        };
+        showForest(120);
+      }
+    </script>
     <main id="inheritance">
       <svg width="960" height="598" aria-hidden="true">
         <path d="M346 95H389 M636 95H676 M811 169V181H293V193 M744 181V193"/>

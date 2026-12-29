@@ -1,0 +1,339 @@
+{
+  "follow_up_circuits": 24,
+  "upper": 19,
+  "ties": 0,
+  "preferred_short": 12288,
+  "other_short": 0,
+  "positive": 24,
+  "difference_points": 100.0,
+  "interval": [
+    100.0,
+    100.0
+  ],
+  "measurements": {
+    "mixed": {
+      "calibration": {
+        "cases": 6144,
+        "meals": 6142,
+        "upper": 4863,
+        "lower": 1279,
+        "away": 6142,
+        "arrival_sum": 442430,
+        "away_steps": 125591,
+        "blocked_steps": 16520
+      },
+      "open": {
+        "cases": 12288,
+        "meals": 12288,
+        "upper": 0,
+        "lower": 0,
+        "away": 4944,
+        "arrival_sum": 361108,
+        "away_steps": 15630,
+        "blocked_steps": 0
+      },
+      "wall": {
+        "cases": 12288,
+        "meals": 12288,
+        "upper": 9728,
+        "lower": 2560,
+        "away": 12270,
+        "arrival_sum": 544404,
+        "away_steps": 98312,
+        "blocked_steps": 17769
+      },
+      "pocket": {
+        "cases": 12288,
+        "meals": 12288,
+        "upper": 9728,
+        "lower": 2560,
+        "away": 12288,
+        "arrival_sum": 885739,
+        "away_steps": 252383,
+        "blocked_steps": 32037
+      },
+      "deep": {
+        "cases": 12288,
+        "meals": 12275,
+        "upper": 9717,
+        "lower": 2558,
+        "away": 12275,
+        "arrival_sum": 1130986,
+        "away_steps": 372882,
+        "blocked_steps": 29254
+      },
+      "corner": {
+        "cases": 12288,
+        "meals": 12288,
+        "upper": 9728,
+        "lower": 2560,
+        "away": 12278,
+        "arrival_sum": 669599,
+        "away_steps": 146780,
+        "blocked_steps": 31846
+      },
+      "upper": {
+        "cases": 12288,
+        "meals": 9728,
+        "upper": 9728,
+        "lower": 0,
+        "away": 9728,
+        "arrival_sum": 701592,
+        "away_steps": 200238,
+        "blocked_steps": 25205
+      },
+      "lower": {
+        "cases": 12288,
+        "meals": 2560,
+        "upper": 0,
+        "lower": 2560,
+        "away": 2560,
+        "arrival_sum": 184146,
+        "away_steps": 52148,
+        "blocked_steps": 6830
+      },
+      "neither": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "no_touch": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "no_smell": {
+        "cases": 12288,
+        "meals": 163,
+        "upper": 152,
+        "lower": 11,
+        "away": 163,
+        "arrival_sum": 17003,
+        "away_steps": 6130,
+        "blocked_steps": 86
+      },
+      "no_bump": {
+        "cases": 12288,
+        "meals": 2415,
+        "upper": 2008,
+        "lower": 407,
+        "away": 2415,
+        "arrival_sum": 220519,
+        "away_steps": 72075,
+        "blocked_steps": 5764
+      },
+      "no_whiskers": {
+        "cases": 12288,
+        "meals": 2816,
+        "upper": 2243,
+        "lower": 573,
+        "away": 2816,
+        "arrival_sum": 310991,
+        "away_steps": 78932,
+        "blocked_steps": 73163
+      },
+      "swap_whiskers": {
+        "cases": 12288,
+        "meals": 11960,
+        "upper": 9479,
+        "lower": 2481,
+        "away": 11960,
+        "arrival_sum": 1118827,
+        "away_steps": 364857,
+        "blocked_steps": 43013
+      },
+      "swap_smell": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "no_recurrence": {
+        "cases": 12288,
+        "meals": 11113,
+        "upper": 8732,
+        "lower": 2381,
+        "away": 11113,
+        "arrival_sum": 1058370,
+        "away_steps": 344332,
+        "blocked_steps": 34958
+      }
+    },
+    "open": {
+      "calibration": {
+        "cases": 6144,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "open": {
+        "cases": 12288,
+        "meals": 12288,
+        "upper": 0,
+        "lower": 0,
+        "away": 4497,
+        "arrival_sum": 334084,
+        "away_steps": 8979,
+        "blocked_steps": 0
+      },
+      "wall": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "pocket": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "deep": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "corner": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "upper": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "lower": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "neither": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "no_touch": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "no_smell": {
+        "cases": 12288,
+        "meals": 109,
+        "upper": 9,
+        "lower": 100,
+        "away": 109,
+        "arrival_sum": 10755,
+        "away_steps": 3891,
+        "blocked_steps": 93
+      },
+      "no_bump": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "no_whiskers": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "swap_whiskers": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "swap_smell": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      },
+      "no_recurrence": {
+        "cases": 12288,
+        "meals": 0,
+        "upper": 0,
+        "lower": 0,
+        "away": 0,
+        "arrival_sum": 0,
+        "away_steps": 0,
+        "blocked_steps": 0
+      }
+    }
+  }
+}

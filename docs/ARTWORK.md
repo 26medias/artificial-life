@@ -1,4 +1,4 @@
-# Pond artwork
+# Habitat artwork
 
 The still environment in [pond.webp](pond.webp) was generated with the built-in ImageGen tool and encoded as WebP. The swimmer, biter, fruit, firefly, wakes and contact effects are separately drawn with [Canvas](pond-art.js). The swimmer’s motion comes from [the simulation](pond-world.js). The small illustrations on the experiment links are decorative.
 
@@ -13,3 +13,19 @@ The still environment in [pond.webp](pond.webp) was generated with the built-in 
 ## Type
 
 The Latin variable font files were bundled locally from Fontsource. DM Sans version 6.0.1 and Fraunces version 6.0.2 are the package versions. Both typefaces are distributed under the SIL Open Font License. The [DM Sans license](type/dm-sans-OFL.txt) and [Fraunces license](type/fraunces-OFL.txt) accompany the files.
+
+## Forest floor
+
+The detour experiment uses [moss.webp](moss.webp), a still background made with the built-in ImageGen tool and encoded as WebP. The beetle, berry, feelers, wooden barriers and movement traces are drawn separately. Only the geometry supplied to the simulation can block a step. The leaves and shadows are scenery.
+
+### Environment prompt
+
+> Use case: stylized-concept
+> Asset type: a single landscape 3:2 hand-painted habitat background for a top-down interactive natural history exhibit about a tiny beetle.
+> Primary request: Look straight down from above onto a patch of deep moss, like being a small insect on the ground under a tree. Edge to edge artwork. The large central area is empty continuous fine, velvety, lush very dark teal-green forest floor moss. Small strokes, delicate texture. At the extreme outer corners only, a few beautifully rendered miniature ferns and forest sorrel leaves with a few shining drops of dew, dark bark crumbs and ochre brown dry oak leaf tips. Quiet, real, asymmetric. A little hazy, translucent warm light filtering through the canopy, subtle dappled leaf shadows. The center must be a uniform, dark, low-contrast, even surface for a moving light-colored insect and wooden barriers to appear on later. Center is 87% of the image.
+> Style: art-directed contemporary children's nature book illustration, beautifully observed whimsical gouache, tactile painted foliage, graceful silhouettes, rich deep spruce green and muted petrol teal moss, a little fresh yellow-green at the very edge. Natural grain. No vignette frame.
+> Constraints: completely top-down flat ground level, no horizon. No insects, no animals, no people, no fruit, no berries, no flowers, no mushrooms, no logs, no branches, no stones, no paths, no holes, no bare earth, no water or pond, no text, icons or graphics. No decorative elements in the broad center.
+
+## Illustrated walkthroughs
+
+[The renderer](../tools/render_guide.py) reads simulation data and draws diagrams and animations for the repository. Run `python -m tools.render_guide --movie --flock --forest` from the root with Playwright, Chrome and FFmpeg available. For the forest cover, copy the resulting `results/guide/forest.jpg` to `docs/forest.jpg`. It shows step 50 of Bean’s ordinary trip on clearing 19. The paired animation shows the two animals on the same ground with the top log extended. Both views pull back together as Bean walks away from the food.

@@ -22,6 +22,8 @@ with sync_playwright() as driver:
     expect(page.locator("#tick")).to_have_text("Tick 144")
     expect(page.locator(".try canvas")).to_have_count(9)
     expect(page.locator(".lineage-feature canvas")).to_be_visible()
+    expect(page.locator(".forest-feature img")).to_be_visible()
+    expect(page.locator("#study-117 a[href='detour.html']")).to_have_count(1)
     expect(page.locator("#study-116 a[href='lineage.html#families']")).to_have_count(1)
     assert page.locator(".try canvas").evaluate_all(
         """xs=>xs.every(c=>c.getContext("2d").getImageData(0,0,c.width,c.height)

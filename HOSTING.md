@@ -12,7 +12,7 @@ Start with one creature. At each step, let it observe the scene, ask its brain f
 
 ## Try the kit
 
-The kit includes eight trained movement networks and a [feeding network](BLOOM.md) that works with different bodies. You can try ten examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
+The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies and 52 [beetle steering networks](DETOUR.md) trained with or without barriers. You can try eleven examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
 node examples/pond.cjs        # watch what changes when Pip forgets a bite
@@ -24,6 +24,7 @@ node examples/timing.cjs      # hide one bite memory at different times
 node examples/firefly.cjs     # return after giving a meal or inflicting a sting
 node examples/bloom.cjs       # give the same feeding brain two different bodies
 node examples/body-plan.cjs   # try a design on sixteen shores
+node examples/detour.cjs      # compare two paths around a barrier
 node examples/lineage.cjs     # trace a mutation through 24 generations
 ```
 
@@ -32,6 +33,8 @@ For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimm
 Open `build.html` to [assemble a creature](BODY_PLAN.md) and choose **Save body**. Put the file beside this README and run `node examples/body-plan.cjs body.json` to test it against Nori. The file selects the arms, their reach, how the body moves and whether the brain can look up past meals.
 
 Open `lineage.html` to test two arms on a fresh shore. Scroll to **Which shape gets passed on?** Choose **Find a mutation** to watch baby 55 in group 1. In [the Node example](examples/lineage.cjs), `AngleWorld.ancestry` follows parents back to the founders and `descendants` walks the other way through every branch. `replay` applies the original actions to a recorded shore. `live` runs the network on new ground. The kit holds all 16 groups from one trained network.
+
+Open `detour.html` to [follow a signal from feeler to legs](DETOUR.md#follow-one-signal). Choose **Long top**, then **Fig**. The [steering example](examples/detour.cjs) runs the same walks and shows what would happen at first contact if the brain couldn’t feel the wood. [Supply a field of scent and obstacles of your own](DETOUR.md#put-the-brain-in-your-world).
 
 ## Try a return
 

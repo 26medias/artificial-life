@@ -9,7 +9,7 @@ Each answer below gives the short version. Open the evidence to see the measurem
 ## Choose a question
 
 - **Perception and memory** · [Link sight and smell](#can-smell-retrieve-a-memory-formed-through-sight) · [Avoid a familiar injury](#what-happens-after-an-injury) · [Learn inside one life](#learning-within-one-life)
-- **Action** · [Learn to move](#can-a-body-teach-itself-how-to-move) · [Use a loose object](#can-a-body-discover-a-use-for-a-loose-object)
+- **Action** · [Learn to move](#can-a-body-teach-itself-how-to-move) · [Get around a log](#can-a-creature-walk-away-from-food-to-reach-it) · [Use a loose object](#can-a-body-discover-a-use-for-a-loose-object)
 - **Social behavior** · [Individual differences](#can-identical-bodies-learn-different-ways-to-interact) · [Flocking](#can-groups-discover-flocking) · [Learn from a neighbor](#can-a-neighbor-benefit-from-anothers-experience)
 - **Evolution** · [Follow a population](#follow-a-population) · [What offspring inherit](#from-personal-memory-to-inheritance) · [Learning and reproduction](#can-learning-spread-even-when-it-shortens-life)
 - **Experiments to try** · [Browser experiments](#browser-experiments) · [Run locally](README.md#reproduce)
@@ -105,6 +105,14 @@ Can the body decide when to forget? We trained a second network on short lives. 
 [Watch the internal signals change](https://26medias.github.io/artificial-life/inspect.html?record=motor-regulated.json) · [Does the regulator spread when it can be inherited?](research/gate-selection.md)
 
 </details>
+
+## Can a creature walk away from food to reach it?
+
+[Move a log in the clearing](https://26medias.github.io/artificial-life/detour.html) · [Follow one turn](DETOUR.md) · [See the data](research/detours.md)
+
+Yes. Give a walker two feelers, three scent readings, a sense of the last blocked step and four private values. Train it on whether it finds food and how soon. On a new set of barriers that open away from dinner, all 24 trained brains found all 512 meals apiece. Each successful path included at least one step away from the food. Matched brains trained on open ground got stuck.
+
+We could predict a failure before each test. Make the route each brain had favored in a separate set of walks too long and leave the other short. None reached dinner. Reverse which route was long and every one succeeded. The animals can't sense the far end at the start. Finding out the hard way costs time. This test reveals how the route depends on earlier training, while leaving open what a beetle with time to turn back might do.
 
 ## Can identical bodies learn different ways to interact?
 

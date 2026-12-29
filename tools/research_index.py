@@ -38,17 +38,17 @@ PATHS = {
     ),
     "routes": (
         "Route memory",
-        (94, 95, 96, 97, 98, 99, 100, 102, 104, 108, 109, 110, 111),
+        (94, 95, 96, 97, 98, 99, 100, 102, 104, 108, 109, 110, 111, 117),
         "Empty one store and see which experiences help a body find food. Then drain both, let it explore and take its learned policy off the grid.",
     ),
     "senses": (
         "Sight and smell",
-        (58, 59, 60, 61, 63, 64, 101, 103, 115),
+        (58, 59, 60, 61, 63, 64, 101, 103, 115, 117),
         "Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage.",
     ),
 }
 TOPICS = {
-    "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58, 103, 115),
+    "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58, 103, 115, 117),
     "Learning and memory": (
         3,
         7,
@@ -264,6 +264,8 @@ def render(root=ROOT):
             links["Change the arms →"] = "build.html?arms=11111111"
         if n == 116:
             links["Follow a family →"] = "lineage.html#families"
+        if n == 117:
+            links["Move the logs →"] = "detour.html"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The wrong turn · Artificial Life</title>
+    <meta
+      name="description"
+      content="A beetle can smell a berry through wood. Can a brain with 49 numbers discover a detour? Move the logs, read its feelers and watch training unfold."
+    />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="moss.webp" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="build.css" />
+    <link rel="stylesheet" href="detour.css" />
+    <script defer src="detour-world.js"></script>
+    <script defer src="detour-art.js"></script>
+    <script defer src="detour.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="28" height="28" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Project">
+          <a href="#inside">Inside a turn</a
+          ><a href="#training">Rewind training</a
+          ><a href="#evidence">The study</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Would you walk <em>away</em> from dinner?</h1>
+          <p>
+            The beetle can smell a berry through the wood. To reach it, the
+            beetle has to leave the strongest smell behind. Two feelers, no map
+            and <strong>120 steps</strong> before its energy runs out.
+          </p>
+        </div>
+        <div class="group">
+          <button id="reset">Reset</button><button id="copy">Copy link</button>
+        </div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div id="loading" role="status">Waking up the beetles…</div>
+      <noscript
+        >These little brains need JavaScript.
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/detours.md"
+          >Read the illustrated study.</a
+        ></noscript
+      >
+      <div id="app" hidden>
+        <section id="clearing" aria-label="Try to reach a berry">
+          <div>
+            <div class="screen">
+              <canvas
+                id="stage"
+                tabindex="0"
+                aria-label="Forest clearing. Tap the ground to move the berry, or use arrow keys to choose a spot and Enter to place it."
+              ></canvas>
+              <div class="float">
+                <span id="clock" aria-label="Steps elapsed"></span
+                ><span id="budget"
+                  >Energy <i><b></b></i
+                ></span>
+              </div>
+            </div>
+            <div class="transport" id="controls">
+              <button class="primary" id="play">Play</button>
+              <button class="arrow" id="prev" aria-label="Previous step">
+                ‹
+              </button>
+              <input
+                id="time"
+                type="range"
+                aria-label="Step in the trip"
+                min="0"
+                max="120"
+                value="0"
+              />
+              <button class="arrow" id="next" aria-label="Next step">›</button>
+              <label><input type="checkbox" id="scent" checked />Smell</label>
+            </div>
+            <p id="guide">
+              Tap the ground to move the berry. The dotted rings show scent. A
+              bright tip means a feeler touched wood.
+            </p>
+          </div>
+          <aside id="controls-side">
+            <div
+              class="pick"
+              id="animals"
+              role="group"
+              aria-label="Choose a trained brain"
+            >
+              <button data-brain="350102">
+                <canvas aria-hidden="true"></canvas>Bean
+              </button>
+              <button data-brain="350101">
+                <canvas aria-hidden="true"></canvas>Fig
+              </button>
+            </div>
+            <div id="observation">
+              <p class="eyebrow" id="topic">At the opening</p>
+              <h2 id="event"></h2>
+              <p id="tell"></p>
+              <button id="challenge" class="primary"></button>
+            </div>
+            <fieldset>
+              <legend>Change the logs</legend>
+              <div class="pick" id="choose">
+                <button data-layout="pocket">Both short</button>
+                <button data-layout="lower">Long top</button>
+                <button data-layout="upper">Long bottom</button>
+              </div>
+            </fieldset>
+            <div class="row">
+              <label for="world">Ground</label
+              ><select id="world"></select>
+            </div>
+            <div class="row">
+              <label for="sense">Senses</label
+              ><select id="sense"></select>
+            </div>
+            <a href="#inside">See why the beetle turned ↓</a>
+          </aside>
+        </section>
+        <details class="panel" id="adjust">
+          <summary>
+            Change the starting place, choose another brain or draw a barrier
+          </summary>
+          <div class="adjust">
+            <label>Starting place<select id="place"></select></label>
+            <label>Training run<select id="brain"></select></label>
+            <label
+              >Training ground<select id="ground">
+                <option value="mixed">With and without logs</option>
+                <option value="open">No obstacles</option>
+              </select></label
+            >
+          </div>
+          <div class="row" id="tools">
+            <div>
+              <p>
+                <b>Draw a log.</b> Select this tool, then drag across the
+                clearing. A log can lie horizontally or vertically. The beetle
+                senses the new wood only when a feeler or its body makes
+                contact.
+              </p>
+            </div>
+            <div class="group">
+              <button id="draw" aria-pressed="false">Draw a log</button
+              ><button id="undo">Undo</button>
+            </div>
+          </div>
+        </details>
+
+        <section class="section" id="inside" aria-labelledby="turn">
+          <div class="row heading">
+            <div>
+              <p class="eyebrow">One decision · The same history</p>
+              <h2 id="turn">Why did the beetle turn?</h2>
+            </div>
+            <div class="group">
+              <button id="atContact">First touch</button
+              ><button id="atTime">Use current step</button>
+            </div>
+          </div>
+          <p class="lead" id="decision"></p>
+          <div class="brain">
+            <div class="panel scene">
+              <canvas
+                id="closeup"
+                role="img"
+                aria-label="Two possible turns at the same instant"
+              ></canvas>
+              <div class="keys">
+                <span id="actual"></span><span id="branch"></span>
+              </div>
+            </div>
+            <div class="panel signals">
+              <p class="eyebrow">Receptors</p>
+              <h3>Six readings</h3>
+              <div id="readings"></div>
+            </div>
+            <div class="panel signals">
+              <p class="eyebrow">Private state</p>
+              <h3>Four neurons</h3>
+              <div id="units"></div>
+              <p>
+                Each combines the six readings with the last four values. A
+                final neuron tells the body how far to turn.
+              </p>
+            </div>
+          </div>
+          <div class="panel test">
+            <div class="row">
+              <div class="group">
+                <label id="stepLabel" for="choice">Step 9</label
+                ><input id="choice" type="range" min="1" max="120" value="9" />
+              </div>
+              <div class="group">
+                <label for="mask">What if we…</label
+                ><select id="mask"></select>
+              </div>
+            </div>
+            <p id="effect"></p>
+            <button id="whole">Try this for the whole trip ↑</button>
+          </div>
+          <details id="math">
+            <summary>Show the 49 numbers that control this beetle</summary>
+            <p>
+              Every row is a neuron. Pick a number to see what it contributes.
+              Each neuron adds up the incoming values multiplied by these
+              weights, adds its bias, then uses a smooth curve to keep the
+              result between −1 and 1. The steering neuron uses the four new
+              values.
+            </p>
+            <div id="matrix" role="group" aria-label="Neural weights"></div>
+            <p id="equation" aria-live="polite"></p>
+            <p id="gloss">
+              C is the scent at the body. L and R compare scent at each feeler
+              with C. TL and TR report contact with wood. B means the previous
+              step was blocked. The four numbers are the brain’s private state,
+              initially zero. The last column is a constant bias.
+            </p>
+          </details>
+        </section>
+
+        <section class="section" id="training" aria-labelledby="learnTitle">
+          <div class="row heading">
+            <div>
+              <p class="eyebrow">Before the first trip</p>
+              <h2 id="learnTitle">Rewind the training.</h2>
+            </div>
+            <div class="group" id="trainee">
+              <button data-fit="350102">Bean</button
+              ><button data-fit="350101">Fig</button>
+            </div>
+          </div>
+          <p class="lead">
+            Each round, 256 different brains try the same 48 new clearings. The
+            24 best shift which brains we try next. A meal earns credit, and an
+            early meal earns more. No points for following walls, turning or
+            getting closer.
+          </p>
+          <div class="progress">
+            <figure class="panel">
+              <figcaption>Before training</figcaption>
+              <canvas
+                id="early"
+                role="img"
+                aria-label="Path before selection"
+              ></canvas>
+              <p id="earlyText"></p>
+            </figure>
+            <figure class="panel">
+              <figcaption id="roundCaption"></figcaption>
+              <canvas
+                id="later"
+                role="img"
+                aria-label="Path at a chosen training round"
+              ></canvas>
+              <p id="laterText"></p>
+            </figure>
+          </div>
+          <div class="row playround">
+            <button id="learn" class="primary">Watch training</button
+            ><label for="round" id="epoch">Round 100</label
+            ><input
+              type="range"
+              min="0"
+              max="100"
+              value="100"
+              id="round"
+              aria-label="Training round"
+            />
+          </div>
+          <p id="explain"></p>
+          <p class="help">
+            These paths use the average weights of the search distribution at
+            each round. Test ground 19 stays fixed. The beetle’s connections are
+            fixed during its walk. Its four private values can still change at
+            every step.
+          </p>
+        </section>
+
+        <section class="section" id="evidence" aria-labelledby="evidenceTitle">
+          <div class="row heading">
+            <div>
+              <p class="eyebrow">24 independent follow-ups</p>
+              <h2 id="evidenceTitle">A perfect score can hide a habit.</h2>
+            </div>
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/detours.md"
+              >Read the study ↗</a
+            >
+          </div>
+          <div class="split">
+            <div>
+              <p>
+                Every follow-up brain got around the ordinary pocket on every
+                test. But each had a favorite side. We measured that preference
+                on other ground before trying the long logs.
+              </p>
+              <p>
+                <b>Make only the favorite route short</b> and the beetles find
+                every meal. Let only the other route stay short and they miss
+                every one. They can’t feel the far end at the start, and finding
+                out takes time.
+              </p>
+              <p>
+                Try one of those brains or pick <strong>No obstacles</strong> as
+                its training ground. Can it still get out?
+              </p>
+              <a href="#adjust">Try different brains ↑</a>
+            </div>
+            <figure class="panel" id="measures">
+              <figcaption>Meals reached out of 12,288 trips</figcaption>
+              <div id="evidenceBars"></div>
+              <p>
+                Each row uses 512 fresh clearings per brain. The last two rows
+                use a deeper pocket. The two beetles at the top helped us design
+                this test and are counted separately.
+              </p>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="index.html#experiments">More experiments</a
+      ><a href="build.html">Build a creature</a
+      ><a
+        href="https://github.com/26medias/artificial-life/blob/main/examples/detour.cjs"
+        >Run it yourself ↗</a
+      >
+    </footer>
+  </body>
+</html>

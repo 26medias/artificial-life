@@ -66,6 +66,7 @@ def animation(page, target, element, frame, count):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--movie", action="store_true")
+    parser.add_argument("--forest", action="store_true")
     parser.add_argument("--flock", action="store_true")
     parser.add_argument("--out", type=Path, default=ROOT / "results/guide")
     args = parser.parse_args()
@@ -88,8 +89,19 @@ def main():
         page.evaluate("drawHopper", compare())
         page.evaluate("drawBodies")
         page.evaluate("drawInheritance")
-        for name in ("organism", "brain", "hopper", "family", "bodies", "inheritance"):
+        page.evaluate("drawDetour")
+        for name in (
+            "organism",
+            "brain",
+            "hopper",
+            "family",
+            "bodies",
+            "inheritance",
+            "detour",
+            "forest",
+        ):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
+        page.locator("#poster").screenshot(path=args.out / "forest.jpg", quality=91)
         editor = browser.new_page(
             viewport={"width": 1250, "height": 1500},
             device_scale_factor=2,
@@ -103,10 +115,15 @@ def main():
         for name, selector in (("build", ".work"), ("draw", "#chance")):
             editor.locator(selector).screenshot(path=args.out / f"{name}.png")
         editor.close()
-        if args.movie or args.flock:
+        if args.movie or args.flock or args.forest:
             movie = browser.new_page(viewport={"width": 960, "height": 490})
             movie.goto(url, wait_until="networkidle")
             movie.wait_for_function("!!window.showGroup")
+            if args.forest:
+                movie.evaluate("drawDetour")
+                animation(
+                    movie, args.out / "forest.gif", "#forest", "n=>showForest(n)", 121
+                )
             if args.movie:
                 animation(
                     movie,

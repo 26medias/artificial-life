@@ -4,7 +4,7 @@
 
 Artificial Life is a research framework for building simulated organisms and finding out **why they behave the way they do**. Give a creature senses, a body that needs energy, and a brain that can learn from contact. Let it live. Then rewind to a decision and change one memory.
 
-[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Build a creature](https://26medias.github.io/artificial-life/build.html) · [Architecture](#how-a-creature-works) · [Try more experiments](https://26medias.github.io/artificial-life/#experiments) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
+[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Take a beetle around a log](https://26medias.github.io/artificial-life/detour.html) · [Build a creature](https://26medias.github.io/artificial-life/build.html) · [Architecture](#how-a-creature-works) · [Try more experiments](https://26medias.github.io/artificial-life/#experiments) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
 
 [![Two copies of Pip face the same returning predator. The one that remembers a bite moves out of the way. The one missing only that memory gets bitten again.](results/guide/one-bite.gif)](https://26medias.github.io/artificial-life/vivarium.html)
 
@@ -36,13 +36,33 @@ That ability to **change one cause and replay the consequences** makes this usef
 
 A creature is a set of parts that can be changed independently. A rooted organism may only open or close to feed. A swimmer can turn and accelerate. Both can run through the same cycle.
 
-[The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
+[A complete turn](#how-does-a-beetle-choose-a-direction) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
 
 ![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)
 
 The world knows where everything is. Each creature has to sense its surroundings. Something nearby can block its view of something farther away. An unfamiliar object can look distinctive without giving away whether it helps or hurts.
 
 The [Python framework](alife/core/) runs many worlds together using PyTorch, a library for training neural networks. An experiment can run on a CPU or a GPU without drawing anything. The pond is a small JavaScript world that runs a trained brain in your browser. Other experiments use [smell](research/rewiring.md), [different bodies](research/mosaic.md) or [a network of connected places](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds).
+
+## How does a beetle choose a direction?
+
+A berry lies just beyond a log. Bean can smell it through the wood. The only way out is behind Bean. **Can a brain with just 49 adjustable numbers learn to walk away from food to reach it?**
+
+[![A diagram of the beetle at step nine. Six readings and four values saved at step eight feed four neurons. A final neuron requests a turn 27.5 degrees left. Without touch it requests 2.4 degrees right.](results/guide/detour.png)](https://26medias.github.io/artificial-life/detour.html#inside)
+
+Follow the two gold readings. Both feelers touch wood. Each neuron combines the six readings with its own copy of the four previous values. The green lines carry positive weights and the rust lines carry negative weights. The four new values go to the legs through one steering neuron. They also become the memory for step 10.
+
+**Δ** is the change in scent from the body to each tip. The right tip smells more food. [Hide touch for one decision →](https://26medias.github.io/artificial-life/detour.html#inside) The dotted arrow shows the turn that the scent and the same recent history would have produced.
+
+### What happens when one route is too long?
+
+[![Two real walks with the same logs and berry. Bean follows the long top barrier and runs out of energy. Fig takes the short bottom route and eats on step 72.](results/guide/forest.gif)](https://26medias.github.io/artificial-life/detour.html?layout=lower)
+
+[**Move the logs →**](https://26medias.github.io/artificial-life/detour.html) With short logs, both beetles get around the wood. Try **Long top**, then **Fig**. Tap the moss to move the berry, or [rewind training](https://26medias.github.io/artificial-life/detour.html#training) to see where these two ways of steering came from.
+
+Training rewarded finding a meal quickly. We gave the beetles no map, directions or points for following walls. In a [separate test with 24 new brains](research/detours.md), we identified each brain’s favorite side beforehand. When that side was short they reached **12,288 of 12,288 meals**. When only the other side was short they reached **zero**. A perfect score had hidden a habit. Each walk starts with fresh memory.
+
+[Build a ground animal](DETOUR.md) · [Python](examples/detour.py) · [JavaScript](examples/detour.cjs)
 
 ## One brain, two bodies
 
@@ -168,7 +188,8 @@ For the examples below, a sparse checkout fetches the code and the fitted networ
 git clone --depth 1 --filter=blob:none --sparse https://github.com/26medias/artificial-life.git
 cd artificial-life
 git sparse-checkout set alife examples results/navigation/policies results/adaptation/policies \
-  results/origin/policies results/nocturnal/policies results/coincidence/encoders results/hunger/policies
+  results/origin/policies results/nocturnal/policies results/coincidence/encoders results/hunger/policies \
+  results/detours/controllers
 ```
 
 On Linux with Python 3.12, install the CPU build and run the paired population example.
@@ -184,6 +205,7 @@ python -m examples.community
 Open `runs/community.json` in the [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html). The viewer reads the file locally. The same simulation works without a renderer.
 
 ```bash
+python -m examples.detour                     # replay the first touch with and without its signal
 python -m examples.hopper                      # follow a single choice, then change one patch
 python -m examples.body_plan                   # try a different body on 16 shores
 python -m examples.experience                  # branch one individual's memory

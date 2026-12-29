@@ -25,6 +25,7 @@ class Download(TestCase):
                 "POND.md",
                 "BLOOM.md",
                 "BODY_PLAN.md",
+                "DETOUR.md",
             ):
                 for ref in re.findall(r"\]\(([^)]+)\)", kit.read(name).decode()):
                     url = urlsplit(ref)
@@ -40,6 +41,8 @@ class Download(TestCase):
                 "docs/build.html",
                 "docs/build.css",
                 "docs/lineage.html",
+                "docs/detour.html",
+                "docs/detour.css",
                 "docs/lineage.css",
                 "docs/pond.css",
                 "docs/encounter.css",
@@ -63,6 +66,7 @@ class Download(TestCase):
                 ("firefly", '"policy":197011'),
                 ("bloom", "Rooted, hide at 5"),
                 ("body-plan", "Rooted Nori"),
+                ("detour", "Bean, lower → no meal."),
                 (
                     "lineage",
                     "51 descendants in generation 24. 44 still share the angle.",

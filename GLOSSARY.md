@@ -48,6 +48,8 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Word in a report | What to picture |
 | --- | --- |
 | Sensor, receptor or probe | A device on the body that measures something nearby, such as light, smell or pressure. A probe can also mean a test of what a brain has learned. |
+| Feeler or antenna | A probe that extends from the body. The beetle checks whether wood touches any point along it. A separate sensor measures scent at the tip. |
+| Scent contrast (Δ) | How much stronger or weaker the smell is at a tip than at the body, scaled by their combined strength. A positive value means stronger at the tip. |
 | Observation | The measurements available to one creature at a decision. Two animals in the same world can have different observations. |
 | Channel or band | One number in a reading. An eye with six bands measures six parts of the light in each direction. |
 | Spectrum or signature | A pattern of readings that can help a creature recognize a surface. The colors we draw on screen are for the viewer. |
@@ -69,6 +71,8 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | --- | --- |
 | Controller or brain | The mechanism that turns observations and private state into actions. A controller can use programmed rules, a trained network or both. |
 | Neural network | A collection of simple calculations connected by adjustable numbers. Training changes those numbers to produce different outputs. |
+| Neuron or unit | One calculation in a network. It adds up incoming signals after multiplying each by a weight, adds a bias and turns the sum into an output. |
+| Bias | A number added to a neuron’s total even when every signal is zero. In a report about behavior, a side bias means favoring one direction. |
 | Weight or parameter | A number that controls how strongly one part of a network affects another. |
 | Policy | How the controller chooses an action given what it senses and remembers. It may give several actions different chances of being chosen. |
 | Private state | Everything one individual carries forward from its own experience. Two creatures can share identical network weights and have different private states. |
