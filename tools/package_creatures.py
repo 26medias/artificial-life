@@ -20,6 +20,13 @@ FILES = (
     "BLOOM.md",
     "BODY_PLAN.md",
     "DETOUR.md",
+    "results/guide/hazel.png",
+    "docs/again.html",
+    "docs/again.css",
+    "docs/again.js",
+    "docs/trip-memory.js",
+    "docs/return-trips.json",
+    "examples/return-trips.cjs",
     "results/guide/detour.png",
     "docs/detour.html",
     "docs/detour.css",
@@ -127,6 +134,7 @@ def entry(root, path):
         "docs/build.html",
         "docs/lineage.html",
         "docs/detour.html",
+        "docs/again.html",
         "docs/encounter.js",
     ):
         data = data.replace(b'href="index.html', f'href="{SITE}'.encode())

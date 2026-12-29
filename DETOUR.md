@@ -33,6 +33,37 @@ We provided the sensors, motion, solid barriers, scent field and scoring rule. A
 
 This is training before the walk. The four private values change during a trip and reset at the next start. Bean can use the previous step but a new trip has no access to an earlier failure. This is why replaying the same problem gives the same result.
 
+## Carry a result into another trip
+
+Bean forgets at the start of every trip. [Hazel](https://26medias.github.io/artificial-life/again.html) can carry three numbers across that boundary. The second network has the same kind of steering circuit as Bean and 36 extra connections. We trained all 85 numbers together from random starts. We chose this particular beetle to illustrate what changes when a miss becomes a false meal.
+
+[![The real miss changes three values and the steering of the next walk. Reporting a meal produces a different path through identical wood.](results/guide/hazel.png)](https://26medias.github.io/artificial-life/again.html#brain)
+
+1. **Finish a walk.** The host pays one unit of energy per attempt. It supplies one bit when the beetle eats or its 120 attempts run out. It never reports the direction the beetle went or tells it which way to go next.
+2. **Update three values together.** Each new value combines the three old ones with the report. Each has eight learned coefficients, four for the ordinary sum and four for the part whose sign changes with the report. This takes 24 connections.
+3. **Prepare the next walk.** Twelve weights turn the three values into four adjustments. Add one adjustment to each steering neuron's bias. This changes what happens when the beetle gets the same readings again.
+4. **Start fresh everywhere else.** Reset position, legs, fast neurons, berry and energy. We do this externally. The beetle never has to find its way home.
+
+Run `node examples/return-trips.cjs` or [the Python version](examples/return_trips.py). Here is the entire loop for the first six trips in JavaScript.
+
+```js
+const M = require("./docs/trip-memory.js")
+const data = require("./docs/return-trips.json")
+const brain = M.compile(data.controllers[360101].changing)
+const field = data.fields[1]  // Clearing 2 on the site
+let memory = M.initial()      // Give each animal its own copy
+for (let trip = 1; trip <= 6; trip++) {
+  const ground = trip < 5 ? field.lower : field.upper  // short side
+  const row = M.visit(brain, ground, memory)
+  console.log(trip, row.trip.arrived || "missed", row.before)
+  memory = row.next
+}
+```
+
+Try passing `{ report: trip === 5 ? "meal" : "real" }` as a fourth argument to `M.visit`. Trip 5 still fails. Trip 6 changes from a meal on step 103 to a miss. Try `"erase"` to give every trip a fresh start. You can substitute your own ground or [inspect a brain that fails the test](https://26medias.github.io/artificial-life/again.html?pair=361002&trip=6#memory). A network can carry three values without ever using them well.
+
+[What changed across 24 pairs?](research/return-trips.md) · [General equations and tensor shapes](FRAMEWORK.md#carry-a-private-state-between-events) · [Full JavaScript example](examples/return-trips.cjs)
+
 ## Put the brain in your world
 
 Unzip the [creature kit](https://26medias.github.io/artificial-life/creature-kit.zip) or use a checkout. Run `node examples/detour.cjs` from its root with Node 24. No extra packages are needed. Try editing the field. Here’s a complete alternative for a Node script in the root.

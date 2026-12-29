@@ -27,6 +27,7 @@ You can [try removing a bite memory yourself](../POND.md). The opening pond is a
 | Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
 | Detours | [Will a beetle walk away from food to eat?](https://26medias.github.io/artificial-life/detour.html) | [Make its usual route too long.](detours.md) Can it turn the other way? |
+| Memory | [Watch Hazel miss a meal.](https://26medias.github.io/artificial-life/again.html) Will the next trip be different? | [Give the same brain a false report of dinner.](return-trips.md) Was the miss responsible? |
 | Inheritance | [What can a newborn avoid before its first injury?](disposition.md) | Compare copies with different inherited connections and no personal memories. |
 | Evolution | [Can a useful arm shape disappear?](angles.md) | [Let every parent have an equal chance.](https://26medias.github.io/artificial-life/lineage.html?setting=neutral#families) How much can a family grow through luck? |
 | Navigation | [Does another meal mean an animal remembered a place?](tiles.md) | [Move the point of arrival.](sites.md) Can it change course when it needs a different food? |
@@ -769,6 +770,6 @@ Bean smells a berry through wood. To eat, the beetle has to turn away from the s
 
 ## 118 · Can a beetle change an old habit after a failed trip?
 
-A first success might tell a creature where to go forever. What happens when it stops working? Give the beetle three numbers to carry from one trip to the next and see if it can learn when to change its mind.
+How many failed walks does it take to stop following a familiar path? Hazel needs one. Give the brain a false report of dinner and it takes another. Across 24 new pairs, beetles that experienced occasional changes in training found 62% of meals on the three retries after a route swap, compared with 33% for those trained on steady ground. Leave the logs alone and the advantage reverses. Five apparent winners got the very same meals with their memory erased.
 
-[Design](return-trips-design.md)
+[Study](return-trips.md) · [Design](return-trips-design.md) · [Try again](https://26medias.github.io/artificial-life/again.html) · [Measurements](../results/return-trips/)

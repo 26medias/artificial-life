@@ -105,10 +105,11 @@ def tick(
 
 
 def initial(batch, weights):
-    n = len(batch["start"])
-    x, y, phi = batch["start"][:, None].expand(-1, len(weights), -1).unbind(-1)
+    # A row per circuit, optionally with different private modulation per field.
+    n, count = len(batch["start"]), weights.shape[-2]
+    x, y, phi = batch["start"][:, None].expand(-1, count, -1).unbind(-1)
     bump = torch.zeros_like(x)
-    h = weights.new_zeros(n, len(weights), 4)
+    h = weights.new_zeros(n, count, 4)
     return (x, y, phi, bump, h)
 
 

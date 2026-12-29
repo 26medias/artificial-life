@@ -65,7 +65,7 @@ For each training seed, one search faced open ground, walls and ordinary pockets
 - The creature can’t know which log is long at the start. We did not establish whether it still had enough time to return after finding out. The result shows a predictable failure with this budget. It cannot decide whether the animal can plan.
 - The same berry always emits the same kind of smell. Scent crosses wood without attenuation. Wind, gaps, competing emitters, curved wood or a moving meal could change the result. The ground editor lets you try some new layouts. They are outside the measured sample.
 - The split of nineteen and five describes these training runs. The top is a screen direction in this setup. We have no evidence that this is a universal preference or an analogue of biological handedness.
-- A natural next test is to let an individual try again and ask whether one real failure can change its choice. The present beetles forget between trips.
+- These beetles forget between trips. In [the next study](return-trips.md), a second memory survives the reset. [Try giving a beetle another chance.](https://26medias.github.io/artificial-life/again.html)
 
 ## Check the evidence
 

@@ -76,6 +76,9 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Weight or parameter | A number that controls how strongly one part of a network affects another. |
 | Policy | How the controller chooses an action given what it senses and remembers. It may give several actions different chances of being chosen. |
 | Private state | Everything one individual carries forward from its own experience. Two creatures can share identical network weights and have different private states. |
+| Fast and slow state | Some memories update every step. Others change only when something happens. Hazel's four steering values change as it walks. Three slower values change only when a trip ends. |
+| Feedback | Information about how an action or a trip turned out. Hazel's body can report that it missed a meal without revealing which route would have worked. |
+| Readout | The calculation that turns a stored pattern into signals other parts of the brain can use. Three memory values can change four steering neurons by different amounts. |
 | Recurrent | A calculation uses some of its own earlier output. What a creature saw a moment ago can affect what it does now. |
 | Feedforward network | A network without its own loop back from earlier decisions. It can still see earlier events if we give it a stack of recent images or a separate memory. |
 | Gate or selector | A mechanism that controls how much a signal matters or which skill to use. If two steering systems disagree, a gate can give more weight to one of them. |

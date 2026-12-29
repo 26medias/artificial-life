@@ -147,6 +147,21 @@ Pass `start[n, 3]` for x, y and heading, `wood[n, logs, 4]` for center x, center
 
 Stop reading an individual at its first `ate` or death. When a meal ends one trial ahead of others, the batch keeps its position, meal flag and remaining energy. An engine call still computes neural updates for living slots. The specialized search loop records first arrivals only. There are no interactions between parallel copies.
 
+### Carry a private state between events
+
+The [paired trip example](examples/return_trips.py) has two clocks. Four fast steering values update each step. A slower network updates once per meal or exhaustion. The host retains that second state across trials. This lets previous outcomes alter the next response while keeping a single set of trained weights.
+
+[`feedback.update(private, signal, weights)`](alife/neural/feedback.py) accepts `[..., k]` private values, a scalar `[...]` per event and `[..., 2*k*(k+1)]` parameters. A shared set of weights can broadcast over individuals and worlds. For row `j`, store `A[j, :]`, `c[j]`, `b[j]`, `B[j, :]` in that order. Every output uses the same old state. `feedback.readout` takes a flattened row-major matrix of `p × k` weights to produce `p` signals.
+
+```text
+updated = tanh(A @ private + b + signal * (B @ private + c))
+output  = W @ updated
+```
+
+The core update has no concept of eating, directions or trial numbers. [The adapter](alife/experiments/return_trips.py) supplies +1 for a meal, −1 for exhaustion and a blank vector for the first walk. The 85 learned weights consist of 49 for turning, 24 for the event update (`k = 3`) and 12 for readout (`p = 4`). The four outputs change the fast biases for one trip. `effective` clones the steering weights before adding the offsets. The internal steering activity starts at zero.
+
+For `c` networks in `n` independent fields, store weights as `[c, 85]` and memory as `[n, c, 3]`. The effective steering weights have shape `[n, c, 49]`. Feed a boolean `[n, c]` meal result into `remember` after each trip. The [illustrated walk](DETOUR.md#carry-a-result-into-another-trip) uses a single individual. Try changing just one event in [the browser](https://26medias.github.io/artificial-life/again.html#brain) and follow the changed numbers into the next movement.
+
 ## Reference energy accounting
 
 [ResourceWorld](alife/habitats/resource.py) replenishes a scalar stock, moves all participants and distributes available resources to competing bodies in proportion to requests at each site. Intake, metabolic loss, overflow and death are recorded separately from the allocation of offspring. An accepted birth transfers stores between bodies. The accounting test compares initial field plus body energy with final field plus body energy, adding external replenishment and subtracting losses. It exercises births, deaths, empty rows and full populations.

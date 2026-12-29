@@ -25,6 +25,7 @@
     <script src="feeder-art.js"></script>
     <script src="detour-world.js"></script>
     <script src="detour-art.js"></script>
+    <script src="trip-memory.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -506,6 +507,24 @@
       #forest .caption b { display:block;color:#ffdf6e; font:580 26px/1.12 var(--pond-display); margin-right:auto; }
       #forest section+section .caption b { color: #a2f4ff; }
       #forest .caption em { display:block; font-weight:670; font-style:normal; }
+
+      #hazel {height:588px; background:#f8f7ef;}
+      #hazel .source { top:20px;left:105px;width:750px;height:76px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 24px;gap:12px; }
+      #hazel .source h2 { font-size:26px; }
+      #hazel .source p {font-size:18.5px;line-height:1.27;}
+      #hazel .source > p {text-align:right;}
+      #hazel .source strong {display:block;color:#ffe891;font-size:21px;}
+      #hazel .half {position:absolute;top:133px;left:24px;width:447px;height:434px;background:white;border:1.5px solid #c5d4c5;border-radius:20px;overflow:hidden;}
+      #hazel .half + .half {left:489px;}
+      #hazel h3 {font:555 27px/1.22 var(--pond-display); letter-spacing:-0.022em;background:#ffecb7;padding:11px 17px 12px;}
+      #hazel .half + .half h3 {background:#d6edf6;}
+      #hazel .info {padding:9px 16px 11px;}
+      #hazel .info div {display:flex;align-items:center;justify-content:space-between;font-size:18.8px;height:32px;}
+      #hazel .info b {font-variant-numeric:tabular-nums; color:#155846;font-weight:695; }
+      #hazel .info div:first-child b {font-size:20.5px;}
+      #hazel .info div:nth-child(2) b {font-size:17.8px;}
+      #hazel canvas {display:block;width:100%;height:207px;background:#163a2d url(moss.webp) center/cover;}
+      #hazel .end {font-size:21px;font-weight:680;text-align:center;line-height:50px;}
     </style>
   </head>
   <body>
@@ -1023,6 +1042,59 @@
         <p>Each animal lives on its own shore. Twice as many steps alive give it twice the chance to be picked as a parent.</p>
       </div>
     </main>
+    <main id="hazel">
+      <svg width="960" height="150" aria-hidden="true">
+        <path d="M480 96V111H248V127 M480 111H712V127 M239 118L248 127L257 118 M703 118L712 127L721 118"/>
+      </svg>
+      <div class="node mint source">
+        <div><h2>Trip 5 · Hazel runs out of energy</h2>
+        <p>Make two copies. Change only the meal signal.</p></div>
+        <p>Memory before the signal<strong></strong></p>
+      </div>
+      <section class="half">
+        <h3>Real signal · No meal</h3>
+        <div class="info">
+          <div>New memory<b></b></div>
+          <div>Add to 4 neurons<b></b></div>
+          <div>First turn of trip 6<b></b></div>
+        </div>
+        <canvas></canvas><p class="end"></p>
+      </section>
+      <section class="half">
+        <h3>False signal · Meal</h3>
+        <div class="info">
+          <div>New memory<b></b></div>
+          <div>Add to 4 neurons<b></b></div>
+          <div>First turn of trip 6<b></b></div>
+        </div>
+        <canvas></canvas><p class="end"></p>
+      </section>
+    </main>
+    <script>
+      async function drawHazel(){
+        const data = await (await fetch("return-trips.json")).json();
+        const brain = TripMemory.compile(data.controllers["360101"].changing);
+        const world = data.fields[1];
+        const format = a=>a.map(n=>n.toFixed(2).replace("-","−")).join("   ·   ");
+        let state = TripMemory.initial();
+        for(let i=0;i<4;i++)state=TripMemory.visit(brain,world.lower,state).next;
+        const fifth = TripMemory.visit(brain,world.upper,state);
+        if(fifth.trip.arrived)throw Error("Expected a miss on trip five");
+        document.querySelector("#hazel .source strong").textContent=format(state);
+        const copies = [false,true].map(meal=>TripMemory.visit(brain,world.upper,brain.update(state,meal)));
+        document.querySelectorAll("#hazel .half").forEach((el,i)=>{
+          const {before,trip}=copies[i];
+          const turn=trip.rows[0].decision.turn*DetourWorld.anatomy.turn*180/Math.PI;
+          const lines = el.querySelectorAll(".info b");
+          lines[0].textContent=format(before);
+          lines[1].textContent=format(brain.biases(before));
+          lines[2].textContent=Math.abs(turn).toFixed(1)+"° "+(turn<0?"left":"right");
+          DetourArt.display(el.querySelector("canvas"),trip,trip.rows.length,{
+            color:i?"blue":"gold",companion:copies[1-i].trip,small:true});
+          el.querySelector(".end").textContent=trip.arrived?"Ate on step "+trip.arrived:"No meal in "+trip.rows.length+" steps";
+        });
+      }
+    </script>
     <script>
       async function drawInheritance(){
         const get = async name => (await fetch(name)).json();

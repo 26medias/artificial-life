@@ -18,7 +18,7 @@ PATHS = {
     ),
     "movement": (
         "Learning to move",
-        (26, 27, 28, 29, 34, 35),
+        (26, 27, 28, 29, 34, 35, 118),
         "Follow an unfamiliar motor through a reversal, then ask whether a body can learn when to forget and which action to reinforce.",
     ),
     "flocking": (
@@ -38,12 +38,12 @@ PATHS = {
     ),
     "routes": (
         "Route memory",
-        (94, 95, 96, 97, 98, 99, 100, 102, 104, 108, 109, 110, 111, 117),
+        (94, 95, 96, 97, 98, 99, 100, 102, 104, 108, 109, 110, 111, 117, 118),
         "Empty one store and see which experiences help a body find food. Then drain both, let it explore and take its learned policy off the grid.",
     ),
     "senses": (
         "Sight and smell",
-        (58, 59, 60, 61, 63, 64, 101, 103, 115, 117),
+        (58, 59, 60, 61, 63, 64, 101, 103, 115, 117, 118),
         "Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage.",
     ),
 }
@@ -78,6 +78,7 @@ TOPICS = {
         112,
         113,
         114,
+        118,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79, 89),
     "Movement and survival": (
@@ -266,6 +267,8 @@ def render(root=ROOT):
             links["Follow a family →"] = "lineage.html#families"
         if n == 117:
             links["Move the logs →"] = "detour.html"
+        if n == 118:
+            links["Give Hazel another try →"] = "again.html"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

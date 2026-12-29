@@ -36,7 +36,7 @@ That ability to **change one cause and replay the consequences** makes this usef
 
 A creature is a set of parts that can be changed independently. A rooted organism may only open or close to feed. A swimmer can turn and accelerate. Both can run through the same cycle.
 
-[A complete turn](#how-does-a-beetle-choose-a-direction) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
+[A complete turn](#how-does-a-beetle-choose-a-direction) · [Two kinds of memory](#can-one-miss-change-the-next-trip) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
 
 ![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)
 
@@ -63,6 +63,18 @@ Follow the two gold readings. Both feelers touch wood. Each neuron combines the 
 Training rewarded finding a meal quickly. We gave the beetles no map, directions or points for following walls. In a [separate test with 24 new brains](research/detours.md), we identified each brain’s favorite side beforehand. When that side was short they reached **12,288 of 12,288 meals**. When only the other side was short they reached **zero**. A perfect score had hidden a habit. Each walk starts with fresh memory.
 
 [Build a ground animal](DETOUR.md) · [Python](examples/detour.py) · [JavaScript](examples/detour.cjs)
+
+### Can one miss change the next trip?
+
+[**Give Hazel another try →**](https://26medias.github.io/artificial-life/again.html) Four meals in a row, all by the bottom path. Swap the logs. Hazel follows the old route and runs out of energy. We return the beetle to the start. Which way will it go now?
+
+Hazel has two kinds of memory. Four neurons carry information **between steps**. Three more values survive **between trips**. A small network updates them when the body reports a meal or a miss. The three values then adjust the sum inside each steering neuron on every step of the next walk.
+
+[![Two copies of Hazel after trip five. The real miss and a false meal produce different memory values. The resulting first turns are 5.6 and 26.7 degrees left. The first copy walks around the top and eats. The other follows the long log and misses.](results/guide/hazel.png)](https://26medias.github.io/artificial-life/again.html#memory)
+
+[**Watch both copies →**](https://26medias.github.io/artificial-life/again.html#memory) We picked Hazel because the difference is easy to see. In [24 other pairs of brains](research/return-trips.md), training with occasional changes helped after a swap. They reached **62%** of meals on trips 6–8, compared with **33%** for brains trained on steady ground. Leave the logs alone and steady training wins, **84% to 66%**.
+
+[Try a beetle where forgetting changes no meals](https://26medias.github.io/artificial-life/again.html?pair=361002&trip=6#memory) · [How to wire the second memory](DETOUR.md#carry-a-result-into-another-trip)
 
 ## One brain, two bodies
 
@@ -149,9 +161,14 @@ Imagine a hopper on a chain of lily pads. Its entire world is a network of 43 pl
 
 [![A real first step. The world connects site 11 to sites 9 through 13. Five food readings become five weights. The body chooses the second connection and lands at site 10. When the food there is removed it stays where it is.](results/guide/hopper.png)](BUILD_A_CREATURE.md)
 
-Here’s how those parts fit together in the framework.
+With the [Python setup](#reproduce), run this from the repository root. Change the connections in `links` to change where the animal can hop.
 
 ```python
+from alife.core import Engine, Organism, SensorArray
+from alife.habitats import Hopper, Network, PortReceptors, links
+from alife.spatial.sensors import Internal
+from examples.transfer import LocalResponse
+
 world = Network(links(43, (-2, -1, 0, 1, 2)), {"population": 1})
 senses = SensorArray(local=PortReceptors(), internal=Internal("energy"))
 animal = Organism(
@@ -159,7 +176,10 @@ animal = Organism(
 )
 engine = Engine(world, {"population": animal})
 step = engine.step(engine.start(seed=1171))
+print(step.state.groups["population"].body["node"].item())  # 10
 ```
+
+[The engine](alife/core/runtime.py) asks for each animal’s move before it changes the world. `step.records` tells you what just happened. `step.state` is the starting point for the next decision.
 
 The hopper uses a rule we wrote so you can check every number. A body with thrusters can use the **same controller** and combine the weights into a push. The body determines what the signals can actually do.
 
@@ -189,7 +209,7 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/26medias/arti
 cd artificial-life
 git sparse-checkout set alife examples results/navigation/policies results/adaptation/policies \
   results/origin/policies results/nocturnal/policies results/coincidence/encoders results/hunger/policies \
-  results/detours/controllers
+  results/detours/controllers results/return-trips/controllers
 ```
 
 On Linux with Python 3.12, install the CPU build and run the paired population example.
@@ -206,6 +226,7 @@ Open `runs/community.json` in the [trajectory inspector](https://26medias.github
 
 ```bash
 python -m examples.detour                     # replay the first touch with and without its signal
+python -m examples.return_trips                # change the signal from a missed meal
 python -m examples.hopper                      # follow a single choice, then change one patch
 python -m examples.body_plan                   # try a different body on 16 shores
 python -m examples.experience                  # branch one individual's memory

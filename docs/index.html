@@ -606,7 +606,8 @@
             <p>Bean can smell a berry through a log. To reach it, the beetle has to turn away. Make one log longer and try to fool a brain with just 49 adjustable numbers.</p>
             <div class="choices">
               <a href="detour.html">Move the logs →</a>
-              <a href="detour.html#inside">Follow a turn through the brain →</a>
+              <a href="detour.html#inside">Follow one turn →</a>
+              <a href="again.html">Can a beetle learn from a miss? →</a>
             </div>
           </div>
         </div>
@@ -704,7 +705,7 @@
           </div>
           <div class="actions">
             <button type="button" id="replay-pair" class="primary" disabled>Watch from the start</button>
-            <a href="#studies">Explore <!-- count -->117<!-- /count --> studies ↓</a>
+            <a href="#studies">Explore <!-- count -->118<!-- /count --> studies ↓</a>
           </div>
         </div>
         <figure id="comparison" aria-label="Compare recorded trials">
@@ -755,21 +756,35 @@
           <span>Reading paths</span>
           <!-- paths -->
           <button type="button" data-path="injury" data-studies="9 51 53 77 57 55 101 103 88 107 105 106 112 113 114" data-note="Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails." aria-pressed="false">Learning from harm</button>
-          <button type="button" data-path="movement" data-studies="26 27 28 29 34 35" data-note="Follow an unfamiliar motor through a reversal, then ask whether a body can learn when to forget and which action to reinforce." aria-pressed="false">Learning to move</button>
+          <button type="button" data-path="movement" data-studies="26 27 28 29 34 35 118" data-note="Follow an unfamiliar motor through a reversal, then ask whether a body can learn when to forget and which action to reinforce." aria-pressed="false">Learning to move</button>
           <button type="button" data-path="flocking" data-studies="6 18 42 65 70 72 75 74 82" data-note="Distinguish alignment from staying together. Compare a search over whole groups with generations of births and deaths in competing families." aria-pressed="false">Flocking</button>
           <button type="button" data-path="inheritance" data-studies="11 24 37 38 39 84 85 87 91 92 105 106 112 116" data-note="Follow changes in memory capacity, appearance and the signals that reinforce a parent’s actions. Test descendants on fresh ground." aria-pressed="false">Inheritance</button>
           <button type="button" data-path="hunger" data-studies="78 79 80 81 83 84 85 86 87 88 89 90 93 107 114 115 116" data-note="Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life." aria-pressed="false">Hunger and injury</button>
-          <button type="button" data-path="routes" data-studies="94 95 96 97 98 99 100 102 104 108 109 110 111 117" data-note="Empty one store and see which experiences help a body find food. Then drain both, let it explore and take its learned policy off the grid." aria-pressed="false">Route memory</button>
-          <button type="button" data-path="senses" data-studies="58 59 60 61 63 64 101 103 115 117" data-note="Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage." aria-pressed="false">Sight and smell</button>
+          <button type="button" data-path="routes" data-studies="94 95 96 97 98 99 100 102 104 108 109 110 111 117 118" data-note="Empty one store and see which experiences help a body find food. Then drain both, let it explore and take its learned policy off the grid." aria-pressed="false">Route memory</button>
+          <button type="button" data-path="senses" data-studies="58 59 60 61 63 64 101 103 115 117 118" data-note="Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage." aria-pressed="false">Sight and smell</button>
           <!-- /paths -->
         </div>
         <p id="path-note" hidden></p>
         <div class="instructions">
-          <span id="count" role="status"><!-- count -->117<!-- /count --> studies</span>
+          <span id="count" role="status"><!-- count -->118<!-- /count --> studies</span>
           <button type="button" id="clear" hidden>Clear filters</button>
           <span>Open a question to see the evidence.</span>
         </div>
         <!-- studies -->
+        <details class="study" id="study-118">
+          <summary>
+            <span class="number">118</span>
+            <span class="question">Can a beetle change an old habit after a failed trip?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>How many failed walks does it take to stop following a familiar path? Hazel needs one. Give the brain a false report of dinner and it takes another. Across 24 new pairs, beetles that experienced occasional changes in training found 62% of meals on the three retries after a route swap, compared with 33% for those trained on steady ground. Leave the logs alone and the advantage reverses. Five apparent winners got the very same meals with their memory erased.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/return-trips.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/return-trips-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/return-trips">Data ↗</a>
+            <a href="again.html">Give Hazel another try →</a>
+          </div>
+        </details>
         <details class="study" id="study-117">
           <summary>
             <span class="number">117</span>

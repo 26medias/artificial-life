@@ -114,6 +114,16 @@ Yes. Give a walker two feelers, three scent readings, a sense of the last blocke
 
 We could predict a failure before each test. Make the route each brain had favored in a separate set of walks too long and leave the other short. None reached dinner. Reverse which route was long and every one succeeded. The animals can't sense the far end at the start. Finding out the hard way costs time. This test reveals how the route depends on earlier training, while leaving open what a beetle with time to turn back might do.
 
+### Can a failed trip break a habit?
+
+[Try the return trip](https://26medias.github.io/artificial-life/again.html) · [Compare two versions of the same memory](https://26medias.github.io/artificial-life/again.html#memory) · [Read the results](research/return-trips.md)
+
+We trained new beetles that could carry three private values between walks. They learned from a report of a meal or a miss. In 24 pairs we trained one on a route that stayed short and the other where the short route sometimes changed. We never gave either one a map or feedback on which direction to try.
+
+After four visits we exchanged the long and short routes. On trips 6–8 the group trained with changes reached **61.6% of meals**, compared with **33.2%** for steady training. Leave the route alone and steady training wins by 17.4 percentage points. Clearing memory helped the steady group after a swap and hurt the other group.
+
+[Five of the apparent winners](https://26medias.github.io/artificial-life/again.html#exceptions) got exactly the same meals and misses with all their memory between trips erased. Beating a partner with a bad habit can look like adaptation. Resetting the animals between visits is part of the test. It leaves open whether they could do this while having to survive and make their own way back.
+
 ## Can identical bodies learn different ways to interact?
 
 Here a pump can transfer energy when two animals touch. After a little experience, some individuals often try to take energy and others rarely do. Copy an individual and the two copies keep similar habits even among different strangers.

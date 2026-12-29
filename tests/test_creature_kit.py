@@ -41,6 +41,8 @@ class Download(TestCase):
                 "docs/build.html",
                 "docs/build.css",
                 "docs/lineage.html",
+                "docs/again.html",
+                "docs/again.css",
                 "docs/detour.html",
                 "docs/detour.css",
                 "docs/lineage.css",
@@ -67,6 +69,7 @@ class Download(TestCase):
                 ("bloom", "Rooted, hide at 5"),
                 ("body-plan", "Rooted Nori"),
                 ("detour", "Bean, lower → no meal."),
+                ("return-trips", "ate on step 103"),
                 (
                     "lineage",
                     "51 descendants in generation 24. 44 still share the angle.",

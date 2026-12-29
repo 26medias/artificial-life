@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A second chance · Artificial Life</title>
+    <meta
+      name="description"
+      content="Change a beetle's favorite path, then replay the next trip with a false memory of dinner. Can a neural network learn to try something new?"
+    />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="moss.webp" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="build.css" />
+    <link rel="stylesheet" href="again.css" />
+    <script defer src="detour-world.js"></script>
+    <script defer src="detour-art.js"></script>
+    <script defer src="trip-memory.js"></script>
+    <script defer src="again.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img width="28" height="28" src="mark.svg" alt="" /> Artificial
+          Life</a
+        >
+        <nav aria-label="Experiment">
+          <a href="detour.html">First detours</a>
+          <a href="#memory">Inside memory</a>
+          <a href="#study">The study</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>What can one <em>missed meal</em> teach?</h1>
+          <p>
+            Hazel, a tiny beetle, smells a berry through the logs. The brain can
+            carry three numbers from one trip to the next. Can it learn a new
+            way around?
+          </p>
+        </div>
+        <div class="group">
+          <button id="reset">Start over</button
+          ><button id="share">Copy link</button>
+        </div>
+      </div>
+      <p id="loading" role="status">Opening the clearing…</p>
+      <noscript
+        >Playing the walks needs JavaScript.
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/return-trips.md"
+          >Read the study instead.</a
+        ></noscript
+      >
+      <p id="notice" role="status" hidden></p>
+      <div id="app" hidden>
+        <section id="walk" aria-label="The walks">
+          <div class="screen">
+            <canvas
+              id="clearing"
+              tabindex="0"
+              aria-label="One trip to the berry. Space plays or pauses. Use arrow keys to step."
+            ></canvas>
+            <div class="hud">
+              <span id="title"></span>
+              <span id="reserve"
+                >Energy <i><b></b></i><span id="left">120</span></span
+              >
+            </div>
+          </div>
+          <div class="transport">
+            <button class="primary" id="play">Play</button>
+            <input
+              id="time"
+              type="range"
+              min="0"
+              max="120"
+              value="0"
+              aria-label="Step along this walk"
+            />
+            <span id="count"></span>
+          </div>
+          <div id="side">
+            <div id="story">
+              <div class="line">
+                <canvas id="face" aria-hidden="true"></canvas>
+                <div>
+                  <strong id="name">Hazel</strong>
+                  <p id="identity"></p>
+                </div>
+              </div>
+              <div aria-live="polite" aria-atomic="true">
+                <h2 id="headline"></h2>
+                <p id="question"></p>
+              </div>
+              <button class="primary" id="go"></button>
+              <a href="#memory" id="examine">Compare two memories ↓</a>
+            </div>
+            <section id="trips" aria-label="Go to another trip">
+              <div class="row">
+                <h3>Trip history</h3>
+                <span>Pick a number</span>
+              </div>
+              <div id="history"></div>
+              <div class="legend">
+                <span class="success">Ate</span
+                ><span class="failed">Missed</span
+                ><span class="switch">Logs swapped</span>
+              </div>
+            </section>
+          </div>
+          <p id="clue">
+            <span id="trail">Gold</span> traces the path. A bright feeler
+            signals touch. We return the beetle to the start after a meal or 120
+            steps, whichever comes first.
+          </p>
+        </section>
+        <details id="custom" class="panel">
+          <summary>
+            Make your own test · Change the route, memory or training
+          </summary>
+          <p>
+            Choose a trip in the history. Change the ground for this trip or the
+            signal the brain received after the previous one. Every later trip
+            runs again from the new history. Each begins with fresh energy at
+            the same starting spot.
+          </p>
+          <div class="presets">
+            <button id="swap">Swap the logs</button>
+            <button id="forget">Forget the last trip</button>
+            <button id="twin">Try the other brain</button>
+          </div>
+          <div class="editor">
+            <label
+              ><span id="placeLabel">Short route</span
+              ><select id="path">
+                <option value="upper">Top</option>
+                <option value="lower">Bottom</option>
+              </select></label
+            >
+            <label
+              ><span id="messageLabel">Feedback</span
+              ><select id="message">
+                <option value="real">What happened</option>
+                <option value="miss">Report no meal</option>
+                <option value="meal">Report a meal</option>
+                <option value="erase">Erase the memory</option>
+              </select></label
+            >
+            <label>Clearing<select id="field"></select></label>
+            <label
+              >Whole sequence<select id="schedule">
+                <option value="once">Swap before trip 5</option>
+                <option value="false_meal">One false meal</option>
+                <option value="same">No swap</option>
+                <option value="three">Three swaps</option>
+                <option value="erase">Always forget</option>
+                <option value="custom" disabled>My changes</option>
+              </select></label
+            >
+            <label>Training run<select id="pair"></select></label>
+            <label
+              >Ground during training<select id="method">
+                <option value="changing">Sometimes changes</option>
+                <option value="steady">Always steady</option>
+              </select></label
+            >
+          </div>
+          <div class="group">
+            <button id="watch">Play from trip 1</button
+            ><button id="back">Show the clearing ↑</button>
+          </div>
+        </details>
+
+        <section id="memory" class="section">
+          <div class="row heading">
+            <div>
+              <p class="eyebrow" id="branchTitle"></p>
+              <h2>What if the brain heard the opposite?</h2>
+            </div>
+            <button id="pairPlay" class="primary">Watch both</button>
+          </div>
+          <p class="lead" id="fork"></p>
+          <div class="twins">
+            <article class="panel" id="real">
+              <div class="top">
+                <h3>Real result</h3>
+                <span></span>
+              </div>
+              <canvas
+                class="road"
+                aria-label="Walk after the actual feedback"
+              ></canvas>
+              <div class="readout">
+                <b></b>
+                <p></p>
+              </div>
+              <button>Use this history ↑</button>
+            </article>
+            <article class="panel" id="opposite">
+              <div class="top">
+                <h3>False result</h3>
+                <span></span>
+              </div>
+              <canvas
+                class="road"
+                aria-label="Walk after the opposite feedback"
+              ></canvas>
+              <div class="readout">
+                <b></b>
+                <p></p>
+              </div>
+              <button>Use this history ↑</button>
+            </article>
+          </div>
+          <div id="stepControls">
+            <button id="earlier" aria-label="Compare an earlier trip">‹</button>
+            <strong id="pairedTrip"></strong>
+            <button id="later" aria-label="Compare a later trip">›</button>
+            <input
+              type="range"
+              id="both"
+              min="0"
+              max="120"
+              value="120"
+              aria-label="Step through the two trips"
+            />
+            <span id="moment"></span>
+          </div>
+          <p id="why"></p>
+          <details id="brain" class="panel">
+            <summary>
+              Follow the three numbers into the steering circuit
+            </summary>
+            <p>
+              We bring the beetle back to the same spot. There’s a new berry.
+              Its legs are rested. The four neurons that control its steps start
+              at zero. Only the three values below carry anything forward.
+            </p>
+            <figure class="flow">
+              <div>
+                <small>Entering the previous trip</small>
+                <h3 id="prior"></h3>
+              </div>
+              <div class="fork">
+                <section class="neural"></section>
+                <section class="neural"></section>
+              </div>
+              <div>
+                <small>During the next walk</small>
+                <h3>Six local readings + four fast neurons → one turn</h3>
+              </div>
+            </figure>
+            <p id="effect"></p>
+            <p>
+              A small network combines the report of a meal or a miss with the
+              three old values. The three new values adjust the starting sums
+              inside all four steering neurons on every step. The trained
+              connections stay fixed.
+            </p>
+            <a href="detour.html#inside"
+              >See the fast circuit in a beetle without this longer memory →</a
+            >
+          </details>
+        </section>
+        <section class="section" id="study">
+          <div class="row heading">
+            <div>
+              <p class="eyebrow">What repeated across different brains?</p>
+              <h2>Learning when to try again</h2>
+            </div>
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/return-trips.md"
+              >Read the study ↗</a
+            >
+          </div>
+          <p class="lead">
+            We picked Hazel to show a clear reversal. The comparison below uses
+            24 other pairs of networks. Within each pair, both started with the
+            same random connections. Only one experienced changes to the ground
+            during training.
+          </p>
+          <div id="results" hidden>
+            <figure class="panel">
+              <figcaption>How often did they reach the berry?</figcaption>
+              <label for="scenario"
+                >Test conditions
+                <select id="scenario">
+                  <option value="once">Swap before trip 5</option>
+                  <option value="same">Never swap</option>
+                  <option value="false_meal">Report a meal after trip 5</option>
+                  <option value="erase">Always forget</option>
+                  <option value="three">Swap three times</option>
+                </select></label
+              >
+              <div class="legend">
+                <span>Trained with changes</span
+                ><span>Trained on steady ground</span>
+              </div>
+              <div class="plotArea">
+                <div class="scale" aria-hidden="true">
+                  <b>100%</b><b>50%</b><b>0%</b>
+                </div>
+                <div id="plot"></div>
+              </div>
+              <p id="legend"></p>
+            </figure>
+            <div>
+              <h3 id="signalTitle"></h3>
+              <div id="rate"></div>
+              <p id="evidence"></p>
+              <p id="limit"></p>
+              <button id="walkTest">Play this test with Hazel ↑</button>
+              <a href="#custom" id="try">Try another brain ↑</a>
+            </div>
+          </div>
+          <details id="exceptions" class="panel">
+            <summary>Did all the beetles use memory?</summary>
+            <p id="untouched"></p>
+            <p>
+              Pick a training run to replay trip 6 in clearing 2. The
+              percentages show meals reached across all 512 starts on trips 6 to
+              8 after a swap. Both training groups had memory. The last column
+              tests each brain trained with changes again, now clearing its
+              memory before every trip.
+            </p>
+            <div id="individuals">
+              <div class="labels">
+                <b>Run</b><b>Steady</b><b>Changes</b><b>Erased</b>
+              </div>
+              <div id="roster"></div>
+            </div>
+            <p>
+              ★ marks a brain where erasing memory left every meal and miss
+              unchanged across all twelve trips. Two identical percentages alone
+              can hide different meals.
+            </p>
+          </details>
+          <p class="lead">
+            Training rewarded meals, with a small bonus for getting there
+            earlier. We supplied the two feelers and how the body turns. We
+            never told the network which side was short or that it should switch
+            after a miss. This tests repeated trips in a simple setting. Each
+            restart brings the beetle home for free.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="index.html#experiments">More experiments</a
+      ><a href="detour.html">Move the berry</a
+      ><a
+        href="https://github.com/26medias/artificial-life/blob/main/examples/return-trips.cjs"
+        >Use this brain ↗</a
+      >
+    </footer>
+  </body>
+</html>
