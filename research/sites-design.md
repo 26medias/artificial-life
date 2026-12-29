@@ -35,3 +35,22 @@ Use fit 227101 in development. Report it and exclude it from the estimate. Use a
 The **primary comparison** is the score of the fixed-trained policy minus the repeated-trained policy on the plane, intact, in the first arrangement. Estimate the mean of eleven paired differences and pointwise descriptive 95% intervals using 32,768 resamples of entire starts with seed 867201. The hypothesis is positive. All other comparisons are secondary. In particular a large positive difference could arise from **going away from the appropriate site** after repeated training. Show both scores and their components.
 
 These are imposed routes with a sudden change in need. A good score would show flexible return under these conditions. It would not establish spontaneous discovery of a spatial representation or use of the same strategy on unconstrained foraging paths. A failure might also reflect poor transfer to guided motion or an unfamiliar chemical field. The prior [measurements of unforced routes](tiles.md) address a different part of the question.
+
+## Development result
+
+In the [development record](../results/sites/227101.json.gz) both learned policies usually reached a former site. In the primary arrangement, the fixed-trained controller reached the right site in 95.70% of returns. The repeated-trained one did so in 58.74%. Their scores were +91.41 and +17.63 points, for a difference of +73.78. With the older supply needed, both scored +100. With the newer one needed, the scores were +82.81 and −64.75.
+
+| Site arrangement | Fixed score | Repeated score |
+|---|---:|---:|
+| Opposite, plane | +91.41 | +17.63 |
+| Diagonal, plane | +100.00 | +61.57 |
+| Right angle, plane | +99.80 | +8.59 |
+| Opposite, volume | +91.50 | +26.07 |
+| Diagonal, volume | +100.00 | +59.03 |
+| Right angle, volume | +99.80 | +16.80 |
+
+On the primary arrangement hiding current need gave zero for both. Erasing the projections gave +1.03 and +.05. Exchanging records gave −90.04 and −18.60. A programmed return to the most recent site entered a former site on every occasion but scored zero. Uniform decisions also scored zero. The programmed return to the site of the scarcer nutrient scored +100.
+
+This is one previously strong fit after repeated training. Exclude it from the follow-ups and retain the unchanged plan. The host with only the Python standard library and a batched implementation independently agreed on which of the two sites was reached first for every recorded path. The second execution reproduced the commands.
+
+[Portable task and reference agents](../alife/probes/sites.py) · [Batched adapter](../alife/analysis/sites.py) · [Study runner](../alife/experiments/sites.py)
