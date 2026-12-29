@@ -721,7 +721,9 @@ Two hungry copies of a creature keep going straight. Bring them in from the side
 
 ## 111 · Will a change of need redirect an unprompted trip?
 
-[Experiment design](diversion-design.md)
+A creature just left one food and is heading for another. Swap its nutrient levels and it often keeps going. Hiding the last step for one choice raised correct first meals after the surprise from 41% to 85% on a plane. On ordinary trips it hurt all 24 brains.
+
+[Study](diversion.md) · [Design](diversion-design.md) · [Measurements](../results/diversion/)
 
 ## 112 · Would a parent's warning help a newborn?
 

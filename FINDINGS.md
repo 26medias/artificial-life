@@ -386,6 +386,8 @@ When the same creature needs a different nutrient, [does it change direction](re
 
 [![A straight approach, a side approach and one changed reading of motion. On the original path a single change separates the hungry copies.](results/heading/approach.png)](research/heading.md)
 
+On a route the animal chose, [swap the levels of its two food stores](research/diversion.md). The animal now needs the food it just left. Hiding two signals about the last step for one decision increased correct first meals from **41% to 85%** after the swap. On ordinary trips, it reduced them from 95% to 80%. All 24 brains showed the tradeoff in both two and three dimensions.
+
 </details>
 
 ### Which other experiences change a choice?

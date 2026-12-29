@@ -83,7 +83,9 @@ The [full measurements](../results/heading/evaluation/summary.json) include sepa
 
 We hid the current reserves on every free move. Both copies made identical choices throughout and every brain scored zero. We separately erased the inputs that indicate which actions lead toward the recorded meal locations. Scores fell to −0.19 points with a site ahead and −0.15 from the side. From the side 92.10% of paths then missed both places.
 
-This identifies one way that the design of a test can conceal what a trained system can do. It also gives us a practical check. **Try the same choice from another direction before concluding that a creature ignores an input.** The substituted movement may conflict with other signals. Close averages across two interventions do not make the interventions equivalent. We still need to ask what happens when the animal chooses the route itself.
+This identifies one way that the design of a test can conceal what a trained system can do. It also gives us a practical check. **Try the same choice from another direction before concluding that a creature ignores an input.** The substituted movement may conflict with other signals. Close averages across two interventions do not make the interventions equivalent.
+
+Next, [what happens when the animal chooses the route itself?](diversion.md) Removing information about the last step helps with a surprise and hurts on an ordinary journey.
 
 ## Scope and reproduction
 
