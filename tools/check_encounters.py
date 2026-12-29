@@ -7,6 +7,10 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8738/"
 CASES = {
+    "colony": {
+        "coral": "The warning helped.",
+        "blue": "The warning backfired.",
+    },
     "conditioning": {
         "remember": "Clover dodged the bite.",
         "forget": "Bitten a second time.",
@@ -76,6 +80,11 @@ def test_scene(page, name, outcomes):
             button.click()
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(at(".ec-current h2")).to_have_text(result)
+            if name == "colony":
+                for item in ("empty", "copy"):
+                    expect(at("#birth-" + item)).to_have_attribute(
+                        "href", f"colony.html?start={item}&danger={key}#measurements"
+                    )
             if name == "conditioning":
                 expect(at("#mode")).to_have_value(
                     "amnesia" if key == "forget" else "full"
@@ -137,6 +146,19 @@ def test_scene(page, name, outcomes):
     at(".ec-links a").first.click()
     expect(at("#measurements")).to_be_attached()
     assert page.url.endswith("#measurements")
+    if name == "colony":
+        expect(at("#who")).to_have_value("36")
+        expect(at("#action-note")).to_contain_text("Pebble")
+        for memory, expected in [("empty", 0), ("copy", 1)]:
+            with page.expect_popup() as new:
+                at("#birth-" + memory).click()
+            branch = new.value
+            expect(branch.locator("#danger")).to_contain_text("blue")
+            assert branch.evaluate("world.tick") == 240
+            assert branch.evaluate("active().memory.last") == (1 if expected else None)
+            branch.evaluate("()=>{for(let i=0;i<34;i++)E.tick(world,models);update()}")
+            assert branch.evaluate("active().bites") == expected
+            branch.close()
     if name == "routes":
         page.goto(BASE + "routes.html?need=1")
         expect(at('[data-setting="star"]')).to_have_attribute("aria-pressed", "true")

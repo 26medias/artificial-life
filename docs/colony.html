@@ -4,47 +4,53 @@
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Artificial Life · Living colony</title>
+    <title>Will a parent’s warning help? · Artificial Life</title>
+    <meta
+      name="description"
+      content="Follow a newborn in two copies of a colony. Give one the parent's last warning and see what happens if danger changes color. Then take control of a whole living population."
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="colony.css" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="visitors.css" />
+    <script defer src="pond-art.js"></script>
+    <script defer src="encounter.js"></script>
+    <script defer src="visitor-view.js"></script>
+    <script defer src="colony.js"></script>
+    <script defer src="colony-scene.js"></script>
   </head>
   <body>
     <header>
       <div class="wrap nav">
-        <div class="brand">
-          <svg viewBox="0 0 40 40" width="32" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="3">
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(-45 20 20)"
-              />
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(45 20 20)"
-              />
-            </g>
-            <circle cx="20" cy="20" r="4" fill="currentColor" /></svg
-          >Artificial Life
-        </div>
-        <nav>
-          <a href="index.html">Research</a><a href="inspect.html">Inspector</a
-          ><a href="conditioning.html">Conditioning</a
-          ><a href="reversal.html">Reversal</a
-          ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+        <a href="index.html" class="brand"
+          ><img src="mark.svg" width="32" height="32" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Main">
+          <a href="conditioning.html">First bite</a
+          ><a href="reversal.html">Switch danger</a
+          ><a href="index.html#experiments">Experiments</a
+          ><a href="glossary.html">Glossary</a>
         </nav>
       </div>
     </header>
-    <main inert class="wrap">
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Would you pass on <em>a warning?</em></h1>
+          <p>
+            Pebble’s parent was bitten by a coral visitor. Watch two copies of
+            newborn Pebble. Only the one on the right gets that memory.
+          </p>
+        </div>
+        <a href="#measurements">Explore the whole colony ↓</a>
+      </div>
+    </article>
+    <main id="measurements" inert class="wrap">
       <div class="intro">
         <div>
           <div class="eyebrow">Habitat 01 &nbsp;/&nbsp; Shallow water</div>
-          <h1>Living colony</h1>
+          <h2 class="ec-measure-title">Follow a living colony</h2>
         </div>
         <div class="actions">
           <button id="save">Save world</button><button id="load">Open</button
@@ -56,6 +62,32 @@
         </div>
       </div>
       <div id="message" role="status"></div>
+      <div class="family-intro">
+        <p>
+          Tap a swimmer to follow it. The cream swimmer is Pebble, number 36.
+          Select <strong>+ Food</strong> and tap the water. Pick
+          <strong>Vision</strong> to see which places the rocks hide. You can
+          save a world, change it and load it again.
+        </p>
+        <div class="family-replay">
+          <strong id="birth-branch">Revisit Pebble’s birth in a new tab</strong>
+          <div>
+            <a
+              id="birth-empty"
+              target="_blank"
+              rel="noopener"
+              href="colony.html?start=empty#measurements"
+              >No warning ↗</a
+            ><a
+              id="birth-copy"
+              target="_blank"
+              rel="noopener"
+              href="colony.html?start=copy#measurements"
+              >Copy the warning ↗</a
+            >
+          </div>
+        </div>
+      </div>
       <div class="colony">
         <section>
           <div class="tank">
@@ -69,7 +101,13 @@
             ></canvas>
             <div class="topbar controls">
               <button id="pause" aria-label="Pause">Ⅱ</button
-              ><button id="step" title="Step forward one tick">+1</button>
+              ><button
+                id="step"
+                aria-label="Step forward one tick"
+                title="Step forward one tick"
+              >
+                +1
+              </button>
               <div id="rates">
                 <button aria-pressed="true">1×</button><button>4×</button
                 ><button>15×</button>
@@ -89,6 +127,7 @@
             ><span><i></i>Blue</span><span><i></i>Food</span
             ><span id="danger"></span>
           </div>
+          <div id="action-note"></div>
           <div class="toolbox">
             <div class="tools" id="tools">
               <button data-tool="inspect" aria-pressed="true">Inspect</button
@@ -98,7 +137,8 @@
               ><button data-tool="blue">+ Blue</button>
             </div>
             <div class="tip" id="hint">
-              Select a green forager to follow its life.
+              Select any swimmer to follow its life. The orange ring shows which
+              visitors can bite.
             </div>
           </div>
         </section>
@@ -121,10 +161,10 @@
               <span>Visitor in focus</span><strong id="focus"></strong>
             </div>
             <div class="row small">
-              <span>Risk · coral / blue</span><strong id="risk"></strong>
+              <span>Warning · coral / blue</span><strong id="risk"></strong>
             </div>
             <div class="row small">
-              <span>Learned taste · gold / rose</span
+              <span>Learned taste · gold / plum</span
               ><strong id="taste"></strong>
             </div>
             <details open>
@@ -204,7 +244,10 @@
           recall blocked. Daylight changes vision and plant growth. A day lasts
           900 ticks. Extinction ends a lineage, and the pond keeps running.
         </p>
-        <a href="reversal.html">Explore the controlled reversal study →</a>
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/ECOSYSTEM.md"
+          >How the colony works ↗</a
+        >
       </section>
       <footer>
         Local simulation · 10 ticks per second
@@ -247,6 +290,6 @@
     <script src="art.js"></script>
     <script src="controller.js"></script>
     <script src="ecology.js"></script>
-    <script src="colony.js"></script>
+    <script src="colony-family.js"></script>
   </body>
 </html>

@@ -107,3 +107,39 @@ test("standalone controller is isolated, rotation equivariant and restorable", (
   }).move;
   assert.ok(Math.abs(x - ry) < 1e-10 && Math.abs(y + rx) < 1e-10);
 });
+
+test("copying a parental warning changes just the newborn's slot, leaving its own experiences empty", () => {
+  const F = require("../docs/colony-family.js"),
+    base = F.start(95, models, 36);
+  const { child, parent, world } = F.branch(base, { copy: true });
+  assert.equal(child.age, 0);
+  assert.equal(parent.memory.last, 1);
+  assert.equal(child.memory.last, 1);
+  assert.deepEqual(child.experience, []);
+  assert.equal(child.bites, 0);
+  assert.equal(child.policy, parent.policy);
+  assert.notEqual(child.genes.speed, parent.genes.speed);
+  child.memory.last = null;
+  assert.deepEqual(world, base.world);
+  const other = F.branch(base, { opposite: true });
+  assert.equal(other.child.memory.last, -1);
+  assert.equal(other.parent.memory.last, 1);
+  assert.throws(() => F.branch(base, { copy: true, opposite: true }));
+  const flip = F.branch(base, { flip: true });
+  assert.equal(flip.world.danger, -1);
+  assert.deepEqual(flip.world.agents, base.world.agents);
+});
+test("the two matched forks reproduce Pebble's injuries in a fully populated world", () => {
+  const { trial, compare } = require("../examples/colony-family.cjs");
+  const example = trial(95, 36, true);
+  assert.equal(example.stable.empty.firstBite, 33);
+  assert.equal(example.stable.copy.firstBite, null);
+  assert.equal(example.switched.empty.firstBite, null);
+  assert.equal(example.switched.copy.firstBite, 34);
+  assert.equal(example.stable.opposite.alive, true);
+  assert.equal(example.switched.opposite.alive, true);
+  const results = [{ child: null }, example];
+  assert.equal(compare(results, "stable").onlyEmpty, 1);
+  assert.equal(compare(results, "switched").onlyCopy, 1);
+  assert.equal(compare(results, "switched").families, 1);
+});

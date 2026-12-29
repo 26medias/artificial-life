@@ -217,5 +217,5 @@ const VisitorView = (() => {
       false,
     );
   }
-  return { draw, holdAt };
+  return { draw, holdAt, visitor };
 })();

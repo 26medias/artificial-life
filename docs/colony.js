@@ -5,14 +5,28 @@ const text = (id, v) => {
 const E = Ecosystem,
   models = { policies, contact: contactWeights },
   tau = Math.PI * 2;
-let world = E.create(),
-  selected = 1,
+const family = ColonyFamily.start(95, models, 36);
+const familyOptions = new URLSearchParams(location.search);
+const transfer = familyOptions.get("start") === "copy";
+const switchAtBirth = familyOptions.get("danger") === "blue";
+let world = ColonyFamily.branch(family, {
+    copy: transfer,
+    flip: switchAtBirth,
+  }).world,
+  selected = family.child,
   tool = "inspect",
   playing = true,
   rate = 1,
-  zoom = false,
+  zoom = true,
   background,
-  camera;
+  camera,
+  inView = false;
+const isPebble = (a) =>
+  world.seed === 95 &&
+  a?.id === family.child &&
+  a.parent === family.parent &&
+  world.tick - a.age === ColonyFamily.birth;
+const nick = (a) => (isPebble(a) ? "Pebble" : "#" + a.id);
 let last = 0,
   acc = 0,
   dirty = true,
@@ -22,7 +36,11 @@ let last = 0,
 const pct = (x) => Math.round(x * 100) + "%";
 const hue = (x) => (x === 1 ? "coral" : "blue");
 const active = () => world.agents.find((a) => a.id === selected);
-const foodColors = ["#f4c360", "#f38ca6"];
+const water = new Image();
+water.onload = () => {
+  dirty = true;
+};
+water.src = "pond.webp";
 const palette = ["#529b67", "#bf6d5e", "#db763f", "#5687cf"];
 let previous = new Map();
 function interpolate(a) {
@@ -41,22 +59,44 @@ function render() {
   const s = world,
     focus = active() ? interpolate(active()) : null,
     [c, w, h] = canvas($("water"));
-  const scale = (w / E.W) * (zoom && focus ? 2.35 : 1);
-  const left =
+  const scale = (w / E.W) * (zoom && focus ? (w < 490 ? 3.35 : 2.55) : 1);
+  let left =
     zoom && focus
       ? Math.max(0, Math.min(E.W - w / scale, focus.x - w / scale / 2))
       : 0;
-  const top =
+  let top =
     zoom && focus
       ? Math.max(0, Math.min(E.H - h / scale, focus.y - h / scale / 2))
       : 0;
-  camera = { scale, left, top };
-  if (!background || background.width !== Math.round(w) * 2)
+  // Dampen only the camera. Movement and contact remain in world coordinates.
+  if (
+    zoom &&
+    rate === 1 &&
+    inView &&
+    playing &&
+    camera?.scale === scale &&
+    camera.id === selected
+  ) {
+    const k = 1 - Math.exp(-Math.max(0, performance.now() - camera.time) / 95);
+    left = Encounter.mix(camera.left, left, k);
+    top = Encounter.mix(camera.top, top, k);
+  }
+  camera = { scale, left, top, id: selected, time: performance.now() };
+  if (
+    !water.naturalWidth &&
+    (!background || background.width !== Math.round(w) * 2)
+  )
     background = habitat(Math.round(w), Math.round(h));
   c.save();
   c.scale(scale, scale);
   c.translate(-left, -top);
-  c.drawImage(background, 0, 0, E.W, E.H);
+  c.drawImage(water.naturalWidth ? water : background, 0, 0, E.W, E.H);
+  const t = (s.tick + (playing ? acc / 100 : 0)) / 10;
+  const onCamera = (p) =>
+    p.x > left - 0.35 &&
+    p.x < left + w / scale + 0.35 &&
+    p.y > top - 0.35 &&
+    p.y < top + h / scale + 0.35;
   const layer = $("layer").value;
   c.fillStyle = "rgba(8,17,47," + 0.65 * (1 - s.light) + ")";
   c.fillRect(0, 0, E.W, E.H);
@@ -89,21 +129,15 @@ function render() {
       );
   }
   for (const p of s.plants) {
-    const size = Math.sqrt(p.mass);
-    oval(c, p.x, p.y, 0.23 * size, 0.23 * size, foodColors[p.flavor] + "18");
-    for (let i = 0; i < 8; i++) {
-      const a = i * 2.4,
-        d = Math.sqrt(i) * 0.042 * size;
-      oval(
-        c,
-        p.x + Math.cos(a) * d,
-        p.y + Math.sin(a) * d,
-        0.039 * size,
-        0.026 * size,
-        foodColors[p.flavor],
-        a,
-      );
-    }
+    if (!onCamera(p) || p.mass < 0.003) continue;
+    Encounter.berry(
+      c,
+      p.x,
+      p.y,
+      0.143 * Math.sqrt(p.mass),
+      p.flavor ? 0 : 1,
+      t,
+    );
   }
   if (focus) {
     if (layer === "vision") {
@@ -138,62 +172,98 @@ function render() {
     }
     c.beginPath();
     c.strokeStyle = "#e3fbdbad";
-    c.lineWidth = 0.015;
-    for (const p of focus.trail) c.lineTo(...p);
+    c.setLineDash([0.016, 0.042]);
+    c.lineWidth = 0.017;
+    for (const p of focus.trail.slice(-19)) c.lineTo(...p);
     c.lineTo(focus.x, focus.y);
     c.stroke();
   }
+  c.setLineDash([]);
   for (const v of s.visitors.map(interpolate)) {
-    const tint = v.hue === 1 ? "#ff9274" : "#9eb6ff";
-    if (v.cool > 0) c.globalAlpha = 0.68;
-    animal(
+    if (!onCamera(v)) continue;
+    if (v.cool > 0) c.globalAlpha = 0.7;
+    else if (v.hue === s.danger)
+      Encounter.dot(c, v.x, v.y, 0.16, null, "#ffad65", 0.012);
+    const bite =
+      v.cool === 50 &&
+      s.agents.some(
+        (a) => a.pain === 0.7 && E.dist(a, v) < 0.132 && v.hue === s.danger,
+      );
+    VisitorView.visitor(
       c,
       v.x,
       v.y,
       v.heading,
-      false,
-      tint,
-      (s.tick + (playing ? acc / 100 : 0)) * 0.105 + v.id,
-      0.0094,
+      0.122,
+      v.hue === 1,
+      t + v.id,
+      bite,
     );
     c.globalAlpha = 1;
   }
-  for (const a of s.agents.map(interpolate)) {
-    const tint =
-      layer === "lines"
-        ? "hsl(" + a.lineage * 137.5 + " 75% 72%)"
-        : layer === "stress"
-          ? "hsl(" + (113 - 110 * a.brain.stress) + " 80% 70%)"
-          : "#c4f398";
+  const group = s.agents.filter((a) => a.id !== selected).map(interpolate);
+  if (focus) group.push(focus);
+  for (const a of group) {
+    if (!onCamera(a)) continue;
     if (a.pain > 0.18) oval(c, a.x, a.y, 0.22, 0.22, "#fd754273");
     const size = 0.005 + 0.002 * Math.min(1, a.age / 190);
-    animal(
-      c,
-      a.x,
-      a.y,
-      a.heading,
-      true,
-      tint,
-      (s.tick + (playing ? acc / 100 : 0)) * 0.117 + a.id,
-      size,
-    );
-    if (a.id === selected) {
-      c.strokeStyle = "#f6fff4";
-      c.lineWidth = 0.015;
-      c.beginPath();
-      c.arc(a.x, a.y, 0.22, 0, tau);
-      c.stroke();
-      c.fillStyle = "#f6fff4";
-      c.font = "bold .14px monospace";
-      c.textAlign = "center";
-      c.fillText(
-        "#" + a.id,
-        Math.max(0.25, Math.min(9.75, a.x)),
-        a.y < 0.5 ? a.y + 0.4 : a.y - 0.29,
+    if (layer === "stress" || layer === "lines") {
+      const tint =
+        layer === "lines"
+          ? "hsl(" + a.lineage * 137.5 + " 75% 72%)"
+          : "hsl(" + (113 - 110 * a.brain.stress) + " 80% 70%)";
+      animal(c, a.x, a.y, a.heading, true, tint, t + a.id, size);
+    } else
+      Encounter.swimmer(
+        c,
+        isPebble(a) ? 1 : 6,
+        a.x,
+        a.y,
+        a.heading,
+        size * 15,
+        t,
+        {
+          hurt: a.pain > 0.2,
+          eating: a.food > 0.05,
+          effort: Math.min(1, Math.hypot(a.vx, a.vy) / 0.078),
+          stroke: t * 6 + a.id,
+        },
       );
-    }
+    if (a.id === selected)
+      Encounter.dot(c, a.x, a.y, 0.22, null, "#f6fff4", 0.014);
   }
   c.restore();
+  if (focus) {
+    const x = scale * (focus.x - left),
+      y = scale * (focus.y - top),
+      contact = focus.experience[0];
+    const event =
+      contact && s.tick - contact.tick < 13
+        ? contact.hurt
+          ? " · bitten!"
+          : " · safe touch"
+        : focus.age < 12 && focus.parent
+          ? " · newborn"
+          : focus.food > 0
+            ? " · eating"
+            : "";
+    const color = event.includes("bitten")
+      ? "#ffcfb4"
+      : event.includes("eating")
+        ? "#eeffb5"
+        : "#fffbe6";
+    const above = y > 0.22 * scale + 40;
+    Encounter.tag(
+      c,
+      x,
+      y + (0.22 * scale + 19) * (above ? -1 : 1),
+      nick(focus) + event,
+      color,
+      "#152d2a",
+      w < 500 ? 12 : 14,
+      above,
+    );
+  }
 }
 function plot(el, rows, colors, maximum, length) {
   const [c, w, h] = canvas($(el));
@@ -236,7 +306,7 @@ function ui() {
   text("population", s.agents.length + " living");
   text("generation", "Gen " + s.generation);
   text("danger", "Bites · " + hue(s.danger));
-  text("nutrition", "Rich food · " + (s.good ? "rose" : "gold"));
+  text("nutrition", "Rich food · " + (s.good ? "plum" : "gold"));
   text("seed", "Seed " + s.seed);
   for (const key of ["births", "deaths", "bites"]) text(key, s[key]);
   text("lines", new Set(s.agents.map((x) => x.lineage)).size);
@@ -247,6 +317,12 @@ function ui() {
   }
   $("who").value = String(selected);
   $("personal").hidden = !a;
+  text(
+    "action-note",
+    a
+      ? describe(s, a)
+      : "This colony has no survivors. Add a forager or load an earlier save.",
+  );
   text(
     "identity",
     a
@@ -314,6 +390,64 @@ function ui() {
     );
   }
 }
+function describe(s, a) {
+  const name = nick(a);
+  const touch = a.experience[0];
+  const danger = a.memory.last;
+  if (a.age === 0 && a.parent)
+    return (
+      name +
+      " has just been born. Parent #" +
+      a.parent +
+      " passed on a movement network. " +
+      (danger
+        ? "We also copied the warning about " + hue(danger) + "."
+        : "This newborn starts without a bite memory.")
+    );
+  if (touch && s.tick - touch.tick <= 22)
+    return (
+      name +
+      (touch.hurt ? " was bitten by a " : " had a harmless touch from a ") +
+      hue(touch.cue) +
+      " visitor." +
+      (danger
+        ? " The last bite on record was " + hue(danger) + "."
+        : " No bite on record.")
+    );
+  if (a.births && s.tick - a.lastBirth <= 35) {
+    const baby = s.agents.find(
+      (b) => b.parent === a.id && b.age === s.tick - a.lastBirth,
+    );
+    if (baby)
+      return (
+        name +
+        " just gave birth to #" +
+        baby.id +
+        ". Select #" +
+        baby.id +
+        " to check what the newborn remembers."
+      );
+  }
+  const v = s.visitors.find((v) => v.id === a.focus);
+  const eating = a.food > 0;
+  const move = eating
+    ? " is feeding."
+    : a.tracking === "sight"
+      ? " can see a food patch."
+      : a.tracking === "scent"
+        ? " can smell food out of sight."
+        : " is exploring.";
+  if (v)
+    return (
+      name +
+      move +
+      " The brain is tracking the " +
+      hue(v.hue) +
+      " visitor." +
+      (a.recall > 0.5 ? " Its color matches a warning." : "")
+    );
+  return name + move + " No visitor is in view.";
+}
 function update() {
   if (!active()) selected = world.agents[0]?.id ?? null;
   render();
@@ -321,7 +455,7 @@ function update() {
   dirty = false;
 }
 function animate(now) {
-  if (playing) {
+  if (inView && playing) {
     acc += Math.min(200, now - last) * rate;
     while (acc >= 100) {
       if (rate === 1)
@@ -340,7 +474,7 @@ function animate(now) {
   if (dirty && now - lastUI > 33) {
     update();
     lastUI = now;
-  } else if (playing && rate === 1) render();
+  } else if (inView && playing && rate === 1) render();
   requestAnimationFrame(animate);
 }
 function play(on) {
@@ -355,10 +489,10 @@ function choose(which, el) {
     .querySelectorAll("button")
     .forEach((b) => b.setAttribute("aria-pressed", b === el));
 }
-function change(worldState) {
+function change(worldState, follow = null) {
   previous.clear();
   world = worldState;
-  selected = world.agents[0]?.id ?? null;
+  selected = follow ?? world.agents[0]?.id ?? null;
   acc = 0;
   $("memory").value = world.mode;
   $("growth").value = world.growth;
@@ -396,7 +530,7 @@ $("tools").onclick = (e) => {
   text(
     "hint",
     tool === "inspect"
-      ? "Select a green forager to follow its life."
+      ? "Select any swimmer to follow its life. The orange ring shows which visitors can bite."
       : "Click open water to place. Select Inspect when done.",
   );
 };
@@ -534,6 +668,18 @@ try {
 } catch {
   /* storage may be disabled */
 }
-change(world);
+if (
+  world.tick === family.world.tick &&
+  isPebble(world.agents.find((a) => a.id === family.child))
+) {
+  change(world, family.child);
+} else change(world);
+$("zoom").textContent = zoom ? "Zoom −" : "Zoom +";
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) play(false);
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  last = performance.now();
+  dirty = true;
+}).observe($("water"));
 requestAnimationFrame(animate);
 document.querySelector("main").inert = false;

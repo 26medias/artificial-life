@@ -6,9 +6,31 @@ Here you can follow a little animal through a crowd. It competes for food, sense
 
 This was an early test of putting a brain trained in a simple encounter into a much busier world. We wrote rules for which food and visitor the brain should pay attention to. That makes this a useful starting point for understanding the [original experiments](PROTOTYPES.md). To build a new simulation around an animal that receives a whole view, see the [current creature kit](HOSTING.md).
 
+## Pebble's family
+
+**Would you give a newborn a warning?** [The close-up](https://26medias.github.io/artificial-life/colony.html) follows a real birth in world 95. At step 180 a coral visitor bit animal 19. At step 240 this animal produced number 36, whom we call Pebble. The newborn inherits a trained network and physical traits. Normally the memory of that earlier bite stays with the parent.
+
+We made two copies of the colony at birth and wrote the parent's last warning into the newborn on the right. We followed each for 100 steps. The close-up stops at the bite or step 34 so you can see the contact. The surrounding life, including the parent, still affects the chase. You can see it all in the [live colony](https://26medias.github.io/artificial-life/colony.html#measurements).
+
+| Which visitor could bite? | Ordinary newborn | Same newborn with the parent's warning |
+| --- | --- | --- |
+| Coral, as before | Bitten on step 33 | Unhurt |
+| Blue, after the switch | Unhurt | Bitten on step 34 |
+
+This family was **picked for the visible reversal** after exploring 214 worlds. Most families in a separate check did equally well or equally badly with either starting memory. In 497 eligible families, the extra warning prevented a bite in 48 cases and introduced one in 8 if danger stayed the same. After the switch those counts were 14 and 27. [How we picked families and planned a further check](research/warnings-design.md)
+
+The switch changes the physical consequences of touching a visitor. The observer sees a ring around a visitor able to bite. The newborn never receives that label. A remembered color changes how the creature picks which visitor to track and how its trained movement network reacts. The copying step is something we did to the newborn. The parent has no way to teach this warning to a child.
+
+Try the [ordinary newborn](https://26medias.github.io/artificial-life/colony.html?start=empty#measurements) and [the newborn with the warning](https://26medias.github.io/artificial-life/colony.html?start=copy#measurements) in separate fresh tabs. To repeat from the terminal with Node.js 24, run these commands.
+
+```bash
+node examples/colony-family.cjs 95 1 36    # Pebble in the four conditions
+node examples/colony-family.cjs 20001 512  # one eligible family per colony
+```
+
 ## Run a world
 
-A new pond starts with 20 foragers, six pursuing visitors, 38 food patches and ten rocks. The browser runs ten decisions per simulated second. A day takes 900 ticks. Select a green forager, choose **Vision**, and use **Zoom +** to follow it. **Food scent** shows a diffusing field. **Ancestry** colors descendants by founder. The first generation has index zero.
+On a fresh visit, the live view starts at Pebble’s birth with the camera following the newborn. Choose **Zoom −** to see the whole population. **New world** starts a colony from scratch. The defaults are 20 foragers, six pursuing visitors, up to 38 food patches and ten rocks. The browser runs ten decisions per simulated second while the habitat is in view. A day takes 900 ticks. Select a green forager, choose **Vision**, and use **Zoom +** to follow it. **Food scent** shows how food spreads a smell. **Ancestry** colors descendants by founder. The first generation has index zero.
 
 **Save world** pauses the simulation and downloads a JSON snapshot with positions, velocities, plant biomass, the scent field, individual neural states, genes, personal memories, time and the random generator state. **Open** restores a snapshot paused. The tab also attempts to restore its last state when navigating back. Browser storage restrictions or closing the tab can lose this convenience copy. The simulation advances only while running. Snapshots reference the bundled policy weights by name. Use the same code revision and JavaScript runtime when comparing branches.
 

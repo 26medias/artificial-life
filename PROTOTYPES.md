@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [One bite](https://26medias.github.io/artificial-life/conditioning.html) | The visitor comes back. Does the animal sacrifice a meal to get away? | [What training taught it](METHODS.md) |
 | [A change of danger](https://26medias.github.io/artificial-life/reversal.html) | Yesterday’s safe visitor can bite today. An animal that keeps its distance can miss the evidence it needs to change its mind. | [Which experiences reach memory](REVERSAL.md) |
-| [The colony](https://26medias.github.io/artificial-life/colony.html) | Follow one animal, then look at what its children start life knowing. | [How to run and change this world](ECOSYSTEM.md) |
+| [The colony](https://26medias.github.io/artificial-life/colony.html) | Give one newborn a copy of a parent's warning. What if the dangerous visitor changes? | [Pebble's family](ECOSYSTEM.md#pebbles-family) |
 
 These use the original two-dimensional simulator. It chooses which food and visitor to present to the movement network. That gives the animal a head start. In [Pip’s pond](POND.md) the controller sees light from around the body and has to use that view to steer. If you’re bringing creatures into your own simulation, start with [the newer host interface](HOSTING.md).
 
@@ -16,7 +16,7 @@ These use the original two-dimensional simulator. It chooses which food and visi
 
 ## Follow a lifetime
 
-Select a forager and choose **Vision**. A rock can hide its food source. Switch to **Food scent** to see what information remains. Under **Genes & ancestry**, find its inherited policy and five traits. A newborn gets its parent's policy and a fresh memory.
+Scroll down to the live colony. The camera starts on Pebble, a newborn. Select **Zoom −** to find the other swimmers. Choose **Vision**. A rock can hide a food source. Switch to **Food scent** to see what information remains. Under **Genes & ancestry**, find the inherited movement network and five traits. In this colony a newborn normally starts with a fresh memory.
 
 **Save world** creates a checkpoint. Swap the dangerous visitor color, run forward, then restore and repeat with recall blocked. You can change food values, regrowth, mutation and learning while the population runs. For offline use, open [docs/colony.html](docs/colony.html) from a clone.
 
