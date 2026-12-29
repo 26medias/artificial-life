@@ -632,3 +632,7 @@ An observer opened for a new material with probability 96.40% if the earlier rec
 ## 104 · Can the same brain learn to feed without repeating sources?
 
 [Experiment design](homing-design.md)
+
+## 105 · Can a newborn respond to a danger that only its ancestors encountered?
+
+[Experiment design](disposition-design.md)
