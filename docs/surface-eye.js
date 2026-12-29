@@ -8,7 +8,12 @@ const SurfaceEye = (() => {
     if (!Number.isFinite(p.x) || !Number.isFinite(p.y))
       throw new Error("Expected a finite position");
   }
-  function sense(subject, objects, axes, { side = 0, reach = 2.2 } = {}) {
+  function sense(
+    subject,
+    objects,
+    axes,
+    { side = 0, reach = 2.2, depths = null } = {},
+  ) {
     if (
       !Number.isFinite(reach) ||
       reach <= 0 ||
@@ -48,6 +53,10 @@ const SurfaceEye = (() => {
           image.set(p.material, 6 * i);
         }
       }
+    }
+    if (depths) {
+      if (depths.length !== 64) throw new Error("Use 64 observer distances");
+      for (let i = 0; i < 64; i++) depths[i] = range[i];
     }
     return image;
   }

@@ -1,0 +1,73 @@
+# A living world you can fork
+
+[Open the vivarium](https://26medias.github.io/artificial-life/vivarium.html) · [Start paused with the example seed](https://26medias.github.io/artificial-life/vivarium.html?seed=31415&brain=197011&paused=1) · [Run the same host without a browser](examples/vivarium.cjs) · [Use these brains in another game](HOSTING.md)
+
+Twelve founders share a square habitat. They move, compete for drifting materials, learn what a contact did to them and sometimes have offspring. You can interact with them and run two copies of the same population side by side. Computation and save files stay on your device.
+
+## Three things to try
+
+**Be a visitor.** Choose **Visit**. Move the diamond with a click, tap, drag or the arrow keys while the habitat has focus. **Feed** gives energy. **Sting** costs integrity without adding energy. **Pass by** offers only a visible surface. After touching a creature, move completely clear of the population to make another contact. Look for a gold or violet association in its memory. A creature can die before its next choice. When several contacts coincide it senses a mixture.
+
+Visit again with the same appearance, then change it. Movement depends on other surfaces, recent experience, current bodily needs and chance. The creature sees a pattern of light. It has no input for your identity, goal or selected action. We study [responses to two returning visitors](research/visitors-design.md) separately from these free interactions.
+
+**Watch a family.** Pause and select a creature. Use the arrows above its portrait to cycle through living residents. **Follow** magnifies the selected body. If it dies, selection moves to a surviving child, a member of the same founding family, or another resident. **Families** colors the population by founder. The chart samples the last 100 four-step counts plus the current state. The vertical range is zero to sixteen bodies. Top generation is the greatest number of parent links among living residents.
+
+- **Memory** shows up to four of the eight most recent associations. Similar contacts can overwrite an earlier record. A meal or injury becomes available to memory on the next decision. Switching recall off blocks its use while allowing further writes.
+- **Genes** shows eighteen inherited numbers. The three rows feed the same inputs as the three channels of an association lookup. Each column corresponds to a light measurement. A zero has no effect. Mutations can strengthen or weaken a response.
+- **Signals** displays four internal concentrations driven by a neural regulator. **Attention** marks the bearings used to steer on the last decision. Ray lengths come from the observer's intersection calculation. The policy receives the six light values per ray. The highlighted location is from before the movement. A large weight alone cannot demonstrate that a surface caused the action.
+
+**Change one thing.** Choose **Fork world**. The left copy continues with the existing settings. The right copy receives your edits. Reverse which materials cause injury, or move the supply slider to **Off**. Press Play. A visitor already present at the fork continues toward its last target in the left copy. **Retry** restores both copies to the exact fork and removes subsequent edits. **Keep a world** ends the comparison. Save first to retain both.
+
+## One reproducible example
+
+Run `node examples/vivarium.cjs` from the repository with Node 24. The program checks identical continuations before an edit. Then, from the same step 32 fork, it stops replenishment on one side. Each entry gives the number alive, remaining founding families and births since the fork.
+
+| Step | Unchanged | Replenishment off |
+|---:|---:|---:|
+| 32 | 16 / 7 / 0 | 16 / 7 / 0 |
+| 64 | 16 / 7 / 17 | 14 / 6 / 20 |
+| 96 | 16 / 6 / 33 | 1 / 1 / 24 |
+| 128 | 16 / 4 / 53 | 0 / 0 / 24 |
+| 160 | 16 / 4 / 74 | 0 / 0 / 24 |
+
+There were initially more births on the side that later went extinct. The existing supply took time to disappear. This example uses one seed and the development controller. Treat it as a replay. Repeated runs of this same seed do not give independent evidence.
+
+## How the population changes
+
+| Mechanism | What happens here |
+|---|---|
+| Designed physics | A periodic square of side 5.2, 144 material slots, 16 body slots, continuous motion and exclusive swept contact. Bodies can pass through one another. The earliest contact wins a material. |
+| Offline training | Choose one of eight [buffered steering networks](research/risk.md) under New world. All residents use the same frozen visual encoder, recurrent regulator and movement readout. |
+| Personal experience | Each body sees 64 bearings and keeps the last three images for a four-image encoder. It hears nothing and has no map. The organism remembers sensory signatures and intake or injury. Other private state includes regulatory history and concentrations. |
+| Inheritance | Founders have zero optical weights. Offspring inherit the parent's weights. Each of eighteen entries independently has probability 1/18 of a Gaussian change with standard deviation .16, clipped to ±1.5 after addition. An independently mutating silent set is saved for comparison. |
+| Selection | Energy falls by one per step. A meal adds 14. Integrity recovers by one. Harm subtracts 18. Capacities are 24 and 28. Emptying either store ends life, as does reaching 128 steps. Survivors at least eight steps old with at least 18 energy can reproduce. Only a successful parent pays the child's 12 energy. Newborns have full integrity and blank private state. |
+
+At each step 1.25% of active materials turn over in addition to consumption. Each previously empty slot has a 0%, 4%, 20% or 50% chance to propose a replacement according to the slider. A proposal overlapping a surviving body fails. **Add food** inserts one currently safe material, replacing a random material if all slots are in use. **Introduce** adds a new founder when space is available. Neither action depends on the creature's decisions.
+
+The appearance of a visitor is another six-band material, independent of its consequences. Both visitor coatings are drawn together as an orthogonal pair. A visitor can affect at most one body on each continuous encounter. The controller was originally trained with injury paired with a meal. Pure stings test it outside those training conditions.
+
+## Interpretation and reproducibility
+
+The [headless JavaScript world](docs/living-world.js) implements the rules of the [research nursery](alife/habitats/nursery.py) with an additional visitor, editing controls and its own random number generator. In a fork, random draws depend on the same seed, event type, step and slot. Diverging populations can assign those draws to different individuals. Different hosts and floating-point libraries can produce different lives. A numbered browser seed does not identify a PyTorch trial.
+
+The visible colors, cell-like shapes and cilia are illustrations. Family colors, IDs, surface effects, distances, the inspector and the cursor never enter the brain. Selection can change which optical weights remain in the population. Changes can also reflect genetic drift, chance mortality and a small population. A winning family alone cannot demonstrate adaptive evolution. The [population protocol](research/disposition-design.md) and [reciprocal family contests](research/home-ground-design.md) separate these possibilities.
+
+Save downloads the evolving world, including private memories, recent history and, when comparing, the other copy and the original fork. Open restores a compatible file paused. A URL with a seed and brain restarts the founding population. Use a file for later steps. Starts and interactions require no account. Closing the page ends the simulation.
+
+## Run locally
+
+Serve `docs` over HTTP so the worker can load the neural parameters. Open [the local page](http://127.0.0.1:8713/vivarium.html).
+
+```bash
+python -m http.server 8713 --bind 127.0.0.1 --directory docs
+```
+
+From another shell, the first two commands use only Node. The browser check also uses Python Playwright and Chrome or Chromium.
+
+```bash
+node examples/vivarium.cjs
+node --test tests/creature.test.cjs tests/living-world.test.cjs
+python tools/check_vivarium.py
+```
+
+[Controller parity checks](HOSTING.md#check-the-implementation) · [Worker](docs/vivarium-worker.js) · [Renderer](docs/vivarium-art.js) · [Research mission](MISSION.md)

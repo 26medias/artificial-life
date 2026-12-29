@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5ef" />
+    <meta
+      name="description"
+      content="Explore a living population, enter as a visitor, then fork the same world and test what changes. A local artificial life experiment."
+    />
+    <title>Vivarium · Artificial Life</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="vivarium.css" />
+    <script defer src="surface-eye.js"></script>
+    <script defer src="living-world.js"></script>
+    <script defer src="vivarium-art.js"></script>
+    <script defer src="vivarium.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" viewBox="0 0 0 0">
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" stroke-width="4" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6 4 19 12 6 20Z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-step" viewBox="0 0 24 24">
+        <path d="m5 5 11 7-11 7zM19 5v14" />
+      </symbol>
+      <symbol id="i-fork" viewBox="0 0 24 24">
+        <circle cx="6" cy="19" r="2.5" />
+        <circle cx="6" cy="5" r="2.5" />
+        <circle cx="18" cy="5" r="2.5" />
+        <path d="M6 16V8m0 8q1-4 6-4t6-4" />
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="i-open" viewBox="0 0 24 24">
+        <path d="M3 5h7l2 3h9v3M3 5v14h16l3-8H6l-3 8" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 4v16M4 12h16" />
+      </symbol>
+      <symbol id="i-select" viewBox="0 0 24 24">
+        <path d="M4 3l16 10-8 1-4 7z" />
+      </symbol>
+      <symbol id="i-visit" viewBox="0 0 24 24">
+        <path d="M12 2 22 12 12 22 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-plant" viewBox="0 0 24 24">
+        <path d="M4 20 16 8M6 18C1 5 12 6 21 3c-1 9-4 18-15 15Z" />
+      </symbol>
+      <symbol id="i-body" viewBox="0 0 24 24">
+        <ellipse cx="11" cy="13" rx="9" ry="6" transform="rotate(-38 11 13)" />
+        <circle cx="10" cy="14" r="2.2" />
+        <path d="M15 5h7m-3.5-3.5v7" />
+      </symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="M15 15l6 6M7 10h6m-3-3v6" />
+      </symbol>
+      <symbol id="i-left" viewBox="0 0 24 24">
+        <path d="M15 5l-7 7 7 7" />
+      </symbol>
+      <symbol id="i-right" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12q10-15 20 0-10 15-20 0Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.5" stroke-width="2.4" />
+      </symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24">
+        <path d="M5 5l14 14M19 5 5 19" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="shell mast">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" alt="" />Artificial Life</a
+        >
+        <nav>
+          <a href="index.html#studies">Studies</a
+          ><a
+            href="https://github.com/26medias/artificial-life/blob/main/HOSTING.md"
+            >Game integration ↗</a
+          >
+        </nav>
+        <div class="files">
+          <button id="help" aria-label="How to use this vivarium">
+            <svg><use href="#i-info" /></svg><span>Guide</span>
+          </button>
+          <button id="save" aria-label="Save world">
+            <svg><use href="#i-save" /></svg><span>Save</span>
+          </button>
+          <button id="open" aria-label="Open world">
+            <svg><use href="#i-open" /></svg><span>Open</span>
+          </button>
+          <input id="file" type="file" accept=".json,application/json" hidden />
+          <button id="new" aria-label="New world">
+            <svg><use href="#i-plus" /></svg><span>New world</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell" id="main" aria-busy="true">
+      <section class="heading">
+        <div class="title">
+          <h1>Vivarium</h1>
+          <span id="status" class="badge">Starting</span>
+        </div>
+        <div class="clock">
+          <div class="transport">
+            <button id="pause">
+              <svg><use id="pauseIcon" href="#i-pause" /></svg
+              ><span>Pause</span>
+            </button>
+            <button
+              id="step"
+              aria-label="Pause and advance one step"
+              title="One step"
+            >
+              <svg><use href="#i-step" /></svg>
+            </button>
+          </div>
+          <div class="seg rates" role="group" aria-label="Speed">
+            <button data-rate=".5">½×</button
+            ><button data-rate="1" aria-pressed="true">1×</button
+            ><button data-rate="4">4×</button
+            ><button data-rate="12">12×</button>
+          </div>
+          <span id="tick">Step 0</span>
+        </div>
+        <div class="fork">
+          <button
+            class="primary"
+            id="fork"
+            title="Run an untouched copy beside this world"
+          >
+            <svg><use href="#i-fork" /></svg>Fork world
+          </button>
+          <div id="branchButtons" hidden>
+            <button data-finish="retry">Retry</button
+            ><button id="choose" class="primary">Keep a world</button>
+          </div>
+        </div>
+      </section>
+      <div id="branchTip" class="strip" hidden></div>
+      <div class="workspace">
+        <aside class="tools" aria-label="World controls">
+          <section id="interactions">
+            <h2>Interact</h2>
+            <div class="modes" role="group" aria-label="Habitat tool">
+              <button data-tool="inspect" aria-pressed="true">
+                <svg><use href="#i-select" /></svg>Inspect
+              </button>
+              <button data-tool="visit">
+                <svg><use href="#i-visit" /></svg>Visit
+              </button>
+              <button data-tool="plant">
+                <svg><use href="#i-plant" /></svg>Add food
+              </button>
+              <button data-tool="introduce">
+                <svg><use href="#i-body" /></svg>Introduce
+              </button>
+            </div>
+            <p id="hint" class="hint">
+              Select a creature to see what it senses. Choose Visit to enter its
+              world.
+            </p>
+            <div id="guest" hidden>
+              <div class="flex">
+                <h3>Your appearance</h3>
+                <div class="coats" role="group" aria-label="Visitor appearance">
+                  <button data-coat="0"><i class="gold"></i>Gold</button
+                  ><button data-coat="1"><i class="violet"></i>Violet</button>
+                </div>
+              </div>
+              <h3>On contact</h3>
+              <div class="seg" role="group" aria-label="On visitor contact">
+                <button data-mode="pass">Pass by</button
+                ><button data-mode="meal">Feed</button
+                ><button data-mode="injury">Sting</button>
+              </div>
+              <p id="contact" class="hint" role="status"></p>
+            </div>
+          </section>
+          <section class="settings">
+            <h2>Habitat</h2>
+            <label for="supply"
+              >Food supply <span id="supplyValue"></span
+            ></label>
+            <input
+              id="supply"
+              type="range"
+              min="0"
+              max="3"
+              step="1"
+              value="2"
+            />
+            <div class="scale"><span>Off</span><span>Rich</span></div>
+            <label
+              >Reverse food effects<input
+                type="checkbox"
+                role="switch"
+                id="reversed"
+            /></label>
+            <label
+              >Mutations at birth<input
+                type="checkbox"
+                role="switch"
+                id="mutation"
+                checked
+            /></label>
+            <label
+              >Recall past contact<input
+                type="checkbox"
+                role="switch"
+                id="recall"
+                checked
+            /></label>
+          </section>
+          <section class="fieldKey">
+            <h2>Materials</h2>
+            <div id="legend"></div>
+            <p class="hint">
+              Every material gives energy. Two also cause injury. Creatures
+              learn from contact.
+            </p>
+          </section>
+        </aside>
+
+        <div class="center">
+          <div class="views">
+            <figure id="reference" hidden>
+              <figcaption>
+                Unchanged <span id="referenceCount"></span>
+              </figcaption>
+              <div class="stage">
+                <canvas
+                  id="control"
+                  aria-label="Reference world with no further user changes"
+                ></canvas>
+              </div>
+            </figure>
+            <figure>
+              <figcaption id="editedLabel" hidden>
+                Yours <span id="editedCount"></span>
+              </figcaption>
+              <div class="stage" id="activeStage">
+                <canvas
+                  id="habitat"
+                  aria-label="Living habitat. Select a creature, place food, or steer your visitor using the arrow keys."
+                  tabindex="0"
+                ></canvas>
+                <div id="waiting">
+                  <img src="mark.svg" alt="" /><span>Growing a world…</span>
+                </div>
+                <div id="empty" hidden>
+                  No creatures remain. Choose Introduce to add a founder.
+                </div>
+                <div id="toast" role="status" hidden></div>
+              </div>
+            </figure>
+          </div>
+          <div class="viewControls">
+            <div class="seg" aria-label="View" role="group">
+              <button data-layer="habitat" aria-pressed="true">Habitat</button>
+              <button data-layer="lineage">Families</button>
+              <button data-layer="attention">
+                <svg><use href="#i-eye" /></svg>Attention
+              </button>
+            </div>
+            <button id="zoom" aria-pressed="false">
+              <svg><use href="#i-focus" /></svg>Follow
+            </button>
+          </div>
+          <p class="hint" id="layerHelp" hidden></p>
+          <div class="compare" id="compare" hidden>
+            <h2>Since the fork</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>World</th>
+                  <th>Alive</th>
+                  <th>Births</th>
+                  <th>Deaths</th>
+                  <th>Injuries</th>
+                  <th>Families</th>
+                </tr>
+              </thead>
+              <tbody id="differences"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="readout" aria-label="Life and population">
+          <section class="population">
+            <h2>Population</h2>
+            <div class="numbers">
+              <div><strong id="count">–</strong>Alive</div>
+              <div><strong id="families">–</strong>Families</div>
+              <div><strong id="generation">–</strong>Top generation</div>
+            </div>
+            <canvas
+              id="history"
+              aria-label="Living creatures over time by founding family"
+            ></canvas>
+            <div class="chartKey">
+              <span id="fromStep">Step 0</span><span>Now</span>
+            </div>
+          </section>
+          <section class="individual">
+            <div class="flex">
+              <h2>Selected creature</h2>
+              <div class="arrows">
+                <button id="prev" aria-label="Previous creature">
+                  <svg><use href="#i-left" /></svg></button
+                ><button id="next" aria-label="Next creature">
+                  <svg><use href="#i-right" /></svg>
+                </button>
+              </div>
+            </div>
+            <p id="nobody" hidden>No living creature selected.</p>
+            <div id="profile">
+              <div class="portrait">
+                <canvas
+                  id="detail"
+                  aria-label="Selected creature with a ring of motor attention across 64 bearings"
+                ></canvas>
+                <div>
+                  <button
+                    id="identity"
+                    title="Choose a living creature"
+                    aria-label="Choose a living creature"
+                  ></button>
+                  <select
+                    id="picker"
+                    aria-label="Living creature"
+                    hidden
+                  ></select>
+                  <div id="kin"></div>
+                  <div id="age"></div>
+                </div>
+              </div>
+              <div class="bar">
+                <label for="energy">Energy</label
+                ><meter id="energy" min="0" max="24"></meter
+                ><span id="energyText"></span>
+              </div>
+              <div class="bar">
+                <label for="health">Integrity</label
+                ><meter id="health" min="0" max="28"></meter
+                ><span id="healthText"></span>
+              </div>
+              <div class="tabs" role="group" aria-label="Creature detail">
+                <button data-tab="memory" aria-pressed="true">Memory</button
+                ><button data-tab="family">Genes</button
+                ><button data-tab="signals">Signals</button>
+              </div>
+              <div id="memory">
+                <div id="records"></div>
+                <p id="memoryHelp" class="hint"></p>
+              </div>
+              <div id="family" hidden>
+                <p id="parent"></p>
+                <div
+                  id="matrix"
+                  aria-label="Inherited optical connections"
+                ></div>
+                <p id="heritage" class="hint"></p>
+              </div>
+              <div id="signals" hidden>
+                <div id="levels"></div>
+                <p class="hint">
+                  Four internal signals change how this creature moves. Their
+                  roles depend on the trained network.
+                </p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="lower">
+        <section class="events">
+          <div class="flex">
+            <h2>Recent events</h2>
+            <button id="filter" aria-pressed="false">Visitor only</button>
+          </div>
+          <ol id="log"></ol>
+        </section>
+        <section class="guide">
+          <h2>Try changing one thing</h2>
+          <p>
+            Choose <strong>Fork world</strong>, then change the food supply. The
+            same creatures continue on both sides. Only your copy receives the
+            edit. Compare who survives, then retry from the same moment.
+          </p>
+          <p id="provenance"></p>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/VIVARIUM.md"
+            >How this world works ↗</a
+          >
+        </section>
+      </div>
+    </main>
+    <dialog id="newDialog">
+      <form id="newForm">
+        <div class="flex">
+          <h2>New world</h2>
+          <button type="button" class="close" aria-label="Close">
+            <svg><use href="#i-exit" /></svg>
+          </button>
+        </div>
+        <p>
+          Start with twelve founders and empty memories. Save your current world
+          first to keep it.
+        </p>
+        <label
+          >World seed<input
+            id="newSeed"
+            type="number"
+            min="0"
+            max="4294967295"
+            step="1"
+            required
+        /></label>
+        <label>Trained controller<select id="newPolicy"></select></label>
+        <button class="primary">Start world</button>
+      </form>
+    </dialog>
+    <dialog id="keepDialog">
+      <div class="flex">
+        <h2>Continue with one world</h2>
+        <button class="close" aria-label="Close">
+          <svg><use href="#i-exit" /></svg>
+        </button>
+      </div>
+      <p>Save now to keep both branches. Choosing one ends the comparison.</p>
+      <button data-finish="control">Keep unchanged</button>
+      <button class="primary" data-finish="keep">Keep yours</button>
+    </dialog>
+    <dialog id="guideDialog">
+      <div class="flex">
+        <h2>Explore a living world</h2>
+        <button class="close" aria-label="Close">
+          <svg><use href="#i-exit" /></svg>
+        </button>
+      </div>
+      <p>
+        <strong>Inspect.</strong> Select a creature in the habitat. Open Genes
+        to see what it inherited or Memory to see what it learned. If it dies,
+        selection follows a surviving child, a relative or the next resident.
+      </p>
+      <p>
+        <strong>Visit.</strong> Steer the diamond with a click, a drag, or the
+        arrow keys. Feed or sting a creature on contact. Move clear to make
+        another contact. Changing your appearance changes what its eye sees.
+      </p>
+      <p>
+        <strong>Fork.</strong> Both copies start with identical memories and use
+        matched random draws. Your edits affect the right side. The original
+        continues with any visitor movement already in progress.
+      </p>
+      <p>
+        <strong>Watch descendants.</strong> Parents spend energy to reproduce.
+        Newborns inherit 18 optical weights with possible mutations and start
+        with no memories. A family can die out by chance.
+      </p>
+      <p>
+        The world wraps at its edges. The markings, family colors and trails
+        help you follow it. The creatures see six bands of light in each of 64
+        directions. They have no player ID.
+      </p>
+      <a
+        href="https://github.com/26medias/artificial-life/blob/main/VIVARIUM.md"
+        >Read the methods ↗</a
+      >
+    </dialog>
+  </body>
+</html>

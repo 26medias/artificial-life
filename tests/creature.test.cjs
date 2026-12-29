@@ -93,6 +93,13 @@ test("no optical path discloses the role, future or hidden body", () => {
   const hidden = { ...front, x: 1, r: 0.09, material: palette(2) };
   const sense = (objects) => eye.sense(body, objects, brain.axes);
   const seen = sense([body, front, hidden]);
+  const depths = Array(64).fill(0);
+  assert.deepEqual(
+    seen,
+    eye.sense(body, [front, hidden], brain.axes, { depths }),
+  );
+  assert(Math.abs(depths[0] - 0.32) < 1e-7);
+  assert.equal(depths[32], 2.2);
   assert.deepEqual(seen, sense([{ ...front, label: "danger", vx: 0.4 }]));
   assert.deepEqual(Array.from(seen.slice(0, 6)), palette(1));
   assert.deepEqual(
