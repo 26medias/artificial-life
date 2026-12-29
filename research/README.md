@@ -654,3 +654,7 @@ When the incoming material and a neighboring body never appeared at the same bea
 ## 106 · Does an inherited response help a family compete on familiar ground?
 
 [Experiment design](home-ground-design.md)
+
+## 107 · When two visitors return, which one does a creature approach?
+
+[Experiment design](visitors-design.md)

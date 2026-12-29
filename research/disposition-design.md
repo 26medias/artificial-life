@@ -112,3 +112,7 @@ The active connections increased contacts with **both** groups of materials comp
 Leave the protocol unchanged. Exclude this development policy from estimates. Use all seven remaining fits, including any with no survivors. We record the choice on each movement through first contact, with a separate flag for the contact itself. The final approach uses the test grouping for its actual effect in both conditions. Nothing about that effect can change a decision before contact.
 
 [Population run](../alife/experiments/disposition.py) · [Newborn test](../alife/experiments/evaluate_disposition.py) · [Rebuild family histories](../FRAMEWORK.md#rebuild-every-parent-link-and-mutation)
+
+## Follow-up control check
+
+The [additional diagnostic and replication](disposition-check.md) were specified after observing the original random-history controls.
