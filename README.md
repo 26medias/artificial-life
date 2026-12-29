@@ -89,6 +89,8 @@ The same three parts of the eye receive exactly the same light from the biter. M
 
 That’s one selected stroke. In [seven other brains](research/line-of-sight.md) we could change the response to a fully visible biter by moving a neighbor. A wider gap strengthened the response in four brains and weakened it in three.
 
+[**Let both animals move →**](https://26medias.github.io/artificial-life/vivarium.html?chase=4&case=46135) The biter aims at Pip. We give Moss a copy of Pip’s bite memory. It saves Moss. Choose **Farther aside**. Now Moss gets bitten only with the warning. [How often does that happen?](research/two-swimmers.md)
+
 [**Inspect your own animal →**](https://26medias.github.io/artificial-life/vivarium.html) Choose **Pip’s view** on the pond. Tap a fruit, visitor or neighbor. Removing it here changes a copy of the next decision. Close the view to return to the animal you were watching.
 
 ### How did Pip learn to swim?

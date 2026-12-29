@@ -42,7 +42,7 @@ const SightView = (() => {
   const noun = (row) =>
     row.kind === "body" ? label(row) : "the " + label(row).toLowerCase();
   function paint() {
-    if (!dialog.open || !result) return;
+    if (!dialog.open || mode === "chase" || !result) return;
     const push = (missing ? result.without : result.view).command;
     const legend = dialog.querySelector(".eye-key i");
     legend.hidden = push.strength <= 0.025;
@@ -234,12 +234,17 @@ const SightView = (() => {
     canvas.setAttribute("aria-label", name + "’s eye. " + title + " " + text);
   }
   function show() {
-    const demo = mode === "demo";
+    const demo = mode === "demo",
+      chase = mode === "chase";
+    el("layout").hidden = el("how").hidden = chase;
+    document.getElementById("chase").hidden = !chase;
+    el("chase").setAttribute("aria-pressed", String(chase));
     dialog.dataset.demo = String(demo);
-    el("now").setAttribute("aria-pressed", String(!demo));
+    el("now").setAttribute("aria-pressed", String(mode === "live"));
     el("demo").setAttribute("aria-pressed", String(demo));
     el("arc").hidden = !demo;
-    el("link").hidden = !demo;
+    el("link").hidden = mode === "live";
+    if (chase) return;
     if (demo) {
       world = S.place(scene, offset);
       result = S.inspect(world, 1, brain, scene.key);
@@ -261,7 +266,7 @@ const SightView = (() => {
           ? "Move Moss a little →"
           : offset < 12
             ? "Move Moss farther →"
-            : "Block the view again",
+            : "Run the chase →",
       );
       set(
         "tip",
@@ -286,15 +291,18 @@ const SightView = (() => {
     detail();
     paint();
   }
-  function select(next, move = 0) {
+  function select(next, move = 0, params = null) {
+    if (mode === "chase") ChaseView.stop();
+    if (mode !== next) dialog.scrollTop = 0;
     mode = next;
     missing = false;
     key = null;
-    if (mode === "demo" && !scene) scene = S.encounter(brain);
+    if (mode !== "live" && !scene) scene = S.encounter(brain);
     offset = move;
     show();
+    if (mode === "chase") ChaseView.open(brain, scene, offset, params);
   }
-  function open(network, s, id, display, at) {
+  function open(network, s, id, display, at, chase) {
     names = display;
     brain = network;
     who = id;
@@ -302,15 +310,24 @@ const SightView = (() => {
     scene = null;
     el("how").open = false;
     dialog.scrollTop = 0;
-    select(at === null ? "live" : "demo", at ?? 0);
+    select(chase ? "chase" : at === null ? "live" : "demo", at ?? 0, chase);
   }
   el("now").onclick = () => select("live");
-  el("demo").onclick = () => select("demo");
+  el("demo").onclick = () =>
+    select("demo", mode === "chase" ? ChaseView.position() : 0);
+  el("chase").onclick = () => {
+    if (mode !== "chase") select("chase", mode === "demo" ? offset : 12);
+    else ChaseView.retry();
+  };
   slider.oninput = () => select("demo", Number(slider.value));
   for (const b of choices)
     b.onclick = () => select("demo", Number(b.dataset.eye));
-  el("next").onclick = () =>
-    select("demo", mode === "live" ? 0 : offset < 4 ? 4 : offset < 12 ? 12 : 0);
+  el("next").onclick = () => {
+    if (mode === "demo" && offset === 12) {
+      select("chase", offset);
+      el("chase").focus({ preventScroll: true });
+    } else select("demo", mode === "live" ? 0 : offset < 4 ? 4 : 12);
+  };
   el("take").onclick = () => {
     missing = !missing;
     detail();

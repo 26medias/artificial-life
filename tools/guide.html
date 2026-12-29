@@ -14,6 +14,7 @@
     <script src="second-chances.js"></script>
     <script src="pond-art.js"></script>
     <script src="pond-sight.js"></script>
+    <script src="two-swimmers.js"></script>
     <script src="sight-art.js"></script>
     <script src="flock-world.js"></script>
     <script src="encounter.js"></script>
@@ -382,6 +383,21 @@
         font-weight: 560;
         font-size: 18px;
       }
+      #warning {
+        padding:18px 20px;
+        width:920px;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:14px 16px;
+      }
+      #warning h1,#warning footer { grid-column:1/-1; text-align:center; }
+      #warning h1 {font-size:30px;}
+      #warning h2 {font-size:23px;}
+      #warning header {display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;height:30px;}
+      #warning b {font-size:17px;border-radius:15px;padding:4px 12px;background:#e1efcc;color:#305c25;}
+      #warning b.hit {background:#f9decf;color:#892527;}
+      #warning canvas {width:100%;aspect-ratio:19/12;display:block;border-radius:16px;background:url(pond.webp) center/cover;}
+      #warning footer{font-weight:650;font-size:20px;}
       #flock {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1650,6 +1666,50 @@
         window.showGroup(0);
       }
       start();
+    </script>
+    <main id="warning">
+      <h1></h1>
+      <article>
+        <header><h2>No warning for Moss</h2><b></b></header>
+        <canvas></canvas>
+      </article>
+      <article>
+        <header><h2>Moss gets a warning</h2><b></b></header>
+        <canvas></canvas>
+      </article>
+      <footer></footer>
+    </main>
+    <script>
+      async function prepareWarning(){
+        const model=await (await fetch("brains/197011.json")).json();
+        const brain=CreatureBrain.compile(model,await WebAssembly.compile(await (await fetch("vision.wasm")).arrayBuffer()));
+        const start=PondSight.setup(SecondChances.quiet(brain,46135,"before"),brain);
+        const pairs=[4,12].map(i=>TwoSwimmers.pair(start,i,brain,{snapshot:PondArt.record}));
+        const outcomes=pairs.flat().map(r=>r.outcome);
+        if(outcomes.join()!=="second,safe,safe,second") throw Error("Check the chase in pond 46135");
+        const page=document.getElementById("warning");
+        window.showWarning=(n)=>{
+          const wide=n>=116;
+          const time=Math.min(39,Math.max(0,(wide?n-132:n)*0.44));
+          page.querySelector("h1").textContent=wide?"2. Start Moss a little farther aside.":"1. Can a warning help Moss escape?";
+          for(const [i,row] of pairs[+wide].entries()){
+            const el=page.querySelectorAll("article")[i],end=row.frames.length-1,
+              at=Math.min(time,end),frame=Math.ceil(at),done=at>=end,hit=row.outcome==="second";
+            A.render(el.querySelector("canvas"),row.frames.slice(0,frame+1),{
+              fraction:1+at-frame,chargeLine:true,trace:true,labels:false,
+              names:id=>id===1?"Pip":"Moss",escaped:done&&!hit,
+              pair:{hidden:false,bitten:done&&hit?2:null}
+            });
+            const label=el.querySelector("b");
+            label.hidden=!done;
+            label.classList.toggle("hit",hit);
+            label.textContent=hit?"Moss bitten":"Both safe";
+          }
+          page.querySelector("footer").textContent=time<39
+            ? "The biter aims at Pip. Only one Moss remembers a bite."
+            :wide?"The warning now puts Moss in danger.":"Here the warning saves Moss.";
+        };
+      }
     </script>
     <main id="sight">
       <h1>Same view of the biter. Why does the arrow turn?</h1>

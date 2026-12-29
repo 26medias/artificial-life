@@ -29,6 +29,12 @@
     <script defer src="firefly-view.js"></script>
     <script defer src="pond-sight.js"></script>
     <script defer src="sight-art.js"></script>
+    <script defer src="pond-decision.js"></script>
+    <script defer src="swimming.js"></script>
+    <script defer src="second-chances.js"></script>
+    <script defer src="two-swimmers.js"></script>
+    <script defer src="chase-study.js"></script>
+    <script defer src="chase-view.js"></script>
     <script defer src="sight-view.js"></script>
     <script defer src="pond.js"></script>
     <!-- /pond assets -->
@@ -349,8 +355,168 @@
         <div class="eye-switch" role="group" aria-label="Choose a scene">
           <button id="eye-now">Your pond</button>
           <button id="eye-demo">Hide the biter</button>
+          <button id="eye-chase">Run the chase</button>
         </div>
-        <div class="eye-layout">
+        <p id="eye-wait" role="status" hidden></p>
+        <section id="chase" hidden aria-label="Compare two chases">
+          <p id="chase-intro">
+            The red biter is aiming at <strong>Pip</strong>. Pip remembers its
+            bite. In one pond we give <strong>Moss</strong> a copy of that
+            memory. Watch who gets caught.
+          </p>
+          <div class="chase-scenes">
+            <figure>
+              <figcaption>
+                No warning for Moss <strong id="chase-left"></strong>
+              </figcaption>
+              <div class="eye-water">
+                <canvas
+                  role="img"
+                  id="chase-empty"
+                  aria-label="Chase without a warning for Moss"
+                ></canvas>
+              </div>
+            </figure>
+            <figure>
+              <figcaption>
+                Moss gets a warning <strong id="chase-right"></strong>
+              </figcaption>
+              <div class="eye-water">
+                <canvas
+                  role="img"
+                  id="chase-warned"
+                  aria-label="Chase with a warning for Moss"
+                ></canvas>
+              </div>
+            </figure>
+          </div>
+          <div class="chase-bar">
+            <button id="chase-play" class="pd-primary">Play</button>
+            <input
+              type="range"
+              min="0"
+              step="1"
+              value="0"
+              id="chase-move"
+              aria-label="Follow both chases by stroke"
+            />
+            <span id="chase-pos"></span>
+          </div>
+          <div class="chase-action">
+            <div role="status" aria-atomic="true">
+              <h3 id="chase-result"></h3>
+              <p id="chase-why"></p>
+            </div>
+            <button id="chase-next" class="pd-primary">
+              Try another pond →
+            </button>
+          </div>
+          <div class="chase-options">
+            <div
+              class="eye-options"
+              role="group"
+              aria-label="Where should Moss start?"
+            >
+              <button data-chase="0">In front</button>
+              <button data-chase="4">A little aside</button>
+              <button data-chase="12">Farther aside</button>
+            </div>
+            <label
+              ><input type="checkbox" id="chase-hide" /> Hide Moss from
+              Pip</label
+            >
+          </div>
+          <details id="chase-more">
+            <summary>How often does a warning help?</summary>
+            <p>
+              We ran this test in 256 ponds for each brain and position. Both
+              animals use the same brain. Moss joins just before the biter takes
+              aim. Pick a result to watch a real example.
+            </p>
+            <p id="chase-loading" role="status">Reading the results…</p>
+            <div id="chase-data" hidden>
+              <div class="chase-filters">
+                <label
+                  >Brain
+                  <select id="chase-brain">
+                    <option>Pip</option>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                    <option>D</option>
+                    <option>E</option>
+                    <option>F</option>
+                    <option>G</option>
+                  </select>
+                </label>
+                <label
+                  >Moss starts
+                  <select id="chase-start">
+                    <option value="0">In front</option>
+                    <option value="4">A little right</option>
+                    <option value="12">Farther right</option>
+                    <option value="-4">A little left</option>
+                    <option value="-12">Farther left</option>
+                  </select>
+                </label>
+                <label
+                  >Moss is
+                  <select id="chase-vision">
+                    <option value="visible">Visible to Pip</option>
+                    <option value="hidden">Hidden from Pip</option>
+                  </select>
+                </label>
+              </div>
+              <div id="chase-rates" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div
+                class="chase-cases"
+                role="group"
+                aria-label="Watch one of the 256 ponds"
+              >
+                <button><b></b>Bite prevented</button>
+                <button><b></b>New bite</button>
+                <button><b></b>Other animal bitten</button>
+                <button><b></b>Same outcome</button>
+              </div>
+              <p id="chase-counts" role="status"></p>
+              <p>
+                Left and right are measured from Pip looking at the biter. In
+                the last group, timing can still change.
+                <button id="chase-swap">
+                  Find a bite that changes swimmers →
+                </button>
+              </p>
+            </div>
+          </details>
+          <details id="chase-how">
+            <summary>How did we test the warning?</summary>
+            <p id="chase-setup"></p>
+            <p>
+              We copy a single record of a painful touch into Moss’s empty
+              memory. Pip keeps the original. We change no other part of either
+              swimmer. Pip has no way to send a warning on purpose.
+            </p>
+            <p>
+              Try hiding Moss. Only Pip’s view changes. Moss can still see Pip.
+              Both bodies can bump together and either can get bitten. The biter
+              aims for one second, lunges in a straight line and leaves after
+              the first bite or a miss.
+            </p>
+            <p>
+              With both animals visible, four of the seven other brains gave the
+              newcomer fewer bites after a warning. Three gave it more. In 188
+              chases the bite moved from the newcomer to the original swimmer.
+              One brain accounted for 186 of those.
+            </p>
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/two-swimmers.md"
+              >See the results across eight brains ↗</a
+            >
+          </details>
+        </section>
+        <div class="eye-layout" id="eye-layout">
           <div class="eye-left">
             <div class="eye-water">
               <canvas

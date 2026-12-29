@@ -13,7 +13,27 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107, 105, 106, 112, 113, 114, 119, 120, 121),
+        (
+            9,
+            51,
+            53,
+            77,
+            57,
+            55,
+            101,
+            103,
+            88,
+            107,
+            105,
+            106,
+            112,
+            113,
+            114,
+            119,
+            120,
+            121,
+            122,
+        ),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
@@ -80,6 +100,7 @@ TOPICS = {
         114,
         118,
         119,
+        122,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79, 89, 120),
     "Movement and survival": (
@@ -276,6 +297,8 @@ def render(root=ROOT):
             links["Test a signal →"] = "brain.html#signals"
         if n == 121:
             links["Move Moss →"] = "vivarium.html?eye=0"
+        if n == 122:
+            links["Run both chases →"] = "vivarium.html?chase=12"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

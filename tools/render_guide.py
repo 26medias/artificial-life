@@ -67,6 +67,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--movie", action="store_true")
     parser.add_argument("--forest", action="store_true")
+    parser.add_argument("--warning", action="store_true")
     parser.add_argument("--flock", action="store_true")
     parser.add_argument("--out", type=Path, default=ROOT / "results/guide")
     args = parser.parse_args()
@@ -125,7 +126,7 @@ def main():
         for name, selector in (("build", ".work"), ("draw", "#chance")):
             editor.locator(selector).screenshot(path=args.out / f"{name}.png")
         editor.close()
-        if args.movie or args.flock or args.forest:
+        if args.movie or args.flock or args.forest or args.warning:
             movie = browser.new_page(viewport={"width": 960, "height": 490})
             movie.goto(url, wait_until="networkidle")
             movie.wait_for_function("!!window.showGroup")
@@ -141,6 +142,15 @@ def main():
                     "#movie",
                     "n=>showFrame(n*0.4)",
                     99,
+                )
+            if args.warning:
+                movie.evaluate("prepareWarning")
+                animation(
+                    movie,
+                    args.out / "warning.gif",
+                    "#warning",
+                    "n=>showWarning(n)",
+                    222,
                 )
             if args.flock:
                 animation(

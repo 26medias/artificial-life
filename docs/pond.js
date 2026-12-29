@@ -801,10 +801,10 @@
     e.onclick = () => {
       if (!restoring) e.closest("dialog").close();
     };
-  function inspectSight(offset = null) {
+  function inspectSight(offset = null, chase = null) {
     if (!brain || !world || !selected()) return;
     show("eye");
-    SightView.open(brain, world, focus, names, offset);
+    SightView.open(brain, world, focus, names, offset, chase);
   }
   $("look").onclick = () => inspectSight();
   $("about").onclick = $("explain").onclick = () => show("guide");
@@ -1191,6 +1191,9 @@
       choose("light");
       show("lights");
       FireflyView.open(brain, world.seed, reduced, params);
+    } else if (params.has("chase")) {
+      const n = Number(params.get("chase"));
+      inspectSight(Math.abs(n) <= 12 ? n : 12, params);
     } else if (params.has("eye")) {
       const n = Number(params.get("eye"));
       inspectSight(n >= 0 && n <= 12 ? n : 0);

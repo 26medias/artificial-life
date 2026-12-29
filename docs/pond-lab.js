@@ -207,6 +207,7 @@ const PondLab = (() => {
     Life,
     get,
     matches,
+    hit,
     forget,
     compareSteps,
     compare,

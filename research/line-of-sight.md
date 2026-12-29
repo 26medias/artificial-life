@@ -72,6 +72,10 @@ A view of danger can matter far less when something else is visible, even when e
 
 The brain never received a social label. We did not test whether the same effect would occur with a different surface, nor whether an animal could use another as cover. We measured a movement request at one instant. A moving neighbor could steer, block the view again, bump into the animal or intercept the charge. Whether any of this changes who gets bitten requires following the chase.
 
+## What happens next?
+
+[Let both animals move](https://26medias.github.io/artificial-life/vivarium.html?chase=12). Pip’s first request is the same in two copies of pond 87. Give only the newcomer a warning and Pip goes from escaping to getting bitten. The [next experiment](two-swimmers.md) follows both animals through contact.
+
 ## Reproduce
 
 [Individual trials](../results/line-of-sight/trials.json.gz) · [Per-network results](../results/line-of-sight/networks.csv) · [Summary](../results/line-of-sight/summary.json) · [Eye and steering inspection](../docs/pond-sight.js) · [Measurement code](../tools/line_of_sight.cjs)

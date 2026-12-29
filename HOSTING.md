@@ -12,12 +12,13 @@ Start with one creature. At each step, let it observe the scene, ask its brain f
 
 ## Try the kit
 
-The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try fifteen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
+The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try sixteen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
 node examples/pond.cjs        # watch what changes when Pip forgets a bite
 node examples/visitor.cjs     # let a visitor return after feeding or hurting an animal
 node examples/sight.cjs       # remove one surface and ask for the next move again
+node examples/two-swimmers.cjs # follow both animals after copying a warning
 node examples/decision.cjs    # examine a single choice
 node examples/vivarium.cjs    # follow several families
 node examples/family-tree.cjs # export Mica’s four family trees as JSON
@@ -118,6 +119,22 @@ if (report.item) {
 ```
 
 Pass a fourth argument such as `report.item.key` to choose an individual surface. If you omit it, the inspector picks the one with the greatest total steering attention. A dark scene can have no surface to compare. `view.command` is the requested push. `view.heading` is the predicted angle in radians after the next limited turn. The inspector makes no claim about later collisions. The [source trace](docs/surface-eye.js) is separate from the sensory image. Keep the live world and private state untouched until you call the usual step.
+
+## Follow the other animal too
+
+Suppose your game lets one animal pass a warning to another. Look at who takes the next bite. Saving one individual could put a different one in the way. The [two swimmers example](examples/two-swimmers.cjs) compares two copies of one pond. Both contain two swimmers. We give the second swimmer a copy of the first animal’s contact record in one pond only.
+
+```js
+const T = require("./examples/timing.cjs")
+const S = require("./docs/pond-sight.js")
+const P = require("./docs/two-swimmers.js")
+const brain = T.compile(197011)
+const scene = S.encounter(brain)
+const [without, withWarning] = P.pair(scene, 12, brain)
+console.log(without.outcome, withWarning.outcome) // safe first
+```
+
+`12` is the starting angle in eye directions of 5.625° each. The result is `first` if the first swimmer is bitten, `second` if the newcomer is bitten or `safe` if both escape. The `step` counts decisions since the biter appeared, including its aiming period. Try `{ hidden: true }` as the fourth argument to make the second swimmer invisible to the first. The body can still be hit. [Watch both chases](POND.md#who-gets-bitten-if-we-warn-moss) to see the difference.
 
 ## Inspect a decision
 

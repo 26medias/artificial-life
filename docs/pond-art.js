@@ -783,7 +783,13 @@ const PondArt = (() => {
     const h = lerp(last?.hunter, s.hunter, f),
       l = lerp(last?.light, s.light, f);
     for (const b of bodies)
-      wake(c, frames, b, palette(b.id)[0], trace && b.id === focus);
+      wake(
+        c,
+        frames,
+        b,
+        palette(b.id)[0],
+        trace && (b.id === focus || !!opt.pair),
+      );
     for (const fruit of s.fruit) {
       const p = spot(fruit),
         age = time - fruit.born / W.hz;
@@ -925,6 +931,42 @@ const PondArt = (() => {
         !still && (t + b.id * 0.44) % 3.49 < 0.128,
       );
       c.restore();
+      // A side-by-side replay needs both names, including when bodies meet.
+      // Keep headings on opposite sides and mark the exact bite recipient.
+      if (opt.pair) {
+        const { hidden, bitten } = opt.pair;
+        const other = bodies.find((other) => other.id !== b.id);
+        const caught = b.id === bitten;
+        const unseen = hidden && b.id === 2;
+        if (caught || unseen) {
+          c.save();
+          if (unseen && !caught) c.setLineDash([7, 7]);
+          dot(c, p.x, p.y, 38 * zoom, caught ? "#ff705736" : "#5eddf01a");
+          oval(
+            c,
+            p.x,
+            p.y,
+            38 * zoom,
+            38 * zoom,
+            null,
+            caught ? "#ff9773" : "#9be4fe",
+            3.2 * zoom,
+          );
+          c.restore();
+        }
+        tag(
+          v,
+          p,
+          names(b.id),
+          caught ? "#ffac95" : b.id === 1 ? "#ffefca" : "#abe8ff",
+          caught ? "#561a19" : "#103540",
+          b.y < other.y || (b.y === other.y && b.id === 1),
+          34,
+          true,
+          v.k < 0.4,
+        );
+        continue;
+      }
       const feedback = s.events.some(
         (e) =>
           e.body === b.id &&
@@ -938,6 +980,7 @@ const PondArt = (() => {
           tag(v, p, names(focus), "#fff9e6", "#183932", true, (48 * b.r) / 0.2);
       }
     }
+    if (opt.pair) return;
     if (opt.escaped && chosen) {
       const point = spot(chosen);
       tag(v, point, "Safe", "#defa97", "#20412c", point.y > 123, 53, false);

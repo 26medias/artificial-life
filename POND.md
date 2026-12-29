@@ -36,6 +36,18 @@ The ring around Pip has 64 marks. Two of them receive light from the fruit. Each
 
 Attention measures the share of weight the steering network gives each direction. An action can change through several parts of the network, including the way the eye encodes adjacent directions. To test the effect of an object, remove it and ask the whole network again. The [controlled comparison](research/line-of-sight.md) tests two angles on each side of a returning predator. It measures one decision. A turn can take multiple strokes.
 
+### Who gets bitten if we warn Moss?
+
+[**Play two copies of that chase**](https://26medias.github.io/artificial-life/vivarium.html?chase=12). The red biter is aiming at Pip. In both ponds Pip remembers the earlier bite. We give blue Moss a copy of that memory in only one pond.
+
+* With no warning for Moss, both escape. With the warning, **Pip gets bitten**. The slider starts when Moss arrives, after the biter has spent 12 strokes aiming. [Stop at stroke 4](https://26medias.github.io/artificial-life/vivarium.html?chase=12&move=4). Pip starts to move differently. In the pond with the warning, the bodies first touch on stroke 15 and the bite comes on stroke 18.
+* Choose **Hide Moss from Pip**. Moss is still in the water and can still touch Pip. Both escape in both ponds. Seeing the neighbor mattered to that outcome.
+* [**Try a new pond**](https://26medias.github.io/artificial-life/vivarium.html?chase=4&case=46135). Here we introduce Moss earlier, before the biter takes aim. The warning saves Moss. Choose **Farther aside**. Now Moss is bitten only with a warning. These two starting positions come from one of the 256 ponds we measured.
+
+[**Watch a bite switch swimmers**](https://26medias.github.io/artificial-life/vivarium.html?chase=0&case=46002&net=B). Both animals now use brain B. With no warning, Moss is bitten. Give Moss the memory and Pip gets bitten instead. Choose **How often does a warning help?** In the same arrangement, the bite switched swimmers in 81 of 256 ponds. Only three went from a bite to both animals escaping. Choose any result to see a case that produced it. Select it again to see another.
+
+The slider advances both scenes together. Each freezes at its own outcome. The drawings are larger than the bodies used to check contact. The warning is a change we make ourselves. Neither animal has a way to send a message. [How often does a warning help?](research/two-swimmers.md) · [Run without graphics](examples/two-swimmers.cjs)
+
 ## Inside a decision
 
 [Open Pip’s working brain](https://26medias.github.io/artificial-life/brain.html#measurements). The biter has appeared for a second time. Pip gets twelve chances to move while the biter aims. On decision 13 the biter charges. Freeze that instant and try **Hide it**.

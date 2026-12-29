@@ -325,8 +325,8 @@
   #pd-eye .eye-switch button {
     min-height: 36px;
     flex: 1;
-    padding-inline: 5px;
-    font-size: 0.87rem;
+    padding-inline: 3px;
+    font-size: clamp(0.75rem, 3.3vw, 0.87rem);
   }
   #pd-eye .eye-options button {
     font-size: 0.81rem;
@@ -365,5 +365,319 @@
   }
   #pd-eye .pd-links {
     justify-content: center;
+  }
+}
+
+/* A warning is given to one animal. Keep both paths in view together. */
+#pd-eye #chase-intro {
+  margin: -4px 0 14px;
+}
+.chase-scenes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.chase-scenes figure {
+  min-width: 0;
+}
+.chase-scenes figcaption,
+.chase-bar,
+.chase-options,
+.chase-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.chase-scenes figcaption {
+  font-size: 1rem;
+  font-weight: 680;
+  margin-bottom: 7px;
+  gap: 6px;
+}
+.chase-scenes strong {
+  flex: none;
+  padding: 4px 13px;
+  background: #e7eade;
+  border-radius: 100px;
+  font-size: 0.86rem;
+  color: var(--sub);
+}
+.chase-scenes strong[data-result="safe"] {
+  color: #184e2c;
+  background: #d4edb3;
+}
+.chase-scenes strong:is([data-result="first"], [data-result="second"]) {
+  color: #782a22;
+  background: #ffddd0;
+}
+.chase-scenes canvas {
+  width: 100%;
+  display: block;
+  aspect-ratio: 19/12;
+}
+.chase-bar {
+  margin: 13px 0 14px;
+}
+#chase-move {
+  flex: 1;
+  min-width: 50px;
+  margin: 0;
+  touch-action: none;
+}
+#chase-pos {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 4.1em;
+  text-align: right;
+}
+#pd-eye #chase-play {
+  min-width: 92px;
+  min-height: 40px;
+}
+.chase-action {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+#pd-eye #chase-result {
+  margin: 0;
+  font: 540 clamp(1.4rem, 2.3vw, 1.82rem)/1.14 var(--display);
+  letter-spacing: -0.028em;
+}
+#pd-eye #chase-why {
+  margin-top: 5px;
+  line-height: 1.45;
+}
+#chase-next {
+  flex: none;
+}
+.chase-options .eye-options {
+  flex: 1;
+  max-width: 560px;
+}
+.chase-options label {
+  display: flex;
+  align-items: center;
+  min-height: 41px;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+#chase-hide {
+  margin: 0;
+  width: 19px;
+  height: 19px;
+}
+#chase-how,
+#chase-more {
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+  margin-top: 5px;
+}
+#chase-how summary,
+#chase-more summary {
+  cursor: pointer;
+  font-weight: 680;
+  color: var(--pine);
+}
+#pd-eye :is(#chase-how, #chase-more) p {
+  font-size: 0.94rem;
+  margin: 9px 0;
+}
+#chase-how a {
+  font-weight: 630;
+  color: var(--pine);
+  text-decoration: underline;
+}
+@media (max-width: 880px) {
+  .chase-scenes {
+    gap: 10px;
+  }
+  .chase-scenes figcaption {
+    font-size: 0.84rem;
+  }
+  .chase-scenes strong {
+    font-size: 0.8rem;
+    padding: 3px 8px;
+  }
+  .chase-action,
+  .chase-options {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .chase-options {
+    gap: 0;
+  }
+  .chase-options .eye-options {
+    min-width: 100%;
+    margin-bottom: 3px;
+  }
+  .chase-options label {
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 610px) {
+  #pd-eye #chase-intro,
+  #pd-eye #chase-why {
+    font-size: 0.92rem;
+  }
+  #pd-eye #chase-intro {
+    margin: 0 0 10px;
+    line-height: 1.4;
+  }
+  .chase-scenes {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .chase-scenes figcaption {
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+  }
+  .chase-scenes .eye-water {
+    border-radius: 13px;
+  }
+  .chase-scenes canvas {
+    max-height: clamp(150px, 22svh, 219px);
+  }
+  #pd-eye #chase-play {
+    min-width: 73px;
+    padding-inline: 11px;
+    min-height: 37px;
+    font-size: 0.9rem;
+  }
+  .chase-bar {
+    gap: 8px;
+    margin: 9px 0;
+  }
+  .chase-action {
+    padding-top: 10px;
+  }
+  #pd-eye .chase-action .pd-primary {
+    min-height: 40px;
+    width: 100%;
+  }
+  #chase-pos {
+    font-size: 0.82rem;
+  }
+}
+
+#chase-more + #chase-how {
+  margin-top: 0;
+  border-top: 0;
+}
+.chase-filters,
+.chase-cases {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chase-filters label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.95rem;
+  flex: 1;
+  font-weight: 640;
+}
+.chase-filters label:first-child {
+  flex: 0.7;
+}
+.chase-filters select {
+  flex: 1;
+  border: 1px solid #afc9b7;
+  background: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 110px;
+  font-weight: 520;
+}
+#chase-rates {
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 13px;
+  margin: 17px 0 13px;
+  background: #b9c6c2;
+}
+#chase-rates i,
+.chase-cases button {
+  --shade: #226c46;
+}
+#chase-rates i:nth-child(2),
+.chase-cases button:nth-child(2) {
+  --shade: #b53d2e;
+}
+#chase-rates i:nth-child(3),
+.chase-cases button:nth-child(3) {
+  --shade: #664d9c;
+}
+#chase-rates i:nth-child(4),
+.chase-cases button:nth-child(4) {
+  --shade: #526663;
+}
+#chase-rates i {
+  background: var(--shade);
+}
+#chase-more .chase-cases button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 13px;
+  min-height: 78px;
+  background: white;
+  padding: 9px;
+  font-size: 0.92rem;
+}
+#chase-more .chase-cases button:hover:enabled {
+  border-color: var(--shade);
+  background: #eff2e2;
+}
+#chase-more .chase-cases b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 575 24px var(--display);
+  letter-spacing: -0.04em;
+  color: var(--shade);
+}
+.chase-cases b::before {
+  content: "";
+  height: 11px;
+  width: 11px;
+  border-radius: 50%;
+  background: var(--shade);
+}
+#chase-more #chase-swap {
+  padding: 0;
+  min-height: 29px;
+  color: var(--pine);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 880px) {
+  .chase-cases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .chase-filters {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .chase-filters select {
+    flex: none;
+    width: 60%;
+  }
+  .chase-filters label {
+    justify-content: space-between;
+  }
+  #chase-more .chase-cases button {
+    font-size: 0.85rem;
+    padding: 6px;
   }
 }

@@ -794,3 +794,9 @@ A swimmer escapes in all 256 tests. Give its brain four quiet seconds before the
 The same three parts of Pip’s eye see the biter. Move just the blue swimmer and Pip’s request swings from toward the jaws to away from them. In all seven other trained brains, the returning predator had a smaller effect on steering with a visible neighbor than alone. Moving the neighbor farther aside increased the effect in four brains and reduced it in three.
 
 [Study](line-of-sight.md) · [Design](line-of-sight-design.md) · [Move Moss](https://26medias.github.io/artificial-life/vivarium.html?eye=0) · [Measurements](../results/line-of-sight/)
+
+## 122 · Who gets bitten if we warn the second swimmer?
+
+Give one animal a warning and a different animal gets bitten. In 8,960 paired chases, warnings spared the newcomer 320 bites overall. The original swimmer took 193 extra bites. One of the seven trained brains accounted for almost the entire increase. Four brains helped the newcomer on average and three made things worse.
+
+[Study](two-swimmers.md) · [Design](two-swimmers-design.md) · [Run both chases](https://26medias.github.io/artificial-life/vivarium.html?chase=12) · [Measurements](../results/two-swimmers/)

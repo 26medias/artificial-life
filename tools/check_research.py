@@ -26,6 +26,7 @@ with sync_playwright() as driver:
     expect(page.locator(".lineage-feature canvas")).to_be_visible()
     expect(page.locator(".forest-feature img")).to_be_visible()
     expect(page.locator(".forest-feature a[href='again.html']")).to_be_visible()
+    expect(page.locator("#study-122 a[href='vivarium.html?chase=12']")).to_have_count(1)
     expect(page.locator("#study-121 a[href='vivarium.html?eye=0']")).to_have_count(1)
     expect(page.locator("#study-120 a[href='brain.html#signals']")).to_have_count(1)
     expect(page.locator("#study-119 a[href='brain.html#training']")).to_have_count(1)
