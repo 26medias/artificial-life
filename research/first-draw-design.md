@@ -1,5 +1,9 @@
 # How much pushing was present before selection?
 
+[Artificial Life](../README.md) · [Plan 66 in the research log](README.md#66--can-an-animal-discover-a-use-for-a-loose-object) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](abrasion.md)
+
+> A loose disk can scrape food out of the ground. The creature can only turn as it moves forward. If it starts steering into the disk, replaying the same paths without scraping lets us count how much of its diet depended on that push.
+
 This is a follow-up to [selection on a covered surface](abrasion-design.md). Two observations motivate it. The eight final controllers from rough environments performed consistently. Four of the first candidates in the same searches already obtained substantial amounts of food through disk motion. A mean for eight single draws can give a misleading impression of the starting population.
 
 ## Compare with one round of ranking

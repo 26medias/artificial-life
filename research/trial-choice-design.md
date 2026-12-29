@@ -1,5 +1,9 @@
 # Did the organism need a trial of the other motor?
 
+[Artificial Life](../README.md) · [Plan 68 in the research log](README.md#68--can-a-rule-learned-by-a-stationary-feeder-guide-a-moving-animal) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](transfer-choice.md)
+
+> A rooted animal picks a feeding valve. A moving animal picks a steering skill. Both can remember which option they just used and how much they ate. That common experience lets us try the same decision rule in two very different bodies.
+
 In the first two pairs of the [transfer experiment](transfer-choice-design.md) a selector trained in a stationary body had trouble when scraping became useful. Late use of the rough-trained motor stayed below 5% with the original feedback scale, and exceeded 99% when intake readings were divided by two. Can the learner respond to evidence that it fails to collect? Specify this follow-up after those two pairs, before inspecting the remaining six.
 
 ## Create a common history

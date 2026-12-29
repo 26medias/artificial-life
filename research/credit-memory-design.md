@@ -1,5 +1,9 @@
 # Do the previous sensations matter for assigning credit?
 
+[Artificial Life](../README.md) · [Plan 35 in the research log](README.md#35--does-a-sensation-matter-after-it-leaves-short-term-memory) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](credit-memory.md)
+
+> A creature can learn from a gain of energy by adjusting how it moves or how it pumps. Here a fleeting sensation can influence that decision through a longer-lasting internal signal, even when the sensation itself is gone.
+
 The [learning rate study](credit-design.md) tests how organisms assign a reinforcement update to one of two simultaneous commands. The first two leaky fits suggested that updates go to the pump more often after physical contact. This relationship could result from a response to touch alone. It could also arise from context carried over from previous decisions. Use fresh worlds, retain all eight fits, and keep these follow-up tests separate from the original predictions.
 
 ## Change a reading on a recorded life

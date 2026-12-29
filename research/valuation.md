@@ -1,5 +1,9 @@
 # Can selection change what an individual finds reinforcing?
 
+[Artificial Life](../README.md) · [Study 87 in the research log](README.md#87--can-evolution-change-what-counts-as-a-reward) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> A parent that has just provided for a child has less energy and health than a moment ago. If the parent learns from those losses, a successful birth might discourage the very action that made it possible. Could evolution change the lesson?
+
 **Yes, even when every inherited weight starts at zero.** A parent that feeds its newborn loses resources. In 16 of 16 comparisons an inherited weight that could offset that loss rose relative to a copy that could mutate but had no effect. The offset came close to covering the cost in stationary bodies. It more than covered it in moving bodies on the same ground. The consequences for the population were less consistent.
 
 [Design](valuation-design.md) · [Sensing and learning](../alife/neural/motor_history.py) · [Experiment](../alife/experiments/valuation.py) · [Fitted controllers](../results/valuation/policies/) · [Population histories and estimates](../results/valuation/populations/)
@@ -88,3 +92,7 @@ python -m tools.plot_valuation
 ```
 
 For exact regeneration on the original CUDA setup replace `--audit` in the first command that uses it with `--device cuda --graph --reproduce`. In the second use `--device cuda --capture 4 --reproduce`.
+
+---
+
+**Related experiment** · [Can a family benefit from the way its ancestors valued a meal?](lineage-test.md)

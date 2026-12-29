@@ -1,5 +1,9 @@
 # When a creature eats again, does it return to the same place?
 
+[Artificial Life](../README.md) · [Plan 102 in the research log](README.md#102--did-the-animal-go-back-to-the-same-meal) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](tiles.md)
+
+> Picture an orchard repeated in all directions. Finding an apple tree again might mean you found the way back, or simply passed the next tree. We can mark the physical source of each meal without showing those marks to the animal.
+
 [An exploratory heading check](odometry-design.md#exploratory-analysis-after-the-first-four-follow-ups) gave a puzzle. In the development run an individual typically steered back toward its last meal of the nutrient in shorter supply. In the first four follow-ups on the disturbed plane, the average direction was **away** from that endpoint. Some individuals still fed regularly. These worlds wrap around. Moving away from a place can lead back to it.
 
 A periodic world can also be described as an infinite landscape of identical copies. A body walks in a straight line across each edge. It can meet a new copy of a source it has already used. Does the policy rely on this repetition? We specify the following test before running it. All policies come from the [movement study](odometry-design.md). These new worlds test transfer of those policies. We have already seen some of their behavior.

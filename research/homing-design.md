@@ -1,5 +1,9 @@
 # Can the same brain learn to feed without repeating sources?
 
+[Artificial Life](../README.md) · [Plan 104 in the research log](README.md#104--what-if-theres-only-one-place-to-get-each-food) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](homing.md)
+
+> With repeating supplies a straight path might lead to another meal. With only one source of each food the animal may have to turn back. We keep the kind of brain and change where it gets to practice feeding.
+
 In the [self-motion experiment](odometry-design.md), training took place on a surface that wraps around. A body could keep going away from the site of its last meal and reach a new copy of it. In the [supply test](tiles-design.md), nine of the eleven follow-up controllers on the plane had zero mean lower store late in the trial when only the nearest sources remained. A tenth retained very little. One retained almost half a store.
 
 Here we change the training environment. Does a new policy with the same starting weights learn to keep both reserves filled when each nutrient comes from a single fixed place?

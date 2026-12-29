@@ -1,5 +1,9 @@
 # Can one injury teach a moving body to escape?
 
+[Artificial Life](../README.md) · [Study 53 in the research log](README.md#53--is-one-injury-enough-to-learn-to-dodge) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> An animal sees an object coming back after a painful touch. Its eyes measure light. It has to work out motion from the changing picture and use personal experience to tell whether getting hit would be bad.
+
 A surface strikes a stationary body once. We let the body move when the same material comes back from a different direction. This time the body can see only bands of light on its retina. It has to use its own memory to know whether contact helped or hurt.
 
 **After one injury, bodies that processed four images together escaped 85.9% of direct repeat approaches. Bodies that processed one image at a time escaped 24.0%.** Both had working memory. Both made contact every time after a gain. After an injury from a different material, both still made contact more than 99% of the time.
@@ -107,3 +111,7 @@ Retrain in a separate directory using the frozen eyes and rerun the evaluation. 
 python -m alife.experiments.escape --device cuda --graph --resume
 python -m alife.experiments.evaluate_escape --device cuda --resume
 ```
+
+---
+
+**Related experiment** · [Which memory tells a creature to dodge?](recall.md)

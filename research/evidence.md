@@ -1,5 +1,9 @@
 # Six contacts changed which sensory cue predicted injury
 
+[Artificial Life](../README.md) · [Study 45 in the research log](README.md#45--is-it-the-color-or-the-speed-that-predicts-injury) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Something that looked bright and moved fast caused an injury. Which detail should the animal pay attention to next time? Here each animal can keep track of how well different clues predicted the outcomes of its own encounters.
+
 [Design and pilot](evidence-design.md) · [Fitted projections](../results/evidence/policies/) · [All forecasts by fit and condition](../results/evidence/evaluation/) · [One pair of lives](../examples/evidence.py)
 
 A fast surface helped two individuals on their first contact. Six contacts later they saw that same surface moving slowly. In a [worked example](../examples/evidence.py), one gave it a **96%** chance of helping again. The other gave it **1.3%**. Their projections, current visual readings, earlier gains and injuries were identical. Two encounters in the middle of their lives had occurred in a different order.
@@ -83,3 +87,7 @@ python -m tools.plot_evidence --root runs/evidence-eval
 ```
 
 The first three commands use the published CPU fits. The last three train from scratch in `runs`, evaluate and plot. Plotting requires Matplotlib. The exact audit uses the recorded software environment and two CPU threads.
+
+---
+
+**Related experiment** · [Can we change a decision by swapping what two animals trust?](anticipation.md)

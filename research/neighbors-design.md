@@ -1,5 +1,9 @@
 # Do residents travel together when they can see each other?
 
+[Artificial Life](../README.md) · [Plan 62 in the research log](README.md#62--can-animals-form-an-apparent-flock-without-ever-meeting) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](neighbors.md)
+
+> Several animals move in the same direction. Are they reacting to one another, or to something drifting past all of them? Simulations let us overlay paths from separate worlds whose occupants could never have met.
+
 The [population study](residents.md) rewarded individual contact outcomes and charged for movement. No optimization target specified where another resident should be, how far away it should stay or which direction it should travel. We can ask if the learned response to ordinary images brings bodies together and keeps them moving in the same direction.
 
 This study was planned after the competition results. It uses the existing eight population-trained motors that had visible neighbors and the eight earlier versions trained alone. Each retains a temporal eye, recurrent state, private contact memory and internal signals. The weights stay fixed and newborns start with empty memories. This tests an outcome of training, with no new selection on movement.

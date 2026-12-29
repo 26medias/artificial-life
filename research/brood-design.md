@@ -1,5 +1,9 @@
 # Can the capacity to learn arise in a reproducing population?
 
+[Artificial Life](../README.md) · [Plan 84 in the research log](README.md#84--can-selection-switch-on-learning) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](brood.md)
+
+> The founders can remember their meals. A second ability, changing how often they repeat a movement, starts switched off. Children inherit a number that can turn up that kind of learning. We watch what happens through actual births and deaths.
+
 A [trained controller](hunger-design.md) can associate what a material looks like with its effect. That association belongs to the individual. In the [motor history study](motor-history-design.md) a second form of memory can change an individual's preferences from its own experience. We chose the next question after seeing the first three 192-step trials and earlier transfer measurements for a fourth controller. Can the strength and sign of this second kind of learning evolve from zero while individuals are born and die?
 
 ## What a newborn gets

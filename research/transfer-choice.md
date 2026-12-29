@@ -1,5 +1,9 @@
 # Can a rule for choosing how to feed transfer to a different body?
 
+[Artificial Life](../README.md) · [Study 68 in the research log](README.md#68--can-a-rule-learned-by-a-stationary-feeder-guide-a-moving-animal) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> A rooted animal picks a feeding valve. A moving animal picks a steering skill. Both can remember which option they just used and how much they ate. That common experience lets us try the same decision rule in two very different bodies.
+
 A stationary organism opens a valve every tick. A moving one chooses a steering network every 32 ticks. We trained a rule for choosing a valve, froze the weights and tried it in the moving body. The two bodies share a way to report which option they used and how much they ate. They have different senses, motors, worlds and numbers of options.
 
 **The network with accumulating signals lost 21.18 food units to the mobile body's private learner.** A simpler network using three recent decisions beat the best fixed motor by 3.85 units. The first network could often use new evidence once it got some. In a separate test, 785 of 1,536 bodies went twelve decisions without trying a newly useful motor.
@@ -108,3 +112,7 @@ python -m alife.experiments.transfer_choice
 python -m alife.experiments.evaluate_transfer_choice --device cuda --capture 4
 python -m alife.experiments.trial_choice
 ```
+
+---
+
+**Related experiment** · [Could a stationary feeder teach a moving animal to explore?](mobile-trials.md)

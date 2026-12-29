@@ -1,5 +1,9 @@
 # Private learning under changing consequences
 
+[Artificial Life](../README.md) · [Study 03 in the research log](README.md#03--can-a-private-experience-change-a-later-choice) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Each simulated animal has a choice of things to taste. Appearance gives it a way to recognize a material, but only a taste reveals the consequences. This strips away the problem of moving so we can study what a single life teaches the brain.
+
 ## Question and design
 
 Can a controller learn from the consequences of its actions in a single life, then revise its behavior when the same materials have different effects? Which private mechanisms does that behavior actually depend on? Does a modular design outperform a recurrent alternative with a similar number of trainable parameters?
@@ -146,3 +150,7 @@ python tools/plot_adaptation.py runs/learning.json --out runs/learning.png
 ```
 
 The [evaluation data](../results/adaptation/learning.json) include every seed's learning curve, the effect of each intervention, per-step scores and probe contrasts. Models use the [site controller](../alife/neural/sites.py), [regulation](../alife/neural/regulation.py), [private memory](../alife/neural/memory.py) and [material sampling assay](../alife/habitats/sampling.py). The benchmark's optimized path and the ordinary engine agree on observations, sampled actions, internal signals, outcomes and accumulated balances in the parity test.
+
+---
+
+**Related experiment** · [Is a bigger memory always better?](retention.md)

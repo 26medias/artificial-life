@@ -1,5 +1,9 @@
 # Can a preference outlast the only individual that received feedback?
 
+[Artificial Life](../README.md) · [Plan 41 in the research log](README.md#41--how-far-can-a-food-preference-travel) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](chains.md)
+
+> One animal chooses what to eat while another watches the supplies change. The observer then takes its place and a new observer arrives. Only the very first animal feels the effects of the meals. How could we tell whether a preference still carries useful information?
+
 An [observer can acquire a useful preference](observation.md) through the visible depletion of a shared store. What information can reach another individual after **16 transfers** if taste is no longer informative?
 
 ## Make two histories of each world

@@ -1,5 +1,9 @@
 # Do bodies follow others onto ground that is easier to eat from?
 
+[Artificial Life](../README.md) · [Study 75 in the research log](README.md#75--are-animals-following-each-others-tracks-to-find-food) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> Imagine following another animal across a crust of soil. Its footsteps may expose food. Eating from the openings could be a lucky accident, so we measure both the food those openings supply and how often an animal reaches fresh tracks.
+
 **They made extensive use of earlier work by others. Evidence for following a fresh track was weaker.** With a lethal hunter, 40.3% of the food eaten by the ordinary group depended on someone else having opened the ground earlier. Allowing that benefit increased the survival advantage of accurate peer motion by an estimated 2.85 steps. One of the seven follow-up searches accounted for much of that difference.
 
 [Design](openings-design.md) · [All eight comparisons](../results/openings/summary.json) · [Per-world measurements](../results/openings/) · [Surface accounting](../alife/habitats/openings.py)
@@ -79,3 +83,7 @@ python -m tools.plot_openings
 ```
 
 The audit checks policy and hunter identities, the meal decomposition, population and resource accounts, paired differences and intervals. To rerun the physics with PyTorch 2.7.1 and CUDA 12.6 use `python -m alife.experiments.openings --device cuda --out results/openings --reproduce`. This also compares the lethal shared trials with the original habitat. Omit `--out results/openings --reproduce` to write a fresh set under `runs/`.
+
+---
+
+**Related experiment** · [Do the families that survive longest flock more?](turnover.md)

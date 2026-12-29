@@ -1,5 +1,9 @@
 # Can two survival pressures favor sustained travel together?
 
+[Artificial Life](../README.md) · [Study 65 in the research log](README.md#65--what-makes-a-flock-form) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A grazer needs energy and can also be caught by a hunter. We give fourteen grazers one shared way of steering and select groups for time alive. Separately we watch for a traveling flock when the hunter is gone.
+
 [**Try it with fourteen live swimmers**](https://26medias.github.io/artificial-life/flock.html) · [How to read their movement](../FLOCKING.md) · [Glossary](../GLOSSARY.md)
 
 **Yes, in a search for one controller shared by a group.** After selection for time alive under both hunger and pursuit, 14 bodies traveled close together in the same direction on 53.65% of measured steps in a separate test without a hunter. Selection under either pressure alone gave less than .01% on average. Scrambling the motion seen on other bodies abolished the behavior. The same group could still feel the ground and the effects of its neighbors on it.
@@ -120,3 +124,7 @@ python -m alife.experiments.apparent_turn --root runs/pressures
 ```
 
 The [next experiment](mixed-travel.md) removes the assumption of shared weights. Individuals must pay for their own young while other families use the same ground.
+
+---
+
+**Related experiment** · [Do the families that survive longest flock more?](turnover.md)

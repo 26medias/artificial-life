@@ -1,5 +1,9 @@
 # When unfamiliar surfaces share a memory
 
+[Artificial Life](../README.md) · [Study 23 in the research log](README.md#23--why-might-a-creature-mistake-a-stranger-for-a-familiar-visitor) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Two unfamiliar surfaces may leave similar patterns in a creature’s brain. A memory meant for one can overwrite a lesson about the other. Here we can follow exactly which record each encounter changes.
+
 In the [internal signal study](appraisal.md) we held two regulatory concentrations constant throughout training and testing. The resulting organisms still reacted differently to unfamiliar surfaces after one injury. Their only remaining route from the past to an action was a four-entry store of individual experiences.
 
 The key was **which experiences counted as similar**. After one contact, 92.3% of independent new sensory readings were close enough to overwrite its record. Substituting another network's encoder for memory alone brought that fraction down to 0.77%. The organism still recognized the original surface.
@@ -74,3 +78,7 @@ python -m tools.plot_addressing
 ```
 
 The first command verifies the block statistics, actions, outcomes and walker measurements for all eight sets including the pilot. The second reads [frozen weights](../results/appraisal/policies/) and writes new measurements to `runs/addressing`.
+
+---
+
+**Related experiment** · [Can evolution change what looks familiar?](recognition.md)

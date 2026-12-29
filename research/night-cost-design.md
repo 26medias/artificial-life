@@ -1,5 +1,9 @@
 # Why can an acquired association cost a lineage time alive?
 
+[Artificial Life](../README.md) · [Plan 63 in the research log](README.md#63--does-learning-to-connect-sight-and-smell-help-a-family-survive) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](daylight.md)
+
+> Imagine learning to recognize a meal by smell during the day and relying on that skill at night. In a crowd, a mix of different odors can be misleading. Families with and without this ability compete over several days.
+
 In [day and night populations](daylight-design.md) the lineage able to link sight and smell made about 173 more movements per 1,000 decisions after dark. Its share of time lived was 46.5%. We designed this experiment after seeing those results. The question is whether the disadvantage depends on movement price and how much comes from the decision to move.
 
 ## Price after dark

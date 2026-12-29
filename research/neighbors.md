@@ -1,5 +1,9 @@
 # Do residents travel together when they can see each other?
 
+[Artificial Life](../README.md) · [Study 62 in the research log](README.md#62--can-animals-form-an-apparent-flock-without-ever-meeting) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> Several animals move in the same direction. Are they reacting to one another, or to something drifting past all of them? Simulations let us overlay paths from separate worlds whose occupants could never have met.
+
 **All seven follow-up controllers aligned less when they could see their neighbors.** Sustained travel by three adults occurred in 24 of 896 worlds with visible bodies and 273 of 896 with transparent bodies. Visible populations nevertheless accumulated an extra 80 resident ticks per world.
 
 Even bodies that lived alone appeared to form traveling groups when their separate environments offered similar materials. Regrouping **the same recorded paths** across unrelated environments brought local alignment back to chance. These controllers respond to their neighbors. The results give little support to flocking as their survival strategy.
@@ -135,3 +139,7 @@ python -m tools.plot_neighbors --root runs/neighbors
 ```
 
 [Use the movement analysis in a different habitat](../FRAMEWORK.md#measure-movement-across-births-and-deaths) · [Check overlap, identity changes and the intervention](../tests/test_neighbors.py) · [Verify that a harvest stays private](../tests/test_overlays.py)
+
+---
+
+**Related experiment** · [What makes a flock form?](pressures.md)

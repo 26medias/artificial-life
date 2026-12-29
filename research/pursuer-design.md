@@ -1,5 +1,9 @@
 # Does withdrawing after injury keep an organism alive?
 
+[Artificial Life](../README.md) · [Plan 25 in the research log](README.md#25--does-withdrawing-after-injury-keep-an-organism-alive) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](pursuer.md)
+
+> A thrown object keeps going when you dodge. A hunter can turn and try again. Here the animal learns from a first injury, and we can measure both its first reaction and the time until it gets caught.
+
 The first [avoidance study](approach.md) used surfaces that followed straight paths and disappeared on contact. In the [motion study](motion-design.md) their speed could determine the effect of contact. A mobile organism that takes energy can turn, catch up and take more. Can a response learned in the first world help the body survive in the second?
 
 ## A physical encounter

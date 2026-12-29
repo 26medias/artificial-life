@@ -1,5 +1,9 @@
 # Can an injury teach a moving body when to risk another one?
 
+[Artificial Life](../README.md) · [Study 88 in the research log](README.md#88--can-hunger-make-a-moving-animal-risk-another-injury) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> The animal needs both energy and health to survive. A meal can replenish the first while using up the second. We give two copies the same memory of an injury, then set one close to starvation and the other close to death from another wound.
+
 **After one injury, a hungry body made contact again in 83.73% of trials. A vulnerable copy did so in 9.36%.** Hunger also made the body pursue harmless meals more often. Accounting for that difference leaves an extra **50.38 percentage points** of sensitivity to need after injury. The effect nearly disappeared when the motor system could no longer read the contact record.
 
 [Design and development](risk-design.md) · [Replay the split](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11) · [Brain](../alife/neural/risk.py) · [Physical world](../alife/habitats/risk.py) · [Data for every trial](../results/risk/evaluation/)
@@ -85,3 +89,7 @@ python -m tools.plot_risk
 ```
 
 On the original CUDA setup use `--device cuda --graph --reproduce` in place of the first `--audit` and `--device cuda --reproduce` for the second. Commands for the pilot and CPU replay appear in the [design](risk-design.md).
+
+---
+
+**Related experiment** · [How long does a creature keep acting hungry after a meal?](after-hunger.md)

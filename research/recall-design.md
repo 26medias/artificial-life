@@ -1,5 +1,9 @@
 # Which private memory carries a learned escape?
 
+[Artificial Life](../README.md) · [Plan 77 in the research log](README.md#77--which-memory-tells-a-creature-to-dodge) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](recall.md)
+
+> An animal gets hurt. Its next dodge could come from the memory of that object, a change in its body or a general tendency to move after injury. In a simulation we can give a healthy copy just one piece of the injured animal’s past.
+
 One injury can change how a body reacts when the same material returns. [Removing both kinds of association](escape.md) abolished the response. [Changing the regulatory signals](aftereffect.md) had a small average effect on a later decision about a new material. What happens if the organism remembers a gain in one part of its brain and an injury in another?
 
 We previously [exchanged four kinds of private state](priors.md#swap-parts-of-two-memories) in a body that could sense motion and proximity directly. Its contact records usually carried the effect of a familiar encounter. Here the body must derive motion from a sequence of spectral images. The motor, body and training experience also differ. We can test for a similar division of labor across these controllers. We cannot attribute a difference solely to the sensors.

@@ -1,5 +1,9 @@
 # Can memory take over when internal regulation is unavailable?
 
+[Artificial Life](../README.md) · [Plan 23 in the research log](README.md#23--why-might-a-creature-mistake-a-stranger-for-a-familiar-visitor) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](addressing.md)
+
+> Two unfamiliar surfaces may leave similar patterns in a creature’s brain. A memory meant for one can overwrite a lesson about the other. Here we can follow exactly which record each encounter changes.
+
 In a [pilot for the internal signal experiment](appraisal-design.md), a controller with constant concentrations still tended to refuse an unfamiliar material after an injury. The four-entry associative store is its only path from the past to action. Its retrieval strength averaged about .53 on novel images after one experience, compared with .005 in a pilot that could adjust its concentrations. A store meant to distinguish contacts might provide a second way to estimate the general prospects of an encounter.
 
 One of the main training seeds (108007) has since been inspected in the [spatial transfer](foraging-design.md). Its fixed controller performed poorly there relative to the regulated versions. The regularity of physical sites might make it costly to treat unrelated marks alike. Use that seed for implementation checks and report its results separately. Use the seven other prespecified appraisal seeds for the main comparisons. No additional fits or exclusions.

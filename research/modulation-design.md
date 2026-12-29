@@ -1,5 +1,9 @@
 # Can private physiology regulate the persistence of an association?
 
+[Artificial Life](../README.md) · [Plan 08 in the research log](README.md#08--when-should-a-creature-stop-trusting-old-memories) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](modulation.md)
+
+> One bad meal might be an exception. It might also mean that the whole food supply has changed. Here a small network inside the animal can turn down the influence of older encounters after a surprise.
+
 [Retention experiments](retention.md) found that durable memory can improve benefit while prolonging mistakes in a changing world. In the original [learning study](adaptation.md) suppressing the endogenous regulation pathway barely changed the score. We now give a small, separately trained network a specific opportunity to affect behavior through a private store. We ask whether temporal accumulation adds anything over direct neural signaling.
 
 ## Design before training

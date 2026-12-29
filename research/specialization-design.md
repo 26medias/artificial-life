@@ -1,5 +1,9 @@
 # Does a lineage benefit from training with the same optics it will use?
 
+[Artificial Life](../README.md) · [Plan 56 in the research log](README.md#56--does-training-with-visible-neighbors-help-in-a-crowd) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](residents.md)
+
+> Neighbors can be moving shapes or dark gaps that block the view. We can train brains in either kind of crowd and then let families compete. An advantage could come from being used to the view at test.
+
 The [original population experiment](residents-design.md) compared training with other bodies visible or dark, then gave every competing resident ordinary eyes. Of seven follow-up pairs of controllers, four favored visible training and three favored dark training. The mean normalized advantage was +.045 (95% interval −.010 to +.104). Both groups had experienced occlusion. Only one encountered familiar optics in competition.
 
 This extension was specified **after** measuring the original eight pairs. Keep all original results separate. Repeat population training and compare the same lineages under both conditions.

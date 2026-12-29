@@ -1,5 +1,9 @@
 # Can a body find its way back between grid points?
 
+[Artificial Life](../README.md) · [Plan 99 in the research log](README.md#99--can-an-animal-find-food-again-when-it-can-land-anywhere) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](wayfinding.md)
+
+> On a grid a creature can step back onto exactly the same spot. On open ground a small disturbance can leave it nearby with a slightly different sensation. We ask how often it can keep two nutrients supplied when there are no fixed squares.
+
 In the [exploration experiment](exploration-design.md) a movement on a plane takes the body from one cell center to another. The sensory record for a position can match almost exactly on return. What happens when the same fitted regulator and the same empty memory enter a continuous space? Does it help if the sensation tracks the actual position?
 
 Specify this before running these habitats. The first development regulator has already been examined on the earlier plane, volume and network. The next regulator is in training. Use development fit 217101 for implementation and show it separately. Keep all eleven later fits 217102–217112 in their original order. No fitting or selection on the continuous worlds.

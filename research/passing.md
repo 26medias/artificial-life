@@ -1,5 +1,9 @@
 # A dodge that works head-on can fail from the side
 
+[Artificial Life](../README.md) · [Study 57 in the research log](README.md#57--can-a-good-dodge-put-an-animal-in-harms-way) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> A dodge that works against a direct hit might steer an animal into the path of something that would have missed. We use the same familiar object and shift the line of approach a little to the left or right.
+
 Two controllers had avoided every direct return after injury. When we moved the path just outside the body, **one controller steered into 503 of 512 passes on one side and none on the other**. The second hit all 512 on the opposite side. In all these trials a body that stayed still would have been safe.
 
 We chose those two controllers because of their [earlier results](escape.md#when-escape-fails). The other six four-image controllers had **zero injuries in 6,144 such passes**. This difference is a reason to inspect individual policies before drawing conclusions from an average.
@@ -66,3 +70,7 @@ python -m alife.experiments.passing --device cuda --resume
 ```
 
 The last command writes a new experiment under `runs/passing`. We independently ran both eyes for seeds 161029 and 161049 on CPU. All 360,448 branch records agreed with CUDA on the tick of contact or its absence. Stored initial motor measurements differed by at most .00001. Run that check on a separate output directory with `--device cpu --seeds 161029 161049`.
+
+---
+
+**Related experiment** · [Which memory tells a creature to dodge?](recall.md)

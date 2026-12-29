@@ -1,5 +1,9 @@
 # Does a useful neural regulator spread through a population?
 
+[Artificial Life](../README.md) · [Plan 29 in the research log](README.md#29--would-the-ability-to-adjust-forgetting-spread) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](gate-selection.md)
+
+> Suppose a brain already has a way to adjust how quickly an animal forgets. Here a child can inherit access to it. We ask both whether a population lasts and whether the ability spreads when families compete.
+
 The [individual study](consolidation-design.md) fits secretion and readout weights from energy intake in well-funded solitary lives. In the first of eight matched fits, the fixed-kinetics regulator outperformed the best tested constant retention on the equal mixture of stable and turned motors. The direct neural output performed a little better still. Those bodies had time to learn before a change and never had to feed offspring. The first results were available when this population test was designed. No competitive trials with the trained regulators have yet been run.
 
 The [earlier population experiment](learning-ecology.md) showed why the distinction matters. The mean inherited rate diverged in two different worlds, but the same lineage still won direct competition in both. A reproductive payment also creates a large negative signal in the parent's learning rule.

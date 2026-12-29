@@ -1,5 +1,9 @@
 # Where does recall break down after a day in a crowd?
 
+[Artificial Life](../README.md) · [Plan 63 in the research log](README.md#63--does-learning-to-connect-sight-and-smell-help-a-family-survive) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](daylight.md)
+
+> Imagine learning to recognize a meal by smell during the day and relying on that skill at night. In a crowd, a mix of different odors can be misleading. Families with and without this ability compete over several days.
+
 The [population test](daylight-design.md) asks if a lineage benefits from an acquired link. Early runs suggested the link changed decisions even when the lineage lost ground. This follow-up uses new worlds and was specified after observing those early runs.
 
 Start all eight controllers in 128 new worlds each with the standard seven releases. Use seeds 173201 through 173208. All residents can learn. Stop the population at the first dusk, after 48 daylight ticks. Copy the state of every living body, including newborns and individuals without contacts.

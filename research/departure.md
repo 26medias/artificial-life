@@ -1,5 +1,9 @@
 # Does a body need to notice a change before trying another action?
 
+[Artificial Life](../README.md) · [Study 69 in the research log](README.md#69--how-would-you-know-its-time-to-try-something-new) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Imagine your usual meal gets smaller. That gives you a reason to try something else. Now imagine the food you never eat has improved. Could your usual meal tell you that? Here we watch how long it takes an animal to try the alternative.
+
 When scraping stopped exposing food, the probability of trying the other motor within twelve decisions rose from **0.25% to nearly 100%**. When scraping *started* exposing food, it went from **42.74% to 43.00%**. A change that hurts an established routine can announce itself through a smaller meal. A new opportunity for a different routine may give very little warning.
 
 [Design](departure-design.md) · [Transfer study](transfer-choice.md) · [Measurements](../results/departure/summary.json) · [First departure calculation](../alife/analysis/departure.py)
@@ -86,3 +90,7 @@ python -m unittest tests.test_departure tests.test_first_use
 The [implementation](../alife/experiments/first_use.py) stores option probabilities followed by executed index, report and actual meal for each body at every decision. Both possible futures begin from one physical checkpoint. The [analysis helper](../alife/analysis/departure.py) accepts any number of discrete options. The probability calculation uses continuous uniform interval widths with the stored cumulative boundaries. The exact draw check uses the simulator's own finite precision.
 
 A second CPU simulation reproduced all stored histories and the summary for all eight fits. Both runs used the same checkpoints and random draws. This checks repeatability and adds no independent observations.
+
+---
+
+**Related experiment** · [Can evolution favor trying a poor option again?](prospecting.md)

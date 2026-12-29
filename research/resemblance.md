@@ -1,5 +1,9 @@
 # A learned preference can select for lookalikes
 
+[Artificial Life](../README.md) · [Study 37 in the research log](README.md#37--can-a-harmful-organism-evolve-to-look-inviting) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A creature approaches a familiar marking because it previously led to a gain. A second kind of creature can profit from those encounters. Here its descendants can inherit changes to how they look.
+
 A navigator encounters two beneficial surfaces. After contact with them, it tends to withdraw from a new appearance. A third, harmful surface has an inherited marking. If it makes contact, it has a better chance of leaving descendants.
 
 After 128 generations, the descendants made contact in **30.42%** of fresh lives. Descendants from random parent sampling made contact in **.25%**. When the first two surfaces carried a different population's marking, that gap almost vanished.
@@ -77,3 +81,7 @@ python -m tools.plot_resemblance --root runs/resemblance/evaluation
 The [selection archive](../results/resemblance/selection/) records every contact used for selection. The CPU audit reconstructs the genetic trajectories from those contacts, compares all final inherited vectors, checks the observer and source hashes and recalculates the paired summary. It does not repeat the physical encounters. The [test archive](../results/resemblance/evaluation/) includes the separate observations in fresh lives. Plotting requires Matplotlib and NumPy.
 
 [Which populations eventually evolved similar markings?](discovery.md)
+
+---
+
+**Related experiment** · [Why did lookalikes evolve in only some populations?](discovery.md)

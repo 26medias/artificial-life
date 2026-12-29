@@ -1,5 +1,9 @@
 # After an unexpected injury, should older evidence still count?
 
+[Artificial Life](../README.md) · [Study 08 in the research log](README.md#08--when-should-a-creature-stop-trusting-old-memories) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> One bad meal might be an exception. It might also mean that the whole food supply has changed. Here a small network inside the animal can turn down the influence of older encounters after a surprise.
+
 [Design](modulation-design.md) · [Weights and learning curves](../results/modulation/policies/) · [Evaluation](../results/modulation/summary.json) · [Regulator](../alife/neural/modulation.py)
 
 **After seven benefits, an unexpected injury caused a learned controller to multiply older memory weights by 0.028. An unexpected benefit after seven injuries left them at 0.998.** No training target specified that asymmetry. It helped when many consequences changed together. If just two materials switched, preserving more evidence worked better.
@@ -123,3 +127,7 @@ python -m alife.experiments.level_control --device cuda
 python -m tools.audit_modulation results/modulation/extended --earlier results/modulation/policies
 MPLBACKEND=Agg python tools/plot_levels.py
 ```
+
+---
+
+**Related experiment** · [When should an animal let go of a memory?](revision.md)

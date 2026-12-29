@@ -1,5 +1,9 @@
 # Can one population's experience shape another's appearance?
 
+[Artificial Life](../README.md) · [Plan 37 in the research log](README.md#37--can-a-harmful-organism-evolve-to-look-inviting) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](resemblance.md)
+
+> A creature approaches a familiar marking because it previously led to a gain. A second kind of creature can profit from those encounters. Here its descendants can inherit changes to how they look.
+
 In a [moving crowd](markings.md), a trained navigator used memories of surface markings to approach particular bodies. If physical contact enables another population to reproduce, can that learned response select for resemblance to a beneficial surface? No parent choice in this experiment will use visual similarity, motor commands or the navigator's internal state.
 
 ## Selection

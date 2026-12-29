@@ -1,5 +1,9 @@
 # Can using the ground change which collective movement survives?
 
+[Artificial Life](../README.md) · [Study 43 in the research log](README.md#43--does-sharing-a-feeding-ground-bring-animals-together) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> Picture a layer of grass that has to be pressed down to reach food underneath. Going where another grazer has been might save work, or its meal might have left the patch empty. What kind of group movement would pay off?
+
 **The groups that survived longest stayed close and rarely traveled in alignment.** With both ground sensing and vision, their mean nearest distance was below .35 on 99.75% of measured ticks. They met the full criterion for close collective travel on just **5 of 196,608**. Despite this, access to the ground opened by others accounted for 42% of their mean intake on the same recorded paths.
 
 [Watch identical controllers on two surfaces](https://26medias.github.io/artificial-life/inspect.html?record=grazing-transfer.json) · [Protocol and pilot](grazing-design.md) · [Controllers](../results/grazing/policies/) · [Measurements](../results/grazing/evaluation/) · [Stricter physics](../results/grazing/strict/)
@@ -114,3 +118,7 @@ python -m alife.experiments.evaluate_grazing --device cuda --root runs/grazing -
 ```
 
 The [pressure rule](../alife/spatial/cover.py), [body and senses](../alife/habitats/grazing.py), [contact replay](../alife/analysis/extraction.py) and [travel test](../alife/analysis/travel.py) are separate modules. The search and evaluation also support `--device cpu`.
+
+---
+
+**Related experiment** · [Are animals following each other’s tracks to find food?](openings.md)

@@ -10,17 +10,40 @@
     topic = $("topic"),
     clear = $("clear");
   const url = new URL(location.href);
-  const flocking = "6 18 42 43 44 62 65 70 72 74 75";
-  const endocrine = "8 12 20 23 28 29 34 35 47 53 55 64 77";
+  const flocking = "6 18 42 43 44 62 65 70 72 74 75 82";
+  const endocrine = "8 12 20 23 28 29 34 35 47 53 55 64 77 78 79 80 88 89 92";
+  const navigation = "21 94 95 96 97 98 99 100 102 104 108";
+  const avoidance = "9 10 13 20 25 46 53 55 57 59 77 88 89 101 103 105 107";
   const terms = {
     flocking,
     flock: flocking,
-    fear: "9 10 13 20 25 46 53 55 57 59 77",
+    fear: avoidance,
+    avoidance,
+    predator: "6 18 25 42 65 70 72 74 75 82",
+    schooling: flocking,
+    navigation,
+    route: navigation,
+    routes: navigation,
+    homing: navigation,
+    odometry: "100 102 104 108",
+    imitation: "40 41 101 103",
+    recognition: "23 24 36 58 77 105 107",
+    observation: "40 41 101 103",
+    tool: "66 67 68 69 73 76",
+    tools: "66 67 68 69 73 76",
+    npc: "9 36 77 88 107",
+    player: "107",
+    pip: "88 89 90 93 105 106 107",
+    forgetting: "7 8 26 27 28 29 47 48 49 50",
+    genes: "5 11 15 16 24 27 29 32 37 38 71 74 84 85 87 91 92 105 106",
+    encoder: "2 51 52 53 58 88",
+    embedding: "2 23 51 52 53 58 88",
+    pca: "2",
     endocrine,
     hormones: endocrine,
     hormone: endocrine,
     mimicry: "37 38 39",
-    communication: "14 15 16 17 19 22 40 41",
+    communication: "14 15 16 17 19 22 40 41 101 103",
     rl: "14 26 27 28 29 30 34 35 46 53 67 68",
     vision:
       "2 6 9 13 18 25 36 37 38 39 42 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 70 72 74 75 77",

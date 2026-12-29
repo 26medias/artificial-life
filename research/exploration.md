@@ -1,5 +1,9 @@
 # Can a body learn when to leave a familiar route?
 
+[Artificial Life](../README.md) · [Study 98 in the research log](README.md#98--can-an-animal-learn-when-to-leave-a-familiar-route) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> An animal following a familiar route can choose to take a random step instead. When is exploring worth the detour? We can swap schedules among animals while keeping the same total amount of exploration in the population.
+
 **Timing helped. A fixed exploration rate was still competitive.** On a plane with distinct textures, the lower of two nutrient stores averaged **59.25%** of capacity when the learner chose when to try a random movement. Giving each individual another's schedule reduced that to **54.89%**. A fixed one-in-four chance of choosing at random gave **60.51%**.
 
 [Design](exploration-design.md) · [Regulator and motor](../alife/neural/exploration.py) · [Fitted networks](../results/exploration/policies/) · [Individual histories and estimates](../results/exploration/evaluation/)
@@ -83,3 +87,7 @@ python -m tools.plot_exploration
 ```
 
 For exact regeneration on the original CUDA setup use `--device cuda --graph --reproduce` instead of the first `--audit` and `--device cuda --capture 4 --reproduce` instead of the second.
+
+---
+
+**Related experiment** · [Can an animal find food again when it can land anywhere?](wayfinding.md)

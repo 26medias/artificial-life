@@ -1,5 +1,9 @@
 # How much can one success change a life?
 
+[Artificial Life](../README.md) · [Study 33 in the research log](README.md#33--can-a-single-early-exchange-change-a-later-habit) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> Two copies of an animal make the same attempt to take energy from a neighbor. In one copy the pump jams on that occasion. We can now follow how one piece of luck affects later habits.
+
 Let a body try to withdraw energy from another. Make two copies of the world just as it acts. In one copy the pump works. In the other it jams for a single decision. Both bodies keep learning alongside four neighbors.
 
 **A thousand decisions later, one success still influenced how often the body tried again.** When shown the same contact scene, the successful group tried with a mean probability of 63.8%, against 54.9% for the blocked group. An intervention on a single reading of the body's reserves reproduced most of that difference. We found little evidence for a lasting advantage in net energy.
@@ -71,3 +75,7 @@ MPLBACKEND=Agg python -m tools.plot_first_exchange
 The eight GPU batches used independent seeds for discovery and continuation. The [event recorder](../alife/analysis/events.py) collects the first qualifying transition separately for each world and starts all four continuations with a common new clock and random stream. A continuation is a new future, even for the unchanged branch. All six bodies update on every subsequent step. The event archive stores the original world and tick, counterpart, pump commands, both possible changes in reserves, probes and eight windows of free activity for each qualifying life.
 
 Brackets give pointwise 95% percentile intervals from 8,192 resamples of whole qualifying worlds within each role, paired across branches, times and outcomes. They describe sampling variation in this environment. Secondary comparisons are exploratory. The archive audit checks event roles, transfer magnitudes, accounting identities, probe bounds, equality at the first update for matched readings and reproducibility of the summary. Testing the physical intervention itself requires simulation.
+
+---
+
+**Related experiment** · [Can an animal keep a habit when it meets strangers?](individuality.md)

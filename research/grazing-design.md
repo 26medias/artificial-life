@@ -1,5 +1,9 @@
 # Can using the ground change which collective movement survives?
 
+[Artificial Life](../README.md) · [Plan 43 in the research log](README.md#43--does-sharing-a-feeding-ground-bring-animals-together) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](grazing.md)
+
+> Picture a layer of grass that has to be pressed down to reach food underneath. Going where another grazer has been might save work, or its meal might have left the patch empty. What kind of group movement would pay off?
+
 In a pursuit, traveling together can mean fleeing a common threat. Here the world starts uniform, with no pursuer, no landmarks and no destination. Each body can expose a local reserve. Others can take advantage of earlier work or find the supply depleted. **Does selection for time alive produce close, sustained collective movement? Do groups live longer when they can see one another even if they can sense the ground?**
 
 ## Two local measurements and a panoramic eye

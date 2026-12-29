@@ -1,5 +1,9 @@
 # Does the ability to learn a link between senses help a lineage persist?
 
+[Artificial Life](../README.md) · [Study 63 in the research log](README.md#63--does-learning-to-connect-sight-and-smell-help-a-family-survive) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Imagine learning to recognize a meal by smell during the day and relying on that skill at night. In a crowd, a mix of different odors can be misleading. Families with and without this ability compete over several days.
+
 **In these populations it hurt.** Each newborn could learn which smells went with which sights. Those bodies used the link and recalled outcomes above chance in a separate test. In competition with equally equipped bodies whose linking synapses stayed at zero, their lineages took **46.5% of time lived** (95% interval 45.5–47.6%). They lost ground with each of seven follow-up motors.
 
 An individual that recognized a helpful or harmful surface in isolation could still struggle in a crowd. In the population, the learners moved more often at night and gained little extra material. Much of their world was also unfamiliar. At first dusk they had touched only 1.61 of their world's four materials on average.
@@ -116,3 +120,7 @@ python -m tools.plot_daylight --root runs/daylight
 ```
 
 Add `--reproduce` to either of the first two simulation commands to replay against existing output. [The population code](../alife/experiments/daylight.py) keeps all mortality and reproduction checks in the main run. [The recognition probe](../alife/experiments/daylight_probe.py) and [coverage diagnostic](../alife/experiments/daylight_records.py) are separate.
+
+---
+
+**Related experiment** · [Can an animal learn when to trust its nose?](arbitration.md)

@@ -1,5 +1,9 @@
 # Can an individual learn which memory helps it stay fed?
 
+[Artificial Life](../README.md) · [Plan 97 in the research log](README.md#97--can-an-animal-learn-from-meals-which-route-memory-to-use) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](sustenance.md)
+
+> Finding one meal can leave an animal with a route it keeps repeating while its other nutrient runs out. Here the animal can change which kind of route memory it uses based on what happened to its two food reserves.
+
 Predicting sensory changes can help an organism choose a memory, yet that choice need not keep the body fed. In the [forecast experiment](forecast-choice-design.md) the first nine fits each fell short of the best fixed 32-slot readout in a mixture of settings. Ask what happens if a body faces both needs throughout its life and updates its choices from its own reserves. Specify the comparison before testing these new lives.
 
 ## Physiology and action

@@ -1,5 +1,9 @@
 # Moving away can shorten a life
 
+[Artificial Life](../README.md) · [Study 25 in the research log](README.md#25--does-withdrawing-after-injury-keep-an-organism-alive) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> A thrown object keeps going when you dodge. A hunter can turn and try again. Here the animal learns from a first injury, and we can measure both its first reaction and the time until it gets caught.
+
 A trained organism lost energy on first contact. It tended to move away when it sensed the injury. At a pursuer speed of .085, that report bought the organism an average of **13.7 more ticks of life** than a false report of gain. At .125 it cost **30.8 ticks**. All five material-trained controllers and all five speed-trained controllers showed this reversal.
 
 [Watch the medium pursuit](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-medium-503.json) · [Watch a fast pursuit](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json) · [See a counterexample](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-601.json)
@@ -100,3 +104,7 @@ python -m tools.plot_pursuer
 ```
 
 The first two commands recompute the statistics from the archived observations, check energy balances and validate the movement records. The next two rerun the primary experiment on CPU and the playback on CUDA from the [material](../results/navigation/policies/) and [speed](../results/motion/policies/) weights. The playback also runs on CPU. The browser recordings use one independent CPU seed, 114163, for every fit and both speeds.
+
+---
+
+**Related experiment** · [Can a good dodge put an animal in harm’s way?](passing.md)

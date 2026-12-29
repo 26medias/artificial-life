@@ -1,5 +1,9 @@
 # Can a body learn to use its own movement to find its way back?
 
+[Artificial Life](../README.md) · [Plan 100 in the research log](README.md#100--can-animals-use-their-own-footsteps-to-find-the-way-back) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](odometry.md)
+
+> A creature measures its own movement with a little error. It can add the movements since each meal to estimate how far it has traveled in each direction. We supply that running total and let a network learn what to do with it.
+
 In the first three follow-up fits of the [continuous transfer](wayfinding-design.md), every individual using the trained exploration regulator on the disturbed plane reached both nutrients. Yet the lower store averaged less than 3% of capacity late in life. A body can find both nutrients and still have trouble going back. Can it learn to use a record of self-motion without being given a turn toward any location?
 
 ## The new sense

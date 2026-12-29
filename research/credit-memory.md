@@ -1,5 +1,9 @@
 # How long does one sensation affect learning?
 
+[Artificial Life](../README.md) · [Study 35 in the research log](README.md#35--does-a-sensation-matter-after-it-leaves-short-term-memory) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A creature can learn from a gain of energy by adjusting how it moves or how it pumps. Here a fleeting sensation can influence that decision through a longer-lasting internal signal, even when the sensation itself is gone.
+
 A creature moves while trying to exchange energy. When its reserves change, it must decide which action to reinforce. A [trained regulator](credit-design.md) reads three recent sensory frames and four internal signals. **Changing one frame still altered the decision after that frame had left the input history.** Restoring the original concentrations removed the difference. Both effects are measurable on recorded lives.
 
 In new worlds, imitating the regulator with a table of eight probabilities cost 13.3% of early net energy. A simpler rule based on touch and recent pump use came closer. These are different tests. Several aspects of the policy change when a table replaces the network. We cannot assign that 13.3% to memory alone.
@@ -55,3 +59,7 @@ python -m tools.plot_credit_memory --root runs/credit-memory
 ```
 
 The first command repeats all interventions. The audit validates the training references, measurement ranges and controls in the archived files and rebuilds the summary. Plotting also requires Matplotlib and NumPy. The [test suite](../tests/test_credit_memory.py) checks alignment, repeated direct interventions and the simple comparators.
+
+---
+
+**Related experiment** · [Which lesson should a creature learn from a good meal?](credit.md)

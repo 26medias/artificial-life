@@ -1,5 +1,9 @@
 # Can a moving body learn the link between its own senses?
 
+[Artificial Life](../README.md) · [Plan 61 in the research log](README.md#61--can-a-moving-animal-teach-itself-to-recognize-smells) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](twilight.md)
+
+> The animal has one short day to learn which sights go with which smells. It can move, so it chooses some of the examples it learns from. We can copy it at dusk and switch off just the connections it formed that day.
+
 [Motor transfer](nocturnal.md) · [Private sensory learning](rewiring.md) · [Controller](../alife/neural/twilight.py) · [Habitat](../alife/habitats/vapor.py)
 
 A stationary body could learn a useful association between sight and smell from independent scenes. The world of a moving body is more complicated. It may encounter the same four materials repeatedly. Its current surroundings depend on where it chose to go. Odor can persist after its source has gone. Does the body's own experience provide enough information to guide its movements when it loses sight?

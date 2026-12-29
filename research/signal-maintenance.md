@@ -1,5 +1,9 @@
 # Who keeps the ability to emit?
 
+[Artificial Life](../README.md) · [Study 15 in the research log](README.md#15--who-keeps-paying-to-leave-a-scent) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Releasing a chemical trace costs the sender energy. A neighbor can benefit without paying. We let newborns inherit the ability to release a trace, then change how often neighbors are related.
+
 An organism that could release a trace often helped its neighbor. With independent parent draws, paying for release reduced the frequency of the ability by **8.09 percentage points** relative to free release. Placing two offspring of the same parent together in just one in ten draws changed the outcome. After 384 generations, 96.2% of the population could still emit, up from 50% at the start.
 
 ![Fraction able to release over time and at generation 384, by price and parent placement](../results/maintenance/selection.png)
@@ -69,3 +73,7 @@ python -m alife.experiments.lottery --audit --out results/maintenance/replicatio
 ```
 
 The first audit reconstructs the mean-field trajectories and every generation's census from the compressed histories. The second recalculates contrasts and resampling intervals from the stored counts every 64 generations. [Tests](../tests/test_signal_maintenance.py) compare sampled histories with direct simulation.
+
+---
+
+**Related experiment** · [Can a useful scent evolve without a lesson in signaling?](origin.md)

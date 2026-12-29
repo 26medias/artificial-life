@@ -1,5 +1,9 @@
 # What can one contact reveal about other materials?
 
+[Artificial Life](../README.md) · [Plan 10 in the research log](README.md#10--what-does-the-organism-expect-from-a-new-material) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](priors.md)
+
+> Picture four unfamiliar foods. Learning that one is dangerous tells you something about the other three only if their effects are related. Here we change those relationships in the worlds where the simulated animals learn.
+
 The [approach experiment](approach-design.md) assigns two positive and two negative effects to four materials in each world. In the first completed hybrid fit, an injury made **contact with a new material more likely**, even as it reduced contact with the same material. The pilot had not shown this contrast. This motivates a follow-up on the distribution of training worlds. The early observation informed the design of this test.
 
 ## Predictions from the environment

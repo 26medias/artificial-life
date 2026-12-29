@@ -1,5 +1,9 @@
 # Can individual selection favor trying a costly alternative?
 
+[Artificial Life](../README.md) · [Study 71 in the research log](README.md#71--can-evolution-favor-trying-a-poor-option-again) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> One feeding filter is dependable. The other might become much better without warning. Trying it can cost a meal. This world lets us ask whether that gamble becomes more common after many generations of selection for food intake.
+
 **Yes, when the payoff could improve without warning.** After 2,000 generations in that environment, newborns tried a previously poor filter within twelve decisions in **92.30%** of tests. In populations where the yield stayed fixed for life, the figure was **28.79%**. The difference held in all 64 paired populations.
 
 The original, unselected founders tried the filter even more often. What distinguished the successful descendants was how much they changed their behavior after a good meal.
@@ -95,3 +99,7 @@ python -m alife.experiments.evaluate_prospecting --device cuda --capture 16
 ```
 
 To compare each rerun with the published archives, use the first two commands with `--device cuda --capture 16 --reproduce` in place of `--audit`. The archived runs used PyTorch 2.7.1 with CUDA 12.6. Other backends can change which individuals leave offspring.
+
+---
+
+**Related experiment** · [Could a stationary feeder teach a moving animal to explore?](mobile-trials.md)

@@ -1,5 +1,9 @@
 # When a memory helps, and when it becomes a liability
 
+[Artificial Life](../README.md) · [Study 07 in the research log](README.md#07--is-a-bigger-memory-always-better) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Suppose a meal hurts you, then you have to pick it out of a crowd of other meals much later. The animals here can store only a few encounters. What gets updated, what gets crowded out and what would it cost to remember more?
+
 [Design and predictions](retention-design.md) · [Ten memory configurations](../alife/experiments/retention.py) · [All 50 evaluations](../results/retention/summary.json)
 
 **A small store can keep an experience through many encounters if the other cues recur. A large store can preserve a harmful preference long after the world changes.** The key distinction is between elapsed time, the number of distinct cues and the rule used to replace old evidence.
@@ -76,3 +80,7 @@ MPLBACKEND=Agg python tools/plot_retention.py
 ```
 
 Each record contains means and standard errors across worlds, changes relative to the original queue with paired standard errors, and full free-choice mean curves. The summary section includes ranges and standard deviations over trained policies. The audit recomputes phase scores, contrasts and fit summaries.
+
+---
+
+**Related experiment** · [When should a creature stop trusting old memories?](modulation.md)

@@ -1,5 +1,9 @@
 # A chemical cue can evolve without a shared reward
 
+[Artificial Life](../README.md) · [Study 16 in the research log](README.md#16--can-a-useful-scent-evolve-without-a-lesson-in-signaling) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Imagine two neighbors with no common language. One has tasted something and can release chemicals. The other can smell them. Here their descendants inherit slightly different brains, and an individual’s own energy determines its chance to leave offspring.
+
 In populations starting with random synapses, a neighbor that had never encountered either material selected the beneficial one **82.0%** of the time when paired with a sibling. With independently sampled parents it succeeded **75.2%** of the time. Blocking chemical transmission brought both to exactly 50%. Putting a member of a different population in the same physical position also brought the average near chance.
 
 A more surprising result came from the populations raised with no opportunity to smell a neighbor. Opening the link for the very first time yielded **63.0%** correct. An individual that can benefit from its own chemical trace may leave useful information available to others as a side effect.
@@ -80,3 +84,7 @@ python -m unittest tests.test_origin tests.test_origin_assays tests.test_founder
 ```
 
 The second command verifies measurements from archived choices. The third independently regenerates choices from the saved genomes. The fourth and fifth repeat evolution and its evaluation. To generate the figure from the published data, install NumPy and Matplotlib and run `python -m tools.plot_origin`.
+
+---
+
+**Related experiment** · [Can a creature use its own scent as a reminder?](field-memory.md)

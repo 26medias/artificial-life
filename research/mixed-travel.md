@@ -1,5 +1,9 @@
 # Does an inherited way of traveling spread when other bodies can compete?
 
+[Artificial Life](../README.md) · [Study 70 in the research log](README.md#70--can-one-founder-introduce-a-way-of-traveling-into-a-population) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> To see whether a way of traveling could spread, we put one family among rivals with different steering. Each child inherits its parent’s network. We can change how common a family is at the start and count the time its members live.
+
 **It depended on how many families already used it.** With seven of 14 founders, families that could see their peers accounted for 56.85% of time lived. With one founder their share fell from 7.14% to 5.80%. With 13 it rose from 92.86% to 95.71%. These are averages across seven paired searches.
 
 [Watch one founder in two worlds](https://26medias.github.io/artificial-life/inspect.html?record=mixed-travel.json) · [Design](mixed-travel-design.md) · [Individual world records](../results/mixed-travel/) · [All estimates](../results/mixed-travel/summary.json)
@@ -77,3 +81,7 @@ python -m unittest tests.test_mixed_travel
 ```
 
 To run new worlds under the original sampling procedure, use `python -m alife.experiments.mixed_travel --root results/pressures/policies --device cuda`. Add `--out results/mixed-travel --reproduce` to compare with the recorded trajectories on compatible hardware. The archived trials used PyTorch 2.7.1 with CUDA 12.6. Small numerical differences can propagate through births and contact.
+
+---
+
+**Related experiment** · [Does seeing others help most when they can see you too?](companions.md)

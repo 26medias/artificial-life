@@ -1,5 +1,9 @@
 # What limits the evolution of a lookalike?
 
+[Artificial Life](../README.md) · [Study 38 in the research log](README.md#38--why-did-lookalikes-evolve-in-only-some-populations) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> In this population a useful marking can bring a harmful organism into contact with an animal. To distinguish luck at the start from later evolution, we can give the same founders more time or give their offspring more ways to differ.
+
 A [previous experiment](resemblance.md) let physical contact with a trained navigator determine the chance of leaving offspring. Some populations evolved markings that resembled surfaces the navigator had learned to approach. Most did not. Were they unlucky on the first encounter, short of time, or short of variation?
 
 **Extra generations helped only when offspring could acquire new markings.** With exact inheritance, 16 of 160 populations made frequent contact after 128 generations. The same 16 did so after 512 generations. With the original mutation size, the count rose from 54 to 88. A larger mutation size raised it from 101 to 151, with a loss of precision among populations already able to make contact.
@@ -65,3 +69,7 @@ python -m tools.plot_discovery --root runs/discovery
 ```
 
 The [audit](../alife/experiments/evaluate_discovery.py) checks the source archives, repeats parent choice and mutation, traces the first successful members and original founders, compares the recovered genes, checks dates against the full contact histories and reconstructs all paired estimates. The chart also checks the cumulative curves against both checkpoint counts. NumPy and Matplotlib are needed only for the plot.
+
+---
+
+**Related experiment** · [Does an inviting disguise work in a crowd?](crowd.md)

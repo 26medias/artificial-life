@@ -1,5 +1,9 @@
 # Can a learner change how it uses an inherited motor skill?
 
+[Artificial Life](../README.md) · [Plan 67 in the research log](README.md#67--is-a-useful-habit-hard-to-give-up) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](bouts.md)
+
+> This animal has two ways of steering. One is good at pushing a disk. The disk can stop scraping up food without any visible change. The animal has to decide which skill to use based on what it ate.
+
 [Selection for feeding](abrasion.md) produced networks that push a disk even when it no longer exposes food. Give an individual two trained networks, a private preference between them and only the food it actually receives. Does it change that preference when the relationship between the object and the ground changes? Does the change help it eat?
 
 ## Two timescales

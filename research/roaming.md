@@ -1,5 +1,9 @@
 # Will regulation learned in a current help a moving body?
 
+[Artificial Life](../README.md) · [Study 80 in the research log](README.md#80--can-a-stationary-feeders-brain-guide-a-moving-body) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> Food used to pass a stationary animal in a current. Now food lies under four feeding tips, and a choice of where to eat can move the animal there. We keep the same trained brain and change what an action does.
+
 **Yes. A body trained to open two inlets could use the same internal signals to stay alive while moving between meals.** With a quarter of missing food restored per step, it lived 36.66 of 48 steps. Freezing its readings of energy and integrity at half capacity reduced that to 24.97. All seven follow-up fits gained time, averaging **11.69 steps** (95% interval 9.48 to 13.68).
 
 [Design](roaming-design.md) · [Body and environment](../alife/habitats/roaming.py) · [Tests](../alife/experiments/roaming.py) · [Data](../results/roaming/summary.json) · [Watch two copies](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json)
@@ -73,3 +77,7 @@ python -m examples.record_roaming
 ```
 
 The CPU audit replays the physical consequences of stored commands. Change `--audit` to `--reproduce` to regenerate those commands. The last command writes `runs/roaming-view/roaming.json` for the [inspector](https://26medias.github.io/artificial-life/inspect.html).
+
+---
+
+**Related experiment** · [Can remembering a safe meal lead to starvation?](depletion.md)

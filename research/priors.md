@@ -1,5 +1,9 @@
 # An injury can make an unfamiliar material more attractive
 
+[Artificial Life](../README.md) · [Study 10 in the research log](README.md#10--what-does-the-organism-expect-from-a-new-material) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Picture four unfamiliar foods. Learning that one is dangerous tells you something about the other three only if their effects are related. Here we change those relationships in the worlds where the simulated animals learn.
+
 A prior encounter with one material changed how an organism responded to another. The direction depended almost entirely on how outcomes were correlated during training. On an identical test scene, previous injury could encourage exploration, have almost no effect, or discourage it.
 
 [Design and predictions](environment-priors.md) · [Per-fit measurements](../results/priors/summary.json) · [Individual choices](../results/priors/ledgers/) · [Controller code](../alife/neural/navigation.py)
@@ -119,3 +123,7 @@ python -m tools.plot_priors
 ```
 
 [Follow-up on regulatory timing](regulation.md) separates blocking endocrine activity from replaying a signal produced by another experience. The effect depended strongly on the individual training run.
+
+---
+
+**Related experiment** · [Can an internal signal warn of an injury?](appraisal.md)

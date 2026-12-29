@@ -1,5 +1,9 @@
 # Does inherited sampling help in a new body?
 
+[Artificial Life](../README.md) · [Plan 73 in the research log](README.md#73--could-a-stationary-feeder-teach-a-moving-animal-to-explore) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](mobile-trials.md)
+
+> A circuit evolved in animals that never moved and chose between two feeding filters. We put it in charge of choosing how to steer. Can a tendency to give an old option another try survive a change of body and task?
+
 In the first 16 matched populations of the [selection experiment](prospecting-design.md), a lineage that had experienced hidden improvements tried the previously poor filter more often than a lineage with the same average opportunity fixed at birth. Trying everything was easy for randomly initialized founders. Using the outcome to improve a later choice was harder.
 
 Do any of these differences help a moving body? We have already studied the [mobile motors](abrasion.md), their [control by a private actor and critic](bouts.md) and [transfer from a trained stationary selector](transfer-choice.md). This test uses the complete newborn cohorts from the filter experiment. At the time of specifying it, the first selection block and part of the second have run. No inherited circuit from that experiment has steered a mobile body.

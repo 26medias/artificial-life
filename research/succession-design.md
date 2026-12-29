@@ -1,5 +1,9 @@
 # Can a successful group leave a lasting population?
 
+[Artificial Life](../README.md) · [Plan 44 in the research log](README.md#44--can-two-kinds-of-grazer-live-together) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](succession.md)
+
+> A grazer can open the ground for others, then leave the spot depleted. Its children will have to make a living on the same ground. We follow families with different senses through repeated births and deaths.
+
 The [ground searches](grazing-design.md) evaluate the same number of founders over short trials. Here individuals can pay for offspring, reach an age limit and disappear. Their descendants share a surface with other families. Can lineages persist together, and does consuming material when already full affect persistence?
 
 ## What prompted the test

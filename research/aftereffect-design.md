@@ -1,5 +1,9 @@
 # Can a familiar danger change a later decision without touching the body?
 
+[Artificial Life](../README.md) · [Plan 55 in the research log](README.md#55--can-a-close-call-affect-what-an-animal-does-next) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](aftereffect.md)
+
+> A close call can be over by the time an animal has to decide whether to approach something else. Here we can wait until the first object has left the eye’s recent pictures, then exchange just the lingering internal signals.
+
 A moving organism can dodge a material after one injury. That leaves open a question about how it works. Does an approaching surface leave a state that affects an unrelated choice after the surface is gone? If it does, how much of that change travels through the four internal concentrations?
 
 Use both [optical controllers](escape-design.md) without updating the networks. Their regulators read three recent sensory summaries and previous concentrations every other tick. One output was trained to report recent injury, another recent gain. The remaining two received gradients from the actor and critic. No output is defined to represent fear.

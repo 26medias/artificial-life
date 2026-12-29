@@ -1,5 +1,9 @@
 # Does inherited sampling help in a new body?
 
+[Artificial Life](../README.md) · [Study 73 in the research log](README.md#73--could-a-stationary-feeder-teach-a-moving-animal-to-explore) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> A circuit evolved in animals that never moved and chose between two feeding filters. We put it in charge of choosing how to steer. Can a tendency to give an old option another try survive a change of body and task?
+
 **A 33-parameter circuit evolved in stationary bodies helped a moving body take advantage of a change.** Descendants from environments where a poor option could improve earned 87.54 units of food after a new opportunity appeared. Descendants selected with constant opportunities earned 68.18. The difference was positive in 62 of 64 population pairs.
 
 The same circuit was sensitive to the units of its internal sensor. Doubling the reading for each meal reduced 87.54 to 37.23, without changing what any given meal provided.
@@ -86,3 +90,7 @@ For new trials from the published circuits and steering networks, run the follow
 ```bash
 python -m alife.experiments.mobile_trials --device cuda --capture 16 --out runs/mobile-trials
 ```
+
+---
+
+**Related experiment** · [Can an animal tell how big a meal really is?](relative-intake.md)

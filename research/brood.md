@@ -1,5 +1,9 @@
 # Can the capacity to learn arise in a reproducing population?
 
+[Artificial Life](../README.md) · [Study 84 in the research log](README.md#84--can-selection-switch-on-learning) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> The founders can remember their meals. A second ability, changing how often they repeat a movement, starts switched off. Children inherit a number that can turn up that kind of learning. We watch what happens through actual births and deaths.
+
 **A signed learning rate evolved from zero.** On stationary ground the rate rose in all 12 follow-up comparisons with a gene that could mutate but had no effect. After 2,048 decisions, 69.8% of populations with the gene expressed still had living members, compared with 55.7% when it was silent. For moving bodies the rate also tended to rise, but fewer populations persisted.
 
 [Protocol and calibration](brood-design.md) · [Habitat](../alife/habitats/brood.py) · [Experiment](../alife/experiments/plasticity.py) · [Demographic accounting](../alife/analysis/demography.py) · [Data](../results/brood/populations/summary.json)
@@ -65,3 +69,7 @@ python -m tools.plot_brood
 ```
 
 Use Bash for the seed range. To regenerate the CPU populations, replace `--audit` with `--reproduce` in the population command. To repeat training, make that substitution in the training command and add `--device cuda --graph`. The population audit verifies physical and demographic balances, final inherited samples, the decomposition for each trait and the reported contrasts.
+
+---
+
+**Related experiment** · [Do offspring live longer with an inherited tendency to learn?](offspring.md)

@@ -1,5 +1,9 @@
 # Which experiences survive a long interruption?
 
+[Artificial Life](../README.md) · [Plan 07 in the research log](README.md#07--is-a-bigger-memory-always-better) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](retention.md)
+
+> Suppose a meal hurts you, then you have to pick it out of a crowd of other meals much later. The animals here can store only a few encounters. What gets updated, what gets crowded out and what would it cost to remember more?
+
 The [first lifetime learning study](adaptation.md) found a strong effect of one good versus bad contact. After 16 unrelated decisions much of that effect was gone. A short queue, the discount on older entries, confusion between similar cues and interference from other memories could all matter.
 
 We will isolate the contribution of each by swapping memory alone in the **five existing hybrid policies**. The encoder, online plastic layer, recurrent weights, endocrine control and motor are frozen. Learned policy weights can be shared, but private state starts empty in every life. Motivation includes [Pritzel et al. on rapid key-value memory](https://proceedings.mlr.press/v70/pritzel17a.html) and [Ritter et al. on reinstating past experience in a recurrent agent](https://proceedings.mlr.press/v80/ritter18a.html). The present design stores sensed consequences directly, without a material ID, a reward estimate or a saved recurrent state.

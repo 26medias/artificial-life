@@ -1,5 +1,9 @@
 # Is it worth feeding a larger memory?
 
+[Artificial Life](../README.md) · [Plan 11 in the research log](README.md#11--is-memory-worth-the-energy-it-costs) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](capacity.md)
+
+> More room for memories may help an animal avoid a second injury. In this world keeping each extra record also uses energy that could support a child. We let the size of the memory pass from parent to offspring.
+
 An organism enters a replenishing habitat with a brain trained in a different world. Its offspring have fresh memories, the same neural weights and a heritable limit on the number of associations they can retain. Does competition favor paying for more entries when the consequences of contacting a material can be predicted?
 
 [Digital evolution has been used to investigate the origin of associative learning](https://pubmed.ncbi.nlm.nih.gov/31868538/). Here we supply the learning machinery and ask how much of one component persists. Its ability to work in the first place depends on [prior training](approach-design.md).

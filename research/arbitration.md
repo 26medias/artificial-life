@@ -1,5 +1,9 @@
 # Can a body learn when to use an acquired sensory link?
 
+[Artificial Life](../README.md) · [Study 64 in the research log](README.md#64--can-an-animal-learn-when-to-trust-its-nose) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> One part of a brain uses odors to recall what happened in daylight. Another proposes a move without making that link. A third part decides how much each proposal counts. Does it learn when an otherwise useful skill is unreliable?
+
 A connection learned between sight and smell [helped an isolated body avoid injury](twilight.md) and [cost a lineage time alive](daylight.md) in a crowd. We gave each body two proposals for action and let a small network learn how much weight to put on the proposal that used the connection.
 
 **A learned mixture beat the best single fixed mixture for all seven follow-up motors across the two training habitats.** Four internal concentrations carried a measurable memory of a crowd. A simpler gate with no such concentrations performed about as well. Both made costly mistakes when encounters changed.
@@ -123,3 +127,7 @@ python -m alife.experiments.inherited_arbitration --device cuda
 ```
 
 A CPU audit recalculated all three sets of estimates from the stored results. Replaying the frozen gates on CUDA matched the archived test trajectories, competition counts and memory interventions for every motor. These checks reuse the same fits and draws.
+
+---
+
+**Related experiment** · [Can a daytime animal use its memories after dark?](nocturnal.md)

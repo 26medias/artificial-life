@@ -1,5 +1,9 @@
 # Does access to a learned transfer mechanism spread?
 
+[Artificial Life](../README.md) · [Plan 32 in the research log](README.md#32--can-a-useful-trait-leave-the-whole-population-worse-off) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](pump-access.md)
+
+> A newborn here may inherit a pump that lets it exchange energy at a touch. Owning it has a price. We can compare which families spread inside a population with how well the whole population fares.
+
 In the [private interaction study](exchange.md), using a pump was better for a mature learner than switching it off. Simultaneously closing all pumps saved energy for the whole population. That result was measured in well-funded lives after 1,024 opportunities to learn. Newborns in a population may have to survive the cost of exploration long before their pump choices become useful.
 
 ## Prior information

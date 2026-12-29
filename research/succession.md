@@ -1,5 +1,9 @@
 # Can a successful group leave a lasting population?
 
+[Artificial Life](../README.md) · [Study 44 in the research log](README.md#44--can-two-kinds-of-grazer-live-together) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A grazer can open the ground for others, then leave the spot depleted. Its children will have to make a living on the same ground. We follow families with different senses through repeated births and deaths.
+
 **Starting with two controller types added 135 occupied ticks** compared with the average of the two single-type starts. Coexistence was brief. By tick 2,304 only 146 of 896 mixed worlds still had any bodies. In 140 of those worlds every survivor descended from a founder with vision. In six, all descended from a founder with ground sensing alone.
 
 [Inspect a mixed population](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json) · [Design and pilot](succession-design.md) · [Census histories](../results/succession/) · [Fitted controllers](../results/grazing/policies/)
@@ -82,3 +86,7 @@ python -m tools.plot_succession --root runs/succession
 ```
 
 Use `--device cpu` for a CPU run. The [experiment](../alife/experiments/succession.py) uses the existing runtime for births, deaths and slot allocation. The [test suite](../tests/test_succession.py) checks inheritance, exact birth costs, loss of optical input and overflow settlement. The replay follows an illustrative world. All statistics include extinctions.
+
+---
+
+**Related experiment** · [Do the families that survive longest flock more?](turnover.md)

@@ -1,5 +1,9 @@
 # Does the body keep acting hungry after its reserves recover?
 
+[Artificial Life](../README.md) · [Plan 89 in the research log](README.md#89--how-long-does-a-creature-keep-acting-hungry-after-a-meal) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](after-hunger.md)
+
+> Two animals can be equally healthy and well fed right now, even if one was recently starving and the other injured. The brain carries slow internal signals. Here we can exchange those signals and watch the next risky choice.
+
 A [visual survival pilot](risk-design.md) showed that current reserve readings can change whether a body accepts a risky contact. That behavior could be entirely driven by what the body senses at the moment of choice. Can a difference in the *past* still influence movement when every current sense and the recent frame buffer agree?
 
 We chose this comparison after seeing the short pilot and part of the training curve for the first extended fit, before evaluating any fitted controller on this task. Use every [extended controller](risk-design.md#follow-up-after-the-pilot) unchanged, keeping the development pair separate. The preparation uses artificial restoration and forced rest so that the past can vary independently of the current body. There is no training in this test.

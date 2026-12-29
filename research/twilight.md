@@ -1,5 +1,9 @@
 # Can a moving body learn the link between its own senses?
 
+[Artificial Life](../README.md) · [Study 61 in the research log](README.md#61--can-a-moving-animal-teach-itself-to-recognize-smells) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> The animal has one short day to learn which sights go with which smells. It can move, so it chooses some of the examples it learns from. We can copy it at dusk and switch off just the connections it formed that day.
+
 **Yes. The first 48 ticks of movement supplied enough evidence to help in darkness.** Each body started with 54 zero synapses connecting smell to sight. Keeping the weights it acquired during the day added **.105 net units per life** after dark. Every follow-up motor benefited. Increasing the learning rate fivefold hurt every one of them.
 
 [Try the short example](../examples/branch_senses.py) · [Protocol and pilot](twilight-design.md) · [Controller](../alife/neural/twilight.py) · [Experiment](../alife/experiments/twilight.py) · [Counts and estimates](../results/twilight/)
@@ -95,3 +99,7 @@ A second run on the original CUDA setup matched every archived action digest, co
 python -m alife.experiments.twilight --device cuda --out results/twilight --reproduce
 python -m alife.experiments.twilight --device cuda
 ```
+
+---
+
+**Related experiment** · [Does learning to connect sight and smell help a family survive?](daylight.md)

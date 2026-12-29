@@ -1,5 +1,9 @@
 # Can the same brain learn to feed without repeating sources?
 
+[Artificial Life](../README.md) · [Study 104 in the research log](README.md#104--what-if-theres-only-one-place-to-get-each-food) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> With repeating supplies a straight path might lead to another meal. With only one source of each food the animal may have to turn back. We keep the kind of brain and change where it gets to practice feeding.
+
 **Yes, for this movement system.** From the same eleven starting points, training with one source of each nutrient raised the mean lower store on a fresh plane from **1.19% to 44.13%** of capacity. Every pair improved. Surprisingly, the new policies also did better when we restored the repeating sources.
 
 [Design and development](homing-design.md) · [All training curves and weights](../results/homing/policies/) · [Movements and measurements](../results/homing/evaluation/) · [Earlier training](odometry.md)
@@ -94,3 +98,7 @@ python -m alife.experiments.homing --out "$p/policies" --device cuda --graph
 python -m alife.experiments.evaluate_homing --out "$p/evaluation" --policies "$p/policies" --device cuda --capture 4
 python -m tools.plot_homing --root "$p"
 ```
+
+---
+
+**Related experiment** · [Can hunger change which place an animal revisits?](sites.md)

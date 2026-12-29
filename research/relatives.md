@@ -1,5 +1,9 @@
 # Can close relatives still coordinate when their steering differs?
 
+[Artificial Life](../README.md) · [Study 82 in the research log](README.md#82--is-it-easier-to-travel-with-copies-of-yourself-than-with-relatives) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A family of swimmers can share most of its steering habits and still have small differences between individuals. To isolate those differences we compare groups of relatives with groups made from copies of one relative at a time.
+
 **Yes, but less often in these groups.** When fourteen bodies all used one descendant's steering network, they traveled together on **4.61%** of steps. Putting the same networks into groups of relatives reduced this to **2.81%**. The difference had the same sign in seven independent follow-up comparisons.
 
 Something else mattered more. Copies of the family's original founder traveled together on **8.73%** of steps. Much of the change since the founder was visible even in groups in which everyone used the same network.
@@ -78,3 +82,7 @@ python -m tools.plot_relatives
 ```
 
 Replace `--audit` with `--device cuda --reproduce` to replay the trials against the saved results. Use `--device cuda --out runs/relatives` with the same source and no replay flag to run new trials.
+
+---
+
+**Related experiment** · [Do the families that survive longest flock more?](turnover.md)

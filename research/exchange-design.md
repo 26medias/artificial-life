@@ -1,5 +1,9 @@
 # Can individuals learn when to take energy from one another?
 
+[Artificial Life](../README.md) · [Plan 30 in the research log](README.md#30--can-individuals-learn-when-to-take-energy-from-one-another) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](exchange.md)
+
+> A pump is a part of this simulated body that can move energy between touching animals. An animal can try it even when nobody is there. The timing of those attempts helps us distinguish a useful habit from a lucky collision.
+
 Place six initially identical mobile organisms together. Each can move and pump energy across its boundary in the same decision. Every individual learns both actions from changes to its **own reserve**. The field has no predator or prey roles. Taking, giving, moving and resting are supplied motor abilities. There is no reward for approaching, touching, withdrawing, attacking or helping.
 
 The [private movement study](motor-learning.md) used one action per tick and a single individual. The [pursuit study](pursuer.md) gave one body a designed response and another a controller trained on previous encounters. This experiment removes the assigned behavioral roles. It tests a possible conflict between the consequences for one body and the consequences for its population.

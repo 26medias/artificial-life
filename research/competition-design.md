@@ -1,5 +1,9 @@
 # Can visual experience during an approach give a lineage an advantage?
 
+[Artificial Life](../README.md) · [Plan 54 in the research log](README.md#54--does-a-better-view-of-motion-help-a-family-survive) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](competition.md)
+
+> A more informative eye could matter in a single escape and still make little difference to a family. Here animals share space, compete for food and leave children with the same kind of eye and an empty memory.
+
 A body with a temporal eye can learn to move away from a material that hurt it when the material approaches again. What happens in a habitat where nothing is launched at it, other residents consume or obscure the same surfaces, moving costs energy and the body can die? Compare the two [visual controllers](escape-design.md) as inherited alternatives in a shared [community](capacity-design.md).
 
 ## What changes

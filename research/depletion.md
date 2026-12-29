@@ -1,5 +1,9 @@
 # When can a useful memory lead to starvation?
 
+[Artificial Life](../README.md) · [Study 81 in the research log](README.md#81--can-remembering-a-safe-meal-lead-to-starvation) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A safe food can still run out. We can slow down how fast a patch refills and watch whether a stationary animal keeps feeding at the same spot. Hunger and injury are separate causes of death here.
+
 **At a quarter replenishment, 36.83% of anchored bodies starved at the end of a run of harmless meals from one cell.** With recall blocked, the figure was 0.10%. When the body moved to each meal, it was 0.42% with recall. Moving the food beneath the stationary body eliminated this kind of death at the same replenishment rate.
 
 [Study design](depletion-design.md) · [Paired example](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json&tick=4) · [Experiment](../alife/experiments/depletion.py) · [48 decisions](../results/depletion/summary.json) · [192 decisions](../results/depletion/extended/summary.json)
@@ -59,3 +63,7 @@ python -m tools.plot_depletion
 ```
 
 The audits replay stored actions and check physical trajectories and summaries. Use `--reproduce` in place of `--audit` to regenerate the choices as well.
+
+---
+
+**Related experiment** · [Can an animal learn to break a feeding habit?](motor-history.md)

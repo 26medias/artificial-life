@@ -1,5 +1,9 @@
 # What does an internal concentration predict?
 
+[Artificial Life](../README.md) · [Study 20 in the research log](README.md#20--can-an-internal-signal-warn-of-an-injury) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A terrible meal might change how an animal treats a food it has never met. We give two internal signals separate jobs, predicting help and predicting harm. Then we ask how much the animal’s next choice depends on those predictions.
+
 After a single injury, a trained organism was much less likely to open its intake at a **new** surface. Exchanging just two internal concentrations with those of an individual that experienced benefit reversed this response. After 16 intervening refusals almost all of the difference for a new surface had disappeared. The difference for a repeat of the original surface was still 98 percentage points.
 
 Training one concentration to predict benefit and the other to predict injury made them easier to read directly. It produced little measurable change in the value of the organism's choices. With a separate fitted readout, the two unconstrained signals predicted about as well.
@@ -94,3 +98,7 @@ python -m alife.experiments.appraisal --device cuda --graph --resume
 ```
 
 The archived evaluations used PyTorch 2.7.1 with CUDA. The training budget was 1,000 updates of 384 parallel lives of 32 decisions for each fit. Omit `--graph` and use `--device cpu` to run without CUDA. Device changes can alter sampled trajectories.
+
+---
+
+**Related experiment** · [What does the organism expect from a new material?](priors.md)

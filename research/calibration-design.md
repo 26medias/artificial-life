@@ -1,5 +1,9 @@
 # Can an individual learn the link between its own senses?
 
+[Artificial Life](../README.md) · [Plan 60 in the research log](README.md#60--can-each-animal-learn-how-its-own-nose-is-wired) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](rewiring.md)
+
+> Imagine every newborn’s nose wired in a different order. The only hint about what an odor belongs to is which sights and smells arrive together. Each individual has to learn its own connections.
+
 [Private learning rule](../alife/neural/pairing.py) · [Example](../FRAMEWORK.md#learn-a-sensory-association-inside-one-life) · [Scene geometry](coincidence-design.md)
 
 The earlier [sensory encoders](coincidence.md) learned a correspondence across thousands of scenes before the organism began its life. Now give each body a different random order of the nine chemical receptor channels. Can it learn a useful correspondence from its own observations? Does it have to recalibrate if those connections change?

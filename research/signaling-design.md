@@ -1,5 +1,9 @@
 # Can one organism's scent inform another's choice?
 
+[Artificial Life](../README.md) · [Plan 14 in the research log](README.md#14--can-two-animals-learn-to-communicate-by-smell) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](signaling.md)
+
+> One simulated animal has sampled a material and another has to choose what to eat. Chemicals can spread between them. The interesting test is whether the second animal can read the trace left by a stranger.
+
 Two rooted organisms have access to the same types of material. Which material helps is unpredictable across worlds. One makes incidental contact before the other. Both can release costly traces into the environment. Could a neighbor use those traces to choose a material it has never tried?
 
 This question combines [local field receptors](../alife/spatial/sensors.py), experience and the difference between group performance and individual benefit exposed by the [pursuit experiment](coordination.md). Work on [selection and robot communication](https://lis2.epfl.ch/CompletedResearchProjects/ECAgents/) motivates varying whose performance matters. [Lowe et al.](https://arxiv.org/abs/1903.05168) illustrate why a statistical relationship between an emission and behavior can exist without a causal effect on a partner. We need to test production, reception and benefit separately.

@@ -1,5 +1,9 @@
 # Will a change of need redirect an unprompted trip?
 
+[Artificial Life](../README.md) · [Plan 111 in the research log](README.md#111--will-a-change-of-need-redirect-an-unprompted-trip) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> Guiding an animal through two meals lets us control exactly where it starts. Here we wait until the animal has chosen its own path, copy it in mid-trip and change which nutrient it needs.
+
 On [guided trips](sites.md), changing the last approach can reveal a response to need that is hard to see when one of two remembered sites lies straight ahead. Those histories were imposed by an experimenter. Here the entire history up to a decision, including every encounter and movement, belongs to the agent. We want to know if it will change course when a need changes, and whether that helps.
 
 We have seen the guided outcomes for the original brains and the first five fits of [the replication](heading-design.md). Use the older development controller 227101 for implementation and an excluded pilot. Use **all 24** of the new fit IDs 317101–317124 for this estimate, with no selection by guided score. Do not update any weights.

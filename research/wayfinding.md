@@ -1,5 +1,9 @@
 # Can a body find its way back between grid points?
 
+[Artificial Life](../README.md) · [Study 99 in the research log](README.md#99--can-an-animal-find-food-again-when-it-can-land-anywhere) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> On a grid a creature can step back onto exactly the same spot. On open ground a small disturbance can leave it nearby with a slightly different sensation. We ask how often it can keep two nutrients supplied when there are no fixed squares.
+
 Every one of the **1,056 individuals** with the learned regulator found both nutrients on the disturbed plane. Yet both stores were above zero on just **7.80%** of movements in the second half of life. A stable sensory field helped a little. It raised the mean lower store from **2.43% to 2.76%** of capacity compared with moving the field independently of the nutrient sources before each reading.
 
 [Design](wayfinding-design.md) · [Habitat](../alife/habitats/wayfinding.py) · [Trajectories and estimates](../results/wayfinding/) · [Spacing of visits](../results/wayfinding/visits.json)
@@ -79,3 +83,7 @@ python -m tools.plot_wayfinding
 ```
 
 To repeat the trials on the original CUDA setup, replace `--audit` in the wayfinding command with `--device cuda --capture 4 --reproduce`.
+
+---
+
+**Related experiment** · [Can animals use their own footsteps to find the way back?](odometry.md)

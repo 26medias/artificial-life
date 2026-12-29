@@ -1,5 +1,9 @@
 # Can a body learn to escape an approach using images and a single past injury?
 
+[Artificial Life](../README.md) · [Plan 53 in the research log](README.md#53--is-one-injury-enough-to-learn-to-dodge) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](escape.md)
+
+> An animal sees an object coming back after a painful touch. Its eyes measure light. It has to work out motion from the changing picture and use personal experience to tell whether getting hit would be bad.
+
 The [stationary eye](looming.md) learned to forecast skin contact. The [earlier moving controller](approach.md) had direct access to relative velocity and distance. What happens when the moving controller can see only unsegmented optical bands? Can one collision change how it reacts to the next encounter with a material? Does a temporal eye help compared with a snapshot eye feeding the same recurrent brain?
 
 ## Identical bodies and different eyes

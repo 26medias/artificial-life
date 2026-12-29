@@ -1,5 +1,9 @@
 # Learning from a resource another individual has used
 
+[Artificial Life](../README.md) · [Study 40 in the research log](README.md#40--can-you-learn-what-to-eat-before-your-first-meal) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Imagine watching a stranger empty several bowls. You can see how much is left but have never tasted the food. What do you try first when the bowls have all been refilled and rearranged?
+
 One individual eats. A second can sense how much material remains, but has yet to taste anything. We refill every site and shuffle the positions before the second individual's first meal. **The observer gave helpful materials a 99.72% probability of being chosen. Hiding the earlier changes in supply reduced it to 49.99%.**
 
 The result was easy for several controllers to achieve. A programmed rule that remembered one marking scored 99.94%. A harder test came when what helped the first individual hurt the second. The observer's new memory then made it slow to learn from its own injuries.
@@ -103,3 +107,7 @@ To check the published measurements on CPU, use the commands below. The [first a
 python -m alife.experiments.evaluate_observation --root results/observation/policies --out results/observation/evaluation --audit
 python -m alife.experiments.observation_memory --root results/observation --out results/observation/memory --audit
 ```
+
+---
+
+**Related experiment** · [How far can a food preference travel?](chains.md)

@@ -1,5 +1,9 @@
 # Can a partner carry an experience back to its source?
 
+[Artificial Life](../README.md) · [Plan 22 in the research log](README.md#22--can-a-neighbor-remind-you-of-your-own-experience) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](return.md)
+
+> Here a creature can smell what a neighbor releases but cannot smell its own trace directly. A message can still make a round trip. Change only the outgoing scent and watch what happens to the original sender.
+
 In the [chemical pathway experiment](field-memory-design.md), 64 populations of siblings evolved while each body could smell its partner and **could not smell itself**. The body that had touched a material chose correctly 84.5% of the time at home, but only 56.6% when we silenced all chemical input. A partner's constant releases could simply help set the timing of the source's own response. Or the source might change a partner, sense the result and use it to act.
 
 We will first inspect the 128 partner-only populations from the earlier study. Treat those effects as exploratory. Then repeat evolution from scratch with and without the return path. The original comparison motivated the question. None of the directed exchanges or new populations had been examined when we set this design.

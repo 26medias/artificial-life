@@ -1,5 +1,9 @@
 # When a refusal leaves the organism in place
 
+[Artificial Life](../README.md) · [Plan 21 in the research log](README.md#21--can-a-brain-trained-to-eat-learn-anything-about-walking) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](foraging.md)
+
+> A stationary body chooses where to open to feed. In a second body that choice also takes a step. We keep the brain and look for a route it might follow without ever having practiced walking.
+
 The [internal signal experiment](appraisal-design.md) trains a controller on materials that arrive without effort. A refusal changes an individual's experience. It does not stop the stream bringing new opportunities. In a spatial environment, a refusal could leave that same individual surrounded by exactly the same materials. Can a policy learned under the first condition keep its new body alive under the second?
 
 ## Change the body without retraining

@@ -1,5 +1,9 @@
 # Will individuals keep paying for useful communication?
 
+[Artificial Life](../README.md) · [Plan 15 in the research log](README.md#15--who-keeps-paying-to-leave-a-scent) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](signal-maintenance.md)
+
+> Releasing a chemical trace costs the sender energy. A neighbor can benefit without paying. We let newborns inherit the ability to release a trace, then change how often neighbors are related.
+
 The first fitted controller from the [physical signaling study](signaling-design.md) made a neighbor's resource choice highly accurate at a separation of one cell. In that fit both bodies paid to emit and both could save energy by disabling the emission actuator. The trained agents shared a reward. Here we keep the same weights and test whether an ability to release chemicals persists when each individual reproduces from its own account. [Floreano and colleagues](https://pubmed.ncbi.nlm.nih.gov/17320390/) studied relatedness and the level of selection in artificial communication. Their robots, mechanics and evolutionary procedure differ from this test.
 
 Use all eight final shared-return fits trained at distance one and a price of .008, including any that fail. The first fit, 809, informed the design. The hypothesis is that the emission trait can lose ground under mixing and gain when descendants of the same individual grow together. Self-sensing, accidental costs, own effects of the partner's response or the absence of a convention can all complicate this prediction.

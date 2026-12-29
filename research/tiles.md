@@ -1,5 +1,9 @@
 # When a creature eats again, does it return to the same place?
 
+[Artificial Life](../README.md) · [Study 102 in the research log](README.md#102--did-the-animal-go-back-to-the-same-meal) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> Picture an orchard repeated in all directions. Finding an apple tree again might mean you found the way back, or simply passed the next tree. We can mark the physical source of each meal without showing those marks to the animal.
+
 **Most of these trained controllers relied on finding another copy.** On the plane, 82.79% of return meals came from a different physical copy of the same nutrient. At the end of a matched test, the lower store averaged **17.28%** of capacity when all copies still supplied food and **4.53%** when only the nearest remained. One of the eleven follow-up controllers repeatedly used exactly the same two sources.
 
 [Design](tiles-design.md) · [All trajectories](../results/tiles/) · [Summary by fit](../results/tiles/summary.json)
@@ -90,3 +94,7 @@ python -m alife.experiments.tiles --device cuda --capture 4 --out results/tiles 
 ```
 
 Omit `--reproduce` and use `--out runs/tiles` to write a separate run. Use [the published motor policies](../results/odometry/policies/) or follow [the training procedure](odometry.md#reproduce).
+
+---
+
+**Related experiment** · [What if there’s only one place to get each food?](homing.md)

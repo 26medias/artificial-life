@@ -1,5 +1,9 @@
 # Can a body learn whether to repeat its own actions?
 
+[Artificial Life](../README.md) · [Plan 83 in the research log](README.md#83--can-an-animal-learn-to-break-a-feeding-habit) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](motor-history.md)
+
+> Imagine four feeding tips reaching four patches of ground. One has just paid off, but it needs time to refill. Here the animal can learn whether repeating the last action tends to help it, separately from remembering which materials hurt.
+
 The [depletion test](depletion-design.md) revealed a conflict between remembering which material is harmless and revisiting the same depleted spot. Give the organism a short memory of its own outgoing commands. Can it learn from its changing reserves how much to rely on those actions again? Would this help after a change of motor or of spatial dimension?
 
 The first three [trained policies](hunger-design.md) and their initial transfer results influenced the question. We also examined action probabilities from these three policies on seed 192001. They sometimes give an alternative action almost no probability. If a private learner cannot change an established preference in time, that is part of the result. Keep these three fits separate. Use the five later policies, seeds 187104 through 187108, for estimates. There is no further training of the shared parameters.

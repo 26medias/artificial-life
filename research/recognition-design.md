@@ -1,5 +1,9 @@
 # Can selection change what an organism treats as familiar?
 
+[Artificial Life](../README.md) · [Plan 24 in the research log](README.md#24--can-evolution-change-what-looks-familiar) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](recognition.md)
+
+> How close must two sightings be to count as the same thing? In these populations the matching rule can change at birth. Each child still has to build its own collection of experiences.
+
 The [encoder exchange](addressing-design.md) suggests a tradeoff. In the first two inspected fits, a fixed internal signal went with a memory that treated many new surfaces as familiar. In a stream of new materials that helped the body use evidence about the recent past. In a landscape with persistent resources, exchanging the memory's encoder for a more selective one improved survival. Here we ask whether individuals with a continuous inherited difference in sensory processing leave different numbers of descendants in different environments.
 
 ## One inherited difference

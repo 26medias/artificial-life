@@ -1,5 +1,9 @@
 # A useful scent can mislead a stranger
 
+[Artificial Life](../README.md) · [Study 14 in the research log](README.md#14--can-two-animals-learn-to-communicate-by-smell) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> One simulated animal has sampled a material and another has to choose what to eat. Chemicals can spread between them. The interesting test is whether the second animal can read the trace left by a stranger.
+
 Two bodies can take up one of two materials. Only one has experienced the effect of a material before the choice. With a shared training objective and the bodies one cell apart, **the inexperienced neighbor chose correctly 99.97% of the time** at an emission cost of .008. Substituting an independently trained neighbor reduced this probability to **46.0%**. The pair could use physical traces to act on a new experience. What a trace meant varied even among networks trained for the same world.
 
 ![Performance by training condition, a matrix of partner substitutions, and transfer across separation distances](../results/signaling/transfer.png)
@@ -73,3 +77,7 @@ python -m tools.audit_signaling runs/signaling-eval
 ```
 
 The audit recomputes the primary measurements, verifies the complementary outcomes, checks the physics limits and compares the diagonal of the partner swap with the original pair. Re-execution is necessary to regenerate the additional transfer, substitution and pulse probes.
+
+---
+
+**Related experiment** · [Can a useful scent evolve without a lesson in signaling?](origin.md)

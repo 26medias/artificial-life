@@ -1,5 +1,9 @@
 # Is a useful social cue a byproduct of remembering?
 
+[Artificial Life](../README.md) · [Plan 17 in the research log](README.md#17--can-a-creature-use-its-own-scent-as-a-reminder) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](field-memory.md)
+
+> Even in an empty world, a creature can change what it will smell next. To separate a memory in the brain from one in the surroundings we can give that creature the smells left by a different version of its own life.
+
 In the first block of the [neural inheritance experiment](origin-design.md), 16 populations evolved in chemical isolation. Each could smell only its own emissions. When we allowed cross-transmission for the first time, the unexposed neighbor's accuracy averaged .702. It had been exactly .500 without the link. The exposed body scored .857 at home. In a different intervention, mixed and sibling populations that could normally smell each other both showed loss of intake accuracy when prevented from sensing themselves. This suggests two questions.
 
 1. Can the chemical field store a body's own recent experience?

@@ -1,5 +1,9 @@
 # Can selection tune how long a learned movement lasts?
 
+[Artificial Life](../README.md) · [Plan 27 in the research log](README.md#27--can-animals-inherit-how-quickly-they-forget) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](learning-ecology.md)
+
+> Parents here pass on how fast changes in their movement habits fade. Their children start without those habits. We can raise families in worlds with reliable or unreliable controls and then put them on the same ground.
+
 The [single-body experiment](motor-learning-design.md) showed a tradeoff. Retaining all acquired motor weights helped when a motor stayed stable. A learner with some decay adapted much better to a half-turn of its motor after extensive practice. Here **only a predisposition to keep those weights can evolve**. Neither parent nor offspring has a known good movement at birth. Can a difference survive competition, and can the resulting lineages invade each other's habitats?
 
 ## Population and inheritance

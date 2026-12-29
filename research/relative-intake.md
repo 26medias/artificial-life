@@ -1,5 +1,9 @@
 # Can a body calibrate its own sense of intake?
 
+[Artificial Life](../README.md) · [Study 76 in the research log](README.md#76--can-an-animal-tell-how-big-a-meal-really-is) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> A gain of two units in one body might register as four in another. Here an animal can compare each meal with its own recent average. We test whether that helps use an inherited rule for choosing how to feed.
+
 **A private running average helped when a sensor changed and cost food when the sensor already had the expected scale.** After an opportunity appeared in a moving body, the average gained 19.42 food units over raw readings when the gain changed. With no gain change it lost 10.89. Both comparisons had the same direction in all 64 populations. A stationary body showed the same tradeoff.
 
 [Design](relative-intake-design.md) · [How to use the receptor](../FRAMEWORK.md#adapt-a-private-feedback-scale) · [Raw trials and estimates](../results/relative-intake/) · [Experiment](../alife/experiments/relative_intake.py)
@@ -89,3 +93,7 @@ python -m tools.plot_relative_intake
 ```
 
 For a full replay replace `--audit` with `--device cuda --capture 16 --reproduce`. For fresh simulations use `--out runs/relative-intake --device cuda --capture 16` with each body. The CPU version can run without graph capture.
+
+---
+
+**Related experiment** · [Could a stationary feeder teach a moving animal to explore?](mobile-trials.md)

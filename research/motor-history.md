@@ -1,5 +1,9 @@
 # Can a body learn whether to repeat its own actions?
 
+[Artificial Life](../README.md) · [Study 83 in the research log](README.md#83--can-an-animal-learn-to-break-a-feeding-habit) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Imagine four feeding tips reaching four patches of ground. One has just paid off, but it needs time to refill. Here the animal can learn whether repeating the last action tends to help it, separately from remembering which materials hurt.
+
 **Yes, and changing what its motors do can reverse the benefit.** On slowly replenishing ground, a stationary body learned to repeat fewer commands and lived 7.34 steps longer. When the same commands also moved the body, learning cost 4.07 steps. With food moving beneath the stationary body, all three learned weights were positive on average and learning cost 12.61 steps.
 
 [Study design](motor-history-design.md) · [Private motor learner](../alife/neural/motor_history.py) · [Experiment](../alife/experiments/motor_history.py) · [All fits](../results/motor-history/summary.json)
@@ -54,3 +58,7 @@ python -m tools.plot_motor_history
 ```
 
 The CPU audit replays physical outcomes from stored choices and checks recorded weight totals. Replace `--audit` with `--reproduce` to regenerate the command sequences and private weights.
+
+---
+
+**Related experiment** · [Can selection switch on learning?](brood.md)

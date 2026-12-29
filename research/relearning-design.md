@@ -1,5 +1,9 @@
 # Can changing how long a memory lasts help a moving body recover?
 
+[Artificial Life](../README.md) · [Plan 48 in the research log](README.md#48--does-forgetting-still-help-when-the-animal-picks-its-own-meals) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](relearning.md)
+
+> After a sudden change, an animal might need to taste an old favorite again to discover that it is harmful. In a moving body, a habit of avoiding some materials changes the evidence available to its memory.
+
 In [the retention test](revision-design.md) every individual received the same contacts. A mobile individual can prevent the very experience that would teach it a formerly harmful surface is now safe. Test whether the change in memory transfers to freely chosen movement.
 
 ## Independent training, then assembly

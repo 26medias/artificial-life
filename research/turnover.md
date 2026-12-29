@@ -1,5 +1,9 @@
 # Can a population evolve a way of moving through its own births and deaths?
 
+[Artificial Life](../README.md) · [Study 74 in the research log](README.md#74--do-the-families-that-survive-longest-flock-more) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> When a whole group shares a brain, every swimmer has the same steering habits. Here each founder starts with its own network and passes a slightly altered copy to its children. We compare descendants with other families that have the same mix of sizes.
+
 **Descendants survived longer and spent less time traveling together than random families of the same sizes.** All seven follow-up populations gave this pair of results. Comparing them only to the original mix of founders would have suggested an increase in flocking.
 
 [Design and calibration](turnover-design.md) · [Births and deaths](../alife/experiments/descent.py) · [Tests on new ground](../alife/experiments/evaluate_descent.py) · [Data](../results/turnover/)
@@ -96,3 +100,7 @@ python -m unittest tests.test_turnover tests.test_descent tests.test_evaluate_de
 ```
 
 For fresh runs use the same three experiment modules in order with `--device cuda` and default output directories. For replay keep the paths above and replace `--audit` with `--device cuda --reproduce`. Add `--capture 16` to the first two commands to use the original graph execution. The archived runs used PyTorch 2.7.1 with CUDA 12.6. Small numerical differences can propagate through reproduction.
+
+---
+
+**Related experiment** · [Is it easier to travel with copies of yourself than with relatives?](relatives.md)

@@ -1,5 +1,9 @@
 # Can a body learn which memory to trust before it needs a route?
 
+[Artificial Life](../README.md) · [Study 96 in the research log](README.md#96--can-an-animal-tell-which-kind-of-memory-will-help-it-navigate) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A navigator has three ways to remember a place, from the current sensation alone to a record of how it got there. Before it gets hungry it can already check which kind of memory predicts what it will sense next.
+
 Its own sensory predictions told it something about its surroundings. Using those predictions to choose a memory led to a meal in **55.51%** of tests. Always using the current sensation succeeded in **56.85%**. That simpler choice won on every one of twelve fits. The largest loss came when about half as many textures as places were available.
 
 [Design before the new worlds](forecast-choice-design.md) · [Private selector](../alife/neural/forecast_choice.py) · [Forecasts, commands and consequences](../results/forecast-choice/) · [Estimates](../results/forecast-choice/summary.json)
@@ -86,3 +90,7 @@ python -m tools.plot_forecast_choice
 ```
 
 Use the [repository environment](../README.md#reproduce) and include `results/routes` and `results/forecast-choice`. The [next study](sustenance.md) lets consequences for the body change its preference over a continuous life.
+
+---
+
+**Related experiment** · [Can an animal learn from meals which route memory to use?](sustenance.md)

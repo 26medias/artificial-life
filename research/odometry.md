@@ -1,5 +1,9 @@
 # Can a body learn to use its own movement to find its way back?
 
+[Artificial Life](../README.md) · [Study 100 in the research log](README.md#100--can-animals-use-their-own-footsteps-to-find-the-way-back) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> A creature measures its own movement with a little error. It can add the movements since each meal to estimate how far it has traveled in each direction. We supply that running total and let a network learn what to do with it.
+
 **Movement memory helped every follow-up controller on the plane.** When the body could compare its commands with the displacement since each meal, its lower nutrient store averaged **17.67%** of capacity. Erasing just the two directions reduced it to **4.43%**. But in nine of eleven fits the body typically moved *away* from the endpoint of its last meal of the scarcer nutrient.
 
 [Design and development](odometry-design.md) · [Training curves and parameters](../results/odometry/policies/) · [All trajectories](../results/odometry/evaluation/)
@@ -129,3 +133,7 @@ python -m tools.plot_odometry --root "$p"
 ```
 
 We repeated all twelve fits and test runs on the original RTX 3080. For exact replay use `p=results/odometry` and add `--reproduce` to the two experiment commands. A different device or software stack can change random draws and fitted weights.
+
+---
+
+**Related experiment** · [Did the animal go back to the same meal?](tiles.md)

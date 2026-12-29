@@ -1,5 +1,9 @@
 # Can a body learn which action to reinforce?
 
+[Artificial Life](../README.md) · [Study 34 in the research log](README.md#34--which-lesson-should-a-creature-learn-from-a-good-meal) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> An animal moves and runs its pump, then gains energy. Which action deserves the credit? We give the animal enough capacity to adjust only one skill at a time and test how it makes that choice.
+
 Six creatures can move and exchange energy at the same time. Each begins life with an unfamiliar motor and two unfamiliar pump connections. A single change in its energy reserve can reflect both choices, the other bodies' actions and the resources nearby. How should it use that experience?
 
 We gave a neural regulator one decision. It could route each new reinforcement update to either the movement policy or the pump policy. In the first 128 decisions, its learners gained **27.5% more net energy** than the best fixed lottery and **14.5% more** than the best constant division of the same update. Delaying each individual's update schedule cost 34.0% of early net energy.
@@ -80,3 +84,7 @@ python -m tools.plot_credit --root runs/credit/evaluation
 The audit runs on CPU without training. It checks the fit references, energy identities, physical costs, update probabilities, matching counts and paired summaries. The plot requires Matplotlib and NumPy.
 
 The rollout also checked each reserve update in the actual order used by the simulator. A long sum of small transactions differs from the change in a large single-precision balance. The maximum absolute discrepancy in one step was .0001084 and the largest accumulated over a life was .0160. Across the 163 conditions, the largest absolute mean discrepancy per tick was .00000536. The learner senses its own reserve. The analysis sums actual transaction values. Differences of this scale deserve caution.
+
+---
+
+**Related experiment** · [Does a sensation matter after it leaves short-term memory?](credit-memory.md)

@@ -1,5 +1,9 @@
 # Can a newborn respond to a danger that only its ancestors encountered?
 
+[Artificial Life](../README.md) · [Plan 105 in the research log](README.md#105--can-a-newborn-avoid-something-that-hurt-its-ancestors) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](disposition.md)
+
+> Before a newborn has its first meal, we can watch its reaction to a material its ancestors encountered. Children inherit connections between appearance and movement. Each starts with an empty record of personal experiences.
+
 A [moving learner](risk.md) used experience of a material and signals from its own body to guide its next choice. A [competition test](visible-rivals.md) let several such bodies share a finite meal supply. Now let those bodies have children, live alongside their descendants, compete for replenishing supplies and die. Can a population come to avoid particular appearances before anyone in a new generation has personal experience of them? Can one encounter counteract that tendency?
 
 ## Keep three kinds of change separate

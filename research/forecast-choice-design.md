@@ -1,5 +1,9 @@
 # Can a body learn which memory to trust before it needs a route?
 
+[Artificial Life](../README.md) · [Plan 96 in the research log](README.md#96--can-an-animal-tell-which-kind-of-memory-will-help-it-navigate) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](forecast-choice.md)
+
+> A navigator has three ways to remember a place, from the current sensation alone to a record of how it got there. Before it gets hungry it can already check which kind of memory predicts what it will sense next.
+
 A detail that distinguishes two similar places can divide the experience of a single place among many records. The [temporal context experiment](context-design.md) motivated this question. Its first eight fits included both gains and losses from adding one command and its preceding sensation. Specify a new comparison before creating the new worlds. Ask whether an individual can learn from how well its memories predict its next sensation, without knowing which places are alike or which nutrient it will need.
 
 ## Three memories, one experience

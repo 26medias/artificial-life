@@ -1,5 +1,9 @@
 # Neighbors moved in the same direction while leaving space between them
 
+[Artificial Life](../README.md) · [Study 42 in the research log](README.md#42--would-hunted-animals-stick-together-in-safety) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Both the hunter and the fourteen smaller animals in this world steer by sight. We first select the hunter, then let groups of prey face it. To call a group a flock, we want to see it stay close, agree on a direction and travel that way for a while.
+
 [Study design](hunt-design.md) · [Short reach replay](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json) · [Long reach replay](https://26medias.github.io/artificial-life/inspect.html?record=optics-long.json) · [Training](../results/hunt/policies/) · [Primary trials](../results/hunt/evaluation/) · [Contact sensitivity](../results/hunt/strict/)
 
 **Peer vision prolonged survival against a learned pursuer. Close collective travel was almost absent after selection.** Against an opponent with a short visual range, the selected groups had .980 mean heading agreement in the absence of danger. The average nearest neighbor was .701 units away. The test for close spacing required less than .35.
@@ -85,3 +89,7 @@ python -m alife.experiments.evaluate_hunt --device cuda --strict --out runs/hunt
 ```
 
 The [archived trials](../results/hunt/evaluation/summary.json) contain the results for every policy and comparison. The optional CUDA graph covers training only. CPU simulation is available without the device and graph options. Floating point differences can change trajectories after enough contacts.
+
+---
+
+**Related experiment** · [What makes a flock form?](pressures.md)

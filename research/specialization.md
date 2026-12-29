@@ -1,5 +1,9 @@
 # Does a lineage benefit from training with the same optics it will use?
 
+[Artificial Life](../README.md) · [Study 56 in the research log](README.md#56--does-training-with-visible-neighbors-help-in-a-crowd) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Neighbors can be moving shapes or dark gaps that block the view. We can train brains in either kind of crowd and then let families compete. An advantage could come from being used to the view at test.
+
 **All 21 follow-up pairs shifted in the predicted direction.** With visible neighbors, the lineage trained to see them took 53.80% of time lived. With neighbors that blocked light but reflected none, the same lineage took 48.47%. The shift averaged **5.33 percentage points** (95% interval 4.10 to 6.60). The effect grew over the course of a competition.
 
 [Original study](residents.md) · [Follow-up design](specialization-design.md) · [Training histories](../results/specialization/policies/) · [Competition measurements](../results/specialization/evaluation/) · [Estimates](../results/specialization/evaluation/summary.json)
@@ -60,3 +64,7 @@ To train again on CUDA, use the commands below. The second command also accepts 
 python -m alife.experiments.specialization --device cuda --graph --resume
 python -m alife.experiments.evaluate_specialization --device cuda --resume
 ```
+
+---
+
+**Related experiment** · [Can animals form an apparent flock without ever meeting?](neighbors.md)

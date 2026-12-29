@@ -1,5 +1,9 @@
 # Can an organism learn routes before it needs them?
 
+[Artificial Life](../README.md) · [Study 94 in the research log](README.md#94--can-an-animal-learn-a-route-before-it-gets-hungry) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Imagine exploring a town before you know whether you’ll need food or water. This agent can record which moves connect one local sensation to another. When a need appears, a planner we built can use those private records to look for a route.
+
 Yes, when local sensations distinguish places. On a 5 × 5 plane, a body that explored with full stores found the newly needed nutrient within six moves in **98.86%** of tests. Its twin with the same experience and only one move of foresight succeeded in **50.85%**. The difference fell from **48.01 to 1.07 percentage points** when just four textures covered the plane.
 
 [Design before fitting](routes-design.md) · [Reusable memory](../FRAMEWORK.md#learn-routes-from-sensory-changes) · [Individual paths and fitted encoders](../results/routes/) · [Estimates by fit](../results/routes/summary.json)
@@ -84,3 +88,7 @@ Use the [installation instructions](../README.md#reproduce) with the matching CU
 [Habitat and receptors](../alife/habitats/routes.py) · [Denoising fit](../alife/learning/routes.py) · [Memory and planning](../alife/neural/routes.py) · [Experiment](../alife/experiments/routes.py)
 
 [Next study](context.md) · Does remembering how a body arrived help it tell similar places apart?
+
+---
+
+**Related experiment** · [Can remembering how you arrived make you forget where you are?](context.md)

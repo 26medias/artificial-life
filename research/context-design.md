@@ -1,5 +1,9 @@
 # Can the last movement distinguish places that feel alike?
 
+[Artificial Life](../README.md) · [Plan 95 in the research log](README.md#95--can-remembering-how-you-arrived-make-you-forget-where-you-are) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](context.md)
+
+> Two intersections can look identical. Remembering the road you took to get there might tell them apart. It might also make a familiar intersection seem new if you arrive from the other side.
+
 A learner that [stored each local sensation as a place](routes.md) often confused places covered by the same material. It also had many empty slots. Will remembering **how the body arrived** help? The risk is splitting one physical place into many records and forgetting how to proceed.
 
 Specify this test before running the new worlds. Reuse the twelve trained, frozen encoders of the route study, in the same order. Draw fresh independent batches of 256 worlds per encoder and body, using the old world seeds plus 100,000. Keep the habitat, sensory noise, random motor assignments, exploratory movements with full stores, two changes of need and four choice rules from the [route protocol](routes-design.md). Test the plane, volume and network with four repeating textures. Test the plane with independent textures as a check on damage when current sensation is already informative.

@@ -1,5 +1,9 @@
 # Can learning help a parent provide for more offspring even when it shortens life?
 
+[Artificial Life](../README.md) · [Study 86 in the research log](README.md#86--can-shorter-lived-parents-provide-for-more-young) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A long life and a large family are different outcomes. Here a parent has to pay for each newborn out of its own reserves. The young leave immediately so we can count what a parent can afford before any children start competing with it.
+
 **Yes. Alone at 30% replenishment, a learner provided for 4.90 potential offspring instead of 4.13, while living 8.53 steps less.** In the main comparison with eleven competitors, learning raised transfers from 2.71 to 3.94 with little change in time alive. This experiment measures the ability to pay. No offspring remain to feed, compete or reproduce.
 
 [Design](fecundity-design.md) · [Settlement](../alife/habitats/brood.py) · [Experiment](../alife/experiments/fecundity.py) · [All fits](../results/fecundity/summary.json)
@@ -62,3 +66,7 @@ python -m tools.plot_fecundity
 ```
 
 The CPU audit checks the records of meals, transfers, eligibility and death, verifies the paired decisions and computes the contrasts again. For the complete simulations replace `--audit` with `--reproduce --device cuda --capture 4`.
+
+---
+
+**Related experiment** · [Can evolution change what counts as a reward?](valuation.md)

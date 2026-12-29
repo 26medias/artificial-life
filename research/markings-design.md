@@ -1,5 +1,9 @@
 # Can experience with one neighbor guide behavior in a moving crowd?
 
+[Artificial Life](../README.md) · [Plan 36 in the research log](README.md#36--can-markings-tell-an-animal-which-neighbors-to-approach) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](markings.md)
+
+> Some neighbors can give energy on contact, others can take it. The animal sees markings and learns what has happened at each touch. Exchange the markings while everyone keeps moving to find out what the animal recognizes.
+
 A [previously trained navigator](approach.md) learned to approach familiar beneficial materials and to withdraw from familiar harmful ones. Those materials disappeared on contact. Test the same five trained networks in the [open field](../alife/habitats/basin.py), where several mobile bodies persist, occlude one another and can exchange energy repeatedly. No retraining. We ask whether private experience with particular **visible features** helps when other bodies may also learn.
 
 ## Bodies and experience

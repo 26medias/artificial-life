@@ -1,5 +1,9 @@
 # Can the timing of change select for forgetting?
 
+[Artificial Life](../README.md) · [Study 50 in the research log](README.md#50--can-a-changing-world-favor-offspring-that-forget-faster) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> In a stable world it can pay to keep old lessons. When useful materials become harmful at regular intervals, newer experience might matter more. Here children inherit how much weight old evidence carries and start with no experiences of their own.
+
 [Design](seasons-design.md) · [Community](../alife/habitats/seasons.py) · [Inheritance and censuses](../alife/experiments/seasons.py) · [All estimates](../results/seasons/summary.json)
 
 A newborn inherited two numbers and started with an empty memory. One number controlled how much influence old contacts retained after each new contact. The other controlled how much of the body's previous success at predicting outcomes it carried forward.
@@ -71,3 +75,7 @@ python -m alife.experiments.seasons --out results/seasons --audit
 python -m tools.plot_seasons
 python -m alife.experiments.seasons --device cuda --out runs/seasons-repeat
 ```
+
+---
+
+**Related experiment** · [Can animals inherit how quickly they forget?](learning-ecology.md)

@@ -1,5 +1,9 @@
 # Does the ability to learn a link between senses help a lineage persist?
 
+[Artificial Life](../README.md) · [Plan 63 in the research log](README.md#63--does-learning-to-connect-sight-and-smell-help-a-family-survive) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](daylight.md)
+
+> Imagine learning to recognize a meal by smell during the day and relying on that skill at night. In a crowd, a mix of different odors can be misleading. Families with and without this ability compete over several days.
+
 In [individual trials](twilight.md), eight motors trained to move in light could consult past visual memories through smell. Their bodies learned a private mapping between two receptor arrays. The benefit reversed when all materials drifted freely. Can the ability to form this association spread when other bodies live in the same habitat?
 
 ## Community

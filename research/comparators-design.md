@@ -1,5 +1,9 @@
 # What does an explicit displacement record buy a learner?
 
+[Artificial Life](../README.md) · [Plan 109 in the research log](README.md#109--does-a-navigator-need-help-keeping-track-of-its-steps) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A navigator can add up movements since a meal to estimate where it ate. A neural network might also learn to do that calculation for itself. Here several brains get the same kind of journey and different ways to remember it.
+
 Changing the supply during training improved late feeding with a [structured motion controller](homing-design.md). But we gave it several advantages. It can calibrate each command, integrate measured movement, reset a separate record at each of two types of intake, and compare all available commands to each record with shared weights. Could less specialized networks reach similar performance within the same amount of experience?
 
 This comparison follows the fixed-training results and a first [unrewarded return test](sites-design.md). We have seen those outcomes for the structured controller. Retain those weights. Train all alternatives from scratch and test every method on new worlds. Focus on the plane so all methods have the same four commands. Treat the experiment as a comparison of complete systems under a specified training budget. Similar parameter counts cannot equalize computation, inductive bias or optimization difficulty.

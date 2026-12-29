@@ -1,5 +1,9 @@
 # Will regulation learned in a current help a moving body?
 
+[Artificial Life](../README.md) · [Plan 80 in the research log](README.md#80--can-a-stationary-feeders-brain-guide-a-moving-body) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](roaming.md)
+
+> Food used to pass a stationary animal in a current. Now food lies under four feeding tips, and a choice of where to eat can move the animal there. We keep the same trained brain and change what an action does.
+
 A [stationary body](hunger-design.md) learns to stay alive as meals pass its inlets. Some meals wound it as they restore energy. In the first set of four controllers, the network without passive signal retention lived longest. Its [responses to a familiar risk](need-design.md) depended on previous internal measurements. Does its use of reserves still help when each meal moves the organism into a new scene and leaves less for the next visit?
 
 We chose the leading treatment using seed 187101. A second set of weights had finished training when we specified this transfer. No fitted controller from that study had acted in the spatial world. Show the first set separately and use the seven other training seeds for estimates. Make no changes to trained weights.

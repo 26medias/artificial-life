@@ -1,5 +1,9 @@
 # Can a body detect the need to try another action before it tries one?
 
+[Artificial Life](../README.md) · [Plan 69 in the research log](README.md#69--how-would-you-know-its-time-to-try-something-new) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](departure.md)
+
+> Imagine your usual meal gets smaller. That gives you a reason to try something else. Now imagine the food you never eat has improved. Could your usual meal tell you that? Here we watch how long it takes an animal to try the alternative.
+
 In the [transfer test](transfer-choice.md), a trained rule often kept choosing the same steering motor after another motor became more useful. Giving the body a trial and changing its report changed the next choice. Here we ask whether the body's old routine provides any evidence that conditions changed. This design uses the earlier results to choose the comparisons.
 
 ## Estimate first departure without waiting for a rare event

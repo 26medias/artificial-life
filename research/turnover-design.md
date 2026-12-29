@@ -1,5 +1,9 @@
 # Can a population evolve a way of moving through its own births and deaths?
 
+[Artificial Life](../README.md) · [Plan 74 in the research log](README.md#74--do-the-families-that-survive-longest-flock-more) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](turnover.md)
+
+> When a whole group shares a brain, every swimmer has the same steering habits. Here each founder starts with its own network and passes a slightly altered copy to its children. We compare descendants with other families that have the same mix of sizes.
+
 A [group search](pressures-design.md) can test each steering network in a group where everyone uses it. In the [mixed population](mixed-travel-design.md) each individual pays for offspring, but whole steering networks have already undergone group selection. We want to start each small body with **independent random synapses** instead. Can lineages persist and acquire a shared way of traveling without anyone ranking controllers?
 
 ## Find a viable starting environment

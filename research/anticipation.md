@@ -1,5 +1,9 @@
 # Do different forecasts of injury change how a body moves?
 
+[Artificial Life](../README.md) · [Study 46 in the research log](README.md#46--can-we-change-a-decision-by-swapping-what-two-animals-trust) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> An animal can predict injury and still fail to get out of the way. Here we let it move. By exchanging a few numbers between copies we can test whether what it learned to trust actually changes where it goes.
+
 [Design](anticipation-design.md) · [Moving controller](../alife/neural/anticipation.py) · [Training](../alife/experiments/anticipation.py) · [Evaluation](../alife/experiments/evaluate_anticipation.py) · [All results](../results/anticipation/evaluation/summary.json)
 
 A body learned that a fast surface was helpful. Now the same material comes back slowly. Should the body approach? Two individuals can have **the same first contact, three gains and three injuries in the same order, and opposite answers**. The difference is what happened with other materials.
@@ -85,3 +89,7 @@ python -m tools.plot_anticipation
 python -m alife.experiments.anticipation --out runs/actor-repeat --device cuda --graph
 python -m alife.experiments.evaluate_anticipation --root runs/actor-repeat --out runs/actor-eval-repeat --device cuda
 ```
+
+---
+
+**Related experiment** · [Which animal learns more from the same experience?](sampling.md)

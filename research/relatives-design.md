@@ -1,5 +1,9 @@
 # Can close relatives still coordinate when their steering differs?
 
+[Artificial Life](../README.md) · [Plan 82 in the research log](README.md#82--is-it-easier-to-travel-with-copies-of-yourself-than-with-relatives) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](relatives.md)
+
+> A family of swimmers can share most of its steering habits and still have small differences between individuals. To isolate those differences we compare groups of relatives with groups made from copies of one relative at a time.
+
 The [population experiment](turnover.md) found less group travel in descendants than in copies of the same founding families. We had changed two things together. The network of a particular descendant may produce less coordination even if all its companions share that network. Or a group may coordinate less because different individuals have different responses.
 
 Use the previous histories as a fixed source of inherited networks. We have seen those results. This design precedes the new trials. It estimates the effect of assembling groups from those networks. It cannot determine why they became common or whether their differences matter during reproduction.

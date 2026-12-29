@@ -1,5 +1,9 @@
 # Can an inherited circuit change what an organism learns from the same outcome?
 
+[Artificial Life](../README.md) · [Study 92 in the research log](README.md#92--can-internal-signals-change-the-lesson-learned-from-a-meal) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Imagine that a small meal after a long hungry spell teaches a stronger lesson than the same meal when full. Here inherited connections let changes in an animal’s internal signals alter how strongly it learns from the consequences of a movement.
+
 **It often changed the learning signal. A benefit to the family was harder to find.** With alternating food supply and a slow regulator, the inherited circuit altered 95.31% of eligible updates. In fresh competitions the extra margin associated with having expressed the circuit during evolution was **−0.070 living bodies** with a 95% interval of **[−0.504, 0.367]**.
 
 [Design](revaluation-design.md) · [Reinforcement circuit](../alife/neural/valuation.py) · [Experiment](../alife/experiments/revaluation.py) · [Histories and estimates](../results/revaluation/)
@@ -65,3 +69,7 @@ python -m alife.experiments.revaluation --out results/revaluation --audit
 python -m alife.experiments.revaluation --out results/revaluation --device cuda --capture 4 --reproduce
 python -m tools.plot_revaluation
 ```
+
+---
+
+**Related experiment** · [Can a family benefit from the way its ancestors valued a meal?](lineage-test.md)

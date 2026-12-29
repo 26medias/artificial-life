@@ -5,6 +5,7 @@ import re
 import unittest
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from tools.glossary import build as glossary
 from tools.research_index import REPLAYS, ROOT, build, entries, resource
 
 
@@ -14,6 +15,12 @@ def anchors(markdown):
 
 
 class ResearchTests(unittest.TestCase):
+    def test_browser_glossary_matches_the_reader_guide(self):
+        self.assertTrue(
+            (ROOT / "docs/glossary.html").read_text() == glossary(),
+            "Refresh glossary terms with python -m tools.glossary",
+        )
+
     def test_study_index_matches_reports_and_catalog(self):
         page = (ROOT / "docs/index.html").read_text()
         self.assertTrue(

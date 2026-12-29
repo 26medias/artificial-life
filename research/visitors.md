@@ -1,5 +1,9 @@
 # When two visitors return, which one reaches a creature first?
 
+[Artificial Life](../README.md) · [Study 107 in the research log](README.md#107--does-a-creature-recognize-who-fed-it) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> Two visitors return to a simulated animal. One fed it. The other hurt it. We can exchange what the visitors look like while preserving who moves where and what each one does on contact. That gives recognition a test a single pursuit cannot provide.
+
 **In 77.85% of returns the visitor that gave a meal reached the vulnerable creature first.** The one that caused an injury got there first in 15.09%. Both missed in 7.07%. With the visitors' appearances exchanged the original feeder arrived first just 15.01% of the time.
 
 [Design and development result](visitors-design.md) · [All commands and contact times by step](../results/visitors/) · [Use these brains in a game](../HOSTING.md) · [Visit a population](https://26medias.github.io/artificial-life/nursery.html)
@@ -94,3 +98,7 @@ For fresh commands, run the next two lines with the published [weights](../resul
 python -m alife.experiments.visitors --out runs/visitors --device cuda
 python -m tools.inspect_visitors --root runs/visitors --device cuda
 ```
+
+---
+
+**Related experiment** · [Which memory tells a creature to dodge?](recall.md)

@@ -1,5 +1,9 @@
 # What changes when a solitary learner can see its competitors?
 
+[Artificial Life](../README.md) · [Study 93 in the research log](README.md#93--is-it-harder-to-share-food-or-to-see-the-competition) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> A neighbor can change a creature’s life by taking food or just by appearing in view. We can make the neighbors invisible while they still eat, or give every animal a private supply while they still see one another.
+
 **The cost of sharing was larger than the cost of seeing competitors.** A body with a private supply and invisible neighbors lived through 30.98 decisions on average. Sharing the supply reduced that to 29.32. Letting it see its competitors too reduced the mean to 29.01. Across seven follow-up fits, the planned effect of visibility was **−.313 decisions** [−.583, −.073].
 
 [Design](visible-rivals-design.md) · [Shared world](../alife/habitats/visible_rivals.py) · [Observer](../alife/analysis/visible_rivals.py) · [Trajectories and estimates](../results/visible-rivals/)
@@ -57,3 +61,7 @@ python -m tools.plot_visible_rivals
 ```
 
 The audit reconstructs each movement and every consumed or missed surface from the initial field and command record. It checks reserve balances, survival, paired first decisions and remaining supply. CUDA reproduction checks the sampled policy decisions and winners of any exact ties.
+
+---
+
+**Related experiment** · [Can animals form an apparent flock without ever meeting?](neighbors.md)

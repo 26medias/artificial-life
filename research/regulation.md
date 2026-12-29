@@ -1,5 +1,9 @@
 # An internal signal can change what an individual remembers
 
+[Artificial Life](../README.md) · [Study 12 in the research log](README.md#12--can-a-brief-internal-signal-leave-a-lasting-memory) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> The hormone level you can measure at a choice might miss what a hormone did earlier. We can copy a simulated animal during an encounter and change its internal signals for just a moment. A later choice lets us check for a lasting trace.
+
 A private hormonal state can be important at the time of an experience yet tell us little if we examine it later. In some of our trained controllers an intervention on those early signals carried through into the next encounter. The effect varied sharply across fits.
 
 [Protocol](regulation-design.md) · [Intervention code](../alife/experiments/regulation.py) · [Measurements](../results/regulation/summary.json) · [Individual trials](../results/regulation/)
@@ -77,3 +81,7 @@ python -m tools.plot_regulation
 ```
 
 Each compressed file contains two signs × 2,048 worlds for every stimulus and intervention. Store binary contacts and radial projections rounded to millionths. The audit recalculates every paired effect from those records. The figure uses Matplotlib. See the [design](regulation-design.md) for the ordering of interventions.
+
+---
+
+**Related experiment** · [Can a close call affect what an animal does next?](aftereffect.md)

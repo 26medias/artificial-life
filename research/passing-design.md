@@ -1,5 +1,9 @@
 # Can a learned dodge turn a near miss into an injury?
 
+[Artificial Life](../README.md) · [Plan 57 in the research log](README.md#57--can-a-good-dodge-put-an-animal-in-harms-way) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](passing.md)
+
+> A dodge that works against a direct hit might steer an animal into the path of something that would have missed. We use the same familiar object and shift the line of approach a little to the left or right.
+
 An organism that always moves to the same side can look skilled on a direct approach. On one passing path this habit helps, on its mirror the same movement may create a collision. The [earlier near miss](escape-design.md#matched-returns) used only one side of the approach line. Here we test both sides without changing the trained organism.
 
 ## What led to this test

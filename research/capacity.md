@@ -1,5 +1,9 @@
 # Predictability changes which memories are worth maintaining
 
+[Artificial Life](../README.md) · [Study 11 in the research log](README.md#11--is-memory-worth-the-energy-it-costs) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> More room for memories may help an animal avoid a second injury. In this world keeping each extra record also uses energy that could support a child. We let the size of the memory pass from parent to offspring.
+
 When a material reliably helps or hurts, descendants inherit space for more associations. When each encounter has an independent consequence, the same starting population shifts toward smaller stores. In new worlds with the same frozen controllers, the difference was **1.87 entries** on a scale from zero to eight.
 
 [Design and hypotheses](capacity-design.md) · [Follow a family](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) · [Population records](../results/capacity/raw/) · [Independent worlds](../results/capacity/replication/)
@@ -86,3 +90,7 @@ python -m examples.community
 ```
 
 The [original summaries](../results/capacity/summary.json) include the 40 population conditions and ten sets of individual interventions. The [replication](../results/capacity/replication/summary.json) covers only paid inherited memory. The [inspector](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) shows a separate 400-tick example on CPU. Select a newborn to trace its founder and inspect how many associations it has stored since birth.
+
+---
+
+**Related experiment** · [Can evolution change what looks familiar?](recognition.md)

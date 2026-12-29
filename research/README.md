@@ -29,6 +29,8 @@ You can [try removing a bite memory yourself](../POND.md). The pond is an illust
 
 ## How to read the notebook
 
+You can [search the notebook](https://26medias.github.io/artificial-life/#studies) or jump straight to a thread on [escaping injury](https://26medias.github.io/artificial-life/?path=injury#studies), [learning to move](https://26medias.github.io/artificial-life/?path=movement#studies), [flocking](https://26medias.github.io/artificial-life/?path=flocking#studies), [inheritance](https://26medias.github.io/artificial-life/?path=inheritance#studies), [hunger](https://26medias.github.io/artificial-life/?path=hunger#studies), [finding the way home](https://26medias.github.io/artificial-life/?path=routes#studies) or [sight and smell](https://26medias.github.io/artificial-life/?path=senses#studies).
+
 The numbers track questions in the order we asked them. A **design** records what we planned to test. A **study** explains what happened, including failures. **Measurements** are the saved numbers behind it. A **replay** shows one life. A study with no results yet is an open question.
 
 Some tasks use rules we wrote by hand. Others use brains trained before the test, changes during an individual’s life, or inherited differences that spread over generations. A result about one kind of learning may say very little about the others. [How to read the numbers](../GLOSSARY.md#numbers) explains why thousands of encounters with one brain still count as one trained brain.
@@ -38,6 +40,9 @@ Some tasks use rules we wrote by hand. Others use brains trained before the test
 ## 01 · Can the same lifecycle support unlike bodies and worlds?
 
 Can a rooted organism and a mobile one share the same simulation? We gave each a way to sense nearby resources and a body that could use them. The same simple rule worked on a flat surface, in a volume and on a network of connected places. We supplied that rule. This first test checks whether we can swap bodies and worlds.
+
+<details>
+<summary>See the five bodies, population counts and commands</summary>
 
 **Test.** Run one designed local response on two distinct topologies and four body types. Keep the engine, observation boundary, controller, inheritance and identity rules fixed. The field version uses local directional probes. The graph version observes the same scalar quantity at adjacent sites. Both use a concurrent stock allocation rule. Each world starts with six individuals and has capacity for 16.
 
@@ -60,653 +65,651 @@ python -m examples.transfer --worlds 32 --steps 400
 python -m examples.transfer --device cuda --worlds 256 --steps 400
 ```
 
-## 02 · What survives sensory compression?
+</details>
 
-An encoder compresses each ray from 12 measurements to eight values. The mean squared error on synthetic test scenes was 0.00147, compared with 0.00462 for PCA. In crowded dim worlds, resource intake under a fixed response came within 0.7% of raw sensing even as the decoder missed 84.5% of close approaches. We varied material properties while exactly preserving trajectories, then tested unlabeled calibration across five training seeds. More varied experience helped transfer but did not make aggregate reconstruction accuracy a reliable proxy for preserving motion cues.
+## 02 · What does a smaller picture leave out?
+
+An eye reduced 12 measurements in each direction to eight numbers. From those numbers we could reconstruct a convincing view and the animal still found food. But in dim crowds the reconstruction missed 84.5% of close approaches. A useful eye for one task can be a dangerous one for another.
 
 [Study, assumptions and reproduction commands](perception.md) · [Reference sensor](../alife/retina.py) · [Calibration results](../results/calibration.json)
 
 ## 03 · Can a private experience change a later choice?
 
-In a contextual sampling task, the same material can have opposite effects across worlds and within a life. Five matched training seeds favor the modular policy over a recurrent baseline with the same experience and nearly identical trainable parameter count. The modular model has substantially more private memory. Blocking episodic recall drops its score from 0.591 to 0.401. Suppressing endocrine drive has very little effect in this task. Neither design preserves a strong preference through 64 unrelated contacts.
+A creature tastes something new. In one world it helps, in another it hurts. Taking away the ability to recall individual encounters made the creature worse at choosing what to taste next. Its slow internal signals mattered little here, and 64 unrelated contacts were enough to bury a preference.
 
 [Study and limitations](adaptation.md) · [Evaluation results](../results/adaptation/learning.json) · [Branch a life at a single contact](../examples/experience.py)
 
-## 04 · How far do the controllers transfer?
+## 04 · Can the same brain work in another body?
 
-The same trained parameters operate on a fixed array of probes, mobile 2D and 3D bodies and a body with inertia. Frozen policies retain private learning on persistent materials. Changing receptor placement alone more than doubled net benefit for the inertial body. The same controller can support a persistent population or go extinct depending on access to replenishing stores.
+We moved a trained brain from a fixed set of sensors into bodies that could travel on a plane or through a volume. They could still learn what to eat. In a body that kept coasting after a turn, moving the sensors more than doubled the benefit from feeding.
 
 [Spatial transfer, controls and survival](mosaic.md) · [Physical environment](../alife/habitats/mosaic.py) · [Population outcomes](../results/mosaic/lives.json)
 
-## 05 · Can selection tune a receptor to its body?
+## 05 · Can evolution find a better place for a sensor?
 
-An inherited scalar controls the position of an organism's sensor array. Purely ecological competition changes the distribution of this trait over roughly 19 generations. When final genomes start with fresh memories and new environments, they improve at home but lose that advantage when transferred to the other motor. Most controls go extinct at the lower resource level. The repeat with more resources allows a paired comparison in almost every world.
+Offspring inherited the position of their sensors, with occasional small changes. After roughly 19 generations their descendants did better with fresh memories and new surroundings. Swap the way their bodies move and most of that advantage disappears.
 
 [Experiment, redraw control and common gardens](inheritance.md) · [Population records](../results/inheritance/) · [Recompute paired effects](../tools/inheritance_report.py)
 
 ## 06 · Is coordinated movement a survival strategy?
 
-Groups selected for time alive under direct attack reached mean polarization of 0.942 without an attacker, while spacing increased. Disrupting observed motion largely eliminated the coordination. An independent controller optimized with transparent peers survived 3.3 fewer ticks out of 192. When strikes could miss in a crowd, selection favored tight clusters with little agreement in direction. Those groups survived seven fewer ticks than the transparent-peer control. In 8,192 new worlds per fit, a lone peer-aware individual lost 8.9 ticks against transparent peers under direct attack. The difference fell near zero when neighbors continued to block sight for the controls.
+When a hunter could strike an individual, groups learned to travel in parallel while keeping their distance. When a crowd could spoil a strike, they bunched up but faced different ways. The tightly packed groups actually lived less time than a group trained without sight of its neighbors.
 
 [Findings and follow-ups](coordination.md) · [Design](collective.md) · [Replay the recorded worlds](https://26medias.github.io/artificial-life/inspect.html) · [Search histories](../results/collective/search/)
 
-## 07 · How much experience can a private memory preserve?
+## 07 · Is a bigger memory always better?
 
-The same learned weights and 870 bytes of private state retained a strong preference after 64 contacts with three recurring distractors when writes updated matching cues. With 64 distinct distractors, the five-entry memory forgot. Keeping 80 records without discounting resolved much of that problem but also prolonged dangerous preferences after a reversal. A 16-entry store that updates close matches had the highest mean score of the ten tested configurations in the changing 24-material world.
+A creature with five memory slots still remembered a meal after 64 more encounters if the same three distractions kept coming back. Make all 64 different and it forgot. A larger memory helped until the food changed and old preferences became dangerous.
 
 [Results and caveats](retention.md) · [Design](retention-design.md) · [Paired measurements](../results/retention/summary.json)
 
-## 08 · Can a learned internal signal regulate memory?
+## 08 · When should a creature stop trusting old memories?
 
-An added network learned to discount older evidence after a surprising injury. The reverse surprise had little effect. On unseen 48-step lives with possible changes at different times, an immediate signal reached .505 net benefit per decision, a leaky signal .462 and calibrated constant decay .452. Replaying another individual's response at the same time erased the immediate controller's advantage. The rule was costly if only two materials changed.
-
-With four times as much training and four learned rate parameters, the regulator recovered the primary gap. A separate intervention verified contributions from both rapid and slowly decaying levels. These gains depended on how often many cues changed together.
+After seven good meals, one unexpected injury led a trained brain to discount almost everything it remembered. A welcome surprise after seven injuries barely changed anything. Rapid forgetting helped when many foods changed at once and cost the animal when only two changed. With more training, a brain with both fast and slow signals also learned when to let go.
 
 [Study](modulation.md) · [Design and follow-up](modulation-design.md) · [All fitted networks](../results/modulation/policies/)
 
 ## 09 · Can a single injury change how an organism moves?
 
-In an identical scene with a familiar moving surface, the hybrid made contact in 10,240 of 10,240 trials after benefit and just one after injury. The initial response was active withdrawal and sideways movement. There was a similar response to a receding surface. Without forced exposure, 41% of hybrid lives escaped injury. Increasing material diversity, reversing consequences or removing directed approaches reduced return substantially.
+After a helpful first touch, a creature made contact again in all 10,240 repeat trials. After an injury it did so just once. It even moved away when the object was already retreating. That last result casts doubt on whether it could tell when a collision was coming.
 
-[Evidence and failure cases](approach.md) · [Paired recording](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) · [Controller](../alife/neural/navigation.py) · [Measurements](../results/navigation/evaluation/)
+[Evidence and failure cases](approach.md) · [Design](approach-design.md) · [Paired recording](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json) · [Controller](../alife/neural/navigation.py) · [Measurements](../results/navigation/evaluation/)
 
 ## 10 · What does the organism expect from a new material?
 
-A single injury made an unfamiliar surface attractive when exactly two of four materials helped. Training with independently assigned effects almost eliminated the contrast. Training with effects that tended to agree reversed it. Crossing individual memory components between two histories showed distinct contributions from recurrent and associative state. When we held the order of outcomes fixed and varied how many distinct materials produced them, the responses were inconsistent across orders.
+Would one bad meal make you more or less willing to try another food? When exactly two of four foods were safe, injury made a new food more attractive. When foods tended to have similar effects, the same injury made the creature more cautious.
 
 [Study](priors.md) · [Predictions](environment-priors.md) · [State interventions](../alife/experiments/transplants.py) · [All 16 combinations](../results/priors/transplants/)
 
-## 11 · Can competition select for memory capacity?
+## 11 · Is memory worth the energy it costs?
 
-With a fee per available entry, inherited memory capacity rose from four to 4.63 in worlds with reliable consequences and fell to 2.76 with independent consequences. The paired difference was 1.88 entries and fell to .02 with retrieval disabled. A neutral marker shifted unexpectedly in the first experiment. In 512 fresh worlds per policy the memory gap replicated at 1.87 and the marker difference fell from .36 to .04. A separate focal intervention found larger surviving families with four entries than with zero only in the predictable habitat, on average.
+Every extra memory slot cost energy. When a food’s effects were predictable, families ended up with more slots. When the next meal was a gamble, they ended up with fewer. Blocking the ability to read those records almost erased the difference.
 
 [Results, replication and controls](capacity.md) · [Design](capacity-design.md) · [Inspect a family](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json) · [Repeat diagnostics](../results/capacity/replication/founders.json)
 
-## 12 · Does a regulatory signal carry a memory or help form it?
+## 12 · Can a brief internal signal leave a lasting memory?
 
-Suppressing all regulatory drive and replaying the wrong individual's experience had very different consequences. Among balanced hybrid fits the average change in response to a novel material was .615 under continuous suppression and .203 under opposite replay. Most of the latter effect came from one fit. Transferring only the recurrent state formed under the wrong signals largely reproduced that change.
+We gave a creature the internal signals of a copy that had the opposite experience. In some brains this changed what they remembered, even after the signals had passed. One trained brain accounted for most of the effect.
 
 [Study and individual effects](regulation.md) · [Design](regulation-design.md) · [Timed interventions](../alife/analysis/interventions.py) · [Paired results](../results/regulation/summary.json)
 
-## 13 · Which property of a moving surface predicts injury?
+## 13 · Can an animal learn to avoid speed itself?
 
-A shared speed measurement at sight and contact let a body change direction after one injury. Reflecting either reading alone reversed its decisions. When the predictive property could change between lives, a positive average concealed failure under one of the two laws.
+A fast object hurt the animal. A different fast object then prompted withdrawal, while a slow one drew it closer. Flipping its speed reading at the time of touch or sight reversed the choice. It struggled when the rule for what caused injury could change between lives.
 
 [Study](motion.md) · [Design](motion-design.md) · [25 policies and tests of evidence order](../results/motion/) · [Inspect a fast return](https://26medias.github.io/artificial-life/inspect.html?record=motion-fast-601.json)
 
-## 14 · Can reinforcement learning produce an informative scent?
+## 14 · Can two animals learn to communicate by smell?
 
-At one cell and a price of .008, shared training gave the unexposed neighbor 99.97% accuracy with a copy of the same controller. Ordered pairs of different fits averaged 46.0%. In 22 of the 56 pairs, the neighbor chose correctly less than 10% of the time.
+One animal knew which of two materials helped. A neighbor with the same trained brain could pick the right one from a scent in 99.97% of close encounters. Pair animals trained separately and success fell to 46%. A signal that worked between familiar partners could badly mislead a stranger.
 
 [Study](signaling.md) · [Design and interventions](signaling-design.md) · [All 128 fits](../results/signaling/policies/) · [Per-world actions](../results/signaling/evaluation/)
 
-## 15 · Would a costly release persist under individual selection?
+## 15 · Who keeps paying to leave a scent?
 
-At the trained price and with independent parent draws, 41.3% retained the ability to emit after 384 generations. With 10% forced same-parent placement, 96.2% did. All eight controllers started with the behavior already trained.
+The animals already knew how to leave a useful chemical trace. We let the ability to produce it pass to offspring at an energy cost. After 384 generations, 41.3% retained it with independently chosen parents. Occasionally putting siblings together raised that to 96.2%.
 
 [Study](signal-maintenance.md) · [Design and demographic controls](signal-maintenance-design.md) · [Population histories](../results/maintenance/)
 
-## 16 · Can a useful chemical cue arise from random synapses?
+## 16 · Can a useful scent evolve without a lesson in signaling?
 
-After 3,000 generations of selection on individual energy, unexposed neighbors chose the beneficial material in 82.0% of encounters with siblings and 75.2% with independently sampled parents. Between populations the corresponding scores were 49.9% and 50.4%. When individuals raised in chemical isolation first gained access to each other's traces, neighbors achieved 63.0%. The exposed individuals themselves became less successful on average when this link opened.
+We started with random connections and let animals reproduce according to their own energy. After 3,000 generations, a neighbor could often tell which material helped. Pair animals from different populations and performance fell to chance. Even animals raised in isolation sometimes left traces others could use.
 
 [Study](origin.md) · [Design](origin-design.md) · [Rebuild individuals](../examples/inheritance.py) · [Genomes](../results/origin/policies/) · [Choices and releases](../results/origin/evaluation/)
 
-## 17 · Can the environment hold a private memory?
+## 17 · Can a creature use its own scent as a reminder?
 
-In 48 populations raised in isolation, substituting the final scent from a life with the opposite outcome reduced successful intake from .846 to .731. Replacing the full history of scent readings gave .404. In some populations, changing the last reading had almost no effect even when the earlier ones mattered a great deal.
-
-In 512 new populations, previous access to one's own scent increased the neighbor's success by 15.63 percentage points when a link first opened. No individual in that contrast had sensed a neighbor during evolution.
+Even an animal that lives alone can leave something behind and sense it later. We gave one animal the scent readings of a copy with the opposite experience. Swapping the last reading reduced success a little. Swapping the whole history cut it from about 85% to 40%. Animals that had evolved with access to their own scent also left traces a new neighbor could use.
 
 [Pathway comparison](field-memory.md#does-a-private-trace-become-useful-to-a-neighbor) · [Private memory tests](field-memory.md) · [Intervention and factorial design](field-memory-design.md) · [Per-trial data](../results/field-memory/)
 
-## 18 · Does individual survival favor coordination?
+## 18 · Does seeing a neighbor help if it can’t see you?
 
-When each individual's time alive determined its chance to reproduce, intact litters evolved more coordinated travel under direct pursuit and closer spacing under interference. In the latter case seeing peers gained a focal individual 7.40 ticks if its companions could also see them and cost 2.90 if its companions could not.
+We let each animal’s own survival determine its chance to reproduce. Where a crowd could disrupt a strike, seeing neighbors added 7.4 steps of life when the neighbors could see each other too. Among neighbors without that ability it cost 2.9 steps.
 
 [Study and collision follow-up](dispersal.md) · [Design](dispersal-design.md) · [320 populations](../results/dispersal/policies/) · [Individual sensory interventions](../results/dispersal/focal/)
 
-## 19 · Which deposits can carry a memory?
+## 19 · How long can a trace outside the body matter?
 
-In 128 populations, exchanging deposits older than a tick with a twin that had the opposite experience reduced successful intake by 21.45 percentage points. The most recent deposit and neural state were unchanged at the exchange. Afterwards every individual could sense, act and emit again.
+Maybe only the newest scent matters because each release prompts another. We exchanged older deposits between two lives while leaving the latest drop and everything inside the animal alone. Successful feeding fell by 21.45 percentage points. Older traces still mattered.
 
 [Study](persistence.md) · [Design](persistence-design.md) · [Population results](../results/persistence/fresh/)
 
-## 20 · Can an internal signal anticipate an injury?
+## 20 · Can an internal signal warn of an injury?
 
-Training one concentration to predict benefit and one to predict injury improved direct prediction in all eight paired runs. It made little difference to return. Exchanging the two concentrations between individuals reversed their response to an unfamiliar surface after a single contact.
+We trained one internal signal to predict a benefit and another to predict harm. Exchanging the signals between two animals could reverse how they treated an unfamiliar object. The predictions improved in all eight comparisons, but the animals gained little extra benefit overall.
 
 [Study](appraisal.md) · [Design and engineering pilot](appraisal-design.md) · [40 fitted controllers](../results/appraisal/policies/) · [Paired lives](../results/appraisal/evaluation/)
 
-## 21 · Can the same intake policy survive in a mobile body?
+## 21 · Can a brain trained to eat learn anything about walking?
 
-Without any movement training, a controller adapted to a walking body by repeatedly returning to familiar materials. Blocking a return movement cost 12.2 ticks of life relative to blocking a different option. The effect increased when resources replenished immediately.
+This brain learned to choose among materials passing by. We put it in a body that could walk. Without further training it often walked back to a place where it had just fed. Blocking the return cost it 12.2 steps of life compared with blocking a different move.
 
 [Study](foraging.md) · [Transfer design](foraging-design.md) · [Four bodies and movement interventions](../results/foraging/)
 
-## 22 · Can a partner carry an experience back to its source?
+## 22 · Can a neighbor remind you of your own experience?
 
-In populations of siblings that evolved with two-way transmission, replacing the exposed individual's outgoing scent reduced its own success from .855 to .316. With the return path closed, this substitution had no effect on the original individual's actions. Neither individual could sense its own scent.
+An animal tastes something and releases a scent. Only its neighbor can smell it. The neighbor releases a scent in return. When we changed the outgoing message, the first animal’s success fell from 86% to 32% in groups of siblings. Block the reply and the change no longer mattered.
 
 [Study](return.md) · [Directed transmission and selection design](return-design.md) · [All 256 new populations](../results/return-path/fresh/)
 
-## 23 · Can a private store compensate for constant internal signals?
+## 23 · Why might a creature mistake a stranger for a familiar visitor?
 
-When the internal concentrations stayed fixed, 92.3% of unrelated marks were similar enough to overwrite a previous association. Changing the memory encoder alone reduced this to 0.77%. Broad matching helped in correlated streams and cost 28.8 ticks of life in a persistent landscape.
+Some creatures responded to a new marking as if they had seen it before. Their memory system let 92.3% of unrelated markings overwrite an earlier association. Changing how it represented markings reduced that to 0.77%. Loose matching could help if many things changed together.
 
 [Study](addressing.md) · [Memory address exchange design](addressing-design.md) · [All transfers](../results/addressing/)
 
-## 24 · Can selection change what an organism treats as familiar?
+## 24 · Can evolution change what looks familiar?
 
-Selection changed how sensory measurements were used to retrieve memories. In fresh lives with empty memories, individuals from stable populations lived 9.55 ticks longer in a stable world. Those from fast-changing populations lived 2.28 ticks longer under rapid replacement, close to the founder baseline.
+Animals inherited a trait that affected how closely a sight had to match a memory. Where materials stayed the same, descendants became more selective. Even with empty memories at birth, they lived about ten steps longer in stable surroundings.
 
 [Study](recognition.md) · [Heritable recognition and competition design](recognition-design.md) · [8,960 populations](../results/recognition/) · [Transfer tests](../results/recognition/gardens/)
 
 ## 25 · Does withdrawing after injury keep an organism alive?
 
-Accurate injury feedback prompted withdrawal in all ten fits. Against a pursuer that could change direction, the feedback prolonged life at one speed and shortened it at another. Replaying the same early movements showed that the first report also affected subsequent decisions.
+After an injury, all ten trained brains learned to pull away. But a pursuer can turn too. The same injury signal bought the animal extra time at one pursuit speed and cost it time at another. We needed to measure survival as well as the first dodge.
 
 [Study](pursuer.md) · [Design](pursuer-design.md) · [Recorded worlds and playback](../results/pursuer/) · [Watch one pursuit](https://26medias.github.io/artificial-life/inspect.html?record=pursuit-fast-521.json)
 
 ## 26 · Can an individual learn how to use its own body?
 
-Each body started with zero movement weights and an unknown motor mounting. After an unexpected reversal, 12 of 1,024 full-retention learners ended with positive net energy. With 1% decay per step, 1,017 did. Erasing the actor at the reversal helped. Erasing the critic alone did little.
+Imagine learning to walk, then waking up with the controls reversed. Only 12 of 1,024 animals earned more energy than they spent when they kept all their old movement learning. When those old habits faded by 1% at each step, 1,017 did.
 
 [Study and a failure in the energy ledger](motor-learning.md) · [Design](motor-learning-design.md) · [Private weights, transfers and corrected tests](../results/motor/)
 
-## 27 · Can selection tune how long a learned movement lasts?
+## 27 · Can animals inherit how quickly they forget?
 
-After 4,608 ticks, populations with stable motors retained 99.694% of their action and value weights per update. With a 1/128 chance of reversal each tick, they retained 99.185%. In direct competition the stable lineage stayed ahead under both hazards. Giving parents a reading of their reproductive expenditure raised persistence in changing worlds from 182 to 216 of 256.
+Newborns inherited how quickly their motor learning faded. Each still had to learn to move for itself. Families with reliable motors evolved to keep more of each lesson. Unexpectedly, their descendants also outnumbered the others in direct competition when the motors could reverse.
 
 [Study](learning-ecology.md) · [Design](learning-ecology-design.md) · [3,072 source populations and fresh competitions](../results/learning-ecology/)
 
 ## 28 · Can an internal signal regulate when a body should forget?
 
-Two internal concentrations controlled how much of the private movement policy survived each update. Their learned timing improved net energy by 58.7% over the best constant in a mixture of stable and reversed motors. A direct recurrent readout did slightly better. Delaying the same retention values impaired recovery.
+Two slowly changing signals controlled how quickly a creature forgot earlier movement lessons. Their timing mattered. The animals gained 58.7% more net energy than with the best constant rate. A different brain that learned its own way of remembering did slightly better.
 
 [Study](consolidation.md) · [Design](consolidation-design.md) · [24 regulators and paired replays](../results/consolidation/) · [Inspect one reversal](https://26medias.github.io/artificial-life/inspect.html?record=motor-regulated.json)
 
-## 29 · Does a useful neural regulator spread through a population?
+## 29 · Would the ability to adjust forgetting spread?
 
-An inherited switch let a trained neural regulator control retention. In changing worlds, 1,011 of 1,024 fully regulated populations survived compared with 913 at fixed .99 retention. The regulated lineage also gained ground in mixed populations against both .99 and .997. The network was supplied before selection began.
+We gave some families a switch that let an already trained network decide when to forget. Where movement controls changed, 1,011 of 1,024 populations with that ability survived, versus 913 with a fixed rate. The ability also spread in direct competition.
 
 [Study](gate-selection.md) · [Design](gate-selection-design.md) · [All 32,768 population runs](../results/gate-selection/)
 
 ## 30 · Can individuals learn when to take energy from one another?
 
-After 1,024 private learning steps, the mean probability of trying to take energy in a controlled scene was 51.8% at contact and 16.2% with nobody in view. Keeping the learned pump timing beat delaying those same actions in 203 of 256 fresh worlds. Average motion was away from a nearby surface, yet many of the most frequent pump users moved toward it.
+Six animals started with a pump that could take or give energy on contact. They had to learn when and how to use it. Later they tried to take energy about half the time at contact and only one time in six with nobody in sight. Delaying the same pump actions usually cost them energy.
 
 [Study and individual differences](exchange.md) · [Design](exchange-design.md) · [Private policies, costs and interventions](../results/exchange/)
 
-## 31 · Do acquired differences survive a change of neighbors?
+## 31 · Can an animal keep a habit when it meets strangers?
 
-Movement and pump weights learned together produced more net energy than mismatched weights in 216 of 256 source groups. After 512 further decisions with unfamiliar partners, withdrawal frequencies still correlated across two contexts at .665. When the focal weights were erased, the correlation was −.011.
+We copied an animal and sent the copies to different groups. Even after 512 more decisions, how often one tried to take energy predicted how often the other did. Erasing what they had learned about moving and using their pumps erased the resemblance.
 
 [Study](individuality.md) · [Design](individuality-design.md) · [Replication and all 18,432 pairings](../results/individuality/)
 
-## 32 · Does access to a learned transfer mechanism spread?
+## 32 · Can a useful trait leave the whole population worse off?
 
-Cheap pumps gave carriers a competitive advantage when they could learn both movement and pump use. With uniform pump choices, carriers lost ground at every price. Even at the lowest price, a pure population of carriers ended smaller than one without pumps.
+A cheap pump for exchanging energy spread among animals that could learn when to use it. Random use lost out at every price. Even at the lowest price a population where everyone had a pump finished smaller than one where nobody had one.
 
 [Study](pump-access.md) · [Design and pilot](pump-access-design.md) · [Rare founders and population records](../results/pump-access/)
 
 ## 33 · Can a single early exchange change a later habit?
 
-A single successful withdrawal increased the probability of trying again in a matched scene by 8.9 percentage points after 1,024 further decisions. Changing only the perceived outcome reproduced most of the effect. The final window showed little difference in net energy. A loss during idleness changed both movement and pump choice, with no clear lasting avoidance.
+One animal successfully took energy from a neighbor. In a copy of the world its pump jammed just that once. More than a thousand decisions later the successful copy was still 8.9 percentage points more likely to try again, with little lasting difference in energy gained.
 
 [Study](first-exchange.md) · [Design](first-exchange-design.md) · [All four continuations](../results/first-exchange/)
 
-## 34 · Which action should receive credit for an experience?
+## 34 · Which lesson should a creature learn from a good meal?
 
-When a body could reinforce one of two policies per tick, learned timing yielded 27.5% more early net energy than the best fixed lottery. Shifting the same updates in time reduced early gain by 34.0%. Always reinforcing both policies matched the early mean when that limit was lifted. A fixed split did better over a longer life.
+A creature can move and use its energy pump at the same time. If it can update only one skill after each outcome, which one should it choose? A trained network earned 27.5% more early energy than the best fixed lottery. Over a longer life a fixed split did better.
 
 [Study](credit.md) · [Design and pilots](credit-design.md) · [24 regulators and all evaluations](../results/credit/)
 
-## 35 · Does the regulator use its recent sensory history?
+## 35 · Does a sensation matter after it leaves short-term memory?
 
-A replacement frame still changed the proposed chance of reinforcing the pump by 1.85 percentage points three decisions later. Restoring the previous concentrations removed the effect. A small imitation of the regulator lost 13.3% of early net energy. A designed rule using touch and recent pump use sometimes matched the trained network.
+Replace one moment in a three-picture history and it can still change which skill an animal updates three decisions later. Restoring the earlier internal signals removed the effect. A simple rule based on touch and recent pump use sometimes worked just as well.
 
 [Study](credit-memory.md) · [Design](credit-memory-design.md) · [Paired results](../results/credit-memory/) · [Reusable replay tool](../alife/analysis/impulses.py)
 
-## 36 · Can a body use what it learned about a particular neighbor?
+## 36 · Can markings tell an animal which neighbors to approach?
 
-A navigator approached markings that had accompanied an energy gain and withdrew from others after a loss. Around neighbors with fixed pump directions, swapping markings across those directions dropped survival from 82.1% to 28.8% compared with a swap within each direction. Around neighbors learning their own strategies, a swap had little effect on survival.
+Some neighbors regularly gave energy and others took it. Swapping their markings dropped survival from 82.1% to 28.8% compared with swaps within each group. When the neighbors were also learning how to behave, the disguise mattered little.
 
 [Study](markings.md) · [Design](markings-design.md) · [Contact histories and paired continuations](../results/markings/)
 
-## 37 · Can one population's experience shape another's appearance?
+## 37 · Can a harmful organism evolve to look inviting?
 
-When contact raised reproductive weight, some populations evolved markings that resembled a surface a navigator had learned to approach. Selected descendants made contact in 30.42% of new encounters and neutral descendants in .25%. Swapping the beneficial marking almost eliminated the advantage. Just 54 of 160 populations accounted for 99.8% of contacts.
+An animal learned to approach a helpful surface. Over generations, harmful organisms that benefited from contact sometimes evolved similar markings. Their descendants reached the animal in 30.42% of new encounters versus 0.25% without selection for contact. A third of the populations accounted for nearly all the successes.
 
 [Study](resemblance.md) · [Design](resemblance-design.md) · [Selection records and fresh lives](../results/resemblance/)
 
-## 38 · Why did only some populations evolve a lookalike?
+## 38 · Why did lookalikes evolve in only some populations?
 
-When offspring copied their parents' markings exactly, the same 16 populations out of 160 achieved frequent contact after 128 and 512 generations. With the original mutation size, 54 rose to 88. With a larger mutation, 101 rose to 151. Removing the first reproductive advantage mattered more for ancestry than for later behavior.
+Harmful organisms could gain an advantage by resembling something the animal liked. If children copied their parents’ markings exactly, giving a population four times as long to evolve didn’t help. When children could inherit slightly different markings, the number of successful populations grew from 54 to 88 out of 160 over the same extra generations.
 
 [Study](discovery.md) · [Design](discovery-design.md) · [Ancestry and contact records](../results/discovery/)
 
-## 39 · Does resemblance help in a crowd with no fixed order of contact?
+## 39 · Does an inviting disguise work in a crowd?
 
-A neighbor with a selected marking took 34.5% more energy from the navigator in free movement. When all four withdrawing neighbors wore markings from the same population, the extra payment to the first one fell by 75%. Receiving less energy from the other bodies cost the navigator more than the increase in withdrawals.
+Eight neighbors surrounded an animal. Four could supply energy and four could drain it. A draining neighbor with a marking favored by selection took 34.5% more energy. The animal paid a bigger price in missed opportunities to reach the helpful neighbors.
 
 [Study](crowd.md) · [Design](crowd-design.md) · [World records](../results/crowd/)
 
-## 40 · Can an individual learn a preference before its first meal?
+## 40 · Can you learn what to eat before your first meal?
 
-Before ever sampling a material, an observer used changes in supply left by another body. Its probability of choosing a helpful material rose from 49.99% to 99.72%. A simple programmed rule reached 99.94%. When the two bodies had opposite needs, the new memory slowed recovery from injury.
+A newcomer watched supplies dwindle as another creature ate. We refilled everything and shuffled the sites. The newcomer gave helpful materials a 99.72% chance of being chosen, up from 49.99% with the changes hidden. That borrowed preference became a liability when the two creatures had opposite needs.
 
 [Study](observation.md) · [Design and follow-up](observation-design.md) · [Trained policies and paired observations](../results/observation/) · [Run a comparison](../examples/observation.py)
 
-## 41 · Can a preference pass through 16 individuals without further feedback?
+## 41 · How far can a food preference travel?
 
-Only the first body received feedback. After 16 transfers, the final observer gave materials that helped the founder a 98.98% chance of being chosen. With one transfer blocked this fell to 50%. The last two bodies still agreed on the exact material at handover 99.70% of the time.
+Only the first eater could tell which meals helped. Sixteen observers later, the last one still gave those meals a 99% chance of being chosen. Block one observer’s view and the information disappeared, even though the last two eaters still agreed almost perfectly.
 
 [Study](chains.md) · [Design](chains-design.md) · [Measurements](../results/chains/)
 
-## 42 · Do groups travel together when both sides have to see to steer?
+## 42 · Would hunted animals stick together in safety?
 
-Peer vision added 6.8 ticks of life against a pursuer with short reach. Heading agreement averaged .980 in the absence of a pursuer. Close spacing, agreement and sustained travel coincided on just four of 196,608 measured ticks. One controller selected with random ranks met all three on 99.5% of ticks.
+Both hunter and prey learned to steer by sight. Seeing peers helped the prey survive a short-sighted hunter. Take the hunter away and they lined up beautifully but left wide gaps. They traveled close together on just 4 of 196,608 measured steps.
 
 [Study](hunt.md) · [Design](hunt-design.md) · [Measurements](../results/hunt/) · [Inspect a pursuit](https://26medias.github.io/artificial-life/inspect.html?record=optics-short.json)
 
-## 43 · Can using the ground change which collective movement survives?
+## 43 · Does sharing a feeding ground bring animals together?
 
-With ground sensing and vision, groups stayed close on 99.75% of ticks. They met the full test for traveling together on just 5 of 196,608. Making each body rely on its own openings in the surface cut intake on the recorded paths by 42%.
+Passing over the ground exposed food that others could eat. When we replayed the same paths but let each animal use only its own openings, food intake fell 42%. The animals usually stayed close but almost never traveled in the same direction as a group.
 
 [Study](grazing.md) · [Design](grazing-design.md) · [Measurements](../results/grazing/) · [Compare two surfaces](https://26medias.github.io/artificial-life/inspect.html?record=grazing-transfer.json)
 
-## 44 · Can a successful group leave a lasting population?
+## 44 · Can two kinds of grazer live together?
 
-Starting with two inherited controller types added 135 occupied ticks over the average of the single-type starts. At tick 2,304 only 146 of 896 mixed worlds still held any bodies. Every surviving world had lost one of the two types.
+All grazers could feel the ground. Only some could see each other. Worlds that started with both kinds stayed populated longer on average. By the end just 146 of 896 mixed worlds had survivors, and each had lost one kind entirely.
 
 [Study](succession.md) · [Design](succession-design.md) · [Measurements](../results/succession/) · [Inspect a mixed population](https://26medias.github.io/artificial-life/inspect.html?record=succession-mixed.json)
 
-## 45 · Can a body learn what predicts injury in its own lifetime?
+## 45 · Is it the color or the speed that predicts injury?
 
-Two individuals saw the same six contacts in different orders. With four learned comparisons weighted by private prediction scores, the probability assigned to the correct outcome reached 95.5% under an appearance rule and 98.7% under speed. The same confidence increased errors after a sudden reversal.
+Two individuals had the same six encounters in a different order. When a familiar surface returned at a new speed, one put its chance of helping at 96%, the other at 1.3%. Past successes taught them which clues to trust. That confidence made a sudden rule change costly.
 
 [Study](evidence.md) · [Design](evidence-design.md) · [Forecasts](../results/evidence/evaluation/) · [Example](../examples/evidence.py)
 
-## 46 · Do different forecasts of injury change how a body moves?
+## 46 · Can we change a decision by swapping what two animals trust?
 
-Swapping only four private prediction scores between individuals reversed their choices when speed and appearance disagreed. In stable worlds, adaptive scores increased average net gain by .415 compared with fixed weights. The advantage disappeared with drift and reversed when effects suddenly changed.
+A familiar material returns at an unfamiliar speed. One animal has learned to trust appearance, the other speed. Trading just four numbers recording how well those clues had predicted past outcomes reversed their choices. Learning what to trust helped in stable worlds and hurt after a sudden change.
 
 [Study](anticipation.md) · [Design](anticipation-design.md) · [Measurements](../results/anticipation/) · [Inspect a score exchange](https://26medias.github.io/artificial-life/inspect.html?record=anticipation-swap.json)
 
-## 47 · When should a body forget what it learned?
+## 47 · When should an animal let go of a memory?
 
-After the first unexpected reversal, a trained regulator kept 5% of the previous contact weights. It normally kept 77%. Replaying the retention rates from a stable world showed that changing the influence of old contacts helped more than changing how much the body trusted each sensory comparison.
+Food suddenly became harmful and hazards became helpful. After the first surprise, a trained network kept just 5% of the influence of earlier contacts, compared with 77% in an unchanged world. On the very next contact it was already back to keeping most of the evidence.
 
 [Study](revision.md) · [Design](revision-design.md) · [Fitted regulators and measurements](../results/revision/) · [Run two lives](../examples/revision.py)
 
-## 48 · Can changing how long a memory lasts help a moving body recover?
+## 48 · Does forgetting still help when the animal picks its own meals?
 
-Reducing the influence of old evidence after new contacts cut injuries from 3.76 to 2.19 over 192 ticks after a change. It cost a little return when the environment stayed the same. A simple pair of fixed rates gave the largest average return after a change.
+Once the animal could move, its own choices determined what it got to learn next. Reducing the influence of old contacts after a change cut average injuries from 3.76 to 2.19 over the next 192 steps. A simple pair of fixed memory settings earned the most overall after a change.
 
 [Study](relearning.md) · [Design](relearning-design.md) · [Measurements](../results/relearning/)
 
-## 49 · Does an organism gather the evidence its memory needs?
+## 49 · Which animal learns more from the same experience?
 
-A gradual memory update led to more informative encounters. An immediate updater made better predictions given the same evidence. Both effects appeared in all seven follow-up fits, and they nearly canceled when each moving body relied on its own history.
+We gave each animal the encounters the other had chosen. The one that changed its mind gradually found more informative encounters. The one that updated immediately learned more from a given set. In their own lives, the two advantages nearly canceled out.
 
 [Study](sampling.md) · [Design](sampling-design.md) · [Measurements](../results/sampling/)
 
-## 50 · Can the timing of change select for forgetting?
+## 50 · Can a changing world favor offspring that forget faster?
 
-Newborns inherited how much to keep from earlier contacts. The population mean rose from .50 to .596 in stable worlds and fell to .436 where outcomes reversed every 128 ticks. A control population inherited the same traits but expressed constant rates.
+Each newborn started with empty memories but inherited how much old evidence should count. After generations in stable worlds, the average weight given to that evidence rose from 50% to 60%. In worlds that swapped help and harm every 128 steps, it fell to 44%.
 
 [Study](seasons.md) · [Design](seasons-design.md) · [Measurements](../results/seasons/)
 
-## 51 · Can a body foresee contact from images alone?
+## 51 · Is that shape coming toward me?
 
-Four panoramic images cut contact prediction loss by 37% compared with a single image. When the last panorama was identical, the history model ranked a direct approach above a retreat in 94% of pairs. Doubling the surface’s size, distance and speed made it possible to change the outcome without changing a single pixel.
+An approaching object and a retreating one can look identical in a snapshot. With four recent views, a stationary creature’s eye ranked the approach as more likely to hit in 94% of pairs. Even four views could be identical when we changed size, distance and speed together.
 
 [Study](looming.md) · [Design](looming-design.md) · [Measurements](../results/looming/) · [Test the two eyes](https://26medias.github.io/artificial-life/vision.html)
 
-## 52 · Can an organism learn when and where to take a second look?
+## 52 · Can an eye learn where to take a second look?
 
-Two surfaces can look identical until the eye moves. A controller trained with close calls chose a view that ranked the coming contact higher on 96% of clear pairs. Random movement reached 70%. In ordinary scenes, the controller trained on those scenes alone made better predictions and moved less.
+A small object up close and a large one far away can look identical. Move the eye sideways and they shift by different amounts. An eye trained on close calls picked a view that revealed the greater contact risk in 96% of clear comparisons. A random shift reached 70%.
 
 [Study](aperture.md) · [Design](aperture-design.md) · [Measurements](../results/aperture/) · [Choose a view](https://26medias.github.io/artificial-life/aperture.html)
 
-## 53 · Can a body learn to escape an approach using images and a single past injury?
+## 53 · Is one injury enough to learn to dodge?
 
-After a single injury, a body with a four-image eye avoided 85.9% of direct repeat contacts. One image at a time gave 24.0% despite working memory. Muting two private forms of association erased avoidance. A sudden fast return hit even the four-image body 75.5% of the time.
+A surface strikes once and returns from a different direction. Animals that saw four images together escaped 85.9% of direct returns. Those that saw one image at a time escaped 24%. Even the better eye often failed when the second approach came much faster.
 
 [Study](escape.md) · [Design](escape-design.md) · [Measurements](../results/escape/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=escape-preview.json)
 
-## 54 · Can visual experience during an approach give a lineage an advantage?
+## 54 · Does a better view of motion help a family survive?
 
-With four founders of each type, the four-image lineage accounted for 57.3% of the time lived over 1,000 ticks. It lost in the pilot pair and won in seven follow-ups. Making movement cheaper increased its lead.
+Four founders could process four images together. Four others could only process one at a time. Over 1,000 steps we counted how long each founder and its descendants lived. The first family lost in the trial run but took 57.3% of the total time alive in seven new comparisons.
 
 [Study](competition.md) · [Design](competition-design.md) · [Measurements](../results/competition/)
 
-## 55 · Can a familiar danger change a later decision without touching the body?
+## 55 · Can a close call affect what an animal does next?
 
-After a familiar surface disappeared and its image cleared, an earlier approach could still affect a choice about a different material. Some actors moved more readily and some moved less. Replacing hormone signals alone had a much smaller average effect.
+Something that hurt the animal before comes close, then disappears. Even after the sight has faded from its eye, that approach can change how the animal responds to a different object. Some brains became more willing to move and others less. Swapping hormone levels alone changed little on average.
 
 [Study](aftereffect.md) · [Design](aftereffect-design.md) · [Measurements](../results/aftereffect/)
 
-## 56 · Does seeing other bodies during learning help a lineage compete?
+## 56 · Does training with visible neighbors help in a crowd?
 
-An actor given additional training in a population took 58.7% of time lived against its earlier version. In 21 new comparisons between actors trained with visible and dark peers, changing the test from dark to visible peers shifted the outcome toward the visible-trained lineage every time.
+We trained animals in crowds where neighbors either reflected light or appeared as dark gaps. Then we let their families compete in both kinds of world. All 21 rematches shifted toward the family trained with visible neighbors when the neighbors became visible.
 
 [Study](residents.md) · [Design](residents-design.md) · [Measurements](../results/residents/) · [Repeated training and both test conditions](specialization.md) · [Follow-up design](specialization-design.md) · [Follow-up measurements](../results/specialization/)
 
-## 57 · Can a learned dodge turn a near miss into an injury?
+## 57 · Can a good dodge put an animal in harm’s way?
 
-Two selected actors dodged every direct return yet steered into near misses on opposite sides. The other six avoided all 6,144 passes at the test distance. Reversing the earlier images caused injuries on 4.5% of their passes.
+Two animals escaped every head-on return. When the object was already going to miss, one steered straight into it on 503 of 512 passes on one side. The other made the opposite mistake. Six other brains avoided all 6,144 passes.
 
 [Study](passing.md) · [Design](passing-design.md) · [Measurements](../results/passing/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=passing-161037.json)
 
-## 58 · Can smell retrieve a memory formed through sight?
+## 58 · Can a smell bring back a visual memory?
 
-A body stored the effects of two contacts through sight. It recalled the right outcome through smell 72.8% of the time. Changing the alignment between the senses brought recall back to chance while leaving every same-sense score unchanged.
+An animal saw two materials. Touching one helped and touching the other hurt. Asked to predict the outcome by smell alone, it got 89% right with the material on its own and 65% in a crowd. Changing which sights went with which smells erased the advantage.
 
 [Study](coincidence.md) · [Design](coincidence-design.md) · [Measurements](../results/coincidence/)
 
-## 59 · Can a body trained to move by sight use smell in the dark?
+## 59 · Can a daytime animal use its memories after dark?
 
-A controller trained to move in light used memory to avoid .307 injuries per life after dark. The extra movement paid off when the materials kept their effects. When effects reversed, the cost of carrying the memory across senses was over five times the original benefit.
+Halfway through life the animal lost its sight. Recognizing familiar materials by smell saved enough injuries to pay for extra movement. If the good materials became harmful at dusk, the same memories cost over five times what they had saved.
 
 [Study](nocturnal.md) · [Design](nocturnal-design.md) · [Measurements](../results/nocturnal/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-dusk.json)
 
-## 60 · Can an individual learn the link between its own senses?
+## 60 · Can each animal learn how its own nose is wired?
 
-Each body started with 54 zero synapses and a different order of smell channels. Recall of visual experiences through smell reached 67.5% after 64 simultaneous scenes. Swapping when the smells arrived gave 50.4%. After a change in wiring, bodies could learn again.
+Each newborn received smell signals in a different order. After seeing and smelling 64 scenes, the animals used odor to recall the outcome of a visual encounter 67.5% of the time. Giving them the same sights and smells at mismatched times reduced that to 50.4%, about a coin toss.
 
 [Study](rewiring.md) · [Design](calibration-design.md) · [Measurements](../results/rewiring/)
 
-## 61 · Can a moving body learn the link between its own senses?
+## 61 · Can a moving animal teach itself to recognize smells?
 
-Each moving body learned a link between its own senses over 48 ticks. Keeping it added .105 net units after dark. Learning five times as quickly made every follow-up motor perform worse than removing the link.
+An animal had just 48 daylight steps to connect what it smelled with what it saw. Keeping the connections it formed paid off in the dark for each brain we tested again. Learning five times faster left every one worse off than having no connection.
 
 [Study](twilight.md) · [Design](twilight-design.md) · [Exchange materials and paths](donors.md) · [Measurements](../results/twilight/) · [Run the example](../examples/branch_senses.py)
 
-## 62 · Do residents travel together when they can see each other?
+## 62 · Can animals form an apparent flock without ever meeting?
 
-Traveling trios appeared in 2.7% of worlds with visible bodies and 30.5% with transparent bodies. Even bodies in separate worlds could appear to flock when the same materials drifted past. Regrouping their paths across unrelated environments brought alignment back to chance.
+Three animals were more likely to travel together when they could see straight through one another. We could even put animals in separate worlds and still see them line up if the same materials drifted past. Overlaying paths from unrelated worlds broke the illusion.
 
 [Study](neighbors.md) · [Design](neighbors-design.md) · [Independent-world control](overlays-design.md) · [Measurements](../results/neighbors/) · [Inspect a trio](https://26medias.github.io/artificial-life/inspect.html?record=overlays.json)
 
-## 63 · Does the ability to learn a link between senses help a lineage persist?
+## 63 · Does learning to connect sight and smell help a family survive?
 
-After one day, individuals recalled whether a material helped or hurt with 79% accuracy for materials they had touched and 37% for others. Over eight nights, lineages that could form a link between sight and smell took 46.5% of time lived against those without the link.
+By nightfall, animals could often tell by smell whether a familiar material would hurt. In a crowd, families with that ability lost ground to rivals lacking it. Over eight nights they accounted for just 46.5% of the total time alive.
 
 [Study](daylight.md) · [Design](daylight-design.md) · [Test the map and the contact records separately](daylight-probe-design.md) · [Change the movement price after dark](night-cost.md) · [Measurements](../results/daylight/)
 
-## 64 · Can a body learn when to use an acquired sensory link?
+## 64 · Can an animal learn when to trust its nose?
 
-A trained gate gave a sight–smell link 60% weight during aimed approaches and 14% in a crowd. It beat every fixed mixture tested across those two settings combined. Four internal concentrations preserved a memory of a crowd. A direct gate performed about as well. Neither handled a reversal of material effects.
+Two parts of the brain proposed a move. Only one used the link between sights and smells. A network learned to give that proposal 60% of the say during direct approaches and 14% in a crowd. This was useful until familiar materials switched from helpful to harmful.
 
 [Study](arbitration.md) · [Training and tests](arbitration-design.md) · [Competition](inherited-arbitration-design.md) · [Memory](arbitration-memory-design.md) · [Measurements](../results/arbitration/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=arbitration-injury.json)
 
-## 65 · Can two survival pressures favor sustained travel together?
+## 65 · What makes a flock form?
 
-Flocking appeared on 53.65% of measured steps after group selection under both hunger and pursuit. Either risk alone gave less than .01%. Scrambling the motion seen on peers abolished close travel. A different controller selected with peer images masked lived about as long.
+We selected groups of 14 for surviving hunger, pursuit or both. Only the combination produced frequent close travel, on 53.65% of steps in a separate test with the hunter gone. Scrambling the motion of neighbors broke up the flocks. Other groups survived about as long without seeing neighbors, so the survival value of flocking is still open.
 
 [Study](pressures.md) · [Design](pressures-design.md) · [Apparent turn design](apparent-turn-design.md) · [Measurements](../results/pressures/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=surface-peers.json)
 
-## 66 · Will selection for feeding favor moving a loose object?
+## 66 · Can an animal discover a use for a loose object?
 
-A controller selected for intake pushed a rough disk and fed on the trail. Scraping supplied 10.14 of 13.02 food units. Some untrained networks already pushed effectively. After selection, fresh networks from the same searches did so much more consistently.
+A rough disk scraped food out of the ground. With only a choice of which way to turn, animals pushed the disk and ate along its trail. Replaying the same paths with scraping disabled cut intake from 13.02 to 2.88 units. Some untrained brains could already push effectively.
 
 [Study](abrasion.md) · [Design](abrasion-design.md) · [First generation comparison](first-draw-design.md) · [Measurements](../results/abrasion/) · [Watch a push](https://26medias.github.io/artificial-life/inspect.html?record=surface-disk.json)
 
-## 67 · Can a learner change how it uses an inherited motor skill?
+## 67 · Is a useful habit hard to give up?
 
-A body chose between two fixed steering networks using its own intake. When scraping began to expose food the mean preference shifted toward pushing after two feeding intervals. When scraping stopped, the reverse took 34. Learning gained 36.7 food units over random choice and lost 6.1 to the better constant.
+An animal could switch between two ways of steering. One was good at pushing a disk. Once the disk started exposing food, it took just two feeding periods on average for pushing to become the favorite. When scraping stopped working, it took 34 periods to lose that preference.
 
 [Study](bouts.md) · [Design](bouts-design.md) · [Measurements](../results/bouts/) · [Run a branch](../FRAMEWORK.md#learn-when-to-use-an-inherited-motor)
 
-## 68 · Can a rule for choosing how to feed transfer to a different kind of body?
+## 68 · Can a rule learned by a stationary feeder guide a moving animal?
 
-A rule for choosing filters transferred to a body with two steering networks. The direct network earned 142.9 food units against 139.0 with the better fixed motor. The network with accumulating signals averaged 111.8. In a follow-up, half the bodies never tried a newly useful motor in twelve opportunities.
+We trained a network to choose a feeding valve, then gave it a choice of steering skills instead. All it knew was what it had tried and how much it ate. A simple version beat the best fixed skill by 3.85 food units. A version with longer-lasting internal signals did worse.
 
 [Study](transfer-choice.md) · [Transfer design](transfer-choice-design.md) · [Trial design](trial-choice-design.md) · [Measurements](../results/transfer-choice/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=choice-report.json)
 
-## 69 · Can a body detect the need to try another action before it tries one?
+## 69 · How would you know it’s time to try something new?
 
-When scraping stopped exposing food, the chance of trying a different motor within twelve decisions rose from 0.25% to nearly 100%. When scraping started, it went from 42.74% to 43.00%. A simpler selector already gave a trial 75% probability before receiving any new evidence.
+When a familiar way of feeding stopped working, nearly every animal tried the alternative within twelve decisions. When an unused skill quietly became more useful, the chance of trying it barely changed. Your current meal can tell you what went wrong, but give no hint of what you’re missing.
 
 [Study](departure.md) · [Design](departure-design.md) · [Measurements](../results/departure/) · [Compute a first switch](../FRAMEWORK.md#predict-the-first-departure-from-a-routine)
 
-## 70 · Does an inherited way of traveling spread when other bodies can compete?
+## 70 · Can one founder introduce a way of traveling into a population?
 
-Families with ordinary vision took 56.85% of time lived when seven of 14 founders could see peers. One such founder among thirteen adapted rivals lost share on average. Lethal capture reduced the advantage of ordinary vision.
+Some families could see their neighbors while others had adapted to moving without that view. Starting with half the population, sighted families gained ground. Start with one sighted founder among thirteen rivals and its family’s average share of time alive fell from 7.14% to 5.80%.
 
 [Study](mixed-travel.md) · [Design](mixed-travel-design.md) · [Measurements](../results/mixed-travel/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=mixed-travel.json)
 
-## 71 · Can individual selection favor trying a costly alternative?
+## 71 · Can evolution favor trying a poor option again?
 
-In lineages where a poor filter could improve without warning, 92.30% tried it within twelve decisions. With fixed yields the figure was 28.79%. Unselected founders tried it even more often but barely changed their next choice after a rich meal.
+A stationary animal could feed through either of two filters. In worlds where a poor filter could quietly improve, 92% of descendants tried it again within twelve decisions. In stable worlds only 29% did. The original founders explored even more, but hardly changed their next choice after a rich meal.
 
 [Study](prospecting.md) · [Design](prospecting-design.md) · [Newborns and measurements](../results/prospecting/) · [Inherit a choice circuit](../FRAMEWORK.md#give-each-body-its-own-rule-for-choosing-a-motor)
 
-## 72 · Does a family gain more from seeing peers when other families can see them too?
+## 72 · Does seeing others help most when they can see you too?
 
-A family gained 338 decisions across its members from seeing its peers when the other families could see too. When the others had peer vision blocked, the gain fell to 55 decisions. The whole population lived longer with mutual visibility.
+We gave just one family its view of its neighbors back. Its members gained a combined 338 steps of life when other families could also see them, compared with just 55 when they couldn’t. The benefit spread across the community, so the family gained little ground on its rivals.
 
 [Study](companions.md) · [Design](companions-design.md) · [Measurements](../results/companions/)
 
-## 73 · Does inherited sampling help in a new body?
+## 73 · Could a stationary feeder teach a moving animal to explore?
 
-A decision rule inherited from stationary bodies helped a moving body use a new food source. Descendants of populations that experienced hidden improvements gained 19.36 food units over descendants from stable environments. Doubling the internal reading of each meal erased that advantage.
+We transplanted a circuit that had evolved to choose between two feeding filters. Now it chose between two ways of steering. Circuits from worlds where a poor option could improve earned 19.36 more food units after a new opportunity appeared. Doubling the reading on the food sensor erased the advantage.
 
 [Study](mobile-trials.md) · [Design](mobile-trials-design.md) · [Measurements](../results/mobile-trials/) · [Newborn circuits](../results/prospecting/cohorts/)
 
-## 74 · Can a population evolve a way of moving through its own births and deaths?
+## 74 · Do the families that survive longest flock more?
 
-Over 8,192 decisions, 479 of 896 populations with inherited, mutable steering survived. On fresh ground their descendants traveled together less often and lived longer than random families of the same sizes in all seven follow-up comparisons. Comparing them with the original 14 unrelated founders instead reversed the sign of the travel difference.
+Each founder had its own way of steering. Children inherited it with small changes. On fresh ground the surviving families lived longer and traveled together less often than random families of the same sizes. Comparing them with the original unrelated founders alone would have suggested the opposite about flocking.
 
 [Study](turnover.md) · [Design](turnover-design.md) · [Measurements](../results/turnover/)
 
-## 75 · Do bodies follow others onto ground that is easier to eat from?
+## 75 · Are animals following each other’s tracks to find food?
 
-With a lethal hunter, 40.3% of food depended on ground opened earlier by others. Accurate peer motion added 9.9 steps of life on shared ground and 7.0 when access to earlier work was restricted. Accurate motion did not raise the observed rate of arriving alone on recent tracks.
+Grazers opened the ground as they moved. With a hunter present, 40% of the food they ate depended on openings made earlier by others. Seeing neighbors move accurately helped survival, but we found little evidence that it helped individuals find fresh tracks.
 
 [Study](openings.md) · [Design](openings-design.md) · [Measurements](../results/openings/)
 
-## 76 · Can a body calibrate its own sense of intake?
+## 76 · Can an animal tell how big a meal really is?
 
-A moving body gained 19.42 food units from comparing meals with a private running average when its sensor changed scale. It lost 10.89 units at the original scale. The same tradeoff appeared in a stationary body with the same inherited choice rule.
+Suppose the food sensor suddenly reports twice as much for the same meal. Judging meals against a personal running average helped moving animals gain 19.42 food units when the scale changed. With an accurate sensor it cost 10.89 units. Stationary feeders faced the same tradeoff.
 
 [Study](relative-intake.md) · [Design](relative-intake-design.md) · [Measurements](../results/relative-intake/) · [Use the receptor](../FRAMEWORK.md#adapt-a-private-feedback-scale)
 
-## 77 · Which private memory carries a learned escape?
+## 77 · Which memory tells a creature to dodge?
 
-After one injury, bodies with a four-image eye escaped 89.0% of familiar returns. Moving only the injury record into a twin that experienced a gain produced 88.5% escape. Moving every other private state together produced none. The association lasted through 96 empty ticks.
+One animal got hurt. Its twin had a good meal instead. Giving the fed twin just the injury record was enough for it to escape 88.5% of returning threats. Giving it all the other internal changes together produced no escapes. The memory still worked after 96 quiet steps.
 
 [Study](recall.md) · [Design](recall-design.md) · [Measurements](../results/recall/) · [Exchange the record](https://26medias.github.io/artificial-life/inspect.html?record=recall.json)
 
-## 78 · Can a hungry body learn to risk a familiar injury?
+## 78 · Would you eat something dangerous to avoid starving?
 
-A regulator with access to internal reserves gained 3.15 steps of life in a 48-step current. Updating its signals without passive retention gave the longest survival. Fixing its readings at half capacity cost 12.70 steps.
+A stationary animal could open one of two inlets or wait. Every meal gave energy, but some caused injuries too. Animals that could sense both hunger and damage survived about three steps longer in a 48-step current. The best survival came when internal signals could change quickly.
 
 [Study](hunger.md) · [Design](hunger-design.md) · [Measurements](../results/hunger/) · [Body and receptor](../FRAMEWORK.md#sense-two-competing-needs)
 
-## 79 · Does a body need a history of hunger to risk an injury?
+## 79 · Can equally successful brains disagree about taking risks?
 
-With a complete history of hunger, five of seven controllers usually risked a familiar injury when waiting meant death. The other two almost always refused. The same split appeared in free behavior, even though total survival was similar.
+We let hunger build until waiting another step would be fatal. Five of seven brains usually took a meal that had hurt them before. Two almost always refused it. We could barely tell them apart by average lifespan alone.
 
 [Study](need.md) · [Design](need-design.md) · [Measurements](../results/need/) · [Survival accounting](../FRAMEWORK.md#bound-the-time-lost-to-decisions)
 
-## 80 · Will regulation learned in a current help a moving body?
+## 80 · Can a stationary feeder’s brain guide a moving body?
 
-A controller trained to open two inlets gained 11.69 steps from sensing its reserves when it moved through a four-tip body. Recalling past meals helped it while moving, but cost 5.84 steps when anchored on slowly replenishing ground.
+We took a brain trained to open two feeding inlets and let it move a body with four feeding tips. Knowing its own energy and condition bought it nearly twelve extra steps of life. Remembering old meals helped while moving, yet hurt when the body was stuck in place.
 
 [Study](roaming.md) · [Design](roaming-design.md) · [Measurements](../results/roaming/) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=roaming.json)
 
-## 81 · When can a useful memory lead to starvation?
+## 81 · Can remembering a safe meal lead to starvation?
 
-When a single cell could no longer support the body, recall kept it feeding at the same spot. With 25% replenishment, 36.83% of anchored bodies starved after a run of harmless meals there. Moving the food eliminated those deaths.
+A stationary feeder kept returning to a harmless patch faster than the food grew back. At one refill rate, 37% starved after a string of safe meals in one spot. Block the memory and that fell to 0.1%. Moving fresh food past the feeder eliminated these deaths.
 
 [Study](depletion.md) · [Design](depletion-design.md) · [Measurements](../results/depletion/)
 
-## 82 · Can close relatives still coordinate when their steering differs?
+## 82 · Is it easier to travel with copies of yourself than with relatives?
 
-Among 453 surviving families, groups using copies of one descendant’s steering network traveled together on 4.61% of steps. Mixing the same descendants reduced this to 2.81%. The groups of copies also survived .93 steps longer in a separate test with a hunter.
+We made groups of 14 identical copies and groups of relatives whose steering differed a little. The copies traveled together on 4.61% of steps, the relatives on 2.81%. In a separate hunt the copies lived about one step longer.
 
 [Study](relatives.md) · [Design](relatives-design.md) · [Measurements](../results/relatives/) · [Source populations](turnover.md)
 
-## 83 · Can a body learn whether to repeat its own actions?
+## 83 · Can an animal learn to break a feeding habit?
 
-Three private weights changed how often a body repeated its own commands. On slowly replenishing ground the anchored learner lived 7.34 steps longer. Moving the body with each command reversed the effect. Learning cost 4.07 steps.
+A stationary animal learned to repeat fewer commands and lived 7.34 steps longer on slowly replenishing ground. We changed the body so that each command also carried it to a new place. Now the same kind of learning cost 4.07 steps.
 
 [Study](motor-history.md) · [Design](motor-history-design.md) · [Measurements](../results/motor-history/)
 
-## 84 · Can the capacity to learn arise in a reproducing population?
+## 84 · Can selection switch on learning?
 
-All founders had a zero learning rate. When descendants could inherit changes that affected their behavior, the mean rose to .618 in anchored populations. More of these populations lasted. Among moving bodies the rate rose less and fewer populations lasted.
+We gave every founder a way to learn from its movements but set the learning rate to zero. Descendants could inherit a different rate. More stationary populations lasted when the rate could affect behavior, about 70% versus 56%. Among moving populations the outcome went the other way.
 
 [Study](brood.md) · [Design](brood-design.md) · [Measurements](../results/brood/)
 
-## 85 · Does an inherited tendency to learn help a newborn on fresh ground?
+## 85 · Do offspring live longer with an inherited tendency to learn?
 
-Giving the same 6,918 inherited samples to solitary bodies shortened life by 6.89 steps relative to switching the motor update off. The same inherited rates beat the neutral markers by 21.76 steps.
+Learning had helped stationary populations persist. We took 6,918 samples from those populations and tested newborns alone on fresh ground. Switching off the inherited ability to adjust movement gave them almost seven more steps of life on average.
 
 [Study](offspring.md) · [Design](offspring-design.md) · [Measurements](../results/offspring/)
 
-## 86 · Can learning help a parent provide for more offspring even when it shortens life?
+## 86 · Can shorter-lived parents provide for more young?
 
-With eleven competitors, a learner could pay for 3.94 potential offspring per life, compared with 2.71 without motor learning. Alone it also paid more, despite living 8.53 steps less. Offspring left immediately.
+Each offspring cost the parent some of both its reserves. Even alone, learners could pay for more offspring despite living 8.53 steps less. With eleven competitors they could pay for 3.94 offspring on average, up from 2.71. The young left immediately, so we don’t know how many would survive.
 
 [Study](fecundity.md) · [Design](fecundity-design.md) · [Measurements](../results/fecundity/)
 
-## 87 · Can selection change what an individual finds reinforcing?
+## 87 · Can evolution change what counts as a reward?
 
-Giving offspring resources depleted both of the parent's stores. In all sixteen comparisons, an inherited weight that offset the loss rose relative to the same weight when it was silent. The mean offset almost covered the cost for stationary bodies. The difference in births was uncertain.
+Giving resources to a newborn leaves the parent poorer. A parent that learns from changes in its own reserves could treat that loss as a reason to avoid its last action. In all 16 comparisons, selection favored an inherited adjustment that offset the loss. The effect on births was uncertain.
 
 [Study](valuation.md) · [Design](valuation-design.md) · [Measurements](../results/valuation/)
 
-## 88 · Can an injury teach a moving body when to risk another one?
+## 88 · Can hunger make a moving animal risk another injury?
 
-After an injury, a hungry body touched the returning material in 83.73% of tests. A vulnerable copy did so in 9.36%. Accounting for the bodies’ different responses to a harmless meal left a gap of 50.38 percentage points. Blocking steering access to the contact record reduced it to 3.32 points.
+An animal touched a material that gave energy but also hurt. When it returned, a hungry copy made contact in 84% of trials and a badly injured copy in 9%. Even after allowing for hunger’s effect on safe meals, a large gap remained. Hiding the earlier contact record from steering almost erased it.
 
 [Study](risk.md) · [Design](risk-design.md) · [Watch the split](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11) · [Measurements and fitted weights](../results/risk/)
 
-## 89 · Does the body keep acting hungry after its reserves recover?
+## 89 · How long does a creature keep acting hungry after a meal?
 
-After recovery, a previously hungry body took a familiar risky meal 14.93 percentage points more often than a previously vulnerable copy. Three steps later the gap was 1.21 points. At that delay, exchanging just four internal concentrations exchanged the choices.
+We restored two animals to the same health and energy. The one that had been hungry was still more likely to risk an injury than the one that had been weak. The gap shrank from 15 percentage points to just over one in three steps. Swapping four internal signals swapped the remaining choices.
 
 [Study](after-hunger.md) · [Design](after-hunger-design.md) · [Measurements](../results/after-hunger/)
 
-## 90 · Can a body find food when nothing aims at it?
+## 90 · Can an animal that dodges danger also find food?
 
-On ground with stationary food, 31.98% of lives included a meal. Without vision, 20.37% did. Sight added 3.89 steps of life. Memory added 0.66 steps, of which 0.28 depended on a stable link between appearance and injury.
+During training, objects regularly came toward the animal. Now the food stayed still. With sight, 32% of animals reached a meal compared with 20% without it. Even with sight, 93% ended up starving.
 
 [Study](scatter.md) · [Design](scatter-design.md) · [Measurements](../results/scatter/)
 
-## 91 · Does an inherited way of valuing an experience help a lineage compete?
+## 91 · Can a family benefit from the way its ancestors valued a meal?
 
-A family with its inherited adjustment for the cost of producing offspring averaged 0.29 more living descendants than its rival. The interval included a loss. Removing energy feedback from the rival instead gave the original family an advantage of 8.92 bodies while anchored and 0.28 when able to move.
+Families differed in how they learned from the resources spent on a newborn. An inherited adjustment to that cost made little clear difference in a fresh contest. Ignoring gains and losses of energy made a much larger difference for stationary families than for ones that could move.
 
 [Study](lineage-test.md) · [Design](lineage-test-design.md) · [Measurements](../results/lineage-test/)
 
-## 92 · Can an inherited circuit change what an organism learns from the same outcome?
+## 92 · Can internal signals change the lesson learned from a meal?
 
-Under alternating food supply, inherited connections from a slow regulator changed the reinforcement signal for 95.31% of eligible actions. Allowing those connections to influence behavior during evolution gave no clear advantage to descendants in new contests.
+Parents could pass on connections between slow internal signals and the value the animal gave an outcome. With food supply alternating, these connections changed the feedback for 95% of actions eligible for learning. We couldn’t tell whether this common change helped families win new contests.
 
 [Study](revaluation.md) · [Design](revaluation-design.md) · [Measurements](../results/revaluation/)
 
-## 93 · What changes when a solitary learner can see its competitors?
+## 93 · Is it harder to share food or to see the competition?
 
-When neighbors were invisible, sharing the food shortened life by 1.66 decisions. When food was shared, seeing the other bodies shortened it by another 0.31 decisions. With private food, seeing them cost 0.55 decisions.
+Eight animals trained to live alone now shared a world. We could let their neighbors eat the same food while keeping them invisible. Having to share cost 1.66 steps of life on average. Seeing the neighbors too cost another 0.31 steps.
 
 [Study](visible-rivals.md) · [Design](visible-rivals-design.md) · [Measurements](../results/visible-rivals/)
 
-## 94 · Can an organism learn routes before it needs them?
+## 94 · Can an animal learn a route before it gets hungry?
 
-On a plane with distinct textures, a body that explored with full stores could refill either one in six moves in 98.86% of tests. Looking just one move ahead gave 50.85%. The same method worked in a volume and a network. With four repeating textures, success fell to about 25% in all three. The planner was supplied. Each body learned its own routes.
+An animal explored on a full stomach. Then we emptied one of its two food stores. On a grid where every place felt different it found the right food in six moves almost 99% of the time. Repeat four textures across the grid and success fell to about 25%. We provided the planner. The animal built the memories.
 
 [Study](routes.md) · [Design](routes-design.md) · [Inspect a decision](https://26medias.github.io/artificial-life/routes.html) · [Fitted encoders, paths and estimates](../results/routes/)
 
-## 95 · Can the last movement distinguish places that feel alike?
+## 95 · Can remembering how you arrived make you forget where you are?
 
-With four repeating textures, remembering the last command and sensation raised success from 26.11% to 42.42% on a network. On a plane with distinct textures, the same change cut success from 98.96% to 31.25%. The detailed memory often split experience of one place among several records.
+On a network where several places felt alike, remembering the last move helped an animal tell them apart. On a grid where every place already felt different, the same trick split a single place into many memories. Success in finding food fell from 99% to 31%.
 
 [Study](context.md) · [Design](context-design.md) · [Measurements](../results/context/)
 
-## 96 · Can a body learn which memory to trust before it needs a route?
+## 96 · Can an animal tell which kind of memory will help it navigate?
 
-Choosing a memory from its sensory predictions gave 55.51% success. Always using the current sensation gave 56.85% and won on all twelve fits. For bodies with the same number of textures available, using the individual's own predictions gained only 0.07 points over assigning the same mix of choices independently.
+Three memories kept different details about the same journey. We let a network choose among them by checking how well they predicted the next sensation. It found a meal in 55.51% of tests. Always using the simplest memory did a little better in all twelve training runs.
 
 [Study](forecast-choice.md) · [Design](forecast-choice-design.md) · [Measurements](../results/forecast-choice/)
 
-## 97 · Can an individual learn which memory helps it stay fed?
+## 97 · Can an animal learn from meals which route memory to use?
 
-Learning which memory to use raised the lower of two stores from 40.10% to 40.89% of capacity relative to uniform switching. The best fixed memory reached 44.51%. With distinct textures, 45.75% of bodies using only current sensations repeatedly found one nutrient and never reached the other.
+When an animal needs two foods, a familiar route can keep leading it to the same one. We measured how full the emptier store stayed. Learning which memory to consult lifted it from 40.10% with random choices to 40.89%. Sticking with the best single kind of memory reached 44.51%.
 
 [Study](sustenance.md) · [Design](sustenance-design.md) · [Remove a learned preference](../examples/branch_memory.py) · [Measurements](../results/sustenance/)
 
-## 98 · Can a body learn when to leave a familiar route?
+## 98 · Can an animal learn when to leave a familiar route?
 
-Giving the body control over when to try a random movement raised the lower store from 54.89% to 59.25% of capacity on a plane with distinct textures, compared with reassigning its schedule. A fixed one-in-four probability gave 60.51%. With four textures, the planner did better without the learned switches.
+We let animals choose when to explore at random. On a grid of distinct places, following their own schedule kept the emptier of two food stores 59% full on average. Giving them each other’s schedules dropped that to 55%. A simple one-in-four chance of exploring reached 61%.
 
 [Study](exploration.md) · [Design](exploration-design.md) · [Measurements](../results/exploration/)
 
-## 99 · Can a body find its way back between grid points?
+## 99 · Can an animal find food again when it can land anywhere?
 
-Moving off the grid, all 1,056 individuals in the disturbed plane test reached both nutrients. They had both stores above zero just 7.80% of the time late in life. Keeping the local sensory field stable raised the lower store from 2.43% to 2.76% of capacity.
+We moved a brain from a grid into open space and added small disturbances to each movement. All 1,056 animals in the test reached both foods. Yet in the second half of life they had something left in both stores only 7.8% of the time. Finding a meal once was the easy part.
 
 [Study](wayfinding.md) · [Design](wayfinding-design.md) · [Measurements](../results/wayfinding/)
 
-## 100 · Can a body learn to use its own movement to find its way back?
+## 100 · Can animals use their own footsteps to find the way back?
 
-With directions from private movement records, the lower of two stores averaged 17.67% on a plane and 4.43% with those directions erased. Yet nine of eleven fitted controllers tended to move away from the endpoint of the last meal of the scarcer nutrient. Reversing the directions helped several controllers in three dimensions.
+Each animal kept a rough running total of how far it had moved in each direction since eating. That kept its emptier store about four times as full. Yet nine of eleven brains tended to move away from where they last ate the food they needed more. How were they managing to eat?
 
 [Study](odometry.md) · [Design](odometry-design.md) · [Measurements](../results/odometry/)
 
-## 101 · Can a body learn what to avoid by seeing another body get hurt?
+## 101 · Can a creature learn what to avoid by watching a neighbor get hurt?
 
-An observer opened for a new material with probability 96.40% if the earlier recipient stayed intact and 2.60% if it got hurt. Training on matched lives gave a more consistent result than independent training. Moving the paths sideways reduced the gap to 7.50 percentage points.
+An observer watched two unfamiliar materials touch other bodies. Offered one itself, it was 96% likely to open its mouth if the recipient stayed intact and only 3% if the recipient was hurt. Move the earlier paths just a little sideways and most of the difference disappeared.
 
 [Run the observers](https://26medias.github.io/artificial-life/witness.html) · [Study](witness.md) · [Design](witness-design.md) · [Measurements](../results/witness/)
 
-## 102 · When a creature eats again, does it return to the same place?
+## 102 · Did the animal go back to the same meal?
 
-In a landscape with repeated sources, 82.79% of subsequent meals on the plane came from a different physical copy of that nutrient. Keep only the nearest source of each kind and the lower store fell from 17.28% to 4.53% in the same lives. One fit kept using the same pair of sources.
+Imagine wallpaper covered in identical orchards. You could keep walking straight and find the same kind of fruit again. In a repeating landscape, 83% of later meals came from a different physical copy. Removing all but the nearest sources left animals with much less in reserve.
 
 [Study](tiles.md) · [Design](tiles-design.md) · [Measurements](../results/tiles/)
 
-## 103 · Can an observer connect events on different parts of its eye?
+## 103 · Can an eye connect a meal with an injury a little to the side?
 
-When the incoming material and a neighboring body never appeared at the same bearing, observers that compared nearby readings opened 48.30 percentage points more often after a harmless outcome than after an injury. Comparing each bearing only with itself gave almost no difference. Shuffling the rays reversed the effect.
+An object crossed one part of the observer’s eye. When it hurt another animal, that animal dimmed on a neighboring part. A brain able to compare nearby readings was much more likely to accept the object after a safe meal. A brain comparing each direction only with itself barely distinguished the outcomes.
 
 [Study](neighborhood.md) · [Design](neighborhood-design.md) · [Measurements](../results/neighborhood/)
 
-## 104 · Can the same brain learn to feed without repeating sources?
+## 104 · What if there’s only one place to get each food?
 
-Training on one source per nutrient raised the lower store from 1.19% to 44.13% on an open plane. All eleven follow-up pairs improved, including when repeated sources were restored. On the fixed plane, erasing the learned policy’s projections onto recorded displacements reduced its lower store to .006%.
+Training animals where food sources repeated had let them get away with traveling straight. We trained the same kinds of brains with a single source of each nutrient instead. On new open ground their emptier store rose from 1.19% to 44.13% full. All eleven pairs improved.
 
 [Study](homing.md) · [Design](homing-design.md) · [Measurements](../results/homing/)
 
-## 105 · Can a newborn respond to a danger that only its ancestors encountered?
+## 105 · Can a newborn avoid something that hurt its ancestors?
 
-In vulnerable newborns the gap in contact with two kinds of ancestral materials was 7.19 points larger with the expressed weights than with a silent copy from the same family. It was 4.50 points larger in fresh worlds. A single encounter during life could reverse the inherited tendency. An arbitrary grouping changed sign in the repeat.
+Before tasting anything, vulnerable newborns showed a small inherited tendency to touch materials that had been safe for their ancestors. The difference was still visible in fresh worlds. One encounter in their own lives could reverse it.
 
 [Study](disposition.md) · [Design](disposition-design.md) · [Control check](disposition-check.md) · [Measurements](../results/disposition/) · [Replication](../results/disposition-check/)
 
 ## 106 · Does an inherited response help a family compete on familiar ground?
 
-Two families competed for the same food. One inherited a tendency to approach certain colors. Its rival had those connections switched off. When we reversed which foods caused injuries, the first family lost about three percentage points of its share of time alive. The result repeated in new worlds. A control with unpredictable food during evolution left the explanation open.
+Two families competed for the same food. One inherited a tendency to approach certain colors. Its rival had those connections switched off. When we reversed which foods caused injuries, the first family lost about three percentage points of its share of time alive. The result repeated in new worlds. A comparison with families raised on unpredictable food left the explanation open.
 
 [Study](home-ground.md) · [Design and replication plan](home-ground-design.md) · [Contests](../results/home-ground/) · [Fresh worlds](../results/home-ground-repeat/)
 
-## 107 · When two visitors return, which one does a creature approach?
+## 107 · Does a creature recognize who fed it?
 
-With two visitors on opposite paths, a vulnerable creature made first contact with its previous feeder in 77.85% of returns. After the two exchanged appearances the same figure fell to 15.01%. One brain showed the opposite effect, even though it avoided every lone approach by the visitor that had hurt it.
+Two visitors returned from opposite sides. One had fed the creature and one had hurt it. The original feeder reached it first in 78% of trials. Swap the visitors’ appearances and that dropped to 15%. An animal can appear to recognize an individual while relying heavily on how they look.
 
 [Study](visitors.md) · [Design](visitors-design.md) · [Measurements](../results/visitors/) · [Use in another simulation](../HOSTING.md)
 
-## 108 · Can current need redirect a return to one of two specific places?
+## 108 · Can hunger change which place an animal revisits?
 
-Changing which nutrient was low redirected returns in six of eleven brains trained on fixed supplies. The other five always continued toward the older meal. Changing the final approach revealed that all five could respond to need when the two sites lay to either side.
+A creature has eaten two different foods in two places. When we changed which food it needed, six of eleven brains changed where they went. The others kept going straight. With the two sites to either side instead, all five could steer according to need.
 
 [Study](sites.md) · [Design](sites-design.md) · [Measurements](../results/sites/) · [Run on another agent](../PROBES.md)
 
-## 109 · What does an explicit displacement record buy a learner?
+## 109 · Does a navigator need help keeping track of its steps?
 
 [Experiment design](comparators-design.md)
 

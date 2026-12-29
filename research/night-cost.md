@@ -1,5 +1,9 @@
 # Why did the ability to link sight and smell cost a lineage time alive?
 
+[Artificial Life](../README.md) · [Study 63 in the research log](README.md#63--does-learning-to-connect-sight-and-smell-help-a-family-survive) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Imagine learning to recognize a meal by smell during the day and relying on that skill at night. In a crowd, a mix of different odors can be misleading. Families with and without this ability compete over several days.
+
 **Removing the price of movement at night brought the learners close to an even share.** Their share of time lived rose from 46.66% to 50.58%, a gain of 3.92 percentage points (95% interval +3.28 to +4.59). All seven follow-up motors improved. With free movement the interval for the share itself includes 50%. These observations support a cost to acting on the association. They leave open whether that association would give a consistent advantage at zero price.
 
 [Original observation](daylight.md) · [Follow-up design](night-cost-design.md) · [Measurements](../results/night-cost/summary.json) · [Simulation](../alife/experiments/night_cost.py) · [Motor intervention](../alife/analysis/commands.py)
@@ -79,3 +83,7 @@ python -m alife.experiments.night_cost --device cuda
 python -m alife.experiments.night_cost --device cuda --reproduce
 python -m tools.plot_night_cost --root runs/night-cost
 ```
+
+---
+
+**Related experiment** · [Can an animal learn when to trust its nose?](arbitration.md)

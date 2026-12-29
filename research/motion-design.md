@@ -1,5 +1,9 @@
 # Can a fast approach become a reason to move away?
 
+[Artificial Life](../README.md) · [Plan 13 in the research log](README.md#13--can-an-animal-learn-to-avoid-speed-itself) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](motion.md)
+
+> A fast-moving object hurts an animal. When a different object moves just as fast, what should it do? The animal here can measure speed both when it sees something and when it touches it.
+
 A creature is injured by an approaching surface. What changes on the next approach? The [first physical experiment](approach-design.md) made the consequences of contact depend on material. Speed mattered to interception. Here speed can itself predict injury, even across changes of material. A universal reflex to flee fast stimuli would miss many beneficial encounters.
 
 ## Physical experiment

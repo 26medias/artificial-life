@@ -1,5 +1,9 @@
 # Can an individual learn which memory helps it stay fed?
 
+[Artificial Life](../README.md) · [Study 97 in the research log](README.md#97--can-an-animal-learn-from-meals-which-route-memory-to-use) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Finding one meal can leave an animal with a route it keeps repeating while its other nutrient runs out. Here the animal can change which kind of route memory it uses based on what happened to its two food reserves.
+
 A small improvement over choosing at random. Each body had to keep two stores supplied for 768 movements. Over the second half of life, the lower store averaged **40.89%** of capacity when the body learned a preference and **40.10%** when it chose a memory uniformly. The best fixed choice kept the lower store at **44.51%**. That memory used the current sensation along with the preceding sensation and command.
 
 [Design](sustenance-design.md) · [Try the preference experiment on a CPU](../FRAMEWORK.md#choose-a-memory-from-its-consequences) · [Individual paths](../results/sustenance/) · [Estimates](../results/sustenance/summary.json)
@@ -98,3 +102,7 @@ python -m alife.experiments.sustenance --out results/sustenance --device cuda --
 python -m tools.inspect_sustenance --audit
 python -m tools.plot_sustenance
 ```
+
+---
+
+**Related experiment** · [Can an animal learn when to leave a familiar route?](exploration.md)

@@ -1,5 +1,9 @@
 # Does an organism gather the evidence its memory needs?
 
+[Artificial Life](../README.md) · [Plan 49 in the research log](README.md#49--which-animal-learns-more-from-the-same-experience) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](sampling.md)
+
+> Two animals with different memories will choose different paths. We can replay the experiences each collected to the other animal. That separates being good at finding evidence from being good at learning from it.
+
 In the first fit of [the movement test](relearning-design.md), the actor with immediate internal updates had fewer injuries after a change than the one with gradual accumulation. It also obtained fewer gains. Its memory produced worse forecasts on common queries despite doing better on the supplied encounters in [the earlier test](revision-design.md). Does one individual collect evidence from which **both** memories learn more?
 
 ## Separate collection from interpretation

@@ -1,5 +1,9 @@
 # A body can learn its movements and get stuck using them
 
+[Artificial Life](../README.md) · [Study 26 in the research log](README.md#26--can-an-individual-learn-how-to-use-its-own-body) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Imagine figuring out which muscle moves you toward food just before the muscle starts pulling the other way. Each animal has to learn its controls from the consequences of its own actions.
+
 [Protocol and accounting correction](motor-learning-design.md) · [Controller](../alife/experiments/motor_learning.py) · [Individual lives and weights](../results/motor/) · [Estimates and all block differences](../results/motor/summary.json)
 
 Each organism starts with a motor mounted at an unknown angle. It can measure local concentrations and feel its reserve change. It has to find out which commands keep it fed. **All 1,024 learners with full retention ended the first 320 ticks gaining energy.** When the motor was turned halfway around without warning, just 12 were gaining energy by the end of the next 320 ticks. Giving learned weights 1% decay per step raised that count to 1,017.
@@ -70,3 +74,7 @@ python -m tools.plot_motor --root runs/motor
 ```
 
 These organisms have one metabolic need and a very specific motor symmetry. Their policy changes over a lifetime. Neither its initial state nor the forgetting rate evolved in this test. The [population experiment](learning-ecology.md) lets the retention rate pass from parent to offspring while every private actor starts empty.
+
+---
+
+**Related experiment** · [Can an internal signal regulate when a body should forget?](consolidation.md)

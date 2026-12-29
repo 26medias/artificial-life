@@ -1,5 +1,9 @@
 # Do evolved markings help in an unscheduled encounter?
 
+[Artificial Life](../README.md) · [Plan 39 in the research log](README.md#39--does-an-inviting-disguise-work-in-a-crowd) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](crowd.md)
+
+> An animal with many neighbors has limited time to meet them. A costly encounter could hurt twice, once when the neighbor takes energy and again if the animal misses a chance to feed elsewhere. Here we can count both.
+
 The [appearance experiment](resemblance.md) gave a fresh observer two opportunities to learn a beneficial marking before a harmful surface approached. Some populations evolved similar markings. Release the [descendants of generation 512](discovery.md) in a shared environment with no order imposed on encounters. Does the marking still change the flow of energy? What happens when several bodies share it?
 
 ## Placement and ordinary physical contact

@@ -1,5 +1,9 @@
 # Does an inherited way of traveling spread when other bodies can compete?
 
+[Artificial Life](../README.md) · [Plan 70 in the research log](README.md#70--can-one-founder-introduce-a-way-of-traveling-into-a-population) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](mixed-travel.md)
+
+> To see whether a way of traveling could spread, we put one family among rivals with different steering. Each child inherits its parent’s network. We can change how common a family is at the start and count the time its members live.
+
 In the first five [paired searches](pressures-design.md), selection for time alive under pursuit and hunger sometimes produced close, aligned travel. Blocking the view of nearby bodies could reduce survival. Separately selected groups with that restriction could also live a long time. A population of identical controllers cannot tell us which of two families will persist when they share the surface.
 
 We specify this test before running any mixed competitions. We have inspected movement and survival for the first five search pairs. The final three pairs have yet to complete evaluation. Keep their results visible separately.

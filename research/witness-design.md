@@ -1,5 +1,9 @@
 # Can a body learn what to avoid by seeing another body get hurt?
 
+[Artificial Life](../README.md) · [Plan 101 in the research log](README.md#101--can-a-creature-learn-what-to-avoid-by-watching-a-neighbor-get-hurt) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](witness.md)
+
+> A creature sees something touch a neighbor. If the neighbor is hurt its appearance changes. Later the observer can take or refuse the same material before it has any personal experience of the consequences.
+
 A [previous observer](observation.md) used changes in the amount of a resource. [Solitary visual learners](visible-rivals-design.md) could see other bodies but had no training among them. Here an organism sees two other bodies encounter unfamiliar surfaces. The outcome changes how much light their bodies reflect. Later, one material reaches the observer from a new direction. It has never touched either material. Can it use the earlier change before its first contact?
 
 ## A visible consequence with no message

@@ -1,5 +1,9 @@
 # Can an observer connect events on different parts of its eye?
 
+[Artificial Life](../README.md) · [Plan 103 in the research log](README.md#103--can-an-eye-connect-a-meal-with-an-injury-a-little-to-the-side) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](neighborhood.md)
+
+> A neighbor and the meal it swallows might fall on adjacent parts of a watching creature’s eye. The watcher would have to connect something it saw in one direction with a change in appearance it saw in another.
+
 The [first observer](witness-design.md) could associate a material with the body it later saw on the same bearing. In eleven follow-up fits with matched training, the difference in opening probability was 93.80 percentage points. Shifting the path by .18 units reduced the difference to 7.50. What if the material **never covers any part of the other body** in the observer's images? Can a small receptive field help?
 
 ## Separate the images while keeping physical contact

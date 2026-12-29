@@ -1,5 +1,9 @@
 # Does the gate carry a memory of its earlier surroundings?
 
+[Artificial Life](../README.md) · [Plan 64 in the research log](README.md#64--can-an-animal-learn-when-to-trust-its-nose) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](arbitration.md)
+
+> One part of a brain uses odors to recall what happened in daylight. Another proposes a move without making that link. A third part decides how much each proposal counts. Does it learn when an otherwise useful skill is unreliable?
+
 The [development test](arbitration-design.md) gave a weight of .308 to the acquired map in an isolated life, .014 in a crowd and .842 during free drift. This prompted a question about mechanism. Does a history of living in a crowd still suppress use of the map once the local surroundings are identical? Specify this test after the first motor and before examining the other seven.
 
 ## Identical future inputs

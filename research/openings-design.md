@@ -1,5 +1,9 @@
 # Do bodies follow others onto ground that is easier to eat from?
 
+[Artificial Life](../README.md) · [Plan 75 in the research log](README.md#75--are-animals-following-each-others-tracks-to-find-food) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](openings.md)
+
+> Imagine following another animal across a crust of soil. Its footsteps may expose food. Eating from the openings could be a lucky accident, so we measure both the food those openings supply and how often an animal reaches fresh tracks.
+
 With [both survival pressures](pressures.md), scrambling the motion the small bodies saw on one another cost 10.3 steps of life on average. Blanking the whole peer image increased the fraction that starved from 14.8% to 65.3%. The earlier [surface replay](grazing.md) found that bodies benefited from sharing the work of opening the ground. But two bodies can press together on the same step. Sharing a patch at once and following a body onto a patch it opened earlier may have different effects.
 
 We specified this test after seeing movement and survival from all eight searches. There is no further fitting. The test changes what an existing network can see and what the environment allows it to eat.

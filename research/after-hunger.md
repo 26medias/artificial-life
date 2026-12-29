@@ -1,5 +1,9 @@
 # Does the body keep acting hungry after its reserves recover?
 
+[Artificial Life](../README.md) · [Study 89 in the research log](README.md#89--how-long-does-a-creature-keep-acting-hungry-after-a-meal) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Two animals can be equally healthy and well fed right now, even if one was recently starving and the other injured. The brain carries slow internal signals. Here we can exchange those signals and watch the next risky choice.
+
 **Briefly.** A previously hungry body took a familiar harmful meal 14.93 percentage points more often than a previously vulnerable copy immediately after recovery. After three identical sensory frames the difference had fallen to **1.21 points**. At that delay, exchanging just the four circulating concentrations made each copy reproduce the other's actions.
 
 [Design](after-hunger-design.md) · [State exchange](../alife/analysis/satiation.py) · [Measurements](../results/after-hunger/) · [Estimates](../results/after-hunger/summary.json)
@@ -56,3 +60,7 @@ python -m tools.plot_after_hunger
 ```
 
 The audit checks the recorded movements against contact geometry, the probability comparisons and the state exchanges. The CUDA reproduction also checks every private field before each exchange and the post-exchange reserve trajectory.
+
+---
+
+**Related experiment** · [Can hunger make a moving animal risk another injury?](risk.md)

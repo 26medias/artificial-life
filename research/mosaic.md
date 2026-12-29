@@ -1,5 +1,9 @@
 # Zero-shot transfer to spatial life
 
+[Artificial Life](../README.md) · [Study 04 in the research log](README.md#04--can-the-same-brain-work-in-another-body) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> Take a brain that chose which sensor to feed through. Put the sensors on a moving body. The same decision now changes what will come into reach next. This is one way to test which skills belong to the brain and which depend on the rest of the animal.
+
 ## Question
 
 Does a policy trained on short, independent choices continue to use private experience when each action changes the environment and therefore the next set of choices? Can the same frozen parameters support a rooted organism and a moving organism with different motor mechanics?
@@ -93,3 +97,7 @@ python tools/plot_mosaic.py
 These simulation commands write under `runs/`. The plot uses the published results. Omit the device flag for CPU runs. The original CUDA runs used batch seeds 57191 and 69551. Changing device or batch shape changes the random sequences. Repeated conditions in the placement and replenishment sweeps reproduced their initial per-world outcomes exactly. Tests check the stock and energy budget, unchanged controller weights, probe correspondence, and the invariance of the current decision to the hidden effect field.
 
 [Fixed cohort](../results/mosaic/fixed.json) · [Living cohort](../results/mosaic/lives.json) · [Replenishment sweep](../results/mosaic/replenishment.json) · [Physical adapter](../alife/habitats/mosaic.py)
+
+---
+
+**Related experiment** · [Can evolution find a better place for a sensor?](inheritance.md)

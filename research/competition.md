@@ -1,5 +1,9 @@
 # Can an inherited visual controller spread in a population?
 
+[Artificial Life](../README.md) · [Study 54 in the research log](README.md#54--does-a-better-view-of-motion-help-a-family-survive) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A more informative eye could matter in a single escape and still make little difference to a family. Here animals share space, compete for food and leave children with the same kind of eye and an empty memory.
+
 In a shared habitat, the lineage with a four-image eye accounted for **57.3% of all time lived**, averaged across paired worlds and seven new controller pairs. It led in every follow-up pair. The controller pair we used to try out the experiment went the other way, with 46.0% for the four-image lineage.
 
 [Design and pilot](competition-design.md) · [Training before transfer](escape.md) · [Population code](../alife/experiments/competition.py) · [Counts by world and census](../results/competition/)
@@ -74,3 +78,7 @@ python -m alife.experiments.competition --out results/competition --audit
 python -m tools.plot_competition
 python -m alife.experiments.competition --device cuda --resume
 ```
+
+---
+
+**Related experiment** · [Does training with visible neighbors help in a crowd?](residents.md)

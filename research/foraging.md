@@ -1,5 +1,9 @@
 # A route emerged when contact became movement
 
+[Artificial Life](../README.md) · [Study 21 in the research log](README.md#21--can-a-brain-trained-to-eat-learn-anything-about-walking) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> A stationary body chooses where to open to feed. In a second body that choice also takes a step. We keep the brain and look for a route it might follow without ever having practiced walking.
+
 A neural controller trained on passing materials had never moved a body. When given a walking body, it frequently shuttled back and forth. Among triples of consecutive openings that began with a change of location, **85.1%** returned to the first location. In a control with equally probable actions the rate was 24.2%.
 
 Preventing that return cost 12.2 ticks of life out of 96 compared with removing another movement option. When resources replenished immediately, the cost rose to 15.2 ticks. These effects appeared in all eight paired fits.
@@ -84,3 +88,7 @@ python -m tools.plot_foraging
 ```
 
 The first command checks all 41 records and recomputes the statistics from the archived life histories. The second uses the [saved intake policies](../results/appraisal/policies/) and writes to `runs/foraging`. The figure reads the checked-in summary by default.
+
+---
+
+**Related experiment** · [Can a stationary feeder’s brain guide a moving body?](roaming.md)

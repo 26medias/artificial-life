@@ -1,5 +1,9 @@
 # When two visitors return, which one does a creature approach?
 
+[Artificial Life](../README.md) · [Plan 107 in the research log](README.md#107--does-a-creature-recognize-who-fed-it) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](visitors.md)
+
+> Two visitors return to a simulated animal. One fed it. The other hurt it. We can exchange what the visitors look like while preserving who moves where and what each one does on contact. That gives recognition a test a single pursuit cannot provide.
+
 Can experiences with two different visitors make the same creature approach opposite people in the same scene? A game host can draw and move both. The creature receives light, a previous touch and its own bodily signals. There is no input for a player, visitor identity, allegiance or intention.
 
 This extends the [single returning material](risk.md) in two ways. Visitors can steer in response to the creature. One can injure it **without** giving it food. In the original training world every injurious contact also supplied energy. We will test transfer with the original eight buffered [visual controllers](../results/risk/policies/). Use fit 197011 in development and reserve the other seven for follow-up. Freeze all weights. Start each creature with no experience or inherited optical bias.

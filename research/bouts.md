@@ -1,5 +1,9 @@
 # A feeding habit was easier to acquire than to give up
 
+[Artificial Life](../README.md) · [Study 67 in the research log](README.md#67--is-a-useful-habit-hard-to-give-up) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> This animal has two ways of steering. One is good at pushing a disk. The disk can stop scraping up food without any visible change. The animal has to decide which skill to use based on what it ate.
+
 **Two feeding intervals to favor the pushing motor, 34 to stop favoring it.** A moving body learned how often to use each of two steering networks. One network was especially effective at pushing a disk that exposed food. We changed whether the disk did that work, with no change in its appearance or mass. When scraping became useful, the mean preference for that motor passed 50% after two 32-tick feeding intervals. When scraping stopped, it took 34 intervals to fall below 50%.
 
 Updating a preference let the body eat more than freezing the old preference. It also beat random choice. Over a lifetime, always using the motor trained on rough disks still yielded **6.10 more units** on average. The two steering skills came from [prior selection](abrasion.md). Only their use changed during life.
@@ -119,3 +123,7 @@ We ran the physical trajectories on CUDA. Replace `--audit` in the first command
 A second CUDA run after making the selector interchangeable exactly reproduced the stored histories, measurements and estimates across all eight pairs. The extra run checks the implementation. It adds no independent lives to the estimates.
 
 The [transfer test](transfer-choice.md) asks whether a preference rule learned in a stationary filter feeder can work in this moving body.
+
+---
+
+**Related experiment** · [How would you know it’s time to try something new?](departure.md)

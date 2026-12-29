@@ -1,5 +1,9 @@
 # Can incoming motion hide a learned ability to respond to need?
 
+[Artificial Life](../README.md) · [Plan 110 in the research log](README.md#110--can-incoming-motion-hide-a-learned-ability-to-respond-to-need) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> A creature travels between two former meal sites. Continuing straight can agree with hunger or lead it the wrong way. Approaching from the side gives either site a chance to draw the animal off its current course.
+
 A [change to the end of a guided path](sites-design.md#follow-up-after-seeing-the-results) produced a surprise. Five fixed-trained policies always reached the site straight ahead on the two aligned approaches. On a sideways approach, those same policies went to the site associated with the lower reserve more often than to the other one. This was discovered after looking at the first set of fits. We use them only for design, implementation and debugging here.
 
 We will test whether this dependence on the last approach repeats in a **new set of 24 trained controllers**, and which inputs to the action network can cause it.

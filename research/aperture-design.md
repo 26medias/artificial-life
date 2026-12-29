@@ -1,5 +1,9 @@
 # Can an organism learn when and where to take a second look?
 
+[Artificial Life](../README.md) · [Plan 52 in the research log](README.md#52--can-an-eye-learn-where-to-take-a-second-look) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](aperture.md)
+
+> Hold a finger in front of a distant tree and move your head sideways. The finger appears to shift more. The simulated eye can choose a new viewpoint to help tell which of two similar-looking approaches will end in a collision.
+
 [Four images](looming.md) can predict many contacts. The scale experiment showed that a small surface arriving just before the deadline and a larger one arriving just after it can still produce identical images. Moving one receptor may help. Does the body learn which view to buy when it pays for moving that receptor?
 
 ## What the body can do

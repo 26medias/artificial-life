@@ -1,5 +1,9 @@
 # Does a body need a history of hunger to risk an injury?
 
+[Artificial Life](../README.md) · [Plan 79 in the research log](README.md#79--can-equally-successful-brains-disagree-about-taking-risks) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](need.md)
+
+> To test whether a creature will risk an injury, we can set its energy near zero for one decision. We can also let it experience the whole decline. The two tests give the brain different evidence about how urgent the situation is.
+
 In the [first test of hunger](hunger-design.md), we changed the internal readings for one decision. The first four fitted controllers were available when we wrote this follow-up. Removing passive retention gave the longest survival in this first set, 30.55 of 48 steps. That controller lived 16.45 fewer steps with its readings held constant. Yet a sudden change from frail to hungry increased its probability of taking a familiar injurious meal by only .72 percentage points.
 
 A body that survives one injury then waits twice must have at least three integrity units left. Giving it a reading of two, as in the sudden intervention, isolates a signal but breaks the normal relation between feedback and recovery. Does the body respond differently if its own metabolism generates the readings throughout the encounter? How often does such a choice matter in a freely acting life?

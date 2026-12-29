@@ -1,5 +1,9 @@
 # Can two survival pressures favor sustained travel together?
 
+[Artificial Life](../README.md) · [Plan 65 in the research log](README.md#65--what-makes-a-flock-form) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](pressures.md)
+
+> A grazer needs energy and can also be caught by a hunter. We give fourteen grazers one shared way of steering and select groups for time alive. Separately we watch for a traveling flock when the hunter is gone.
+
 [Selection under pursuit](hunt.md) produced high heading agreement with wide spacing. [Selection on covered ground](grazing.md) often produced small distances with little sustained travel. Here we ask whether the **same bodies** can discover close, aligned travel when both pressures are present. We kept the earlier thresholds. No term in selection depends on proximity, alignment, group velocity or a travel score.
 
 ## Combine the environments

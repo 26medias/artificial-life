@@ -1,5 +1,9 @@
 # One injury changes the next approach
 
+[Artificial Life](../README.md) · [Study 09 in the research log](README.md#09--can-a-single-injury-change-how-an-organism-moves) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> In this world moving objects can feed or injure an animal. The animal sees their surfaces and feels the outcome of a touch. Compare its response to the same approaching object after giving it two different first experiences.
+
 **Can an organism learn to move away before it gets hurt again?** After a single encounter, a trained controller usually propelled its body toward a previously beneficial surface and away from a previously harmful one. The behavior depended on the surface's appearance. It persisted when the surface was moving away.
 
 [Protocol](approach-design.md) · [Individual measurements](../results/navigation/evaluation/) · [Fitted weights](../results/navigation/policies/) · [Replay an encounter](https://26medias.github.io/artificial-life/inspect.html?record=encounter-contact-503.json)
@@ -125,3 +129,7 @@ python -m tools.plot_approach
 ```
 
 The [published summary](../results/navigation/evaluation/summary.json) contains means, dispersion across fits and uncertainty on individual fit estimates. The compressed ledgers support independent recomputation of free outcomes and the primary paired effects. The plot requires Matplotlib. See the [framework guide](../FRAMEWORK.md) for making additional paired recordings.
+
+---
+
+**Related experiment** · [Which memory tells a creature to dodge?](recall.md)

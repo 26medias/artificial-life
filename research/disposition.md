@@ -1,5 +1,9 @@
 # Can a newborn respond to a danger that only its ancestors encountered?
 
+[Artificial Life](../README.md) · [Study 105 in the research log](README.md#105--can-a-newborn-avoid-something-that-hurt-its-ancestors) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Before a newborn has its first meal, we can watch its reaction to a material its ancestors encountered. Children inherit connections between appearance and movement. Each starts with an empty record of personal experiences.
+
 **A small inherited difference appeared in both sets of worlds. One personal encounter was much more influential.** Before any contact, newborns in vulnerable bodies touched a formerly safe material more often than a formerly harmful one. Compared with an independently mutating set of silent connections from the same family, the gap was **7.19 percentage points** across founding worlds and **4.50 points** in a repeat on fresh ground. The same seven trained brains contributed to both results.
 
 [Design and failed habitat calibration](disposition-design.md) · [Family histories](../results/disposition/populations/) · [Newborn decisions](../results/disposition/evaluation/) · [Control investigation](disposition-check.md) · [Replication](../results/disposition-check/) · [Enter a related live population](https://26medias.github.io/artificial-life/nursery.html)
@@ -111,3 +115,7 @@ python -m alife.experiments.evaluate_disposition --populations runs/disposition/
 python -m alife.experiments.label_check fresh --device cuda --capture 4
 python -m alife.experiments.label_check assay --device cuda
 ```
+
+---
+
+**Related experiment** · [Does an inherited response help a family compete on familiar ground?](home-ground.md)

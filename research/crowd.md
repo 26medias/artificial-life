@@ -1,5 +1,9 @@
 # How much does a lookalike gain in a crowd?
 
+[Artificial Life](../README.md) · [Study 39 in the research log](README.md#39--does-an-inviting-disguise-work-in-a-crowd) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> An animal with many neighbors has limited time to meet them. A costly encounter could hurt twice, once when the neighbor takes energy and again if the animal misses a chance to feed elsewhere. Here we can count both.
+
 **A single neighbor with a selected marking took 34.5% more energy from an observer than its counterpart with a neutrally inherited marking.** When all four withdrawing neighbors wore markings from the same population, the extra amount the first one took fell by 75%. At the same time, the observer lost even more ground. Its largest cost came from receiving less energy from the four neighbors that could help it.
 
 [Design](crowd-design.md) · [Simulation](../alife/experiments/crowd.py) · [Analysis](../alife/experiments/evaluate_crowd.py) · [Individual lives and estimates](../results/crowd/)
@@ -74,3 +78,7 @@ python -m tools.plot_crowd --root runs/crowd
 ```
 
 To audit the published data on CPU, use `python -m alife.experiments.evaluate_crowd --out results/crowd`. This recreates neutral inheritance, checks the source files, validates each record and recomputes the summary. The first 128 generations of ordinary neutral inheritance must match the original archive. The simulation also checks each tick's contact and transfer sums against the habitat, including simultaneous encounters. The published CUDA run used 80 batches of 1,024 worlds. All 16 batches for fit 503 reproduced exactly on a second run on the same GPU. Cross-device paths may differ. NumPy and Matplotlib are only needed for the plot.
+
+---
+
+**Related experiment** · [Can markings tell an animal which neighbors to approach?](markings.md)

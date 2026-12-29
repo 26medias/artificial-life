@@ -1,5 +1,9 @@
 # Can an injury change a later movement before contact?
 
+[Artificial Life](../README.md) · [Plan 09 in the research log](README.md#09--can-a-single-injury-change-how-an-organism-moves) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](approach.md)
+
+> In this world moving objects can feed or injure an animal. The animal sees their surfaces and feels the outcome of a touch. Compare its response to the same approaching object after giving it two different first experiences.
+
 The [private memory experiments](retention.md) tested a choice between physical sites. Here an organism must move through a continuous plane. It receives an occluded panorama and its own bodily signals. The consequences of touching a material are stable within a life and reassigned across lives. A rapid approach may lead to benefit or injury. The organism does not receive a warning, destination, identity, target index or advice about steering.
 
 ## Proposed physical assay

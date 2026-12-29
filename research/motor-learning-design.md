@@ -1,5 +1,9 @@
 # Can an individual learn how to use its own body?
 
+[Artificial Life](../README.md) · [Plan 26 in the research log](README.md#26--can-an-individual-learn-how-to-use-its-own-body) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](motor-learning.md)
+
+> Imagine figuring out which muscle moves you toward food just before the muscle starts pulling the other way. Each animal has to learn its controls from the consequences of its own actions.
+
 The [pursuit study](pursuer.md) exposed a limit of pretraining a movement policy. A response that kept organisms safe against a passing surface could be costly against a faster, turning pursuer. The animals updated private predictions about contacts, but the rules translating those predictions into movements had already been learned before birth.
 
 Here each body starts with **zero movement weights**. It senses local concentrations and its own reserve. We ask whether changes in that reserve can teach the individual to use an unfamiliar motor. Can it keep learning if the same command suddenly has a different effect? Does forgetting help?

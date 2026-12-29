@@ -1,5 +1,9 @@
 # Selection favored different rates of forgetting
 
+[Artificial Life](../README.md) · [Study 27 in the research log](README.md#27--can-animals-inherit-how-quickly-they-forget) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Parents here pass on how fast changes in their movement habits fade. Their children start without those habits. We can raise families in worlds with reliable or unreliable controls and then put them on the same ground.
+
 [Design](learning-ecology-design.md) · [Selection records](../results/learning-ecology/selection/) · [Competition and estimates](../results/learning-ecology/competition/) · [Population recorder](../alife/analysis/cohorts.py)
 
 Every body in this study has to [learn how to move](motor-learning.md). A newborn inherits how fast its weights fade. It gets none of the movements its parent learned. **Stable populations evolved to keep more of each update. Their descendants still outnumbered the other lineage when both were tested with changing motors.** The environment changed the size of that advantage.
@@ -66,3 +70,7 @@ python -m alife.experiments.evaluate_learning_ecology --audit \
 ```
 
 The plotting command reads the published archive by default. The [tests](../tests/test_learning_ecology.py) cover payment on successful births, independent private state, altered actuators, extinction, corrupted accounts and reversal of origin tags.
+
+---
+
+**Related experiment** · [Would the ability to adjust forgetting spread?](gate-selection.md)

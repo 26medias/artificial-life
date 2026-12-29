@@ -1,5 +1,9 @@
 # Can the timing of change select for forgetting?
 
+[Artificial Life](../README.md) · [Plan 50 in the research log](README.md#50--can-a-changing-world-favor-offspring-that-forget-faster) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](seasons.md)
+
+> In a stable world it can pay to keep old lessons. When useful materials become harmful at regular intervals, newer experience might matter more. Here children inherit how much weight old evidence carries and start with no experiences of their own.
+
 A freely moving body can make [different predictions](revision.md) depending on how much of its experience persists. In the earlier movement tests, objects were released toward the body. Here they drift independently, each can be taken only once, and other organisms can get there first. Do lineages carrying long memories leave more descendants in a stable environment? Can changes within a lifetime shift selection toward shorter memories?
 
 ## Test bed

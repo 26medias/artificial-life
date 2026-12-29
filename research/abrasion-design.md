@@ -1,5 +1,9 @@
 # Will selection for feeding favor moving a loose object?
 
+[Artificial Life](../README.md) · [Plan 66 in the research log](README.md#66--can-an-animal-discover-a-use-for-a-loose-object) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](abrasion.md)
+
+> A loose disk can scrape food out of the ground. The creature can only turn as it moves forward. If it starts steering into the disk, replaying the same paths without scraping lets us count how much of its diet depended on that push.
+
 A moving object can expose a patch of stock. The patch closes gradually. Can steering selected only for intake exploit this effect? This tests a physical prerequisite for tool use. Simple attraction to any bright object may be sufficient. Success would leave open whether an organism can recognize a useful object, change strategies in its lifetime or anticipate a consequence.
 
 ## Make contact and feeding separate events

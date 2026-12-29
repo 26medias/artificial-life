@@ -1,5 +1,9 @@
 # Can current need redirect a return to one of two specific places?
 
+[Artificial Life](../README.md) · [Study 108 in the research log](README.md#108--can-hunger-change-which-place-an-animal-revisits) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> A creature needs two nutrients from different places. We guide it through both meals, take the food away and let it go. If it heads toward a former meal, would it choose differently with a different need or a different direction of arrival?
+
 **Sometimes the route into a test can hide an ability.** Five of eleven brains trained with fixed supplies always went to the same place when we changed their need. Reversing the direction of arrival made all five go to the other place. Coming in from the side let them choose the right site in **71.52%** of tests. They went to the wrong site in 4.53% and missed both in 23.95%.
 
 [**Change the approach in your browser**](https://26medias.github.io/artificial-life/returns.html) · [Design and exploratory follow-up](sites-design.md) · [Use the test on another agent](../PROBES.md) · [All commands](../results/sites/) · [Approach comparison](../results/sites/approaches/)
@@ -112,3 +116,7 @@ node --test tests/returns.test.cjs
 ```
 
 The Node test makes all 811,008 comparisons, including the four programmed controllers. These are repeated measurements, with 11 independent pairs of trained agents. Run `python tools/check_returns.py` with `docs` served on port 8713 for the interface checks.
+
+---
+
+**Related experiment** · [What if there’s only one place to get each food?](homing.md)

@@ -1,5 +1,9 @@
 # Can selection favor moving an object to uncover food?
 
+[Artificial Life](../README.md) · [Study 66 in the research log](README.md#66--can-an-animal-discover-a-use-for-a-loose-object) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> A loose disk can scrape food out of the ground. The creature can only turn as it moves forward. If it starts steering into the disk, replaying the same paths without scraping lets us count how much of its diet depended on that push.
+
 **Yes, in a world where a loose disk can scrape open the ground.** The organism had one motor command, a turn. Across eight searches selected for intake, the controllers found the disk, pushed it and ate from the trail. In 2,048 new worlds they averaged 13.02 units. Replaying their paths without the disk exposing stock left just 2.88 units.
 
 Useful pushing was present in the starting networks. Ranking 64 candidates once recovered most of the performance. The strongest evidence for an effect of continued selection is how consistently fresh networks from the final distribution used the object. There is little evidence of flexibility. The controllers kept pushing a fixed disk even as intake fell below the straight-line control.
@@ -99,3 +103,7 @@ The [main summary](../results/abrasion/evaluation/summary.json) and [follow-up s
 Each archive includes a check of the food budget on both paths. The largest absolute difference between initial stock plus refill and final stock plus intake across the main tests was below .00002 units. The paired computation preserves the mechanical path, including time spent pressing against the disk. Removing the object entirely would change that path and answer a different question.
 
 A second CPU run reproduced all 16 searches, including each logged generation, final parameters and search scales. It also reproduced the 112 main evaluation archives and eight first-generation comparisons exactly. This checks the numerical implementation on the same machine. The repeated runs contribute no additional independent observations.
+
+---
+
+**Related experiment** · [Is a useful habit hard to give up?](bouts.md)

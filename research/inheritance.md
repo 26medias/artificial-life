@@ -1,5 +1,9 @@
 # Can selection tune a receptor to a body?
 
+[Artificial Life](../README.md) · [Study 05 in the research log](README.md#05--can-evolution-find-a-better-place-for-a-sensor) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Imagine an eye at the end of a limb. If the body glides past a meal before it can stop, it might help to see farther ahead. Here children can inherit a slightly different sensor position. What becomes common among their descendants?
+
 ## Hypothesis and protocol
 
 In [the spatial transfer study](mosaic.md), a mismatch between the positions of the receptor tips and the contact point impaired a trained controller. The best of the tested manual placements in the fixed-cohort assay matched the inertial coefficient. Can ordinary reproduction and mortality select a useful placement? Does the result depend on the body?
@@ -68,3 +72,7 @@ python -m unittest tests.test_inheritance tests.test_evaluation
 ```
 
 The CPU path also works with the device flag omitted. The [limited](../results/inheritance/limited.json) and [rich](../results/inheritance/rich.json) data include demographic ledgers for every world, censuses every 100 ticks, paired world IDs and transplant outcomes. Run `python tools/inheritance_report.py` to recompute the contrasts on these files. See the [source](../alife/experiments/inheritance.py) for the two inheritance laws and the explicit reset boundary.
+
+---
+
+**Related experiment** · [Can the same brain work in another body?](mosaic.md)

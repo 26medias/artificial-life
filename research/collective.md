@@ -1,5 +1,9 @@
 # Can coordinated movement be discovered under survival pressure?
 
+[Artificial Life](../README.md) · [Plan 06 in the research log](README.md#06--is-coordinated-movement-a-survival-strategy) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](coordination.md)
+
+> A school can look organized because everyone is fleeing the same hunter. We give simulated animals local senses and select groups by survival. Then we can remove the hunter, watch the space between animals and check which way each one is going.
+
 [Inspect paired trajectories](https://26medias.github.io/artificial-life/inspect.html) · [Movement results](coordination.md) · [Reproduction commands](#reproduce-the-searches-and-evaluations)
 
 ## Questions and scope

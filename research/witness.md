@@ -1,5 +1,9 @@
 # Can a body learn what to avoid by seeing another body get hurt?
 
+[Artificial Life](../README.md) · [Study 101 in the research log](README.md#101--can-a-creature-learn-what-to-avoid-by-watching-a-neighbor-get-hurt) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> A creature sees something touch a neighbor. If the neighbor is hurt its appearance changes. Later the observer can take or refuse the same material before it has any personal experience of the consequences.
+
 **Yes, under a specific arrangement.** An observer watched two unfamiliar materials reach other bodies. It had never touched either one. When a material later reached the observer, it opened with probability **96.40%** if the earlier recipient stayed intact and **2.60%** if the recipient was hurt. Changing the earlier approach paths by .18 units reduced that gap from 93.80 percentage points to **7.50**.
 
 [Run the trained observers](https://26medias.github.io/artificial-life/witness.html) · [Design and development history](witness-design.md) · [Every fit and intervention](../results/witness/comparison.json)
@@ -91,3 +95,7 @@ python -m tools.record_witness --root "$p" --device cuda --out runs/witness-read
 ```
 
 All 24 training runs and evaluations reproduced on the original RTX 3080. The exports also reproduced. To audit the published scenes on that device run `python -m tools.record_witness --device cuda --audit`. To test the inspector locally, serve `docs` on port 8703 and run `python tools/check_witness.py` with Playwright and Chrome installed.
+
+---
+
+**Related experiment** · [Can an eye connect a meal with an injury a little to the side?](neighborhood.md)

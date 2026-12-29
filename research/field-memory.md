@@ -1,5 +1,9 @@
 # A body can remember through its surroundings
 
+[Artificial Life](../README.md) · [Study 17 in the research log](README.md#17--can-a-creature-use-its-own-scent-as-a-reminder) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Even in an empty world, a creature can change what it will smell next. To separate a memory in the brain from one in the surroundings we can give that creature the smells left by a different version of its own life.
+
 After experience, a private neural state held much of what a body needed for the next decision. Its own chemical releases also mattered. In 48 populations held out for this intervention, exchanging the **last scent reading** between otherwise identical lives with opposite outcomes reduced the chance of beneficial intake from .846 to .731. Replaying the **entire scent history** from the other life reduced it to .404.
 
 [Design](field-memory-design.md) · [Evolved populations](origin.md) · [Per-trial records](../results/field-memory/) · [Analysis code](../alife/experiments/field_memory.py)
@@ -94,3 +98,7 @@ python -m tools.plot_channels
 ```
 
 The [512 final populations](../results/channels/policies/) contain 131,072 individual controllers. The [trial records](../results/channels/evaluation/) use the [same bit order and release codes](origin.md#reproduce) as the original selection study. The audit also checks that the original founder outcomes match across all treatments within a block.
+
+---
+
+**Related experiment** · [How long can a trace outside the body matter?](persistence.md)

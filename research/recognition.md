@@ -1,5 +1,9 @@
 # Selection changed which experiences counted as familiar
 
+[Artificial Life](../README.md) · [Study 24 in the research log](README.md#24--can-evolution-change-what-looks-familiar) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> How close must two sightings be to count as the same thing? In these populations the matching rule can change at birth. Each child still has to build its own collection of experiences.
+
 We gave organisms one inherited number that affects which sensory readings retrieve the same memory. They competed for finite resources, reproduced, aged and died. In a persistent landscape, populations shifted toward more selective recognition. When every material changed at each tick, the average stayed near the starting value.
 
 The difference mattered in new individuals with empty memories. In a stable test environment, genes from stable populations gave a **9.55 tick** advantage over genes from rapidly changing populations. In a rapidly changing environment, the advantage reversed to **2.28 ticks**. The latter group performed about as well as the founders.
@@ -97,3 +101,7 @@ python -m tools.plot_recognition
 ```
 
 The first command checks the [population histories](../results/recognition/) and [isolated offspring](../results/recognition/gardens/) together. It verifies the population balance, change decomposition, matched gene draws, outcomes and all reported estimates. The next two run the population and transfer tests on CPU in `runs/` using [archived weights](../results/appraisal/policies/).
+
+---
+
+**Related experiment** · [Is memory worth the energy it costs?](capacity.md)

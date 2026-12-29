@@ -1,5 +1,9 @@
 # Can an observer connect events on different parts of its eye?
 
+[Artificial Life](../README.md) · [Study 103 in the research log](README.md#103--can-an-eye-connect-a-meal-with-an-injury-a-little-to-the-side) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> A neighbor and the meal it swallows might fall on adjacent parts of a watching creature’s eye. The watcher would have to connect something it saw in one direction with a change in appearance it saw in another.
+
 **Yes.** A material crossed one part of the eye. A body reflected less light on a nearby part after absorbing it. The observer later had to decide whether to take that material itself. With access to nearby readings, it opened with probability **82.58%** after an intact recipient and **34.27%** after an injured one. A network that compared successive readings only at the same ray opened with probability **50.01%** in both cases.
 
 [Design and development history](neighborhood-design.md) · [Training runs](../results/neighborhood/policies/) · [Individual tests and summary](../results/neighborhood/evaluation/)
@@ -95,3 +99,7 @@ python -m tools.inspect_neighborhood --device cuda --root "$p" --out "$p/shift"
 ```
 
 To repeat against the archived records, use `p=results/neighborhood` and add `--reproduce` to each of the three commands. Exact replay depends on the random streams and numerical environment. We repeated training, the paired tests and the later context shifts on the original RTX 3080.
+
+---
+
+**Related experiment** · [Can a creature learn what to avoid by watching a neighbor get hurt?](witness.md)

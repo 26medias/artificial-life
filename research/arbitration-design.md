@@ -1,5 +1,9 @@
 # Can a body learn when to use an acquired sensory link?
 
+[Artificial Life](../README.md) · [Plan 64 in the research log](README.md#64--can-an-animal-learn-when-to-trust-its-nose) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](arbitration.md)
+
+> One part of a brain uses odors to recall what happened in daylight. Another proposes a move without making that link. A third part decides how much each proposal counts. Does it learn when an otherwise useful skill is unreliable?
+
 A connection between smell and sight [helped during direct approaches](twilight.md) and [cost a lineage time alive in a crowd](daylight.md). In the [movement price experiment](night-cost-design.md), making movement free at night improved the learners' share for all seven follow-up motors. Those results informed this design. Here the outcome is the short-term return from action. Following a population through generations is a separate question.
 
 ## What a body can do

@@ -1,5 +1,9 @@
 # Can a hungry body learn to risk a familiar injury?
 
+[Artificial Life](../README.md) · [Study 78 in the research log](README.md#78--would-you-eat-something-dangerous-to-avoid-starving) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Every meal in this current restores energy. Some also use up part of the animal’s health. A single dangerous meal might save a starving animal or kill a wounded one. The brain has to decide when to open an inlet.
+
 **Sensing two competing needs improved survival in all eight matched training runs.** The controller with persistent internal signals lived 23.09 of 48 steps. Its counterpart trained without reserve readings lived 19.95. The paired gain was 3.15 steps, with a 95% interval of 1.39 to 5.42. Removing passive retention and inhibition gave the longest survival, 32.02 steps. Even that controller usually refused a familiar injury when we suddenly set its energy reading low.
 
 [Experiment design](hunger-design.md) · [Training](../alife/experiments/hunger.py) · [Tests](../alife/experiments/evaluate_hunger.py) · [Measurements](../results/hunger/evaluation/summary.json)
@@ -75,3 +79,7 @@ python -m tools.plot_hunger
 ```
 
 The audit runs on CPU. To repeat training replace the first `--audit` with `--device cuda --graph --reproduce`. For evaluation replace the second with `--device cuda --reproduce`. For new runs omit the archive flags, use fresh output directories and give the evaluation command `--root` pointing to the new policy directory.
+
+---
+
+**Related experiment** · [Can equally successful brains disagree about taking risks?](need.md)

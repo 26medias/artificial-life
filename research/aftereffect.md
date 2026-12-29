@@ -1,5 +1,9 @@
 # What remains after a surface approaches and disappears?
 
+[Artificial Life](../README.md) · [Study 55 in the research log](README.md#55--can-a-close-call-affect-what-an-animal-does-next) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A close call can be over by the time an animal has to decide whether to approach something else. Here we can wait until the first object has left the eye’s recent pictures, then exchange just the lingering internal signals.
+
 A familiar surface moves toward a body that it once hurt, then vanishes before touching it again. The body waits. A new surface appears elsewhere. Does the earlier approach change what it will do?
 
 **The first choice still depended on the earlier path after the retinal images had cleared.** The size and even the direction of the change varied between trained controllers. Switching their hormone signals between matched histories had a much smaller average effect than changing the history itself.
@@ -77,3 +81,7 @@ python -m alife.experiments.aftereffect --resume
 ```
 
 The last command writes a separate experiment under `runs/aftereffect`. Use `--seeds 161017 --modes history` to run one fitted controller.
+
+---
+
+**Related experiment** · [How long does a creature keep acting hungry after a meal?](after-hunger.md)

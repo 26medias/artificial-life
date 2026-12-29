@@ -1,5 +1,9 @@
 # Does an inherited way of valuing an experience help a lineage compete?
 
+[Artificial Life](../README.md) · [Plan 91 in the research log](README.md#91--can-a-family-benefit-from-the-way-its-ancestors-valued-a-meal) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](lineage-test.md)
+
+> Two families share the same food. They can differ in how the cost of feeding a child affects what the parent learns. A trait that spread in the past gets a fresh test against a rival on the same ground.
+
 In the first six paired runs of the [valuation study](valuation-design.md) we saw changes in more than one inherited coefficient. Some surviving populations had a negative mean coefficient on integrity. Several placed positive weight on outflow to offspring. These observations motivated this test. A gene can spread because of another trait carried by the same families. Can we find a benefit when competitors differ in just one part of how they learn?
 
 ## Rebuild two lineages from the same individual

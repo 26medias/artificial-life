@@ -1,5 +1,9 @@
 # Can individuals travel together without ever sharing a world?
 
+[Artificial Life](../README.md) · [Plan 62 in the research log](README.md#62--can-animals-form-an-apparent-flock-without-ever-meeting) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](neighbors.md)
+
+> Several animals move in the same direction. Are they reacting to one another, or to something drifting past all of them? Simulations let us overlay paths from separate worlds whose occupants could never have met.
+
 A [pilot and early runs](neighbors-design.md) produced aligned travel with transparent residents. In that condition residents still compete, consume surfaces and reproduce close to their parents. We need a control in which two bodies cannot affect one another in any way. This follow-up was specified after seeing those early results.
 
 ## Separate lives

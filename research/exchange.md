@@ -1,5 +1,9 @@
 # Taking energy from a neighbor can pay even when most bodies move away
 
+[Artificial Life](../README.md) · [Study 30 in the research log](README.md#30--can-individuals-learn-when-to-take-energy-from-one-another) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> A pump is a part of this simulated body that can move energy between touching animals. An animal can try it even when nobody is there. The timing of those attempts helps us distinguish a useful habit from a lucky collision.
+
 Six bodies start with identical sensory and motor equipment. Every movement and pump weight is zero. They explore the same patch of replenishing stock. Any body can try to take or give energy when their paths touch. Each learns from its own changes in reserve. There are no assigned hunters, targets or teams.
 
 After 1,024 decisions the average probability of trying to take energy was **51.8%** in contact and **16.2%** when the other body was out of sight. A body with this experience earned more with its pump than with that pump closed, on average. Everyone together would have kept more energy by closing all their pumps.
@@ -76,3 +80,7 @@ The published experiment used the CPU. The archived files contain the final acto
 ### A GPU replay failure
 
 A follow-up CUDA test on a small world found a difference of 3.73 × 10⁻⁹ in the final tracer field after exact replay. Several bodies could deposit into the same cell concurrently. The [ordered field update](../FRAMEWORK.md#replay-simultaneous-field-updates) fixes the addition order in this experiment. We kept the exact comparison. The CUDA test and a direct test with colliding sources now pass. Repeating all six CPU conditions with ordered deposits reproduced every archived measurement and weight. This checks repeatability within a backend. It does not establish that the two devices produce the same trajectory.
+
+---
+
+**Related experiment** · [Can a single early exchange change a later habit?](first-exchange.md)

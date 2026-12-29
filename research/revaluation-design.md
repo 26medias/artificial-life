@@ -1,5 +1,9 @@
 # Can an inherited circuit change what an organism learns from the same outcome?
 
+[Artificial Life](../README.md) · [Plan 92 in the research log](README.md#92--can-internal-signals-change-the-lesson-learned-from-a-meal) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](revaluation.md)
+
+> Imagine that a small meal after a long hungry spell teaches a stronger lesson than the same meal when full. Here inherited connections let changes in an animal’s internal signals alter how strongly it learns from the consequences of a movement.
+
 The first eight controller pairs in the [valuation study](valuation-design.md) often placed a negative weight on integrity under slow food renewal and a positive weight on richer ground. This observation across populations motivated a question about individuals. Can selection link internal regulation to learning, so that a given physical change reinforces an action differently at different moments in one life?
 
 Keep the 16 pairs of fitted immediate and latent controllers from that study. The encoder for local measurements, associative store, gland and policy keep the same learned functions. Each body adapts its own motor preferences. Only the coefficients of reinforcement evolve. We specified this test before starting the new populations.

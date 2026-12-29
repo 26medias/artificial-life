@@ -1,5 +1,9 @@
 # Can an internal signal predict injury before contact?
 
+[Artificial Life](../README.md) · [Plan 20 in the research log](README.md#20--can-an-internal-signal-warn-of-an-injury) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](appraisal.md)
+
+> A terrible meal might change how an animal treats a food it has never met. We give two internal signals separate jobs, predicting help and predicting harm. Then we ask how much the animal’s next choice depends on those predictions.
+
 A body faces a fresh, unfamiliar material. Its last few experiences have been painful. It can sample this one or keep its intake closed. In the [movement experiments](priors.md), injury could make an unfamiliar surface more or less attractive depending on how the world was generated. In the [regulation tests](regulation.md), some networks used internal concentrations a great deal and others ignored them.
 
 Here we want to know whether **two bounded internal signals can acquire a specific, testable interpretation**. Can one anticipate a beneficial contact and the other injury? Do signals with that interpretation change behavior? Is there a cost relative to leaving the interpretation entirely open?

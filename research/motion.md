@@ -1,5 +1,9 @@
 # After an injury, what made the next approach dangerous?
 
+[Artificial Life](../README.md) · [Study 13 in the research log](README.md#13--can-an-animal-learn-to-avoid-speed-itself) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> A fast-moving object hurts an animal. When a different object moves just as fast, what should it do? The animal here can measure speed both when it sees something and when it touches it.
+
 [Protocol and pilots](motion-design.md) · [All 25 policies](../results/motion/policies/) · [Controlled encounters](../results/motion/evaluation/) · [Evidence order](../results/motion/order/)
 
 [Watch a fast return](https://26medias.github.io/artificial-life/inspect.html?record=motion-fast-601.json) · [Watch a slow return](https://26medias.github.io/artificial-life/inspect.html?record=motion-slow-601.json)
@@ -91,3 +95,7 @@ python -m alife.experiments.evidence_order --out results/motion/order --audit
 python -m tools.plot_motion
 python -m tools.plot_order
 ```
+
+---
+
+**Related experiment** · [Is it the color or the speed that predicts injury?](evidence.md)

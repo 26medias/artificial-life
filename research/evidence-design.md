@@ -1,5 +1,9 @@
 # Can a body learn what predicts injury in its own lifetime?
 
+[Artificial Life](../README.md) · [Plan 45 in the research log](README.md#45--is-it-the-color-or-the-speed-that-predicts-injury) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](evidence.md)
+
+> Something that looked bright and moved fast caused an injury. Which detail should the animal pay attention to next time? Here each animal can keep track of how well different clues predicted the outcomes of its own encounters.
+
 In [the earlier motion test](motion.md#does-it-discover-which-rule-applies) a controller often withdrew from a fast surface even after six contacts pointed to appearance as the better guide. Can **several learned ways of comparing the same events** give a body the flexibility to change which experiences guide a prediction? First test the prediction itself. A separate experiment is needed to see whether that prediction affects an action.
 
 ## Learning two things at different times

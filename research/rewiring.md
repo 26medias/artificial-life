@@ -1,5 +1,9 @@
 # Can an individual learn the link between its own senses?
 
+[Artificial Life](../README.md) · [Study 60 in the research log](README.md#60--can-each-animal-learn-how-its-own-nose-is-wired) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Imagine every newborn’s nose wired in a different order. The only hint about what an odor belongs to is which sights and smells arrive together. Each individual has to learn its own connections.
+
 **Yes, under a fixed physical relation between appearance and odor.** After 64 scenes, bodies identified the effect of a new material by smell in **67.5%** of probes. Giving each body exactly the same views and smells with the timing scrambled yielded **50.4%**. Changing how the smell receptors connected to the brain brought performance back to chance. The bodies could learn again.
 
 [Protocol and pilot](calibration-design.md) · [Private update](../alife/neural/pairing.py) · [Experiment](../alife/experiments/rewiring.py) · [Batch measurements](../results/rewiring/batches.json.gz) · [All estimates](../results/rewiring/summary.json)
@@ -76,3 +80,7 @@ python -m unittest tests.test_pairing tests.test_rewiring
 ```
 
 The audit reconstructs the estimates from archived batch means. The last simulation command regenerates all observations and checks each recorded batch and every estimate for exact equality in the recorded CPU configuration. The tests also check the private update and experiment invariants on CUDA when available.
+
+---
+
+**Related experiment** · [Can a moving animal teach itself to recognize smells?](twilight.md)

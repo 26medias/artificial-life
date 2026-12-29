@@ -1,5 +1,9 @@
 # Can neural regulation decide which action to reinforce?
 
+[Artificial Life](../README.md) · [Plan 34 in the research log](README.md#34--which-lesson-should-a-creature-learn-from-a-good-meal) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](credit.md)
+
+> An animal moves and runs its pump, then gains energy. Which action deserves the credit? We give the animal enough capacity to adjust only one skill at a time and test how it makes that choice.
+
 A [single early outcome](first-exchange.md) changed behavior hundreds of decisions later. Success while using a pump increased the chance of trying again. Losing energy with the pump idle increased it too. A common error signal can affect every recent action. Can a body learn to use the circumstances of an experience when deciding which of two policies to update?
 
 ## Change one link in the learner

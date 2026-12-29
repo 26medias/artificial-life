@@ -1,5 +1,9 @@
 # Can a body find food when nothing aims at it?
 
+[Artificial Life](../README.md) · [Plan 90 in the research log](README.md#90--can-an-animal-that-dodges-danger-also-find-food) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies) · [Read the results](scatter.md)
+
+> Moving food sometimes reaches an animal that stays still. In this world the animal has to close the whole gap itself. We can follow the path to its first meal and check whether it finds enough more to live.
+
 The [moving survival experiment](risk-design.md) sends a material toward the body every eight steps. Timing and geometry could make it possible to survive by adjusting the last few moves of each approach. A body in a scattered field might need to go looking for contact. It could also learn enough about local materials to seek safer meals. Those are separate questions.
 
 ## Transfer without more training

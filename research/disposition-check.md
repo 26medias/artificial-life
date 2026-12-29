@@ -1,5 +1,9 @@
 # Could an unused label alter inherited behavior?
 
+[Artificial Life](../README.md) · [Plan 105 in the research log](README.md#105--can-a-newborn-avoid-something-that-hurt-its-ancestors) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](disposition.md)
+
+> Before a newborn has its first meal, we can watch its reaction to a material its ancestors encountered. Children inherit connections between appearance and movement. Each starts with an empty record of personal experiences.
+
 After examining all seven follow-up [newborn comparisons](disposition-design.md), we noticed a negative difference between the expressed and silent connections in **every** random-history fit. The average difference was −1.57 percentage points. During these histories each individual surface had a freshly randomized effect. The two-versus-two grouping was meant to be arbitrary. A sampling fluctuation, an unintended dependence on labels or an error in scoring could produce this observation.
 
 This diagnostic was specified after seeing those outcomes. Keep the original negative comparison visible.

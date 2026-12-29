@@ -1,5 +1,9 @@
 # Can a body find food when nothing aims at it?
 
+[Artificial Life](../README.md) · [Study 90 in the research log](README.md#90--can-an-animal-that-dodges-danger-also-find-food) · [Glossary of worlds and bodies](../GLOSSARY.md#worlds-and-bodies)
+
+> Moving food sometimes reaches an animal that stays still. In this world the animal has to close the whole gap itself. We can follow the path to its first meal and check whether it finds enough more to live.
+
 **Sometimes.** When all food stayed still, the body reached a meal in 31.98% of lives. Without vision it reached one in 20.37%. Vision added **3.89 steps** of life on average, yet 93.28% of individuals still starved. Being able to use a familiar visual signal did little to solve the full search problem.
 
 [Design](scatter-design.md) · [Habitat](../alife/habitats/scatter.py) · [Reconstruct encounters](../alife/analysis/scatter.py) · [Trials and estimates](../results/scatter/)
@@ -70,3 +74,7 @@ python -m tools.plot_scatter
 ```
 
 The audit reconstructs trajectories from commands, checks swept contact, recovers both reserves, verifies the timing of death and tests the paired first encounters. Reproduction also runs the eye, memory, regulation and motor choices again.
+
+---
+
+**Related experiment** · [Is it harder to share food or to see the competition?](visible-rivals.md)

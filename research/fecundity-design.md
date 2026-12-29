@@ -1,5 +1,9 @@
 # Can learning help a parent provide for more offspring even when it shortens life?
 
+[Artificial Life](../README.md) · [Plan 86 in the research log](README.md#86--can-shorter-lived-parents-provide-for-more-young) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](fecundity.md)
+
+> A long life and a large family are different outcomes. Here a parent has to pay for each newborn out of its own reserves. The young leave immediately so we can count what a parent can afford before any children start competing with it.
+
 Early [population histories](brood-design.md) showed increases in the inherited strength of a private learning rule. When [descendants started alone](offspring-design.md), the same ability could help or hurt survival depending on replenishment. Neither comparison measures how much one individual can pay toward reproduction under controlled conditions.
 
 We specified this study after seeing some or all earlier results from training seeds 187101–187105, 187109 and 187110. Keep these seven development cases separate. The nine follow-up pairs are 187106–187108 and 187111–187116. Use the same base networks. No new fit receives a label for its behavior.

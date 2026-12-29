@@ -1,5 +1,9 @@
 # Can smell retrieve a memory formed through sight?
 
+[Artificial Life](../README.md) · [Plan 58 in the research log](README.md#58--can-a-smell-bring-back-a-visual-memory) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](coincidence.md)
+
+> Light and odor can come from the same material. A creature stores a meal or injury under what the material looked like. Can a blend of smells point it to the right experience when it can no longer see?
+
 A stationary organism first sees two materials. One gives a gain on contact, the other an injury. Later the surroundings change. Can the body predict the outcome from smell alone? During earlier training the two senses shared a clock. No teacher identified corresponding objects or supplied the outcome of any contact.
 
 [Physical scene](../alife/habitats/trails.py) · [Encoders](../alife/neural/coincidence.py) · [Training](../alife/experiments/coincidence.py) · [Private recall](../alife/experiments/evaluate_coincidence.py)

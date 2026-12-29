@@ -1,5 +1,9 @@
 # A regulator trained in solitary lives spread in a shared habitat
 
+[Artificial Life](../README.md) · [Study 29 in the research log](README.md#29--would-the-ability-to-adjust-forgetting-spread) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Suppose a brain already has a way to adjust how quickly an animal forgets. Here a child can inherit access to it. We ask both whether a population lasts and whether the ability spreads when families compete.
+
 When the motor could reverse without warning, **1,011 of 1,024** populations were still occupied at tick 1,536 if everyone used learned retention. With a fixed 99% retention, **913 of 1,024** remained. In mixed populations the regulated lineage also gained a numerical advantage. The result depended on which fixed learner it faced.
 
 [Population design](gate-selection-design.md) · [Individual training and timing controls](consolidation.md) · [Archived cohorts](../results/gate-selection/) · [Analysis](../alife/experiments/gate_selection.py)
@@ -65,3 +69,7 @@ MPLBACKEND=Agg python -m tools.plot_gate_selection
 ```
 
 The first command after the tests starts new trials in `runs/gate-selection`. The audit reads the released CUDA observations on the CPU. The [training instructions](consolidation.md#reproduce-and-audit) are only needed to refit the regulators.
+
+---
+
+**Related experiment** · [Can selection switch on learning?](brood.md)

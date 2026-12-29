@@ -1,5 +1,9 @@
 # Coordinated travel and tight grouping separated under selection
 
+[Artificial Life](../README.md) · [Study 06 in the research log](README.md#06--is-coordinated-movement-a-survival-strategy) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A school can look organized because everyone is fleeing the same hunter. We give simulated animals local senses and select groups by survival. Then we can remove the hunter, watch the space between animals and check which way each one is going.
+
 [Paired recordings](https://26medias.github.io/artificial-life/inspect.html) · [Experimental design](collective.md) · [Evaluation data](../results/collective/evaluation/) · [Search histories](../results/collective/search/)
 
 **Selection for time alive favored groups that traveled in the same direction under direct attack. The evidence for tightly packed, aligned flocking is weaker.** All five direct-strike searches produced coordinated motion with increased spacing. All five searches where other bodies could interfere with a strike produced close aggregation with little alignment. The tightly aggregated controllers lost to an independently optimized peer-blind baseline. A striking pattern is not sufficient evidence for a survival advantage.
@@ -130,3 +134,7 @@ python -m unittest tests.test_frequency tests.test_mixture tests.test_recording
 python -m pip install -r requirements-figures.txt
 MPLBACKEND=Agg python tools/plot_collective.py
 ```
+
+---
+
+**Related experiment** · [What makes a flock form?](pressures.md)

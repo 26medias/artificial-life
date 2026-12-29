@@ -1,5 +1,9 @@
 # Can an organism learn routes before it needs them?
 
+[Artificial Life](../README.md) · [Plan 94 in the research log](README.md#94--can-an-animal-learn-a-route-before-it-gets-hungry) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](routes.md)
+
+> Imagine exploring a town before you know whether you’ll need food or water. This agent can record which moves connect one local sensation to another. When a need appears, a planner we built can use those private records to look for a route.
+
 A body explores while both reserves are full. Then one becomes empty. Can a record of its own actions and sensory changes help it reach the newly valuable nutrient on the first try? Does it matter which way the recorded transitions lead?
 
 This is a test of **learning during one life**. Supply the machinery for recognizing a sensory pattern, recording what followed an action and planning over those records. Learn no routes outside the life being tested. Use the same machinery on three bodies with different movement options and no common coordinate system. We specified the comparison before fitting the encoders or running any routes.

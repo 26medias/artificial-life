@@ -1,5 +1,9 @@
 # Does an inherited tendency to learn help a newborn on fresh ground?
 
+[Artificial Life](../README.md) · [Study 85 in the research log](README.md#85--do-offspring-live-longer-with-an-inherited-tendency-to-learn) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A family can prosper in a crowd without its children doing especially well alone. Here we take the tendency to learn from movement that descendants inherited, give it to solitary newborns and compare each with a copy that cannot use it.
+
 **In the main test it shortened life.** Individuals with the inherited rate survived 83.44 of 192 decisions. Setting the rate to zero in the same individuals increased that to 90.33. The inherited rate still worked far better than reversing its sign or substituting a neutral gene from the same body.
 
 [Design](offspring-design.md) · [Source populations](brood.md) · [Experiment](../alife/experiments/offspring.py) · [All comparisons](../results/offspring/gardens/summary.json) · [CPU check](../results/offspring/cpu/reference.json)
@@ -74,3 +78,7 @@ python -m tools.plot_offspring
 ```
 
 The audits check inherited samples, outcomes, paired opening choices and summary estimates. For full regeneration replace `--audit` with `--reproduce` in both commands and add `--device cuda --capture 4` to the first.
+
+---
+
+**Related experiment** · [Can shorter-lived parents provide for more young?](fecundity.md)

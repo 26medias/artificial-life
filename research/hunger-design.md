@@ -1,5 +1,9 @@
 # Can a hungry body learn to risk a familiar injury?
 
+[Artificial Life](../README.md) · [Plan 78 in the research log](README.md#78--would-you-eat-something-dangerous-to-avoid-starving) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](hunger.md)
+
+> Every meal in this current restores energy. Some also use up part of the animal’s health. A single dangerous meal might save a starving animal or kill a wounded one. The brain has to decide when to open an inlet.
+
 The [optical learner](escape.md) could avoid another injury after one painful encounter. The [intake learner](appraisal.md) used both its recent history and the identity of the current surface. In both experiments a harmful contact had no nutritional value. Here the same meal can keep the body alive and injure it. Does knowing the state of its own body change what it does with a true memory of danger?
 
 ## Two needs and one body

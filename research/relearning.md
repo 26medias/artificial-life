@@ -1,5 +1,9 @@
 # Can changing how long a memory lasts help a moving body recover?
 
+[Artificial Life](../README.md) · [Study 48 in the research log](README.md#48--does-forgetting-still-help-when-the-animal-picks-its-own-meals) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> After a sudden change, an animal might need to taste an old favorite again to discover that it is harmful. In a moving body, a habit of avoiding some materials changes the evidence available to its memory.
+
 [Design](relearning-design.md) · [Assembly and world changes](../alife/experiments/relearning.py) · [All paired estimates](../results/relearning/summary.json) · [Measurements](../results/relearning/)
 
 Old evidence can be costly. After a change, an actor with gradual control of memory retention gained **1.59 more units** over the next 192 ticks than the same controller keeping all available evidence. All eight trained pairs improved. In an unchanged world every pair lost a little, averaging .070 units.
@@ -69,3 +73,7 @@ python -m alife.experiments.relearning --out results/relearning --audit
 python -m tools.plot_relearning
 python -m alife.experiments.relearning --device cuda --out runs/relearning-repeat
 ```
+
+---
+
+**Related experiment** · [Which animal learns more from the same experience?](sampling.md)

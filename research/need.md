@@ -1,5 +1,9 @@
 # Does a body need a history of hunger to risk an injury?
 
+[Artificial Life](../README.md) · [Study 79 in the research log](README.md#79--can-equally-successful-brains-disagree-about-taking-risks) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> To test whether a creature will risk an injury, we can set its energy near zero for one decision. We can also let it experience the whole decline. The two tests give the brain different evidence about how urgent the situation is.
+
 **Five of seven trained controllers usually accepted a previously harmful meal when refusing it meant death. Two almost always refused.** The difference appeared both in a controlled test and in lives where the bodies made every choice. All seven lived between 31.69 and 34.30 steps on average. A single survival score hides the difference.
 
 [Design](need-design.md) · [Paired histories](../alife/experiments/need.py) · [Survival accounting](../alife/analysis/meals.py) · [Data](../results/need/summary.json)
@@ -69,3 +73,7 @@ python -m tools.plot_need
 ```
 
 The audit reconstructs the test schedules and survival ledger from stored commands. Replace `--audit` with `--reproduce` to rerun every controller on CPU, including the controlled probes.
+
+---
+
+**Related experiment** · [Can hunger make a moving animal risk another injury?](risk.md)

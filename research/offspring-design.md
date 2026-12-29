@@ -1,5 +1,9 @@
 # Does an inherited tendency to learn help a newborn on fresh ground?
 
+[Artificial Life](../README.md) · [Plan 85 in the research log](README.md#85--do-offspring-live-longer-with-an-inherited-tendency-to-learn) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](offspring.md)
+
+> A family can prosper in a crowd without its children doing especially well alone. Here we take the tendency to learn from movement that descendants inherited, give it to solitary newborns and compare each with a copy that cannot use it.
+
 An inherited change in [reproducing populations](brood-design.md) can reflect competition, chance, the cost of births, or how long bodies live. A different question is whether a change that survives in one of these populations can improve a new life on its own. We wrote this test after seeing initial changes in the immediate, anchored populations from training seeds 187101, 187103 and 187105. We had already tested [individual learning at a fixed rate](motor-history-design.md). None of these inherited values had been tried in fresh individuals.
 
 ## Give the same newborn different rates of learning

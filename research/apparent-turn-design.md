@@ -1,5 +1,9 @@
 # Can a false turn spread through a moving group?
 
+[Artificial Life](../README.md) · [Plan 65 in the research log](README.md#65--what-makes-a-flock-form) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](pressures.md)
+
+> A grazer needs energy and can also be caught by a hunter. We give fourteen grazers one shared way of steering and select groups for time alive. Separately we watch for a traveling flock when the hunter is gone.
+
 This follow-up was specified after the first two of eight [survival searches](pressures-design.md) showed sustained close travel that disappeared when the motion of other bodies was scrambled. Scrambling every observed velocity for a whole episode can disrupt many behaviors. Here the only initial difference is **one body's apparent velocity at one decision**.
 
 ## Change an optical measurement

@@ -1,5 +1,9 @@
 # Can a body foresee contact from images alone?
 
+[Artificial Life](../README.md) · [Study 51 in the research log](README.md#51--is-that-shape-coming-toward-me) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> Stand still and look at a shape. Is it approaching, retreating or about to pass? This eye measures light in a ring around the creature. We know the true paths and can compare scenes with exactly the same final view.
+
 **Four panoramic images reduced binary log loss by 37% relative to one image.** When the final image was identical, the history model ranked an approaching surface above a retreating one in 94.4% of comparisons. It ranked approach above a near miss in 81.2%. The body stayed still. This study established a sensory prediction. How to respond to it remains a separate question.
 
 [**Change the trajectory in your browser**](https://26medias.github.io/artificial-life/vision.html) · [Design and pilots](looming-design.md) · [Trained networks](../results/looming/policies/) · [Measurements](../results/looming/evaluation/)
@@ -100,3 +104,7 @@ node --test tests/eye.test.cjs
 ```
 
 The [exporter](../tools/export_looming.py) also writes 15 independent examples. The Node test checks ray occlusion, the address of first touch and every probability for both models against PyTorch. The forecast comparison allows absolute differences below .00001. The [physical model](../alife/habitats/optics.py), [encoder](../alife/neural/looming.py), [trainer](../alife/experiments/looming.py) and [evaluation](../alife/experiments/evaluate_looming.py) are separate.
+
+---
+
+**Related experiment** · [Can an eye learn where to take a second look?](aperture.md)

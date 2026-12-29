@@ -1,5 +1,9 @@
 # Does inheriting a learned gate help a lineage persist?
 
+[Artificial Life](../README.md) · [Plan 64 in the research log](README.md#64--can-an-animal-learn-when-to-trust-its-nose) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](arbitration.md)
+
+> One part of a brain uses odors to recall what happened in daylight. Another proposes a move without making that link. A third part decides how much each proposal counts. Does it learn when an otherwise useful skill is unreliable?
+
 A body that used every learned sight–smell association [often spent more energy than its competitor](night-cost.md). After seeing early development logs from the [gate training experiment](arbitration-design.md), before any held-out gate scores, we specified a longer competition. It tests the difference between using a map selectively and ignoring it for movement.
 
 ## Inheritance and alternatives

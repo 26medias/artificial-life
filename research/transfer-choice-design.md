@@ -1,5 +1,9 @@
 # Can a rule for choosing how to feed transfer to a different kind of body?
 
+[Artificial Life](../README.md) · [Plan 68 in the research log](README.md#68--can-a-rule-learned-by-a-stationary-feeder-guide-a-moving-animal) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](transfer-choice.md)
+
+> A rooted animal picks a feeding valve. A moving animal picks a steering skill. Both can remember which option they just used and how much they ate. That common experience lets us try the same decision rule in two very different bodies.
+
 A [private actor and critic](bouts-design.md) changed how often a moving organism used two steering networks. The early runs showed slower adjustment to the loss of a benefit than to its appearance. The first run also favored a single fixed motor over private learning on lifetime food. Can a rule learned in an organism without locomotion improve that choice?
 
 This is a transfer test. The starting choices of both bodies are designed or pretrained. The shared network will learn solely from a stationary organism. No mobile trajectories, motor weights, optical inputs, material names or environment labels enter its training. We know how the mobile world works and have seen early measurements. The engineering of the interface, test distribution and comparison rules reflects that experience.

@@ -1,5 +1,9 @@
 # Can an organism learn when and where to take a second look?
 
+[Artificial Life](../README.md) · [Study 52 in the research log](README.md#52--can-an-eye-learn-where-to-take-a-second-look) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> Hold a finger in front of a distant tree and move your head sideways. The finger appears to shift more. The simulated eye can choose a new viewpoint to help tell which of two similar-looking approaches will end in a collision.
+
 [Move the eye in your browser](https://26medias.github.io/artificial-life/aperture.html) · [Design and pilots](aperture-design.md) · [Python example](../examples/viewpoint.py) · [Measurements](../results/aperture/evaluation/)
 
 A small surface close to the body and a larger one farther away can leave exactly the same four images on a [fixed eye](looming.md). One will touch the body in the next five ticks. Can an organism work out which one by choosing a new viewpoint?
@@ -89,3 +93,7 @@ node --test tests/aperture.test.cjs
 ```
 
 The first audit reads the trained parameters. The second recomputes the decisions, interventions and summary on CPU. For a fresh fit, run `python -m alife.experiments.aperture` followed by `python -m alife.experiments.evaluate_aperture`. Both write under `runs/`. The [browser comparison](../tests/aperture.test.cjs) checks both networks against [Python fixtures](../tools/export_aperture.py) at all nine positions.
+
+---
+
+**Related experiment** · [Is one injury enough to learn to dodge?](escape.md)

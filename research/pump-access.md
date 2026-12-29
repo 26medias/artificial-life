@@ -1,5 +1,9 @@
 # Learning changed which bodies left more descendants
 
+[Artificial Life](../README.md) · [Study 32 in the research log](README.md#32--can-a-useful-trait-leave-the-whole-population-worse-off) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> A newborn here may inherit a pump that lets it exchange energy at a touch. Owning it has a price. We can compare which families spread inside a population with how well the whole population fares.
+
 Giving an organism a pump allows it to withdraw or offer energy in contact. The pump can also waste energy on a miss. When activation was cheap and carriers could learn when to use it, they spread in a mixed population. When they issued pump commands at random, they lost ground at **every tested price**. Populations in which all bodies had pumps ended smaller than populations in which nobody did.
 
 [Study design and prior pilot](pump-access-design.md) · [Implementation](../alife/experiments/pump_access.py) · [13,312 population runs](../results/pump-access/) · [Paired estimates](../results/pump-access/summary.json)
@@ -74,3 +78,7 @@ MPLBACKEND=Agg python -m tools.plot_pump_access
 ```
 
 The archive contains 52 conditions with 256 worlds apiece, including reciprocal assignments and four runs with all transfer organs silenced. The silent margins canceled exactly. The [audit](../alife/experiments/pump_access.py) checks cohort history, extinction, births and deaths by trait, transfer and cost totals, all six age and trait groups and the reported effects. Brackets show descriptive 95% percentile intervals from 32,768 paired resamples of the 256 independent starting world sets. A separate exploratory pilot informed the design.
+
+---
+
+**Related experiment** · [Can individuals learn when to take energy from one another?](exchange.md)

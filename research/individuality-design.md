@@ -1,5 +1,9 @@
 # Do acquired differences survive a change of neighbors?
 
+[Artificial Life](../README.md) · [Plan 31 in the research log](README.md#31--can-an-animal-keep-a-habit-when-it-meets-strangers) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](individuality.md)
+
+> Some animals often try to draw energy from neighbors, others rarely do. Copy an individual and send its copies to different crowds. If their habits still match, we can examine what traveled with them.
+
 The [contact experiment](exchange.md) found a wide range of responses to identical scenes after private reinforcement learning. Movement and pump choices were associated across individuals. Three questions follow. Do we see the association again in independent worlds? Does an individual's movement work especially well with its own pump choices? When learning continues with new neighbors, does its recent history still predict its behavior?
 
 ## Replicate first

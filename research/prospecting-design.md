@@ -1,5 +1,9 @@
 # Can individual selection favor trying a costly alternative?
 
+[Artificial Life](../README.md) · [Plan 71 in the research log](README.md#71--can-evolution-favor-trying-a-poor-option-again) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](prospecting.md)
+
+> One feeding filter is dependable. The other might become much better without warning. Trying it can cost a meal. This world lets us ask whether that gamble becomes more common after many generations of selection for food intake.
+
 When an unused motor became effective, [the old routine supplied little evidence](departure.md). A body can still learn about the opportunity by trying the motor. Each unsuccessful attempt costs a meal it could have obtained another way. Does the timing of hidden changes affect whether whole lineages continue to try?
 
 ## What a body can do

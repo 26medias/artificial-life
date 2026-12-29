@@ -1,5 +1,9 @@
 # Can the last movement distinguish places that feel alike?
 
+[Artificial Life](../README.md) · [Study 95 in the research log](README.md#95--can-remembering-how-you-arrived-make-you-forget-where-you-are) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Two intersections can look identical. Remembering the road you took to get there might tell them apart. It might also make a familiar intersection seem new if you arrive from the other side.
+
 Sometimes. In a network with four repeating textures, a body that remembered the last sensation and motor command reached the needed nutrient in **42.42%** of tests. Its twin using only the current sensation managed **26.11%**. But on a plane with distinct textures, that extra detail brought success down from **98.96% to 31.25%**. A body can remember the way it arrived so specifically that it no longer recognizes a place when it returns another way.
 
 [Design](context-design.md) · [Sensory history](../alife/neural/context.py) · [Records](../results/context/) · [Estimates and individual fits](../results/context/summary.json)
@@ -79,3 +83,7 @@ python -m tools.plot_context
 ```
 
 Use [the repository environment](../README.md#reproduce) with `results/routes` and `results/context` present. The [next experiment](forecast-choice.md) asks whether a body can choose how much history to use from the accuracy of its own sensory forecasts.
+
+---
+
+**Related experiment** · [Can an animal tell which kind of memory will help it navigate?](forecast-choice.md)

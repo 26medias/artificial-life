@@ -1,5 +1,9 @@
 # Can a body foresee contact from images alone?
 
+[Artificial Life](../README.md) · [Plan 51 in the research log](README.md#51--is-that-shape-coming-toward-me) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](looming.md)
+
+> Stand still and look at a shape. Is it approaching, retreating or about to pass? This eye measures light in a ring around the creature. We know the true paths and can compare scenes with exactly the same final view.
+
 The [original hybrid](approach.md) could withdraw even when a harmful surface was moving away. A [later body](motion.md) could use a direct measurement of speed. Here the only observations before the forecast are panoramic images. Can the body tell when a surface is about to touch it? Can it predict where it will feel that contact and recognize the surface?
 
 ## What counts as experience

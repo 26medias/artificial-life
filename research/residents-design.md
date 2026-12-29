@@ -1,5 +1,9 @@
 # Does seeing other bodies during learning help a lineage compete?
 
+[Artificial Life](../README.md) · [Plan 56 in the research log](README.md#56--does-training-with-visible-neighbors-help-in-a-crowd) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](residents.md)
+
+> Neighbors can be moving shapes or dark gaps that block the view. We can train brains in either kind of crowd and then let families compete. An advantage could come from being used to the view at test.
+
 [Learning in a population](../FRAMEWORK.md#learn-from-a-population-as-it-lives) · [Training](../alife/experiments/residents.py) · [Optical controls](../alife/habitats/retina.py)
 
 After the original measurements we specified a [follow-up with repeated training under both test conditions](specialization-design.md).

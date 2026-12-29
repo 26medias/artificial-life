@@ -1,5 +1,9 @@
 # Recognizing a familiar marking in a moving crowd
 
+[Artificial Life](../README.md) · [Study 36 in the research log](README.md#36--can-markings-tell-an-animal-which-neighbors-to-approach) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> Some neighbors can give energy on contact, others can take it. The animal sees markings and learns what has happened at each touch. Exchange the markings while everyone keeps moving to find out what the animal recognizes.
+
 One organism meets eight mobile neighbors. It can see the nearest surface at each bearing, feel a marking during contact and sense changes inside its body. A marking begins as an independent random pattern. Its meaning depends on experience.
 
 We let the bodies move together for 192 decisions, then swapped markings without moving anyone. Around neighbors with predictable behavior, **82.1% survived** a swap that preserved the consequence of each marking. Only **28.8% survived** a swap that reversed it. With neighbors learning their own behavior, the observer still preferred markings associated with earlier gains. That preference gave no clear survival advantage.
@@ -62,3 +66,7 @@ python -m tools.plot_markings --root runs/markings
 ```
 
 The audit checks the 2,560 initial histories, 23,040 continuations, rates, energy accounts, survival records, network hashes and the paired summary. The [per-fit records](../results/markings/summary.json) include all five fits in seed order. Plotting requires NumPy and Matplotlib.
+
+---
+
+**Related experiment** · [Does an inviting disguise work in a crowd?](crowd.md)

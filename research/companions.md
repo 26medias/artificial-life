@@ -1,5 +1,9 @@
 # Does a family gain more from seeing peers when other families can see them too?
 
+[Artificial Life](../README.md) · [Study 72 in the research log](README.md#72--does-seeing-others-help-most-when-they-can-see-you-too) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Seeing a neighbor may be worth more if the neighbor can react to you. We can change the view for one family and for the rest separately. Extra time alive for everyone need not give any one family a bigger share.
+
 **Yes for time lived. The effect on competitive share was much smaller.** Restoring peer vision to one founding family added 338 decisions across its members when the other 13 families could also see. With the same steering network but the other families' vision masked, the gain was 55 decisions. The whole community lived much longer when many residents could see their peers.
 
 [Design](companions-design.md) · [Seven follow-up estimates and all eight comparisons](../results/companions/summary.json) · [World records](../results/companions/) · [Simulation](../alife/experiments/companions.py)
@@ -94,3 +98,7 @@ python -m unittest tests.test_companions
 ```
 
 Run `python -m alife.experiments.companions --root results/pressures/policies --device cuda` for fresh simulations. The archived runs used PyTorch 2.7.1 with CUDA 12.6. On compatible hardware, add `--out results/companions --reproduce` for trajectory comparisons.
+
+---
+
+**Related experiment** · [Are animals following each other’s tracks to find food?](openings.md)

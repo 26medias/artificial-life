@@ -1,5 +1,9 @@
 # Can current need redirect a return to one of two specific places?
 
+[Artificial Life](../README.md) · [Plan 108 in the research log](README.md#108--can-hunger-change-which-place-an-animal-revisits) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](sites.md)
+
+> A creature needs two nutrients from different places. We guide it through both meals, take the food away and let it go. If it heads toward a former meal, would it choose differently with a different need or a different direction of arrival?
+
 In a [repeating world](tiles.md), an animal can obtain the same nutrient from many positions. In a [fixed world](homing-design.md), one position keeps supplying it. Removing all but one source changes the density of food, travel costs and what a contact can teach the agent. Here **all policies face the same test with no available food**. We score their paths against two places where they ate earlier. Both places are equally far from release.
 
 This is a behavioral test of the [existing movement policies](odometry.md). We supplied a movement integrator and event records. The question is whether a policy uses them to go to the former site of the nutrient it currently lacks. We already know that policies from fixed training perform better on fixed ground. We will test new paths with no training on the test and no choice of fits.

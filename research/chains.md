@@ -1,5 +1,9 @@
 # How a preference passed through sixteen individuals
 
+[Artificial Life](../README.md) · [Study 41 in the research log](README.md#41--how-far-can-a-food-preference-travel) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> One animal chooses what to eat while another watches the supplies change. The observer then takes its place and a new observer arrives. Only the very first animal feels the effects of the meals. How could we tell whether a preference still carries useful information?
+
 Only the first consumer could tell which materials helped. Its sixteenth successor gave those materials a **98.98% probability** of being chosen. When we blocked one observer's view of the changing supply, this probability dropped to 50%. By the end of the interrupted chain, the last two individuals still chose the **same exact material 99.70%** of the time at the handover.
 
 A group can agree long after it has lost the information that first caused agreement. Testing that distinction requires changing the original experience and following the consequences.
@@ -61,3 +65,7 @@ python -m tools.plot_chains
 ```
 
 The second command uses the published weights and writes fresh measurements. The third independently checks the published records on CPU. Each archive stores the founder assignment, the mean probability at each step, the final probability for each pair and every individual's eight material choices. The earliest choice occupies the low two bits of a packed integer. The audit unpacks the choices and verifies that after paired histories first coincide they never diverge again. The [tests](../tests/test_chains.py) also compare the accelerated sequence with the shared habitat step by step.
+
+---
+
+**Related experiment** · [Can a creature learn what to avoid by watching a neighbor get hurt?](witness.md)

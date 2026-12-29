@@ -1,5 +1,9 @@
 # Can a neural signal regulate when a body should forget?
 
+[Artificial Life](../README.md) · [Plan 28 in the research log](README.md#28--can-an-internal-signal-regulate-when-a-body-should-forget) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](consolidation.md)
+
+> Forgetting an old way of moving can help just after the controls change and cost food the rest of the time. A small neural network in the animal controls signals that can make old movement lessons fade faster or slower.
+
 A [private motor policy](motor-learning.md) worked well until its mounting reversed. A small, fixed decay in its weights helped it recover at a cost in stable worlds. [Populations evolved different retention rates](learning-ecology.md), yet one lineage won direct competition in both environments. Now give the same individual a way to adjust retention using only its experience.
 
 ## What is learned across lives?

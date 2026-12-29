@@ -190,12 +190,6 @@ def entries(text):
         summary = block.split("\n\n", 1)[0]
         refs = [url for _, url in LINK.findall(block) if not urlsplit(url).scheme]
         summary = LINK.sub(r"\1", summary).replace("**", "").replace("`", "")
-        if n == 1:
-            summary = (
-                "One programmed response ran on rooted, inertial and turning bodies, "
-                "in a volume and on a graph. Each body could sense and act in its own way. "
-                "The test checked that the same runtime could support them."
-            )
         reports = list(
             dict.fromkeys(
                 k.split("#")[0]

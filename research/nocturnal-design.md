@@ -1,5 +1,9 @@
 # Can a body trained to move by sight use smell in the dark?
 
+[Artificial Life](../README.md) · [Plan 59 in the research log](README.md#59--can-a-daytime-animal-use-its-memories-after-dark) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](nocturnal.md)
+
+> A forager learned to move by sight. Halfway through life the light goes out, but odors remain. Every movement costs something, so being able to recognize a smell helps only if the resulting choices are worth that cost.
+
 A [stationary body](coincidence.md) could use chemical measurements to retrieve visual memories. Let a moving body acquire its own experiences. Can it use an old association when the available sense changes halfway through a life? Could this carryover hurt if the world changes at the same time?
 
 [Habitat](../alife/habitats/vapor.py) · [Controller](../alife/neural/recall.py) · [Training](../alife/experiments/nocturnal.py)

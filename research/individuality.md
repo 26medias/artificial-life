@@ -1,5 +1,9 @@
 # A learned habit persisted with unfamiliar neighbors
 
+[Artificial Life](../README.md) · [Study 31 in the research log](README.md#31--can-an-animal-keep-a-habit-when-it-meets-strangers) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> Some animals often try to draw energy from neighbors, others rarely do. Copy an individual and send its copies to different crowds. If their habits still match, we can examine what traveled with them.
+
 Two copies of the same individual met different groups of strangers and kept learning for 512 decisions. In the final 128 steps, how often one copy tried to take energy still predicted how often its counterpart did. The correlation across contexts was **.665**. When both copies started with their learned weights erased, the correlation was **−.011**. Whether the individual gained a lot of energy was much less repeatable.
 
 [Design](individuality-design.md) · [Code](../alife/experiments/individuality.py) · [All weights and trials](../results/individuality/) · [Summary with world-level differences](../results/individuality/summary.json)
@@ -60,3 +64,7 @@ MPLBACKEND=Agg python -m tools.plot_individuality
 ```
 
 Each independent unit includes one source population, two partner populations and both test contexts. Brackets give descriptive 95% percentile intervals using 32,768 paired resamples of those 256 units. Effects were computed within each unit before resampling. No source groups were selected based on their initial preferences. The published runs use CPU simulation. The audit reconstructs the scene probes and checks the saved weights, energy identities, paired factorial outcomes and reported estimates. Rerun the trials to check the trajectories and original pairings step by step.
+
+---
+
+**Related experiment** · [Can a single early exchange change a later habit?](first-exchange.md)

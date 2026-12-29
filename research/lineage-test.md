@@ -1,5 +1,9 @@
 # Does an inherited way of valuing an experience help a lineage compete?
 
+[Artificial Life](../README.md) · [Study 91 in the research log](README.md#91--can-a-family-benefit-from-the-way-its-ancestors-valued-a-meal) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Two families share the same food. They can differ in how the cost of feeding a child affects what the parent learns. A trait that spread in the past gets a fresh test against a rival on the same ground.
+
 An inherited adjustment to the cost of producing offspring spread in the [source populations](valuation.md). In a direct contest, descendants with that adjustment outnumbered their rivals by **0.29 living bodies** on average. The 95% interval **[−0.19, 0.75]** includes a loss. The strongest result in this setting came from keeping the energy contribution to learning. Removing it gave the original family an advantage of **8.92 bodies**. Much of that advantage disappeared when we let the bodies move.
 
 [Design](lineage-test-design.md) · [Census table for every contest type](../results/lineage-test/census.csv) · [Per-fit estimates](../results/lineage-test/summary.json) · [Competition code](../alife/experiments/rivals.py)
@@ -81,3 +85,7 @@ python -m alife.experiments.rivals --out results/lineage-test/cpu \
   --arms immediate.anchor.same immediate.anchor.no_export --reproduce
 python -m tools.plot_lineage_test
 ```
+
+---
+
+**Related experiment** · [Can evolution change what counts as a reward?](valuation.md)

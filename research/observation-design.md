@@ -1,5 +1,9 @@
 # Can a change in supply teach a preference?
 
+[Artificial Life](../README.md) · [Plan 40 in the research log](README.md#40--can-you-learn-what-to-eat-before-your-first-meal) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](observation.md)
+
+> Imagine watching a stranger empty several bowls. You can see how much is left but have never tasted the food. What do you try first when the bowls have all been refilled and rearranged?
+
 Two individuals share a local array of materials. One can eat first. The other senses the array but cannot sample it until the first has stopped. Can the second acquire a useful preference in the absence of any personal feedback? A successful observation could happen indirectly through changes in supply. The first consumer has no action for sending a message.
 
 ## What can either individual sense?

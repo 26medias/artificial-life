@@ -1,5 +1,9 @@
 # Can selection change what an individual finds reinforcing?
 
+[Artificial Life](../README.md) · [Plan 87 in the research log](README.md#87--can-evolution-change-what-counts-as-a-reward) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](valuation.md)
+
+> A parent that has just provided for a child has less energy and health than a moment ago. If the parent learns from those losses, a successful birth might discourage the very action that made it possible. Could evolution change the lesson?
+
 Paying for offspring can turn a good meal into an apparent loss of resources. A [controlled experiment with individual parents](fecundity-design.md) suggested that measuring the amount exported can increase the number of transfers. That experiment gave the measurement a positive weight by design. What sign, if any, will spread through a population if the body can measure the transfer and every weight starts at zero?
 
 ## One change to the architecture

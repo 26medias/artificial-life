@@ -1,5 +1,9 @@
 # An earlier chemical deposit can carry information into a later decision
 
+[Artificial Life](../README.md) · [Study 19 in the research log](README.md#19--how-long-can-a-trace-outside-the-body-matter) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A scent can linger, or the animal can keep renewing it. We can exchange older chemical deposits between two simulations while leaving the latest release alone. This lets us ask how far into the past a smell can reach.
+
 A local trace need not last long to affect behavior. A release might stimulate another release, passing information forward one tick at a time. To test for storage in the environment itself, we let individuals experience a contact, then exchanged **only deposits older than one tick** with a twin that had the opposite experience. Neural state and the newest deposit stayed intact. From that point onward, each individual sensed and acted normally.
 
 Across 128 fresh populations this single intervention reduced the exposed body's chance of beneficial intake by **21.45 percentage points** on average. The 95% percentile interval from 64 matched population indices was **19.26 to 23.73 points**. Old deposits still influenced the decision even though the individual could respond to the change, emit new traces and update its internal activity.
@@ -56,3 +60,7 @@ python -m tools.plot_persistence
 ```
 
 Each archive stores a tensor indexed by population, intervention time, trial and pair. Each of the first five time slices packs eight binary outcomes, one per exchange, into a byte. The last slice packs the three lifespan controls. The summary specifies the bit order. The plot requires NumPy and Matplotlib.
+
+---
+
+**Related experiment** · [Can a neighbor remind you of your own experience?](return.md)

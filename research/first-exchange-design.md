@@ -1,5 +1,9 @@
 # Can a single early exchange change a habit hundreds of decisions later?
 
+[Artificial Life](../README.md) · [Plan 33 in the research log](README.md#33--can-a-single-early-exchange-change-a-later-habit) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](first-exchange.md)
+
+> Two copies of an animal make the same attempt to take energy from a neighbor. In one copy the pump jams on that occasion. We can now follow how one piece of luck affects later habits.
+
 In the [change of neighbors experiment](individuality.md), previously learned action and value weights carried behavioral differences into two fresh contexts. What created the individual differences? Test the effect of a single early outcome in otherwise identical copies of a learning population.
 
 ## Find an event without supplying a policy

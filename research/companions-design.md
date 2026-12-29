@@ -1,5 +1,9 @@
 # Does a family gain more from seeing peers when other families can see them too?
 
+[Artificial Life](../README.md) · [Plan 72 in the research log](README.md#72--does-seeing-others-help-most-when-they-can-see-you-too) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](companions.md)
+
+> Seeing a neighbor may be worth more if the neighbor can react to you. We can change the view for one family and for the rest separately. Extra time alive for everyone need not give any one family a bigger share.
+
 In the first six [competitions on shared ground](mixed-travel-design.md), the lineage with ordinary eyes sometimes did well in an even mixture but seldom gained share when it began with one of 14 founders. A rare lineage faces a different environment. Changing its fraction simultaneously changes the number of founders with its controller and the visual responses of the surrounding bodies.
 
 Here we change the eyes of **one founding family**, holding the other 13 fixed, then repeat with those other families changed. The [earlier focal survival test](dispersal.md) followed one individual through an attack. This test follows a family through local births, depletion of food, pursuit and death. We have seen the results of the first six mixed competitions. This is a follow-up on the same eight pairs of policies, with new worlds.

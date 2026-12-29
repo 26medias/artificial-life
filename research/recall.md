@@ -1,5 +1,9 @@
 # Which private memory carries a learned escape?
 
+[Artificial Life](../README.md) · [Study 77 in the research log](README.md#77--which-memory-tells-a-creature-to-dodge) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> An animal gets hurt. Its next dodge could come from the memory of that object, a change in its body or a general tendency to move after injury. In a simulation we can give a healthy copy just one piece of the injured animal’s past.
+
 Two copies of a body have just been hurt. One keeps its memory. We give the other the contact record of a third copy that benefited from the encounter. Their eyes still see the same surface coming back. Which body gets out of the way?
 
 **The copy that kept its injury record escaped 3,191 times in 3,584 trials. The one given the gain record never escaped.** In the reverse experiment, giving an injury record to a body that had experienced a gain produced 3,171 escapes. The rest of its brain could retain the gain history.
@@ -66,3 +70,7 @@ python -m examples.record_recall
 ```
 
 The audit checks the fitted sources, stored measurements and every summary. The plot command also prints the joint counts for the original and transferred records. To rerun each trajectory on CPU and compare with the archive, replace `--audit` with `--reproduce`. To start a separate run use `python -m alife.experiments.recall --resume`. The [assay](../alife/experiments/recall.py) checks matched physical inputs and full exchanges, and the [switch calculation](../alife/analysis/factorial.py) is also available for other private state partitions.
+
+---
+
+**Related experiment** · [Does a creature recognize who fed it?](visitors.md)

@@ -1,5 +1,9 @@
 # What changes when a solitary learner can see its competitors?
 
+[Artificial Life](../README.md) · [Plan 93 in the research log](README.md#93--is-it-harder-to-share-food-or-to-see-the-competition) · [Glossary of experiments](../GLOSSARY.md#experiments) · [Read the results](visible-rivals.md)
+
+> A neighbor can change a creature’s life by taking food or just by appearing in view. We can make the neighbors invisible while they still eat, or give every animal a private supply while they still see one another.
+
 A [trained visual learner](risk-design.md) can remember the effect of contact with a moving surface. Eight such bodies now occupy the same space. A neighbor can obscure a meal, divert attention, move in a useful direction or get there first. How much of the change in survival comes from the optical image? Does it depend on the actual removal of food?
 
 ## A finite world

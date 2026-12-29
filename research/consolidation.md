@@ -1,5 +1,9 @@
 # An internal signal learned when to let go of an old movement
 
+[Artificial Life](../README.md) · [Study 28 in the research log](README.md#28--can-an-internal-signal-regulate-when-a-body-should-forget) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> Forgetting an old way of moving can help just after the controls change and cost food the rest of the time. A small neural network in the animal controls signals that can make old movement lessons fade faster or slower.
+
 Each body learns how to drive its own motor from scratch. A second neural system observes its experience and can change one thing, the fraction of the movement and value weights retained at each update. It cannot turn the body or tell it which action was good. We trained that regulator in short lives and froze it for longer tests.
 
 After a hidden motor reversal, the version with two decaying concentrations briefly lowered mean retention from 99.79% to **82.68% per step**. The timing mattered. On a mixture of stable and reversed motors, it gained **58.7% more net energy** than the best constant retention in an eleven-point search. A recurrent network without the separate decay equations did a little better still.
@@ -80,3 +84,7 @@ python -m examples.record_motor --regulated
 The published runs use CUDA. Omit `--device cuda --graph` for CPU training and `--device cuda` for CPU tests. Separate devices can produce different trajectories. The [accelerated course](../alife/experiments/motor_course.py) removes contact and life cycle work that cannot affect these solitary, funded lives. [Tests](../tests/test_regulated_motor.py) compare it step by step with the general engine on both devices. The [audit](../alife/experiments/evaluate_consolidation.py) loads the fitted parameters, checks intervention timing and paired prefixes, compares time and world averages and regenerates the [estimates](../results/consolidation/evaluation/summary.json).
 
 A [population test](gate-selection.md) asks whether the regulator also helps when food is shared, lives can end early and parents pay to reproduce.
+
+---
+
+**Related experiment** · [When should an animal let go of a memory?](revision.md)

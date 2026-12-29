@@ -1,5 +1,9 @@
 # Does an inherited response help a family compete on familiar ground?
 
+[Artificial Life](../README.md) · [Plan 106 in the research log](README.md#106--does-an-inherited-response-help-a-family-compete-on-familiar-ground) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](home-ground.md)
+
+> Recognizing a food that helped your ancestors might matter most when you have to reach it before a rival does. We can change which materials cause injury and count how much time each family lives on the same ground.
+
 In the [newborn experiment](disposition-design.md) the development population's inherited connections increased the rate of contact with **both** safe and harmful materials. Under forced approaches, vulnerable bodies made contact somewhat more often with the originally safe materials. Here a family must live on the resources it finds. Do the inherited connections confer a competitive advantage that depends on the local relationship between appearance and injury?
 
 The plan follows development with one brain, 197011. The first follow-up's population counts were available when specifying it. The comparison uses no newborn assay decisions. It is a new test on the same evolved populations, with new motion, supplies, appearance noise and births.

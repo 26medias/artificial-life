@@ -1,5 +1,9 @@
 # Can useful chemical cues arise without training a convention?
 
+[Artificial Life](../README.md) · [Plan 16 in the research log](README.md#16--can-a-useful-scent-evolve-without-a-lesson-in-signaling) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](origin.md)
+
+> Imagine two neighbors with no common language. One has tasted something and can release chemicals. The other can smell them. Here their descendants inherit slightly different brains, and an individual’s own energy determines its chance to leave offspring.
+
 In the [persistence experiment](signal-maintenance-design.md), disabling the actuator leaves intact a controller that was trained with shared returns. That comparison starts after a convention has formed. Here **all neural weights start random**. We supply bodies, local sensors, two diffusing tracers, motor symmetry, mutation, growth and a parent lottery. Can offspring inherit a circuit that makes one organism's experience useful to another?
 
 ## Engineering pilots and predictions

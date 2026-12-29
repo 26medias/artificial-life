@@ -1,5 +1,9 @@
 # Sensory compression and transfer
 
+[Artificial Life](../README.md) · [Study 02 in the research log](README.md#02--what-does-a-smaller-picture-leave-out) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> Imagine blurring a panorama until a fast, faint shape disappears. In this simulation a creature’s eye turns many readings into a shorter message. Can we tell which important details it loses by measuring how well it redraws the view?
+
 **Question.** Does a compact local code preserve cues needed for behavior once the habitat changes?
 
 We compare an eight-dimensional pointwise neural code with eight-component principal component analysis (PCA) on the same 12 input channels. Include a fixed training-mean predictor and uncompressed observations. The encoder never receives an object class or an action target. Each ray retains its angular location. These dimension counts measure feature compression per ray, not compression across locations.
@@ -72,3 +76,7 @@ The first command generates a 13,824,000-byte little-endian float32 array at `ru
 The [JavaScript adapter](../adapters/panorama.cjs) and [Torch sensor](../alife/retina.py) agree in a bounded scene with stationary and moving surfaces, occlusion, rotation, contact and empty space. The portability test also checks the learned code projected onto world directions. Exact tangencies can differ with floating point precision. The JavaScript test covers the bounded reference instrument only.
 
 [Original training errors](../results/retina.json) · [Paired worlds and errors](../results/perception.json) · [Calibration counts and seed-level results](../results/calibration.json)
+
+---
+
+**Related experiment** · [Is that shape coming toward me?](looming.md)

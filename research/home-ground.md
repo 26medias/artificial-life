@@ -1,5 +1,9 @@
 # Does an inherited response help a family on familiar ground?
 
+[Artificial Life](../README.md) · [Study 106 in the research log](README.md#106--does-an-inherited-response-help-a-family-compete-on-familiar-ground) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Recognizing a food that helped your ancestors might matter most when you have to reach it before a rival does. We can change which materials cause injury and count how much time each family lives on the same ground.
+
 Imagine two families living among the same four kinds of food. Two of the foods cause injuries. One family has inherited a slight tendency to approach certain colors. The other starts with that part of its brain disconnected. Both can learn from their own meals.
 
 **The first family lost ground when we reversed which foods hurt.** The difference in its share of time alive was **3.16 percentage points** in the original worlds and **2.91 points** in a repeat with new family histories. It was harder to show that the family consistently beat its rival at home, or that the effect depended on its ancestors experiencing a reliable warning color.
@@ -85,3 +89,7 @@ python -m tools.plot_home_ground
 ```
 
 To rerun the contests on the original computing setup, replace `--audit` with `--reproduce --device cuda --capture 4`. We ran both sets again on the original GPU and compared every saved event, the recorded commands and the resulting estimates. The files contain the [contest design and source history](../alife/experiments/home_ground.py) associated with each run.
+
+---
+
+**Related experiment** · [Can a newborn avoid something that hurt its ancestors?](disposition.md)

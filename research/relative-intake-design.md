@@ -1,5 +1,9 @@
 # Can a body calibrate its own sense of intake?
 
+[Artificial Life](../README.md) · [Plan 76 in the research log](README.md#76--can-an-animal-tell-how-big-a-meal-really-is) · [Glossary of senses](../GLOSSARY.md#senses) · [Read the results](relative-intake.md)
+
+> A gain of two units in one body might register as four in another. Here an animal can compare each meal with its own recent average. We test whether that helps use an inherited rule for choosing how to feed.
+
 The same inherited choice rule can steer a [stationary filter](prospecting-design.md) and a [mobile body](mobile-trials-design.md). The two bodies report different quantities to the rule. An experimenter converts the mean per-movement intake to units of .03 for the mobile body. In the first mobile block the descendants selected under hidden improvements collected 87.61 units in the second half when scraping started to work. Doubling just the feedback reading reduced this to 39.03.
 
 We have seen results from the first three selection blocks and parts of the first two mobile blocks. This follow-up uses new test worlds. The weights have already evolved in the stationary body with ordinary readings. None are fitted again.

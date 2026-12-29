@@ -1,5 +1,9 @@
 # Does seeing other bodies during learning help a lineage compete?
 
+[Artificial Life](../README.md) · [Study 56 in the research log](README.md#56--does-training-with-visible-neighbors-help-in-a-crowd) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> Neighbors can be moving shapes or dark gaps that block the view. We can train brains in either kind of crowd and then let families compete. An advantage could come from being used to the view at test.
+
 **The specific advantage of seeing neighbors was uncertain.** In mixed populations, lineages trained with visible neighbors accounted for **52.3% of time lived** against lineages trained with neighbors that blocked light. Four of seven follow-up pairs favored visible training and three favored dark training. The interval included an even split.
 
 The clearer result concerned training in a population. Against its earlier version trained only in isolation, the community-trained policy took **58.7% of time lived** and won in all seven follow-up pairs. The later policy received extra training. This comparison cannot separate the additional practice from the change of environment.
@@ -105,3 +109,7 @@ With CUDA available, the following commands train and evaluate a new set in `run
 python -m alife.experiments.residents --device cuda --graph --resume
 python -m alife.experiments.evaluate_residents --device cuda --resume
 ```
+
+---
+
+**Related experiment** · [Can animals form an apparent flock without ever meeting?](neighbors.md)

@@ -1,5 +1,9 @@
 # What makes a body's own sensory experience useful?
 
+[Artificial Life](../README.md) · [Plan 61 in the research log](README.md#61--can-a-moving-animal-teach-itself-to-recognize-smells) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](twilight.md)
+
+> The animal has one short day to learn which sights go with which smells. It can move, so it chooses some of the examples it learns from. We can copy it at dusk and switch off just the connections it formed that day.
+
 This follow-up was specified after the [moving-body study](twilight.md). On entirely new materials, another individual's sensory map transferred well once the experimenter corrected the wiring. On its own path, the recipient did better with its own weights. Does that difference depend on the materials, the particular history of encounters or how the body moved?
 
 ## Separate material signatures from the path

@@ -1,5 +1,9 @@
 # Does regulation carry a memory or help form one?
 
+[Artificial Life](../README.md) · [Plan 12 in the research log](README.md#12--can-a-brief-internal-signal-leave-a-lasting-memory) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](regulation.md)
+
+> The hormone level you can measure at a choice might miss what a hormone did earlier. We can copy a simulated animal during an encounter and change its internal signals for just a moment. A later choice lets us check for a lasting trace.
+
 A [state transfer](priors.md#swap-parts-of-two-memories) after eight blank ticks barely changed the response to an unfamiliar material when only the regulator crossed between two histories. Preventing regulation throughout those same histories changed behavior substantially in the balanced group. These interventions answer different questions.
 
 One possibility is that an early difference in circulating levels writes a response into working memory. Another is that the sheer presence of some ongoing activity keeps other parts of the policy responsive, even if the levels carry no information about the encounter. A third is that the release at test time influences the next motor command. Test these explanations with fixed weights and time-limited perturbations. The assignment result motivated the follow-up. There is no new training.

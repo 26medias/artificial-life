@@ -1,5 +1,9 @@
 # When should a body forget what it learned?
 
+[Artificial Life](../README.md) · [Plan 47 in the research log](README.md#47--when-should-an-animal-let-go-of-a-memory) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](revision.md)
+
+> A memory of safe food is useful until the same food starts hurting you. In this first test we supply the order of encounters, so a creature’s earlier decisions cannot change what evidence it gets to see.
+
 A body in [study 45](evidence.md) could learn that appearance predicted injury. If the same materials suddenly become safe, it still makes sense to pay attention to appearance. If speed becomes the better guide, the body may also need to change how it compares experiences. Can a learned regulator control how long these two kinds of knowledge persist?
 
 ## What the body can change

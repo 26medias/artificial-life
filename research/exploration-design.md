@@ -1,5 +1,9 @@
 # Can a body learn when to leave a familiar route?
 
+[Artificial Life](../README.md) · [Plan 98 in the research log](README.md#98--can-an-animal-learn-when-to-leave-a-familiar-route) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](exploration.md)
+
+> An animal following a familiar route can choose to take a random step instead. When is exploring worth the detour? We can swap schedules among animals while keeping the same total amount of exploration in the population.
+
 A [feeding study](sustenance-design.md) turned up a problem with accurate memories. In an exploratory check of all twelve fits, 45.75% of the individuals using the current reading with distinct textures repeatedly reached one nutrient and never reached the other in 768 moves. Every uniformly moving individual reached both, yet mean reserves in the second half of life were low. Can a neural regulator learn to change how often the body tries a random movement?
 
 ## Separate memory from willingness to use it

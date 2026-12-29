@@ -1,5 +1,9 @@
 # Who benefits from seeing other individuals?
 
+[Artificial Life](../README.md) · [Study 18 in the research log](README.md#18--does-seeing-a-neighbor-help-if-it-cant-see-you) · [Glossary of evolution](../GLOSSARY.md#evolution)
+
+> In a chase, one animal might survive at the expense of the rest. Each simulated animal here gets its own chance to reproduce. We can then change whether it sees the neighbors and whether they see one another.
+
 [Design and follow-up](dispersal-design.md) · [Final genomes and selection histories](../results/dispersal/policies/) · [Movement and survival](../results/dispersal/evaluation/) · [Individual interventions](../results/dispersal/focal/)
 
 **Individuals selected for their own time alive evolved coordinated movement.** In some populations, bodies traveled in the same direction while staying well apart. In others, they clustered with different headings. Who grew up together changed which pattern was common. Seeing peers could help one individual, help its companions, or cost time alive. The answer depended on the way they were attacked and which other bodies could see them.
@@ -77,3 +81,7 @@ python -m alife.experiments.focal_vision --device cuda --resume
 python -m tools.audit_dispersal
 python -m tools.plot_dispersal
 ```
+
+---
+
+**Related experiment** · [Does seeing others help most when they can see you too?](companions.md)

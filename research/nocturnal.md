@@ -1,5 +1,9 @@
 # Can a body trained to move by sight use smell in the dark?
 
+[Artificial Life](../README.md) · [Study 59 in the research log](README.md#59--can-a-daytime-animal-use-its-memories-after-dark) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> A forager learned to move by sight. Halfway through life the light goes out, but odors remain. Every movement costs something, so being able to recognize a smell helps only if the resulting choices are worth that cost.
+
 **Yes, with an important failure mode.** For bodies that lost sight halfway through life, recognizing materials by smell reduced injuries enough to pay for the extra movement. But when the effects of the materials reversed at the same moment, the cost of using the old association was more than five times its benefit in the stable world.
 
 [Watch the switch](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-dusk.json) · [Reverse the effects](https://26medias.github.io/artificial-life/inspect.html?record=nocturnal-reversal.json) · [Protocol and pilots](nocturnal-design.md) · [Motor weights](../results/nocturnal/policies/) · [Measurements](../results/nocturnal/evaluation/)
@@ -90,3 +94,7 @@ python -m alife.experiments.evaluate_nocturnal --root results/nocturnal/policies
 python -m alife.experiments.nocturnal --device cuda --graph
 python -m alife.experiments.evaluate_nocturnal --device cuda
 ```
+
+---
+
+**Related experiment** · [Can a moving animal teach itself to recognize smells?](twilight.md)

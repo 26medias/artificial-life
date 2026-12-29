@@ -1,5 +1,9 @@
 # Does individual selection favor coordinated travel?
 
+[Artificial Life](../README.md) · [Plan 18 in the research log](README.md#18--does-seeing-a-neighbor-help-if-it-cant-see-you) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](dispersal.md)
+
+> In a chase, one animal might survive at the expense of the rest. Each simulated animal here gets its own chance to reproduce. We can then change whether it sees the neighbors and whether they see one another.
+
 The [earlier pursuit searches](coordination.md) selected whole groups in which a single neural network controlled every member. The direct-strike groups often became highly aligned and more widely spaced. In mixed groups the rare individual with peer vision did worse than a peer-blind neighbor. There is no reason to assume selection within a genetically varied population will favor the same movement.
 
 The [inherited circuit experiments](origin-design.md) used a lottery based on individual performance. Changing the chance of growing with a sibling there also changes the number of independent parents. Here hold **litter size and the number of parent draws fixed**. Change only where the resulting offspring are put.

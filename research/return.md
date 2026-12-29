@@ -1,5 +1,9 @@
 # When the neighbor carries information back
 
+[Artificial Life](../README.md) · [Study 22 in the research log](README.md#22--can-a-neighbor-remind-you-of-your-own-experience) · [Glossary of senses](../GLOSSARY.md#senses)
+
+> Here a creature can smell what a neighbor releases but cannot smell its own trace directly. A message can still make a round trip. Change only the outgoing scent and watch what happens to the original sender.
+
 An organism touches a material. It releases a chemical. The neighbor reacts and changes what comes back. Can that reply alter the **original organism's** later choice?
 
 Yes, in some populations. In 64 new populations of siblings selected with two-way transmission, the exposed body chose the useful material **85.5%** of the time. Changing only the outgoing releases delivered to the partner brought that down to **31.6%**. No body could sense its own releases. Closing the return path eliminated the effect of the substitution in every trial.
@@ -66,3 +70,7 @@ python -m alife.experiments.evaluate_return --experiment fresh
 python -m alife.experiments.return_path --resume
 python -m alife.experiments.evaluate_return --experiment fresh --root runs/return-path --out runs/return-repeat
 ```
+
+---
+
+**Related experiment** · [Can a creature use its own scent as a reminder?](field-memory.md)

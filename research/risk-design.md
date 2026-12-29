@@ -1,5 +1,9 @@
 # Can an injury teach a moving body when to risk another one?
 
+[Artificial Life](../README.md) · [Plan 88 in the research log](README.md#88--can-hunger-make-a-moving-animal-risk-another-injury) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](risk.md)
+
+> The animal needs both energy and health to survive. A meal can replenish the first while using up the second. We give two copies the same memory of an injury, then set one close to starvation and the other close to death from another wound.
+
 One [moving controller](escape.md) learned to escape a returning harmful surface. Its [contact record](recall.md) carried most of the effect. A [different body](need.md) could sometimes accept a harmful meal when refusing would mean starvation. Here a single life must combine both problems. The body has to see an approach, remember the effect of a material and decide whether a collision is worth the risk.
 
 ## The body

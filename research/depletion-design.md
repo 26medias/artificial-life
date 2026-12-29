@@ -1,5 +1,9 @@
 # When can a useful memory lead to starvation?
 
+[Artificial Life](../README.md) · [Plan 81 in the research log](README.md#81--can-remembering-a-safe-meal-lead-to-starvation) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory) · [Read the results](depletion.md)
+
+> A safe food can still run out. We can slow down how fast a patch refills and watch whether a stationary animal keeps feeding at the same spot. Hunger and injury are separate causes of death here.
+
 In a first [transfer to spatial feeding](roaming-design.md), one controller lived longer on slowly replenishing ground when we blocked its recall. We followed one anchored body that kept choosing the same harmless tip. It took a full meal once, then took 1.25 units each step while spending two. It died with food elsewhere in reach. A matched body with recall blocked survived.
 
 This example suggested a mechanism. Remembering the effect of a material can protect the body from injury and still concentrate demand in a small part of the environment. **Does the effect of recall on survival change when a single repeatedly used cell can cover maintenance?** If depletion matters, moving while feeding or transporting the resource itself could reduce this change.

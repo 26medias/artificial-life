@@ -1,5 +1,9 @@
 # Does an organism gather the evidence its memory needs?
 
+[Artificial Life](../README.md) · [Study 49 in the research log](README.md#49--which-animal-learns-more-from-the-same-experience) · [Glossary of experiments](../GLOSSARY.md#experiments)
+
+> Two animals with different memories will choose different paths. We can replay the experiences each collected to the other animal. That separates being good at finding evidence from being good at learning from it.
+
 [Design](sampling-design.md) · [Receptor capture](../alife/analysis/contacts.py) · [Experiment](../alife/experiments/sampling.py) · [All fitted sets](../results/sampling/summary.json)
 
 Changing how a body remembers also changes what it encounters. **In all seven follow-up fits the gradual updater gathered more useful experience, while the immediate updater interpreted a given experience better on average.** These advantages nearly canceled when each used its own history.
@@ -66,3 +70,7 @@ python -m alife.experiments.sampling --out results/sampling --audit
 python -m tools.plot_sampling
 python -m alife.experiments.sampling --out runs/sampling-repeat --device cuda
 ```
+
+---
+
+**Related experiment** · [Can a changing world favor offspring that forget faster?](seasons.md)

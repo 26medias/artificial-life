@@ -1,5 +1,9 @@
 # Why did only some populations evolve a lookalike?
 
+[Artificial Life](../README.md) · [Plan 38 in the research log](README.md#38--why-did-lookalikes-evolve-in-only-some-populations) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](discovery.md)
+
+> In this population a useful marking can bring a harmful organism into contact with an animal. To distinguish luck at the start from later evolution, we can give the same founders more time or give their offspring more ways to differ.
+
 In the [resemblance experiment](resemblance-design.md), 54 of 160 stable-reference populations had a contact probability above 50% in fresh tests of their generation 128 descendants. Of the 160 populations, 58 had never registered a single contact by an evolving individual during selection. Among the 53 that reached at least 16 contacts in a generation, 48 first reached that level within four generations of their first contact. A fast expansion could reflect the design of the reproductive lottery. A rare first success could reflect either an effective marking or the luck of an unusual trajectory.
 
 This follow-up uses the original experiments to ask about causes within these histories. The observations above informed the thresholds. Reuse the same five fitted networks, 32 populations each, random streams, mutation directions, parents' sampling quantiles, physical exposures and fresh tests. Every population counts. Comparisons here are exploratory and paired. They are not independent replications.

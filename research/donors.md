@@ -1,5 +1,9 @@
 # What makes a body's own sensory experience useful?
 
+[Artificial Life](../README.md) · [Study 61 in the research log](README.md#61--can-a-moving-animal-teach-itself-to-recognize-smells) · [Glossary of learning](../GLOSSARY.md#learning)
+
+> The animal has one short day to learn which sights go with which smells. It can move, so it chooses some of the examples it learns from. We can copy it at dusk and switch off just the connections it formed that day.
+
 In the [moving-body study](twilight.md), a body could borrow another individual's learned connection between sight and smell. The borrowed weights worked nearly as well with unfamiliar materials but earned less in the recipient's original world. Was the body learning about its own movements or its surroundings?
 
 **Recognizing the same materials mattered. Active movement during learning added little that we could detect.** Even a body forced to rest during the day acquired a useful connection in this world. Surfaces still moved toward it.
@@ -52,3 +56,7 @@ python -m tools.plot_donors
 python -m alife.experiments.donors --device cuda --out results/twilight/donors --reproduce
 python -m alife.experiments.donors --device cuda
 ```
+
+---
+
+**Related experiment** · [Does learning to connect sight and smell help a family survive?](daylight.md)

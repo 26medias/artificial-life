@@ -1,5 +1,9 @@
 # Do different forecasts of injury change how a body moves?
 
+[Artificial Life](../README.md) · [Plan 46 in the research log](README.md#46--can-we-change-a-decision-by-swapping-what-two-animals-trust) · [Glossary of learning](../GLOSSARY.md#learning) · [Read the results](anticipation.md)
+
+> An animal can predict injury and still fail to get out of the way. Here we let it move. By exchanging a few numbers between copies we can test whether what it learned to trust actually changes where it goes.
+
 [The memory test](evidence.md) gave two individuals almost opposite expectations after six experiences. A moving body can choose which contacts it has and can use other parts of its brain. Can a trained actor use that memory to approach a helpful surface and avoid a harmful one when speed and appearance disagree? Can it gain more in free motion?
 
 ## One interchangeable part of a modular brain

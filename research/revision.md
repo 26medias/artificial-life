@@ -1,5 +1,9 @@
 # When should a body forget what it learned?
 
+[Artificial Life](../README.md) · [Study 47 in the research log](README.md#47--when-should-an-animal-let-go-of-a-memory) · [Glossary of brains and memory](../GLOSSARY.md#brains-and-memory)
+
+> A memory of safe food is useful until the same food starts hurting you. In this first test we supply the order of encounters, so a creature’s earlier decisions cannot change what evidence it gets to see.
+
 [Design and pilots](revision-design.md) · [Private memory](../alife/neural/revision.py) · [Weights](../results/revision/policies/) · [Paired forecasts](../results/revision/evaluation/) · [Try one life](../examples/revision.py)
 
 When helpful contacts became harmful and harmful ones became helpful, the best predictor made a sharp adjustment. On average it kept **5.1% of the weight of older contacts** after the first reversed outcome. In the unchanged twin it kept 77.0%. On the next contact, retention was already back up to 74.9%.
@@ -85,3 +89,7 @@ python -m unittest tests.test_revision tests.test_evaluate_revision
 ```
 
 To retrain, use `python -m alife.experiments.revision` and `python -m alife.experiments.evaluate_revision`. These commands use the published adaptive sensory projections and place results in `runs/revision` and `runs/revision-eval`. The [plot](../tools/plot_revision.py) accepts `--root runs/revision-eval` with the plotting dependencies installed.
+
+---
+
+**Related experiment** · [Does forgetting still help when the animal picks its own meals?](relearning.md)

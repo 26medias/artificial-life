@@ -1,5 +1,9 @@
 # Do groups travel together when both sides have to see to steer?
 
+[Artificial Life](../README.md) · [Plan 42 in the research log](README.md#42--would-hunted-animals-stick-together-in-safety) · [Glossary of evolution](../GLOSSARY.md#evolution) · [Read the results](hunt.md)
+
+> Both the hunter and the fourteen smaller animals in this world steer by sight. We first select the hunter, then let groups of prey face it. To call a group a flock, we want to see it stay close, agree on a direction and travel that way for a while.
+
 Earlier [clonal searches](coordination.md) and [selection among individuals](dispersal.md) found widely spaced travelers under direct attacks. Some groups stayed close when neighbors could make attacks fail. The pursuer always had a programmed turn toward the nearest detectable body. Can a group find a survival advantage in **moving together at close range** against a pursuer with its own neural policy and an occluded image?
 
 ## Each body has its own eye
