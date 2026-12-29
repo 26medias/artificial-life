@@ -621,7 +621,9 @@ Moving off the grid, all 1,056 individuals in the disturbed plane test reached b
 
 ## 100 · Can a body learn to use its own movement to find its way back?
 
-[Experiment design](odometry-design.md)
+With directions from private movement records, the lower of two stores averaged 17.67% on a plane and 4.43% with those directions erased. Yet nine of eleven fitted controllers tended to move away from the endpoint of the last meal of the scarcer nutrient. Reversing the directions helped several controllers in three dimensions.
+
+[Study](odometry.md) · [Design](odometry-design.md) · [Measurements](../results/odometry/)
 
 ## 101 · Can a body learn what to avoid by seeing another body get hurt?
 
@@ -631,7 +633,9 @@ An observer opened for a new material with probability 96.40% if the earlier rec
 
 ## 102 · When a creature eats again, does it return to the same place?
 
-[Experiment design](tiles-design.md)
+In a landscape with repeated sources, 82.79% of subsequent meals on the plane came from a different physical copy of that nutrient. Keep only the nearest source of each kind and the lower store fell from 17.28% to 4.53% in the same lives. One fit kept using the same pair of sources.
+
+[Study](tiles.md) · [Design](tiles-design.md) · [Measurements](../results/tiles/)
 
 ## 103 · Can an observer connect events on different parts of its eye?
 

@@ -214,6 +214,14 @@ The body can also learn [when to ignore a familiar route](research/exploration.m
 
 When movement became continuous and subject to small disturbances, all 1,056 individuals on the plane reached both nutrients. Both stores remained above zero on only 7.80% of the later steps. After a meal, the chance of reaching the other nutrient within fifteen steps fell from 83.76% on the grid to 18.40% here. [Compare discovery and repeated feeding](research/wayfinding.md) · [Calculate time between visits](FRAMEWORK.md#measure-how-often-an-individual-gets-back).
 
+### When a creature feeds again, has it learned to return?
+
+[Giving it a record of its own movement](research/odometry.md) raised the mean lower store from 4.43% to 17.67% on a plane. Yet nine of eleven controllers usually steered away from the endpoint of the last meal of the scarcer nutrient. The world wrapped around. A body moving straight ahead could cross a boundary and find food again.
+
+[Follow the same lives on an open plane](research/tiles.md) with a repeating pattern of identical sources. Of all return meals, 82.79% came from another physical copy. In a second branch, only the nearest source of each kind continued to deliver food. Nine controllers ended with a mean lower store of zero late in the trial. Limiting the supplies also reduces their density. The observed path tells us where a creature ate, while a change in reserves alone cannot tell us its strategy.
+
+[![Three routes on repeated terrain and the same routes after removing duplicate sources](results/tiles/paths.png)](research/tiles.md)
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.
