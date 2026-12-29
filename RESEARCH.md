@@ -14,6 +14,8 @@ The main research product is a set of **experiments other people can inspect and
 
 The first example has an important qualification. On a mathematical torus a site reached after one circuit **is the same site**. Viewing the same path in unbounded coordinates asks a different question, relevant to moving an agent from periodic training to an open world. A successful circuit can solve the training task perfectly well.
 
+To test whether an agent can change its destination, we [removed both supplies after a guided trip](research/sites.md) and changed its need. Five policies appeared to ignore their reserves until we varied the direction in which they arrived. The [portable test](PROBES.md) lets you apply the same comparison to a new agent using just the Python standard library.
+
 ## Where this fits
 
 There is substantial prior work on these questions. This is a selective reading guide. It makes no claim to priority.

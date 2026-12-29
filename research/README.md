@@ -667,7 +667,9 @@ With two visitors on opposite paths, a vulnerable creature made first contact wi
 
 ## 108 · Can current need redirect a return to one of two specific places?
 
-[Experiment design](sites-design.md)
+Changing which nutrient was low redirected returns in six of eleven brains trained on fixed supplies. The other five always continued toward the older meal. Changing the final approach revealed that all five could respond to need when the two sites lay to either side.
+
+[Study](sites.md) · [Design](sites-design.md) · [Measurements](../results/sites/) · [Run on another agent](../PROBES.md)
 
 ## 109 · What does an explicit displacement record buy a learner?
 

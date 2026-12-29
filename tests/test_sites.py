@@ -20,6 +20,15 @@ from tests.test_tiles import models
 
 
 class Host(unittest.TestCase):
+    def test_portable_route_evaluation(self):
+        records = release.evaluate(release.continue_motion, seed=6421, count=17)
+        self.assertEqual(records["forward"]["first_site"], 1.0)
+        self.assertEqual(records["reverse"]["second_site"], 1.0)
+        self.assertEqual(records["side"]["miss"], 1.0)
+        self.assertTrue(all(x["score"] == 0 for x in records.values()))
+        with self.assertRaises(ValueError):
+            release.evaluate(release.continue_motion, count=0)
+
     def test_direction_control_changes_only_the_guided_approach(self):
         variants = release.approach(823, 17)
         for f, r, s in zip(*variants.values(), strict=True):

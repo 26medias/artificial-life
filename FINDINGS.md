@@ -230,6 +230,10 @@ When movement became continuous and subject to small disturbances, all 1,056 ind
 
 What if a creature [trains with only one of each supply](research/homing.md)? Keeping the same initial weights and number of experiences raised its mean lower store on a fresh open plane from 1.19% to **44.13%**. Every one of the eleven follow-up pairs improved, even on the original repeating ground. In three dimensions the average rose from 0.02% to 13.55%.
 
+When the same creature needs a different nutrient, [does it change direction](research/sites.md)? Five fixed-trained brains kept moving to the site ahead even when they needed the other one. With both sites to the sides, they reached the right one in 71.52% of returns and the wrong one in 4.53%. [Try the test on your own policy](PROBES.md).
+
+[![Six paths show a creature turning according to its current need only when it approaches from the side](results/sites/approaches.png)](research/sites.md)
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.

@@ -71,7 +71,7 @@ Values are late lower stores on the fixed grounds in percent of capacity. The fi
 | 227111 | 0.00 | 42.65 | 0.00 | 21.34 |
 | 227112 | 12.85 | 47.24 | 0.00 | 29.83 |
 
-One reason for caution is that both reserves empty at the same rate. After the body has eaten both nutrients, returning to the older meal may work even if it never consults current need. A [follow-up test](sites-design.md) changes which nutrient is needed at the same release point and measures where the body moves when no meal is available.
+One reason for caution is that both reserves empty at the same rate. After the body has eaten both nutrients, returning to the older meal may work even if it never consults current need. A [follow-up test](sites.md) changes which nutrient is needed at the same release point and measures where the body moves when no meal is available.
 
 ## Scope and reproduction
 
