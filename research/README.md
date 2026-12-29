@@ -766,3 +766,9 @@ Opposite arms let a creature move back and forth between two meals. If the food 
 Bean smells a berry through wood. To eat, the beetle has to turn away from the smell, walk around the end of the log and come back. We trained 24 new brains on meals alone. Every one got around every ordinary barrier. Then we made just one log too long to follow. With their usual route open they found 12,288 meals. When only the other route was short they found none.
 
 [Study](detours.md) · [Design](detours-design.md) · [Move the logs](https://26medias.github.io/artificial-life/detour.html) · [Measurements](../results/detours/)
+
+## 118 · Can a beetle change an old habit after a failed trip?
+
+A first success might tell a creature where to go forever. What happens when it stops working? Give the beetle three numbers to carry from one trip to the next and see if it can learn when to change its mind.
+
+[Design](return-trips-design.md)
