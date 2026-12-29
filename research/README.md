@@ -628,3 +628,7 @@ An observer opened for a new material with probability 96.40% if the earlier rec
 ## 103 · Can an observer connect events on different parts of its eye?
 
 [Experiment design](neighborhood-design.md)
+
+## 104 · Can the same brain learn to feed without repeating sources?
+
+[Experiment design](homing-design.md)
