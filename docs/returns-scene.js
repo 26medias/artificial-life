@@ -150,7 +150,7 @@ const ReturnScene = (() => {
     ],
     more: "Inspect the movements",
     explain:
-      "<strong>Can Fern see the food?</strong> No. The rings mark two empty places for you. Each copy senses its own movements and hunger. These are real paths from one trained brain. In the wider test, five of eleven brains ignored hunger on a straight approach. All five could use it when they came in at a right angle.",
+      '<strong>Can Fern see the food?</strong> No. The rings mark two empty places for you. The two copies feel their own movements and hunger. Five of eleven brains always went straight with a site ahead. All five showed a preference for the food they needed when arriving from the side. <a href="https://github.com/26medias/artificial-life/blob/main/research/heading.md">See what happened when we changed one sense in 24 new brains ↗</a>',
     select(mode, user) {
       const [route, intervention] = options[mode],
         project = record.project(0);

@@ -72,7 +72,7 @@ We [specified an additional test](sites-design.md#follow-up-after-seeing-the-res
 
 With a side arrival, scores for the five selected fits in seed order were +81.35, +79.25, +44.43, +49.41 and +80.52. Both copies reached their respective correct site in 50.49% of these pairs. Exchange the displacement records and the mean score falls to −67.09. Erase the direction projections and every one of those side approaches misses. On the two aligned approaches neither change alters which site they reach. Simply repeating the last command also succeeds at reaching the site straight ahead and misses both from the side.
 
-One conclusion is that the aligned tests alone can **underestimate what an agent can use**. The stronger claim that a particular motor input overrides the body's signals needs a controlled intervention. The [prospective replication](heading-design.md) tests that claim with new sensory models, new policy fits and changes to only the first free decision.
+One conclusion is that the aligned tests alone can **underestimate what an agent can use**. We [repeated the test with 24 new brains](heading.md). Changing only one signal about the last movement at the first free choice had almost as large an effect on the average score as changing the whole approach.
 
 ## Transfer and limitations
 

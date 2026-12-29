@@ -382,7 +382,9 @@ What if a creature [trains with only one of each supply](research/homing.md)? Ke
 
 When the same creature needs a different nutrient, [does it change direction](research/sites.md)? Five fixed-trained brains kept moving to the site ahead even when they needed the other one. With both sites to the sides, they reached the right one in 71.52% of returns and the wrong one in 4.53%. [Try the test on your own policy](PROBES.md).
 
-[![Six paths show a creature turning according to its current need only when it approaches from the side](results/sites/approaches.png)](research/sites.md)
+[What if we change just one reading of the last movement?](research/heading.md) In a new group of 24 brains we kept the actual path and gave the network the feeling of coming in sideways at its first choice. Both copies reached their own needed site in 83% of pairs, up from 51%. Changing only the record of the last command gave 44%.
+
+[![A straight approach, a side approach and one changed reading of motion. On the original path a single change separates the hungry copies.](results/heading/approach.png)](research/heading.md)
 
 </details>
 

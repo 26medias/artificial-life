@@ -715,7 +715,9 @@ A creature has eaten two different foods in two places. When we changed which fo
 
 ## 110 · Can incoming motion hide a learned ability to respond to need?
 
-[Experiment design](heading-design.md)
+Two hungry copies of a creature keep going straight. Bring them in from the side and they turn toward different places. In 24 new brains, changing one reading of the last movement had nearly as much effect as changing the route itself. One brain did worse from the side.
+
+[Study](heading.md) · [Design](heading-design.md) · [Measurements](../results/heading/)
 
 ## 111 · Will a change of need redirect an unprompted trip?
 
