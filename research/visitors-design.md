@@ -29,3 +29,13 @@ Use all interventions for both needs and trajectories. Draw 1,024 independent si
 The primary measure is the signed score for unchanged appearances under straight motion in vulnerable individuals. Average the two opposed assignments per situation, then average over situations within each fit. Report all fits and average the seven follow-ups equally. Report pointwise descriptive 95% intervals using 32,768 paired resamples of whole fits with seed 259201. Treat all other tests as secondary, including the difference from blocking recall, the effect of exchanged appearances and the fraction of situations in which a copy changes which visitor reaches it first.
 
 A result that follows the appearance after a swap would indicate a response to a sensory cue. Distinguishing two people who look identical would require other information. Even a consistent choice cannot establish feelings, understanding of a player's intentions or realism to human observers. Live interactions in the [vivarium](../README.md) will be exploratory and will not enter the measurements.
+
+## Development result
+
+[Fit 197011](../results/visitors/197011.json.gz) completed 1,024 paired situations. For vulnerable creatures and straight motion, the previously feeding visitor made first contact in 91.06% of returns. The previously injurious visitor arrived first in 6.59%. Both missed in 2.34%, with no ties. The signed score was +84.47 points. In 82.71% of pairs the first visitor changed sides when the experiences changed sides. Every such pair favored the feeder in both copies.
+
+Exchanging appearances changed the score to −83.89 points. Exchanging only the two remembered outcomes gave −84.13. Blocking recall on the return gave +.10. When both visitors had the same appearance throughout, the score was −1.12. The latter control still changed first visitor in 18.36% of the pairs. A change of movement alone does not establish discrimination. Renaming the visitors left every command through first contact unchanged. An independent calculation using distances along and across each relative path verified all first contacts, and a second run reproduced the archive.
+
+Keep the plan and scoring unchanged for the other seven controllers. The development fit will be excluded from all follow-up estimates.
+
+[Procedure](../alife/analysis/visitors.py) · [Host](../alife/habitats/visitors.py) · [Runner](../alife/experiments/visitors.py)
