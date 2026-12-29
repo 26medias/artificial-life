@@ -33,6 +33,7 @@ PATHS = {
             120,
             121,
             122,
+            123,
         ),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
@@ -48,7 +49,7 @@ PATHS = {
     ),
     "inheritance": (
         "Inheritance",
-        (11, 24, 37, 38, 39, 84, 85, 87, 91, 92, 105, 106, 112, 116),
+        (11, 24, 37, 38, 39, 84, 85, 87, 91, 92, 105, 106, 112, 116, 123),
         "Follow changes in memory capacity, appearance and the signals that reinforce a parent’s actions. Test descendants on fresh ground.",
     ),
     "hunger": (
@@ -101,6 +102,7 @@ TOPICS = {
         118,
         119,
         122,
+        123,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79, 89, 120),
     "Movement and survival": (
@@ -299,6 +301,8 @@ def render(root=ROOT):
             links["Move Moss →"] = "vivarium.html?eye=0"
         if n == 122:
             links["Run both chases →"] = "vivarium.html?chase=12"
+        if n == 123:
+            links["Meet the family →"] = "vivarium.html?family=Dew"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

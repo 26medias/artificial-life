@@ -735,8 +735,7 @@ body {
   height: 21px;
   flex: none;
 }
-.pd-files,
-#pd-list {
+.pd-files {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 15px;
@@ -750,18 +749,300 @@ body {
   margin-top: 9px;
   color: #9d3831;
 }
-#pd-list {
+/* Family history belongs to the human observer, separate from the model. */
+#pd-journal {
+  max-width: min(94vw, 885px);
+}
+.pd-kin {
+  display: grid;
+  grid-template-columns: minmax(245px, 38%) 1fr;
+  gap: clamp(15px, 2vw, 29px);
+  margin-block: 23px;
+  align-items: start;
+}
+#pd-portrait {
+  grid-area: 1/2;
+  border: 1px solid #e2e4d6;
+  border-radius: 20px;
+  padding: clamp(15px, 1.75vw, 25px);
+  background: #fffefa;
+  min-width: 0;
+}
+#pd-inherit {
+  font: 540 clamp(1.45rem, 2.25vw, 1.96rem)/1.1 var(--display);
+  margin-top: 6px;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+#pd-portrait p {
+  margin-top: 13px;
+  line-height: 1.4;
+  font-size: 0.975rem;
+}
+#pd-portrait #pd-limits,
+#pd-moments {
+  color: var(--sub);
+  font-size: 0.855rem;
+}
+#pd-founders {
   display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-block: 19px;
+}
+#pd-founders p {
+  margin: 0;
+}
+#pd-portrait canvas,
+#pd-list canvas {
+  width: 42px;
+  height: 42px;
+  display: block;
+  border-radius: 50%;
+  margin: 0 auto 3px;
+}
+#pd-founders canvas {
+  width: 70px;
+  height: 70px;
+}
+#pd-traits {
+  margin-top: 14px;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 0.95rem;
+  border-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#pd-traits th {
+  font-weight: 650;
+}
+#pd-traits tr > th:first-child {
+  text-align: left;
+  width: 38%;
+  padding-left: 9px;
+  font-weight: 540;
+}
+#pd-traits tr:nth-child(2n) {
+  background: #f0f4e9;
+}
+#pd-traits tr:first-child th {
+  padding: 0 2px 6px;
+  vertical-align: bottom;
+}
+#pd-traits tr:first-child th:first-child {
+  color: var(--sub);
+  font-size: 0.9em;
+}
+#pd-traits tr:last-child {
+  background: #fff0db;
+}
+#pd-traits tr > * {
+  padding: 5px 2px;
+}
+#pd-traits tr > :first-child {
+  border-radius: 6px 0 0 6px;
+}
+#pd-traits tr > :last-child {
+  border-radius: 0 6px 6px 0;
+}
+#pd-risk {
+  color: var(--night);
+  font-weight: 540;
+}
+.pd-choices {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.pd-choices button {
+  min-height: 45px;
+}
+#pd-example {
+  font-size: 0.93rem;
+  color: var(--pine);
+  font-weight: 680;
+  text-decoration: underline;
+}
+#pd-warn {
+  padding-inline: 16px;
+}
+#pd-tree {
+  margin-top: 4px;
+  margin-bottom: 9px;
+  font-weight: 670;
+}
+#pd-which {
+  font-size: 0.89rem;
+  color: var(--sub);
+  margin: -6px 0 13px;
+}
+#pd-cases {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+#pd-cases h3 {
+  margin-top: 17px;
+}
+#pd-cases p {
+  font-size: 0.93rem;
+  color: var(--sub);
+  margin: 6px 0 8px;
+}
+#pd-cases a {
+  font-weight: 650;
+  color: var(--pine);
+  font-size: 0.935rem;
+  display: block;
+  padding: 6px 0;
+}
+#pd-list {
+  overflow: auto;
+  max-height: 52svh;
+  position: relative;
+  padding: 6px;
+  margin: -6px;
 }
 #pd-list button {
-  padding: 4px 12px 4px 6px;
+  --branch: min(12px, 1.4vw);
+  padding: 6px 8px;
+  border-radius: 14px;
+  display: flex;
+  text-align: left;
+  position: relative;
+  margin: 0 0 6px calc(var(--depth) * var(--branch));
+  width: calc(100% - var(--depth) * var(--branch));
+  font-size: 1rem;
+  border-color: var(--line);
+  font-weight: 500;
+  justify-content: flex-start;
+  white-space: normal;
+}
+#pd-list .pd-child:before {
+  content: "";
+  position: absolute;
+  width: var(--branch);
+  height: 26px;
+  right: 100%;
+  top: -3px;
+  border: solid #b0c4b4;
+  border-width: 0 0 2px 2px;
+  border-radius: 0 0 0 9px;
 }
 #pd-list button canvas {
-  width: 38px;
-  height: 38px;
+  margin: 0;
+  flex: none;
 }
 #pd-list button[aria-pressed="true"] {
-  background: #dfebd9;
+  background: #e6f2e0;
+  border-color: #378761;
+  box-shadow: inset 0 0 0 0.5px #378761;
+}
+#pd-list button span:last-child,
+#pd-list small {
+  color: var(--sub);
+  display: block;
+  font-size: 0.805rem;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+#pd-list button span:last-child {
+  margin: 0 0 0 auto;
+}
+#pd-list .pd-deceased canvas {
+  filter: grayscale(0.95);
+}
+#pd-recent {
+  border-top: 1px solid var(--line);
+}
+#pd-recent summary {
+  color: var(--pine);
+  font-weight: 650;
+  cursor: pointer;
+  padding-top: 15px;
+}
+#pd-trial.pd-from-birth canvas {
+  cursor: pointer;
+}
+@media (max-width: 735px) {
+  .pd-kin {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 15px;
+  }
+  #pd-portrait {
+    grid-area: auto;
+  }
+  #pd-list {
+    max-height: 33svh;
+  }
+  #pd-list button {
+    --branch: 13px;
+  }
+  #pd-portrait #pd-limits {
+    font-size: 0.815rem;
+  }
+  #pd-portrait p {
+    font-size: 0.9rem;
+  }
+  #pd-traits {
+    font-size: 0.87rem;
+  }
+  .pd-choices {
+    gap: 7px;
+  }
+  #pd-warn,
+  #pd-follow {
+    padding-inline: 12px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 410px) {
+  #pd-resume {
+    padding-inline: 13px;
+  }
+  #pd-trial.pd-from-birth .pd-bottom {
+    gap: 8px;
+  }
+  #pd-trial.pd-from-birth .pd-bottom .pd-close {
+    padding-inline: 10px;
+    font-size: 0.87rem;
+  }
+  #pd-trial.pd-from-birth h2 {
+    font-size: 1.37rem;
+  }
+  #pd-trial.pd-from-birth .pd-playbar button {
+    padding-inline: 10px;
+  }
+  #pd-trial.pd-from-birth .pd-playbar {
+    gap: 6px;
+  }
+  #pd-traits tr > th:first-child {
+    padding-left: 4px;
+    width: 39%;
+  }
+  #pd-traits {
+    font-size: 0.815rem;
+  }
+  #pd-portrait {
+    padding: 12px;
+  }
+  #pd-warn,
+  #pd-follow {
+    font-size: 0.84rem;
+    padding-inline: 9px;
+  }
+  #pd-warn svg {
+    display: none;
+  }
+  #pd-list button canvas {
+    width: 35px;
+    height: 35px;
+  }
+  #pd-list button {
+    --branch: 10px;
+  }
 }
 #pd-timeline {
   padding: 0;

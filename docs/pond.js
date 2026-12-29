@@ -9,7 +9,7 @@
   const params = new URLSearchParams(location.search);
   const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const titles =
-    "Pip Moss Nori Fern Bee Miso Pebble Dot Kiko Twig Rue Bud Luma Clover Oat Kiwi Maple Rain Sprig Teo Wren Ash Taro Plum Remi".split(
+    "Pip Moss Dew Fern Bee Miso Reed Dot Kiko Twig Rue Bud Luma Clover Oat Kiwi Maple Rain Sprig Teo Wren Ash Taro Plum Remi".split(
       " ",
     );
   function names(id) {
@@ -552,7 +552,7 @@
   $("compareLight").onclick = () => {
     if (!world || restoring) return;
     show("lights");
-    FireflyView.open(brain, world.seed, reduced);
+    FireflyView.open(standard, world.seed, reduced);
   };
   function choose(k) {
     if (!world) return;
@@ -722,6 +722,7 @@
   }
   function begin(next, playNow = true) {
     life = next;
+    brain = life.brain;
     world = life.world;
     gone = null;
     priorFocus = null;
@@ -804,7 +805,7 @@
   function inspectSight(offset = null, chase = null) {
     if (!brain || !world || !selected()) return;
     show("eye");
-    SightView.open(brain, world, focus, names, offset, chase);
+    SightView.open(brain, world, focus, names, offset, chase, standard);
   }
   $("look").onclick = () => inspectSight();
   $("about").onclick = $("explain").onclick = () => show("guide");
@@ -815,6 +816,8 @@
       "seed",
       "Pond " +
         s.seed +
+        " · Brain " +
+        L.policyName(s.policy) +
         " · " +
         stamp(s.tick) +
         " elapsed. Choose a new pond for a different set of encounters.",
@@ -868,29 +871,7 @@
   }
   $("history").onclick = () => {
     if (!world) return;
-    const s = world;
-    set(
-      "census",
-      s.bodies.length +
-        " alive · " +
-        s.births +
-        " born to parents · " +
-        s.deaths +
-        " died",
-    );
-    $("list").replaceChildren(
-      ...s.bodies.map((b) => {
-        const btn = el("button");
-        btn.append(icon("face", b.id), names(b.id));
-        btn.setAttribute("aria-pressed", String(b.id === focus));
-        btn.onclick = () => {
-          follow(b.id);
-          $("journal").close();
-        };
-        return btn;
-      }),
-    );
-    const events = s.events.filter(eventText).reverse();
+    const events = world.events.filter(eventText).reverse();
     $("timeline").replaceChildren(
       ...events.map((e) => {
         const li = el("li");
@@ -899,6 +880,13 @@
       }),
     );
     show("journal");
+    PondFamily.open(life, focus, {
+      names,
+      stamp,
+      cause,
+      follow,
+      test: birthTrial,
+    });
   };
   $("save").onclick = () => {
     if (!life || restoring) return;
@@ -940,7 +928,10 @@
       const tape = JSON.parse(await file.text());
       if (tape?.current?.format)
         throw Error("For that earlier save, open the population lab below.");
-      const next = await batch(L.restoreSteps(brain, tape), (t) => {
+      if (tape?.format !== L.tapeFormat || !L.policyName(tape.policy))
+        throw Error("Choose a pond recording made by this version.");
+      const savedBrain = await model(tape.policy);
+      const next = await batch(L.restoreSteps(savedBrain, tape), (t) => {
         set(
           "fileStatus",
           "Replaying your pond… " + Math.floor((100 * t) / tape.tick) + "%",
@@ -980,6 +971,7 @@
   function conclude(record, pair) {
     const [a, b] = pair.map((row) => result(row.result, record));
     const n = names(record.target);
+    if (record.birth) return PondFamily.conclusion(record, pair, names);
     if (a === b)
       return a === "Bitten"
         ? "Both were bitten. The memory couldn’t prevent this attack."
@@ -1003,8 +995,9 @@
     const label = names(chosenCase.target);
     for (const [k, row] of pair.entries()) {
       // Hold the bite in view while the other attack finishes.
-      const stop =
-        row.result?.type === "bite"
+      const stop = chosenCase.birth
+        ? row.frames.length - 1
+        : row.result?.type === "bite"
           ? row.result.tick - row.frames[0].tick + 2
           : end;
       const frames = row.frames.slice(0, Math.min(i, stop) + 1);
@@ -1014,25 +1007,151 @@
         names,
         labels: false,
         trace: true,
+        ...(chosenCase.birth && {
+          camera: at >= trial.lead ? trial.camera : null,
+          chargeLine: true,
+          escaped: i >= stop && row.result?.type === "miss",
+          pair: {
+            child: chosenCase.target,
+            parent: chosenCase.parent,
+            bitten:
+              i >= stop && row.result?.type === "bite" ? row.result.body : null,
+          },
+        }),
       });
       const output = $(k ? "b" : "a");
       const event = row.result;
-      const text =
-        event && event.tick <= row.frames[0].tick + Math.floor(at) - 1
+      const text = chosenCase.birth
+        ? at >= stop
+          ? PondFamily.outcome(row, names)
+          : row.start === null || at < row.start
+            ? "Before attack"
+            : "Chasing"
+        : event && event.tick <= row.frames[0].tick + Math.floor(at) - 1
           ? result(event, chosenCase)
           : at >= end
             ? result(event, chosenCase)
             : "";
       output.textContent = text;
-      output.classList.toggle("bitten", text === "Bitten");
+      output.classList.toggle(
+        "bitten",
+        chosenCase.birth
+          ? at >= stop &&
+              (event?.type === "bite" ||
+                row.world.bodies.length !== chosenCase.before.bodies.length)
+          : text === "Bitten",
+      );
     }
     $("scrub").value = String(Math.round(at));
+    if (chosenCase.birth) {
+      set("original", at < trial.lead ? "To attack" : "From birth");
+      $("scrub").setAttribute(
+        "aria-valuetext",
+        "Stroke " + Math.round(at) + " of " + end + " after birth",
+      );
+    }
     set(
       "conclusion",
       at >= end
         ? conclude(chosenCase, pair)
-        : "Watch the two paths. Does " + label + " turn the same way?",
+        : chosenCase.birth
+          ? at < trial.lead
+            ? "Watch from birth, or jump to the attack."
+            : "Watch " + label + ". Who gets caught in each pond?"
+          : "Watch the two paths. Does " + label + " turn the same way?",
     );
+  }
+  function configureTrial(birth) {
+    $("trial").classList.toggle("pd-from-birth", birth);
+    set("question", birth ? "Would a warning help?" : "Did the memory help?");
+    set("left", birth ? "Empty memory" : "Remembers the bite");
+    set("right", birth ? "With warning" : "Forgets the bite");
+    set(
+      "advice",
+      birth ? "Your pond is unchanged." : "Tap either pond to move the biter.",
+    );
+    set("resume", birth ? "Back to family" : "Resume");
+    $("original").hidden = birth;
+    $("original").title = birth
+      ? "Jump between birth and the attack"
+      : "Restore the original attack";
+    if (!birth) set("original", "Original attack");
+    $("scrub").removeAttribute("aria-valuetext");
+    for (const [i, el] of [$("with"), $("without")].entries()) {
+      el.setAttribute(
+        "aria-label",
+        birth
+          ? (i ? "With a copied warning." : "With empty memory.") +
+              " Tap to play or pause."
+          : (i
+              ? "Same creature without the bite memory."
+              : "Creature with its memory.") + " Tap to move the biter.",
+      );
+    }
+  }
+  async function birthTrial(record) {
+    const index = ++computing;
+    trial = null;
+    const { before, target } = record;
+    const parent = L.get(before, target).parent;
+    chosenCase = { ...record, parent, birth: true };
+    configureTrial(true);
+    set("when", names(target) + "’s birth · " + stamp(before.tick));
+    set("method", "Running the pond twice from birth…");
+    for (const id of ["a", "b", "conclusion"]) set(id, "");
+    $("start").disabled = $("scrub").disabled = true;
+    show("trial");
+    // Show the identical starting point while the two futures are computing.
+    const start = [A.record(before)];
+    for (const canvas of [$("with"), $("without")])
+      A.render(canvas, start, {
+        focus: target,
+        names,
+        pair: { child: target, parent },
+        labels: false,
+      });
+    $("scrub").value = "0";
+    button("start", "Play", "play");
+    try {
+      const pair = await batch(
+        L.birthSteps(record, brain, A.record),
+        () => index === computing,
+      );
+      if (!pair || index !== computing) return;
+      const end = Math.max(...pair.map((r) => r.frames.length - 1));
+      const lead = Math.min(...pair.map((r) => r.start ?? 0));
+      const child = names(target);
+      const note =
+        lead > 0
+          ? "Watch from the next attack, or rewind to birth."
+          : "The biter is already here.";
+      set(
+        "method",
+        child +
+          " hatches with no memories. In one pond we copy " +
+          names(parent) +
+          "’s bite memory to the baby. " +
+          note,
+      );
+      trial = {
+        pair,
+        on: false,
+        at: lead,
+        camera: PondFamily.frameChase(pair),
+        lead,
+        end,
+        last: performance.now(),
+        hold: 550,
+      };
+      $("start").disabled = $("scrub").disabled = false;
+      $("original").hidden = !lead;
+      $("original").disabled = false;
+      $("scrub").max = String(end);
+      trialPlay(!reduced);
+      trialPaint();
+    } catch (err) {
+      if (index === computing) set("method", err.message);
+    }
   }
   async function calculate(where = null) {
     const index = ++computing;
@@ -1076,12 +1195,13 @@
   $("test").onclick = () => {
     chosenCase = life.forBody(focus) ?? life.encounters.at(-1);
     if (!chosenCase) return;
+    configureTrial(false);
     show("trial");
     calculate();
   };
   $("start").onclick = () => {
     if (!trial) return;
-    if (trial.at >= trial.end) trial.at = 0;
+    if (trial.at >= trial.end) trial.at = trial.lead ?? 0;
     trial.hold = 0;
     trialPlay(!trial.on);
     trialPaint();
@@ -1093,9 +1213,16 @@
       trialPaint();
     }
   };
-  $("original").onclick = () => calculate();
+  $("original").onclick = () => {
+    if (!chosenCase.birth) return calculate();
+    if (!trial) return;
+    trial.at = trial.at < trial.lead ? trial.lead : 0;
+    trialPlay(false);
+    trialPaint();
+  };
   for (const e of [$("with"), $("without")]) {
-    e.onclick = (ev) => calculate(pointer(ev));
+    e.onclick = (ev) =>
+      chosenCase.birth ? $("start").click() : calculate(pointer(ev));
     e.onkeydown = (ev) => {
       if (ev.key === "Enter" || ev.key === " ") {
         ev.preventDefault();
@@ -1103,6 +1230,20 @@
       }
       if (!ev.key.startsWith("Arrow")) return;
       ev.preventDefault();
+      if (chosenCase.birth) {
+        if (!trial) return;
+        trial.at = Math.max(
+          0,
+          Math.min(
+            trial.end,
+            Math.floor(trial.at) +
+              (["ArrowRight", "ArrowUp"].includes(ev.key) ? 1 : -1),
+          ),
+        );
+        trialPlay(false);
+        trialPaint();
+        return;
+      }
       const p = trial?.pair[0].frames[0].hunter ?? chosenCase.before.hunter;
       calculate({
         x: p.x + 0.48 * ((ev.key === "ArrowRight") - (ev.key === "ArrowLeft")),
@@ -1134,7 +1275,12 @@
       trial.last = now;
       if (trial.hold > 0) trial.hold -= dt;
       else {
-        trial.at = Math.min(trial.end, trial.at + dt * 0.001 * W.hz * 0.65);
+        const pace = chosenCase.birth
+          ? trial.at < trial.lead
+            ? 3
+            : 0.48
+          : 0.65;
+        trial.at = Math.min(trial.end, trial.at + dt * 0.001 * W.hz * pace);
         if (trial.at >= trial.end) trialPlay(false);
         trialPaint();
       }
@@ -1164,33 +1310,72 @@
     previous = performance.now();
     draw = true;
   });
+  const brains = new Map();
+  let fast, standard;
+  async function model(seed) {
+    if (!L.policyName(seed)) throw Error("Unknown swimmer network.");
+    if (!brains.has(seed)) {
+      const res = await fetch("brains/" + seed + ".json");
+      if (!res.ok) throw Error("Could not download the brain.");
+      const network = CreatureBrain.compile(await res.json(), await fast);
+      if (network.seed !== seed) throw Error("Incorrect swimmer network.");
+      brains.set(seed, network);
+    }
+    return brains.get(seed);
+  }
   async function load() {
     for (const e of all("[data-icon]"))
       A.paintIcon(e, e.dataset.icon, e.dataset.icon === "hatch" ? 2 : 1);
-    const fast = fetch("vision.wasm")
+    fast = fetch("vision.wasm")
       .then((r) => r.arrayBuffer())
       .then((b) => WebAssembly.compile(b))
       .catch(() => null);
-    const res = await fetch("brains/197011.json");
-    if (!res.ok) throw Error("Could not download the brain.");
-    brain = CreatureBrain.compile(await res.json(), await fast);
+    standard = await model(L.policies.Pip);
+    const requested = ["Moss", "Dew"].indexOf(params.get("family"));
+    const net = params.get("net");
+    brain =
+      requested >= 0 && Object.hasOwn(L.policies, net)
+        ? await model(L.policies[net])
+        : standard;
     const seed = Number(params.get("pond"));
-    begin(
-      new L.Life(
-        brain,
-        params.has("pond") &&
-          Number.isInteger(seed) &&
-          seed >= 0 &&
-          seed <= 0xffffffff
-          ? seed
-          : 87,
-      ),
-      automatic,
+    const initial = new L.Life(
+      brain,
+      params.has("pond") &&
+        Number.isInteger(seed) &&
+        seed >= 0 &&
+        seed <= 0xffffffff
+        ? seed
+        : 87,
     );
+    if (requested >= 0) {
+      const progress = $("progress").querySelector("span");
+      const id = requested + 2;
+      function* grow() {
+        const s = initial.world;
+        while (
+          !initial.history.has(id) &&
+          s.bodies.length &&
+          s.tick < 120 * W.hz
+        ) {
+          initial.step();
+          yield s.tick;
+        }
+      }
+      await batch(grow(), (t) => {
+        progress.textContent = "Growing a family… " + stamp(t);
+        return true;
+      });
+      begin(initial, false);
+      if (initial.history.has(id)) follow(id);
+      $("history").click();
+      requestAnimationFrame(loop);
+      return;
+    }
+    begin(initial, automatic);
     if (params.has("firefly")) {
       choose("light");
       show("lights");
-      FireflyView.open(brain, world.seed, reduced, params);
+      FireflyView.open(standard, world.seed, reduced, params);
     } else if (params.has("chase")) {
       const n = Number(params.get("chase"));
       inspectSight(Math.abs(n) <= 12 ? n : 12, params);

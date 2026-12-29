@@ -15,16 +15,7 @@ const FireflyView = (() => {
   const energy = id("lightEnergy"),
     material = id("lightAppearance");
   const pick = id("lightBrain");
-  const runs = {
-    Pip: 197011,
-    A: 197017,
-    B: 197029,
-    C: 197037,
-    D: 197049,
-    E: 197061,
-    F: 197071,
-    G: 197079,
-  };
+  const runs = PondLab.policies;
   const models = new Map();
   let pond,
     version = 0;

@@ -126,7 +126,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 
 | Word in a report | What to picture |
 | --- | --- |
-| Founder, lineage and generation | A founder starts a family. Its descendants form a lineage. Generation counts parent-to-child links from the founder. |
+| Founder, lineage and generation | A founder starts a family. Its descendants form a lineage. One parent-to-child link adds one generation. The pond shows the founder as generation 1. The code starts its count at zero. |
 | Family tree and trait frequency | A family tree follows actual parents and children. Trait frequency counts everyone with a feature. In one group, 51 creatures descended from the same baby. Of these, 44 still shared its arm angle. Other families also had that angle. |
 | Equal-chance comparison | Every individual has the same chance to pass on a trait. Watching the counts change anyway helps us judge what chance alone can do. |
 | Genome, gene and trait | A genome is a set of inheritable values. A gene is one part of that set. A trait is a resulting property, such as turn speed. |
@@ -173,6 +173,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Mean or median | The mean adds all values and divides by their count. The median is the middle value after sorting. |
 | Contrast or effect | The difference between two measurements. Check which one was subtracted before interpreting a negative number. |
 | Transition table | Read across a row to see how one outcome changes after an intervention. A bite might be prevented entirely, land on the other swimmer or still hit the same one. |
+| Pooled and equally weighted results | Pooling families counts each family once. Giving every trained brain equal weight means calculating the result separately for each brain, then averaging. They can differ if some brains produce more families. |
 | Conditional result | A result for a subset, such as creatures that survived long enough to meet a second visitor. |
 | Interval or bootstrap interval | A range showing how much an estimate varies under a sampling procedure. A bootstrap repeatedly resamples observed units, such as whole training runs. A narrow range across ponds can still hide big differences between brains. |
 | Unit of replication | What was independently repeated. Six brains each tested in a thousand worlds give six independently trained brains, even though there were six thousand trials. |

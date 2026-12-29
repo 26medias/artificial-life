@@ -100,7 +100,22 @@ The [study](research/second-chances.md) started with a puzzle. One brain escaped
 
 The sliders button opens **Pond settings**. Stop automatic arrivals to set up an encounter yourself. Turn off memory to block access to all contact records while still allowing new ones to form. The comparison above is more specific. It removes only one record.
 
-You can focus the pond with Tab, use the arrow keys to move a pointer, and press Enter to place something. Arrow keys over a comparison pond move the starting biter. **Save** downloads the pond number and your actions. **Load** repeats them and pauses. The file stays on your device. Use the [population lab](VIVARIUM.md) for saves from the earlier vivarium.
+You can focus the pond with Tab, use the arrow keys to move a pointer, and press Enter to place something. In **Test the memory**, arrow keys over a replay move the starting biter. In the family comparison, they take you one stroke at a time. **Save** downloads the pond number and your actions. **Load** repeats them and pauses. The file stays on your device. Use the [population lab](VIVARIUM.md) for saves from the earlier vivarium.
+
+## Watch a family grow
+
+[**Meet Dew at birth →**](https://26medias.github.io/artificial-life/vivarium.html?family=Dew) This starts the ordinary pond and runs it to 1:44. Pip’s first child, Moss, has just had a baby. The names identify three generations in this pond.
+
+1. **Read across the birth record.** Moss can turn 97.3% as far as Pip in one stroke. Dew can turn 95.2% as far. The small changes come from the reproduction rule. Both animals have the same trained connections, and each has a separate memory.
+2. **Choose Try a warning.** In both ponds the biter is charging toward Moss. We copy one memory from Moss into the purple baby in just one pond. That changes which way Dew turns. Without the warning, Dew is bitten at the age of 1.5 seconds. Press **Play** if the replay starts paused.
+3. **Choose Back to family, then Follow Dew and Play.** The comparison left your live pond at birth. Look for the first bite under **What Dew remembers**. Reopen **Life story**. The record still shows no bite memory at birth, and the first bite now appears below it.
+4. **Select Moss in the family tree.** You can try the same question at Moss’s own birth. This time the biter arrives much later. Choose **From birth** to watch what happened before the attack.
+
+[Watch a parent get bitten instead](https://26medias.github.io/artificial-life/vivarium.html?family=Moss&pond=47091) · [See a warning backfire](https://26medias.github.io/artificial-life/vivarium.html?family=Moss&pond=47115&net=F) · [How often it helped](research/firstborn.md)
+
+**In your own pond**, the tree remembers every birth and death. Adding a friend starts a separate family. The last eight births with a warning available can be tested if memory was on and an attack was underway or scheduled. Both copies start at birth and run without any further player actions. The red ring marks the animal bitten. A close view uses the same framing on both sides.
+
+**Save** stores the brain number, pond number, time and your actions. **Load** reconstructs the family from them. In [the headless example](examples/pond-family.cjs), run `node examples/pond-family.cjs` for Dew, or `node examples/pond-family.cjs 47115 F 2` to replay the firstborn in pond 47115 with brain F.
 
 ## Would Pip follow you?
 

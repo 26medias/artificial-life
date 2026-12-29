@@ -12,10 +12,11 @@ Start with one creature. At each step, let it observe the scene, ask its brain f
 
 ## Try the kit
 
-The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try sixteen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
+The kit includes eight swimming networks, a [feeding network](BLOOM.md) that works with different bodies, 52 [beetle steering networks](DETOUR.md) trained with or without barriers and 54 [networks with memory between walks](DETOUR.md#carry-a-result-into-another-trip). You can try seventeen examples without graphics, visit the worlds in a browser or step through a brain diagram. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
 node examples/pond.cjs        # watch what changes when Pip forgets a bite
+node examples/pond-family.cjs # copy one warning into Pip’s grandchild
 node examples/visitor.cjs     # let a visitor return after feeding or hurting an animal
 node examples/sight.cjs       # remove one surface and ask for the next move again
 node examples/two-swimmers.cjs # follow both animals after copying a warning
@@ -34,6 +35,8 @@ node examples/lineage.cjs     # trace a mutation through 24 generations
 ```
 
 For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimmer](POND.md), `vivarium.html?firefly=Pip` to [play the visitor](POND.md#would-pip-follow-you), `brain.html` to [step through one decision](POND.md#inside-a-decision), `nursery.html` to [compare populations](VIVARIUM.md#run-locally) or `bloom.html` to [change the body](BLOOM.md). All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
+
+In `vivarium.html`, open **Life story**. Or [meet three generations at once](https://26medias.github.io/artificial-life/vivarium.html?family=Dew). Each swimmer has private memories. Only two swimming traits vary at birth. In [the headless example](examples/pond-family.cjs), `life.history` keeps a small record for each animal, `life.birthChases` holds up to eight complete starting points, and `PondLab.birthPair` tries the newborn’s first encounter twice. Keep this history on the host side. Pass each brain only the animal’s own measurements.
 
 In `brain.html`, choose **Rewind training**. Switch between the 13 saved networks or use [the Node example](examples/swimming.cjs). The file for each training run in `docs/brains/swimming/` holds the connections adjusted during survival training. [The loader](docs/swimming.js) pairs them with the matching trained eye. Start a fresh animal each time you switch networks.
 

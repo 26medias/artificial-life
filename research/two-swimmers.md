@@ -8,6 +8,8 @@ Two swimmers are in the path of a predator. Pip has been bitten before. Moss has
 
 These are two selected examples with the same trained brain in pond 46135. Watch both sides through the end. Each freezes at its own bite or miss. Try **Farther aside** and **A little aside** to go back and forth.
 
+[**What if we let the swimmers start a family?**](firstborn.md) In the next test we wait for actual births. The baby can be anywhere in the pond when the biter returns.
+
 ## Who benefits?
 
 If you’re adding a warning system to a simulation, you might start by counting how often the animal you warned gets hit. **That count misses what happens to everyone else.**

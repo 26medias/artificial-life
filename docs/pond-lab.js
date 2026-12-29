@@ -4,6 +4,18 @@
 const PondLab = (() => {
   const W =
     typeof module === "undefined" ? PondWorld : require("./pond-world.js");
+  const policies = Object.freeze({
+    Pip: 197011,
+    A: 197017,
+    B: 197029,
+    C: 197037,
+    D: 197049,
+    E: 197061,
+    F: 197071,
+    G: 197079,
+  });
+  const policyName = (seed) =>
+    Object.keys(policies).find((k) => policies[k] === seed);
   const tapeFormat = "artificial-life/pond-tape/1";
   const held = Object.freeze(["fruit", "hatch", "hunter", "light"]);
   function edit(action) {
@@ -51,6 +63,18 @@ const PondLab = (() => {
       ) ?? null
     );
   }
+  // An observer, separate from the state that decides, moves and reproduces.
+  // Keep one small row per life even after its last event has scrolled away.
+  function atBirth(s, body) {
+    return {
+      id: body.id,
+      genes: body.genes.slice(),
+      contacts: body.memory.book.length,
+      warning: body.memory.book.some((e) =>
+        matches(e, { material: s.coats.hunter }),
+      ),
+    };
+  }
   class Life {
     constructor(brain, seed = 87) {
       this.brain = brain;
@@ -58,12 +82,56 @@ const PondLab = (() => {
       this.actions = [];
       this.encounters = [];
       this.pending = null;
+      this.history = new Map();
+      this.birthChases = new Map();
+      this.observe(1);
+    }
+    observe(start) {
+      const s = this.world;
+      if (s.seq === start) return;
+      for (const e of s.events) {
+        if (e.id < start || !e.body) continue;
+        if (e.type === "hatch") {
+          const b = get(s, e.body);
+          const parent = e.parent ? atBirth(s, get(s, e.parent)) : null;
+          this.history.set(b.id, {
+            ...atBirth(s, b),
+            born: e.tick,
+            generation: b.generation,
+            parent,
+            meals: 0,
+            bites: 0,
+            firstMeal: null,
+            firstBite: null,
+            death: null,
+          });
+          // As with ordinary encounters, retain at most eight full snapshots.
+          if (parent?.warning && s.recall && (s.weather || charging(s))) {
+            this.birthChases.set(b.id, { before: W.clone(s), target: b.id });
+            if (this.birthChases.size > 8)
+              this.birthChases.delete(this.birthChases.keys().next().value);
+          }
+          continue;
+        }
+        const row = this.history.get(e.body);
+        if (e.type === "eat" || e.type === "gift") {
+          row.firstMeal ??= e.tick;
+          row.meals++;
+        } else if (e.type === "bite") {
+          row.firstBite ??= e.tick;
+          row.bites++;
+        } else if (e.type === "death") {
+          row.death = { tick: e.tick, cause: e.cause };
+        }
+      }
     }
     intervene(action) {
       const fields = edit(action),
         s = this.world;
+      const start = s.seq;
       const result = W.apply(s, this.brain, fields);
       if (!result) return false;
+      this.observe(start);
       const entry = { ...fields, tick: s.tick };
       this.actions.push(entry);
       if (this.pending) this.pending.actions.push(entry);
@@ -86,7 +154,9 @@ const PondLab = (() => {
       };
     }
     step() {
+      const start = this.world.seq;
       const s = W.advance(this.world, this.brain, (w) => this.approach(w));
+      this.observe(start);
       if (this.pending) {
         const seen = hit(s, this.pending.id);
         if (seen) {
@@ -169,6 +239,64 @@ const PondLab = (() => {
       health: b.health,
     })),
   });
+  // Start immediately after birth. Hold the whole pond fixed up to that
+  // moment, then let both copies run without any further host actions.
+  function charging(s) {
+    return s.hunter && s.hunter.state !== "leaving" ? s.hunter : null;
+  }
+  function* birthSteps({ before, target }, brain, snapshot = simple) {
+    const baby = get(before, target);
+    const parent = get(before, baby?.parent);
+    const warning = parent?.memory.book.find((e) =>
+      matches(e, { material: before.coats.hunter }),
+    );
+    if (
+      !warning ||
+      !before.recall ||
+      baby.age !== 0 ||
+      baby.memory.book.length ||
+      (!before.weather && !charging(before))
+    )
+      throw Error(
+        "Choose a newborn with a parental warning and an active or scheduled attack.",
+      );
+    const pair = [];
+    for (const copy of [false, true]) {
+      const world = W.clone(before);
+      if (copy) get(world, target).memory.book.push(W.clone(warning));
+      const frames = snapshot ? [snapshot(world, null)] : null;
+      let biter = charging(world);
+      let start = biter ? 0 : null;
+      while (world.bodies.length && world.tick - before.tick < 33 * W.hz) {
+        W.advance(world, brain);
+        if (snapshot) frames.push(snapshot(world, frames.at(-1)));
+        if (!biter && charging(world)) {
+          biter = world.hunter;
+          start = world.tick - before.tick;
+        }
+        if (biter?.state === "leaving") break;
+        yield world.tick - before.tick;
+      }
+      if (world.bodies.length && biter?.state !== "leaving")
+        throw Error("An attack did not resolve in 33 seconds.");
+      // A miss may have no event if the target died before the biter left.
+      pair.push({
+        world,
+        frames,
+        start,
+        result: biter ? hit(world, biter.id) : null,
+      });
+    }
+    return pair;
+  }
+  function birthPair(record, brain, snapshot = simple) {
+    const it = birthSteps(record, brain, snapshot);
+    let next;
+    do {
+      next = it.next();
+    } while (!next.done);
+    return next.value;
+  }
   function compare(record, brain, snapshot = simple, where = null) {
     const it = compareSteps(record, brain, snapshot, where);
     let r;
@@ -211,8 +339,12 @@ const PondLab = (() => {
     forget,
     compareSteps,
     compare,
+    birthSteps,
+    birthPair,
     restoreSteps,
     tapeFormat,
+    policies,
+    policyName,
   };
 })();
 if (typeof module !== "undefined") module.exports = PondLab;

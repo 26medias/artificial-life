@@ -23,6 +23,7 @@ const SightView = (() => {
     live,
     names,
     brain,
+    reference,
     who,
     mode,
     offset,
@@ -247,7 +248,7 @@ const SightView = (() => {
     if (chase) return;
     if (demo) {
       world = S.place(scene, offset);
-      result = S.inspect(world, 1, brain, scene.key);
+      result = S.inspect(world, 1, reference, scene.key);
       for (const b of choices)
         b.setAttribute(
           "aria-pressed",
@@ -297,13 +298,15 @@ const SightView = (() => {
     mode = next;
     missing = false;
     key = null;
-    if (mode !== "live" && !scene) scene = S.encounter(brain);
+    if (mode !== "live" && !scene) scene = S.encounter(reference);
     offset = move;
     show();
-    if (mode === "chase") ChaseView.open(brain, scene, offset, params);
+    if (mode === "chase") ChaseView.open(reference, scene, offset, params);
   }
-  function open(network, s, id, display, at, chase) {
+  function open(network, s, id, display, at, chase, standard = network) {
     names = display;
+    // Examples always use the original Pip, even after loading another family.
+    reference = standard;
     brain = network;
     who = id;
     live = S.upcoming(s, brain);

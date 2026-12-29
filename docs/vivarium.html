@@ -36,6 +36,7 @@
     <script defer src="chase-study.js"></script>
     <script defer src="chase-view.js"></script>
     <script defer src="sight-view.js"></script>
+    <script defer src="pond-family.js"></script>
     <script defer src="pond.js"></script>
     <!-- /pond assets -->
   </head>
@@ -631,7 +632,8 @@
         <div class="pd-pair">
           <figure>
             <figcaption>
-              Remembers the bite <output id="pd-a"></output>
+              <span id="pd-left">Remembers the bite</span>
+              <output id="pd-a"></output>
             </figcaption>
             <canvas
               tabindex="0"
@@ -641,7 +643,8 @@
           </figure>
           <figure>
             <figcaption>
-              Forgets the bite <output id="pd-b"></output>
+              <span id="pd-right">Forgets the bite</span>
+              <output id="pd-b"></output>
             </figcaption>
             <canvas
               tabindex="0"
@@ -669,8 +672,8 @@
         </div>
         <div id="pd-conclusion" role="status"></div>
         <div class="pd-bottom">
-          <span>Tap either pond to move the biter.</span>
-          <button class="pd-close pd-primary">Resume</button>
+          <span id="pd-advice">Tap either pond to move the biter.</span>
+          <button id="pd-resume" class="pd-close pd-primary">Resume</button>
         </div>
       </dialog>
       <dialog id="pd-lights" aria-labelledby="pd-lightTitle">
@@ -815,15 +818,75 @@
       </dialog>
       <dialog id="pd-journal" aria-labelledby="pd-journalTitle">
         <div class="pd-dlg-head">
-          <h2 id="pd-journalTitle">Life in the pond</h2>
+          <div>
+            <div id="pd-census" class="pd-kicker"></div>
+            <h2 id="pd-journalTitle">Life in the pond</h2>
+          </div>
           <button class="pd-close" aria-label="Close life story">
             <svg><use href="#pd-x" /></svg>
           </button>
         </div>
-        <p id="pd-census"></p>
-        <div id="pd-list" aria-label="Choose a swimmer to follow"></div>
-        <h3>Recent events</h3>
-        <ol id="pd-timeline"></ol>
+        <div class="pd-kin">
+          <section id="pd-portrait" aria-labelledby="pd-born">
+            <div class="pd-kicker" id="pd-born"></div>
+            <h3 id="pd-inherit" tabindex="-1" aria-live="polite"></h3>
+            <div id="pd-founders"></div>
+            <table id="pd-traits" aria-labelledby="pd-inherit"></table>
+            <p id="pd-limits">
+              Speed and turning are measured against Pip’s limits at full
+              health. All swimmers share one trained brain.
+            </p>
+            <p id="pd-moments"></p>
+            <p id="pd-risk"></p>
+            <div class="pd-choices">
+              <button class="pd-primary" id="pd-warn">
+                <svg><use href="#pd-split" /></svg>Try a warning
+              </button>
+              <button id="pd-follow"></button>
+              <a
+                id="pd-example"
+                href="vivarium.html?family=Dew"
+                target="_blank"
+                rel="noopener"
+                >Meet Pip’s grandchild ↗</a
+              >
+            </div>
+          </section>
+          <section class="pd-relatives" aria-labelledby="pd-tree">
+            <h3 id="pd-tree">Family tree</h3>
+            <p id="pd-which"></p>
+            <div id="pd-list" aria-label="Explore each swimmer’s life"></div>
+            <aside id="pd-cases" hidden>
+              <h3>Does it always help?</h3>
+              <p>
+                In 1,609 families a warning helped 345 babies and hurt 18. Try
+                another birth in a new tab.
+              </p>
+              <a
+                href="vivarium.html?family=Moss&amp;pond=47091"
+                target="_blank"
+                rel="noopener"
+                >The parent takes the bite ↗</a
+              >
+              <a
+                href="vivarium.html?family=Moss&amp;pond=47115&amp;net=F"
+                target="_blank"
+                rel="noopener"
+                >The warning backfires ↗</a
+              >
+              <a
+                href="https://github.com/26medias/artificial-life/blob/main/research/firstborn.md"
+                target="_blank"
+                rel="noopener"
+                >How we tested it ↗</a
+              >
+            </aside>
+          </section>
+        </div>
+        <details id="pd-recent">
+          <summary>Recent events</summary>
+          <ol id="pd-timeline"></ol>
+        </details>
       </dialog>
       <dialog id="pd-menu" aria-labelledby="pd-menuTitle">
         <div class="pd-dlg-head">

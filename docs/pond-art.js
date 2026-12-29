@@ -437,23 +437,32 @@ const PondArt = (() => {
     fh = W.height * scale;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const spot = (p) => ({ x: p.x * scale, y: p.y * scale });
-  function view(canvas) {
+  function view(canvas, camera) {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return null;
     const ratio = Math.min(2.5, devicePixelRatio || 1),
-      k = Math.min(w / fw, h / fh);
+      k = Math.min(w / fw, h / fh) * (camera?.zoom ?? 1);
     const pw = Math.round(w * ratio),
       ph = Math.round(h * ratio);
     if (canvas.width !== pw || canvas.height !== ph) {
       canvas.width = pw;
       canvas.height = ph;
     }
-    const x = (w / k - fw) * 0.5,
-      y = (h / k - fh) * 0.5;
+    const x = camera ? -camera.x * scale : (w / k - fw) * 0.5,
+      y = camera ? -camera.y * scale : (h / k - fh) * 0.5;
+    if (camera) {
+      canvas.style.backgroundSize = k * fw + "px " + k * fh + "px";
+      canvas.style.backgroundPosition = k * x + "px " + k * y + "px";
+    } else if (canvas.dataset.zoomed) {
+      canvas.style.backgroundSize = "";
+      canvas.style.backgroundPosition = "";
+      delete canvas.dataset.zoomed;
+    }
+    if (camera) canvas.dataset.zoomed = "1";
     const c = canvas.getContext("2d");
     c.setTransform(k * ratio, 0, 0, k * ratio, k * ratio * x, k * ratio * y);
-    c.clearRect(-x - 2, -y - 2, fw + 2 * x + 4, fh + 2 * y + 4);
+    c.clearRect(-x - 2, -y - 2, w / k + 4, h / k + 4);
     c.lineCap = "round";
     c.lineJoin = "round";
     return {
@@ -463,6 +472,8 @@ const PondArt = (() => {
       k,
       x,
       y,
+      right: camera ? w / k - x : fw + x,
+      bottom: camera ? h / k - y : fh + y,
       ui: clamp(1 / k, 0.96, 2.9),
       zoom: clamp(0.94 + 0.22 / k, 1.1, 1.67),
     };
@@ -541,10 +552,10 @@ const PondArt = (() => {
       stroke: a.stroke + (b.stroke - a.stroke) * f,
     };
   }
-  function sun({ c, x, y }, t, night) {
+  function sun({ c, x, y, right, bottom }, t, night) {
     if (night > 0) {
       c.fillStyle = "rgba(7,17,58," + night * 0.47 + ")";
-      c.fillRect(-x, -y, fw + 2 * x, fh + 2 * y);
+      c.fillRect(-x, -y, right + x, bottom + y);
     }
     c.save();
     for (let i = 1; i < 89; i++) {
@@ -639,11 +650,15 @@ const PondArt = (() => {
     const w = Math.ceil(c.measureText(text).width) + 23,
       h = 28;
     const minY = -y + size * 21,
-      maxY = fh + y - size * 21;
+      maxY = v.bottom - size * 21;
     const d = offset * zoom + size * 14;
     if (p.y - d < minY) above = false;
     else if (p.y + d > maxY) above = true;
-    const cx = clamp(p.x, -x + size * (5 + w / 2), fw + x - size * (5 + w / 2));
+    const cx = clamp(
+      p.x,
+      -x + size * (5 + w / 2),
+      v.right - size * (5 + w / 2),
+    );
     const cy = clamp(p.y + (above ? -d : d), minY, maxY);
     c.translate(cx, cy);
     c.scale(size, size);
@@ -753,7 +768,7 @@ const PondArt = (() => {
   }
 
   function render(canvas, frames, opt = {}) {
-    const v = view(canvas),
+    const v = view(canvas, opt.camera),
       s = frames.at(-1);
     if (!v || !s) return;
     const { c, zoom } = v;
@@ -931,12 +946,15 @@ const PondArt = (() => {
         !still && (t + b.id * 0.44) % 3.49 < 0.128,
       );
       c.restore();
-      // A side-by-side replay needs both names, including when bodies meet.
-      // Keep headings on opposite sides and mark the exact bite recipient.
+      // In the family replay, follow one newborn through a crowd. In the
+      // two-swimmer experiment, keep both names visible when bodies meet.
       if (opt.pair) {
-        const { hidden, bitten } = opt.pair;
-        const other = bodies.find((other) => other.id !== b.id);
+        const { hidden, bitten, child, parent } = opt.pair;
         const caught = b.id === bitten;
+        if (child && b.id !== child && !caught) continue;
+        const other = child
+          ? bodies.find((o) => o.id === (b.id === child ? parent : child))
+          : bodies.find((o) => o.id !== b.id);
         const unseen = hidden && b.id === 2;
         if (caught || unseen) {
           c.save();
@@ -954,13 +972,20 @@ const PondArt = (() => {
           );
           c.restore();
         }
+        if (child && b.id !== child) continue;
         tag(
           v,
           p,
           names(b.id),
-          caught ? "#ffac95" : b.id === 1 ? "#ffefca" : "#abe8ff",
+          caught
+            ? "#ffac95"
+            : child
+              ? palette(b.id)[1]
+              : b.id === 1
+                ? "#ffefca"
+                : "#abe8ff",
           caught ? "#561a19" : "#103540",
-          b.y < other.y || (b.y === other.y && b.id === 1),
+          !other || b.y < other.y || (b.y === other.y && b.id === (child ?? 1)),
           34,
           true,
           v.k < 0.4,

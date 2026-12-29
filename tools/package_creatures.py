@@ -90,6 +90,8 @@ FILES = (
     "docs/pond.js",
     "docs/pond-world.js",
     "docs/pond-lab.js",
+    "docs/pond-family.js",
+    "examples/pond-family.cjs",
     "docs/pond-sight.js",
     "docs/two-swimmers.js",
     "docs/chase-view.js",

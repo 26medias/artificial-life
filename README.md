@@ -194,7 +194,11 @@ The extra arm changes the odds of using the others. [Change the draw](https://26
 
 ## What does a baby inherit?
 
-Meet Pebble, born in [the colony](https://26medias.github.io/artificial-life/colony.html). Here are the parent’s and newborn’s actual readings at birth. Five traits can vary, including sight range and swimming speed.
+[**Meet Pip’s grandchild →**](https://26medias.github.io/artificial-life/vivarium.html?family=Dew) A biter is already charging when Dew hatches. Dew inherits a slightly different swimming speed and **none of the parent’s memories**. Choose **Try a warning**. We give one copy of Dew the parent’s memory of being bitten. Watch the purple baby.
+
+[Try another family.](https://26medias.github.io/artificial-life/vivarium.html?family=Moss&pond=47091) The warning saves the baby, but the parent takes the bite. We saw that trade in [61 of 1,609 families](research/firstborn.md).
+
+**Which parts get passed on?** Here’s Pebble at birth in [a different world, the colony](https://26medias.github.io/artificial-life/colony.html). Five traits can vary, including sight range and swimming speed.
 
 [![At birth Pebble shares the parent’s movement network, can see slightly farther, starts at full health and has no memory of the coral visitor that bit its parent.](results/guide/family.png)](https://26medias.github.io/artificial-life/colony.html)
 

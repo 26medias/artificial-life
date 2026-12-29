@@ -32,7 +32,7 @@ You can [try removing a bite memory yourself](../POND.md). The opening pond is a
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
 | Detours | [Will a beetle walk away from food to eat?](https://26medias.github.io/artificial-life/detour.html) | [Make its usual route too long.](detours.md) Can it turn the other way? |
 | Memory | [Watch Hazel miss a meal.](https://26medias.github.io/artificial-life/again.html) Will the next trip be different? | [Give the same brain a false report of dinner.](return-trips.md) Was the miss responsible? |
-| Inheritance | [What can a newborn avoid before its first injury?](disposition.md) | Compare copies with different inherited connections and no personal memories. |
+| Inheritance | [What can a newborn avoid before its first injury?](disposition.md) | [Follow three generations.](https://26medias.github.io/artificial-life/vivarium.html?family=Dew) What changes if we give a baby one of its parent’s [memories](firstborn.md)? |
 | Evolution | [Can a useful arm shape disappear?](angles.md) | [Let every parent have an equal chance.](https://26medias.github.io/artificial-life/lineage.html?setting=neutral#families) How much can a family grow through luck? |
 | Navigation | [Does another meal mean an animal remembered a place?](tiles.md) | [Move the point of arrival.](sites.md) Can it change course when it needs a different food? |
 
@@ -801,3 +801,9 @@ The same three parts of Pip’s eye see the biter. Move just the blue swimmer an
 Give one animal a warning and a different animal gets bitten. In 8,960 paired chases, warnings spared the newcomer 320 bites overall. The original swimmer took 193 extra bites. One of the seven trained brains accounted for almost the entire increase. Four brains helped the newcomer on average and three made things worse.
 
 [Study](two-swimmers.md) · [Design](two-swimmers-design.md) · [Run both chases](https://26medias.github.io/artificial-life/vivarium.html?chase=12) · [Measurements](../results/two-swimmers/)
+
+## 123 · Would a warning help the first baby in a family?
+
+We waited for a family’s first birth and gave one copy of the baby its parent’s bite memory. In 1,609 families, 962 babies finished the next attack alive and unbitten with the warning, up from 635. In 61 families the bite moved from baby to parent. All seven trained brains helped more babies than they hurt. In our earlier test, where we chose where to place the second swimmer, only four did.
+
+[Study](firstborn.md) · [Design](firstborn-design.md) · [Meet the family](https://26medias.github.io/artificial-life/vivarium.html?family=Dew) · [Measurements](../results/firstborn/)
