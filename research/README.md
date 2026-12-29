@@ -651,7 +651,9 @@ Training on one source per nutrient raised the lower store from 1.19% to 44.13% 
 
 ## 105 · Can a newborn respond to a danger that only its ancestors encountered?
 
-[Experiment design](disposition-design.md)
+In vulnerable newborns the gap in contact with two kinds of ancestral materials was 7.19 points larger with the expressed weights than with a silent copy from the same family. It was 4.50 points larger in fresh worlds. A single encounter during life could reverse the inherited tendency. An arbitrary grouping changed sign in the repeat.
+
+[Study](disposition.md) · [Design](disposition-design.md) · [Control check](disposition-check.md) · [Measurements](../results/disposition/) · [Replication](../results/disposition-check/)
 
 ## 106 · Does an inherited response help a family compete on familiar ground?
 

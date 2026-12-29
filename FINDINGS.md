@@ -268,6 +268,8 @@ These tests isolate different parts of the life cycle. The transfer test uses su
 
 ## From personal memory to inheritance
 
+**Can a newborn distinguish surfaces its ancestors encountered?** After about 100 generations, [inherited connections between light and a memory circuit](research/disposition.md) increased the gap in first contact between safe and harmful materials by 7.19 percentage points compared with an independently mutating silent copy. In fresh worlds it was 4.50 points. Personal experience could reverse the tendency. [Visit a related population](https://26medias.github.io/artificial-life/vivarium.html) and inspect a child's weights and empty records.
+
 The same frozen controller can operate in a spatial habitat with limited local stores, births and deaths. [Changing the body](research/mosaic.md) reveals a failure mode. Momentum can carry an organism past the material it sensed. Moving its receptor tips to the possible landing points more than doubled mean net benefit in the tested body.
 
 [Can selection find a useful placement?](research/inheritance.md) After roughly 19 generations, descendants with inherited receptor traits outperformed founders in fresh worlds with empty memories. The advantage depended on the motor they evolved with. A control that redraws each newborn's traits and a neutral genetic marker help isolate what inheritance contributed.
