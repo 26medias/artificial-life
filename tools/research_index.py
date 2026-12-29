@@ -38,7 +38,7 @@ PATHS = {
     ),
     "routes": (
         "Route memory",
-        (94, 95, 96, 97, 98, 99, 100, 102),
+        (94, 95, 96, 97, 98, 99, 100, 102, 104),
         "Empty one store and see which experiences help a body find food. Then drain both, let it explore and take its learned policy off the grid.",
     ),
     "senses": (
@@ -96,6 +96,7 @@ TOPICS = {
         99,
         100,
         102,
+        104,
     ),
     "Social behavior": (
         14,

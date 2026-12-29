@@ -645,7 +645,9 @@ When the incoming material and a neighboring body never appeared at the same bea
 
 ## 104 · Can the same brain learn to feed without repeating sources?
 
-[Experiment design](homing-design.md)
+Training on one source per nutrient raised the lower store from 1.19% to 44.13% on an open plane. All eleven follow-up pairs improved, including when repeated sources were restored. On the fixed plane, erasing the learned policy’s projections onto recorded displacements reduced its lower store to .006%.
+
+[Study](homing.md) · [Design](homing-design.md) · [Measurements](../results/homing/)
 
 ## 105 · Can a newborn respond to a danger that only its ancestors encountered?
 

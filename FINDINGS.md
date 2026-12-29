@@ -228,6 +228,8 @@ When movement became continuous and subject to small disturbances, all 1,056 ind
 
 [![Three routes on repeated terrain and the same routes after removing duplicate sources](results/tiles/paths.png)](research/tiles.md)
 
+What if a creature [trains with only one of each supply](research/homing.md)? Keeping the same initial weights and number of experiences raised its mean lower store on a fresh open plane from 1.19% to **44.13%**. Every one of the eleven follow-up pairs improved, even on the original repeating ground. In three dimensions the average rose from 0.02% to 13.55%.
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.

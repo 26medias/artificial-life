@@ -74,7 +74,7 @@ Change the movement policy from birth. Erase or reverse only the projections of 
 
 Uniform movement also lost intake. The complete uniform histories agreed in all three branches on every command. On the plane the loss under the intact policy exceeded that under erased directions by **8.77 points** [4.32, 15.99]. In the volume the difference was 1.21 [−0.50, 3.55]. Reversal was especially useful in the volume, where even the restricted branch outperformed the unmodified policy on repeating terrain.
 
-These are whole-history comparisons. A policy that feeds more effectively in the first place has more to lose. Restricting supply changes resource density as well as the value of traveling far. A trajectory can exploit repetition without representing the layout. The [next experiment](homing-design.md) changes supply during training and tests the same starting weights in fresh worlds.
+These are whole-history comparisons. A policy that feeds more effectively in the first place has more to lose. Restricting supply changes resource density as well as the value of traveling far. A trajectory can exploit repetition without representing the layout. The [next experiment](homing.md) changes supply during training and tests the same starting weights in fresh worlds.
 
 ## Reproduce
 
