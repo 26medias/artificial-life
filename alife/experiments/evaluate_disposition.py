@@ -29,6 +29,7 @@ def trial(
     policies=d.n.POLICIES,
     root=d.n.r.ROOT,
     design=d.DESIGN,
+    seed_offset=0,
     repeats=assay.REPEATS,
     batch_size=BATCH,
     device="cpu",
@@ -43,10 +44,10 @@ def trial(
     path = out / source.name
     if source.resolve() == path.resolve():
         raise ValueError("Save newborn tests separately from the population records")
-    cfg = d.settings(policy, regime, design, policies, root)
+    cfg = d.settings(policy, regime, design, policies, root, seed_offset=seed_offset)
     raw, history = d.read(source, cfg, design)
     scene = assay.probe.arena(d.n.r.SCENE)
-    seed = policy + 70500
+    seed = policy + 70500 + seed_offset
     settings = {
         "population": cfg,
         "source": hashlib.sha256(source.read_bytes()).hexdigest(),

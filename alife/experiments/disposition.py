@@ -31,13 +31,15 @@ def condition(regime, design=DESIGN):
     return Census(cfg, h.LAW, design.founders, design.capacity)
 
 
-def settings(policy, regime, design, policies, root):
+def settings(policy, regime, design, policies, root, *, seed_offset=0):
     if policy not in SEEDS:
         raise ValueError("Unknown policy")
     census = condition(regime, design)
     trait = genome().traits["connections"]
     return {
-        **n.settings(policy, policy + 60500, census.scene, design, policies, root),
+        **n.settings(
+            policy, policy + 60500 + seed_offset, census.scene, design, policies, root
+        ),
         "regime": regime,
         "links": {**asdict(trait), "shape": list(trait.shape)},
         "expressed": "connections",
@@ -81,6 +83,7 @@ def trial(
     policies=n.POLICIES,
     root=n.r.ROOT,
     design=DESIGN,
+    seed_offset=0,
     device="cpu",
     capture=0,
     resume=False,
@@ -90,7 +93,7 @@ def trial(
     if sum((resume, audit, reproduce)) > 1:
         raise ValueError("Select one archive operation")
     started = monotonic()
-    cfg = settings(policy, regime, design, policies, root)
+    cfg = settings(policy, regime, design, policies, root, seed_offset=seed_offset)
     census = condition(regime, design)
     path = out / f"{regime}-{policy}.json.gz"
     reuse = audit or reproduce or (resume and path.exists())
