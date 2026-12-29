@@ -4,43 +4,55 @@
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Artificial Life · Conditioning lab</title>
+    <title>Clover’s first bite · Artificial Life</title>
+    <meta
+      name="description"
+      content="Give a trained creature the memory of a bite and watch the next chase. Block recall, bring a harmless visitor or give the pursuer a head start in speed."
+    />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="visitors.css" />
+    <script defer src="pond-art.js"></script>
+    <script defer src="encounter.js"></script>
+    <script defer src="visitor-view.js"></script>
+    <script defer src="conditioning-scene.js"></script>
   </head>
   <body>
     <header>
       <div class="wrap nav">
-        <div class="brand">
-          <svg viewBox="0 0 40 40" width="32" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="3">
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(-45 20 20)"
-              />
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(45 20 20)"
-              />
-            </g>
-            <circle cx="20" cy="20" r="4" fill="currentColor" /></svg
-          >Artificial Life
-        </div>
-        <a href="colony.html">← Living colony</a>
+        <a href="index.html" class="brand"
+          ><img src="mark.svg" width="32" height="32" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Main">
+          <a href="reversal.html">Switch danger</a
+          ><a href="index.html#experiments">Experiments</a
+          ><a href="glossary.html">Glossary</a>
+        </nav>
       </div>
     </header>
-    <main inert class="wrap">
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Can one bite <em>change a life?</em></h1>
+          <p>
+            Clover finds a meal. A coral visitor is closing in. Watch the first
+            bite, then decide what Clover gets to remember.
+          </p>
+        </div>
+        <a href="#measurements">Inspect the brain ↓</a>
+      </div>
+    </article>
+    <main id="measurements" inert class="wrap">
       <div class="eyebrow">
         Experiment 01 &nbsp; / &nbsp; Associative memory
       </div>
-      <h1>One bite later</h1>
+      <h2 class="ec-measure-title">Replay the whole encounter</h2>
       <p>
-        Can a forager learn which visitor to avoid after a single encounter?
+        The chase above stops at the first touch or after 32 steps. Here you can
+        follow every step. Drag the time bar to see when the recalled color
+        matches, then watch how two signals called alarm and stress build up and
+        fade. Try changing the brain or the speed.
       </p>
       <div class="grid">
         <section class="viewer">
@@ -124,15 +136,20 @@
       <section class="collection">
         <h2>Compare trained policies</h2>
         <p>
-          Pick a training run to replay this world with a different brain. Each
-          row uses the same five random seeds. The default example is seed 2
-          with an injury cost of 4.
+          Each button loads a separately trained brain. The number is a
+          <a href="glossary.html#seed">seed</a> used to start training. Losing
+          four points for a bite gave Clover a stronger incentive to escape than
+          losing two. The last row also faced visitors of different speeds. The
+          illustrated example uses the second brain on the first row.
         </p>
         <div id="runs"></div>
         <p id="stats"></p>
       </section>
       <footer>
-        Local inference · PPO policy <span>32 steps per encounter</span>
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/METHODS.md"
+          >How this experiment works ↗</a
+        ><a href="reversal.html">What if blue starts biting? →</a>
       </footer>
     </main>
     <script src="scores.js"></script>

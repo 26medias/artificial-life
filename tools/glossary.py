@@ -9,6 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def anchor(label):
+    return re.sub("[^a-z0-9]+", "-", label.lower()).strip("-")
+
+
 def build(root=ROOT):
     text = (root / "GLOSSARY.md").read_text()
     links, sections = [], []
@@ -17,10 +21,10 @@ def build(root=ROOT):
         definitions = re.findall(r"^\| ([^|]+) \| ([^|]+) \|$", body, re.M)[2:]
         if not definitions:
             continue
-        fragment = re.sub("[^a-z0-9]+", "-", title.lower())
+        fragment = anchor(title)
         links.append(f'<a href="#{fragment}">{escape(title)}</a>')
         items = "\n".join(
-            f"  <div><dt>{escape(term)}</dt><dd>{escape(meaning)}</dd></div>"
+            f'  <div id="{anchor(term)}"><dt>{escape(term)}</dt><dd>{escape(meaning)}</dd></div>'
             for term, meaning in definitions
         )
         sections.append(
@@ -43,6 +47,9 @@ def build(root=ROOT):
         )
         if count != 1:
             raise ValueError(f"Expected one {key} block")
+    ids = re.findall(r' id="([^"]*)"', page)
+    if "" in ids or len(ids) != len(set(ids)):
+        raise ValueError("Glossary links must have unique names")
     return page
 
 

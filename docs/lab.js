@@ -248,5 +248,21 @@ for (const [group, title] of [
 }
 set("id", "cost4 / 2");
 select(0);
+play(false);
+// Prepare the same second visit for a reader who continues to the inspector.
+// Free exploration below stays independent until another story is chosen.
+function inspectVisit({ mode = "full", hue = 1, speed = 0.052 }) {
+  scenario = { danger: 1 };
+  weights = policies.cost4.seed2;
+  report = scores.cost4.seed2;
+  set("id", "cost4 / 2");
+  $("runs")
+    .querySelectorAll("button")
+    .forEach((btn, i) => btn.setAttribute("aria-pressed", i === 1));
+  $("mode").value = mode;
+  $("pace").value = String(speed / 0.052);
+  select(hue === 1 ? 1 : 2);
+  play(false);
+}
 requestAnimationFrame(loop);
 document.querySelector("main").inert = false;

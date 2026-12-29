@@ -187,15 +187,13 @@ const Encounter = (() => {
     select,
     finish,
     settle = 0.55,
+    repeatFrom = 0,
   }) {
     const root = document.querySelector(".encounter");
     if (!root) return;
     const main = document.querySelector("main");
     main.classList.add("ec-detail");
-    const anchor = document.createElement("div");
-    anchor.id = "measurements";
-    anchor.tabIndex = -1;
-    main.before(anchor);
+    main.tabIndex = -1;
     root.insertAdjacentHTML(
       "beforeend",
       `
@@ -328,7 +326,7 @@ const Encounter = (() => {
       buttons.forEach((b) =>
         b.setAttribute("aria-pressed", b.dataset.setting === id),
       );
-      time = user && reduced.matches ? duration : 0;
+      time = user ? (reduced.matches ? duration : repeatFrom) : 0;
       if (ready) select?.(id, user);
       paint();
       play(ready && !reduced.matches);

@@ -55,138 +55,138 @@
           <!-- entries -->
 <section id="worlds-and-bodies"><h2>Worlds and bodies</h2>
 <dl>
-  <div><dt>Organism or agent</dt><dd>One simulated individual, such as Pip. An NPC is a character in a game controlled by the computer.</dd></div>
-  <div><dt>Habitat or environment</dt><dd>The shared world and the physical rules for what happens there. The pond decides when two bodies touch.</dd></div>
-  <div><dt>Body or morphology</dt><dd>The physical form and abilities of an organism. A rooted body can take in food without moving. A swimmer can turn, but only so fast.</dd></div>
-  <div><dt>Motor or actuator</dt><dd>The part that turns a command into a physical action. A body can keep moving forward for a moment even after its brain asks it to turn.</dd></div>
-  <div><dt>Physiology</dt><dd>Rules for the changes inside a living body. For example, motion costs energy and injuries reduce health.</dd></div>
-  <div><dt>Reserve, store or stock</dt><dd>An amount available to use. A swimmer can store energy. A food patch holds a stock that several swimmers can deplete.</dd></div>
-  <div><dt>Integrity</dt><dd>Health. A vulnerable creature has little health left and may die from one more injury.</dd></div>
-  <div><dt>Intake and replenishment</dt><dd>Intake is what an animal takes in. Replenishment is what the world puts back. Eating twice as fast as a patch refills can exhaust it.</dd></div>
-  <div><dt>Inlet, port or valve</dt><dd>A part of a body through which material can enter. A stationary feeder can open the valve facing the most promising patch.</dd></div>
-  <div><dt>Pump</dt><dd>A way to transfer energy between two bodies in contact. Some animals can decide whether to give, take or do nothing.</dd></div>
-  <div><dt>Forager</dt><dd>A creature that moves around to find something it can consume.</dd></div>
-  <div><dt>Visitor</dt><dd>A body controlled from outside the creature, sometimes by you. It can be visible, feed on contact or hurt on contact.</dd></div>
-  <div><dt>Surface or material</dt><dd>A physical object or its covering. The same kind of light can come from a meal in one world and a hazard in another.</dd></div>
-  <div><dt>Tick, step or frame</dt><dd>A tick is one simulation update. A sensory frame is one observation. A screen can draw extra frames between decisions to make motion smooth.</dd></div>
-  <div><dt>Periodic world or torus</dt><dd>Leaving one edge brings you back through the opposite edge. A long straight trip can bring you to your starting point.</dd></div>
-  <div><dt>Site, patch or tile</dt><dd>A place, an area with a resource, or one copy of a repeating pattern. Reaching equivalent food can be easier than returning to the original site.</dd></div>
-  <div><dt>Field, deposit and diffusion</dt><dd>A field has a value at each location. Depositing scent increases the value at one spot. Diffusion spreads it to nearby spots over time.</dd></div>
-  <div><dt>Heading and displacement</dt><dd>A heading is the way you face. Displacement is the straight line from where you started to where you finished. A lap around a pond involves a lot of movement but zero total displacement.</dd></div>
-  <div><dt>Inertia and turn limit</dt><dd>Inertia carries a moving animal forward. A turn limit sets how sharply it can change direction in one step. Both can make a last-second dodge too late.</dd></div>
-  <div><dt>Graph</dt><dd>A world made of places and connections. A creature can choose a neighboring place without knowing its compass direction.</dd></div>
-  <div><dt>Swept contact</dt><dd>Check the full paths of two moving bodies between decisions. They might cross even if they’re apart at both ends of the step.</dd></div>
+  <div id="organism-or-agent"><dt>Organism or agent</dt><dd>One simulated individual, such as Pip. An NPC is a character in a game controlled by the computer.</dd></div>
+  <div id="habitat-or-environment"><dt>Habitat or environment</dt><dd>The shared world and the physical rules for what happens there. The pond decides when two bodies touch.</dd></div>
+  <div id="body-or-morphology"><dt>Body or morphology</dt><dd>The physical form and abilities of an organism. A rooted body can take in food without moving. A swimmer can turn, but only so fast.</dd></div>
+  <div id="motor-or-actuator"><dt>Motor or actuator</dt><dd>The part that turns a command into a physical action. A body can keep moving forward for a moment even after its brain asks it to turn.</dd></div>
+  <div id="physiology"><dt>Physiology</dt><dd>Rules for the changes inside a living body. For example, motion costs energy and injuries reduce health.</dd></div>
+  <div id="reserve-store-or-stock"><dt>Reserve, store or stock</dt><dd>An amount available to use. A swimmer can store energy. A food patch holds a stock that several swimmers can deplete.</dd></div>
+  <div id="integrity"><dt>Integrity</dt><dd>Health. A vulnerable creature has little health left and may die from one more injury.</dd></div>
+  <div id="intake-and-replenishment"><dt>Intake and replenishment</dt><dd>Intake is what an animal takes in. Replenishment is what the world puts back. Eating twice as fast as a patch refills can exhaust it.</dd></div>
+  <div id="inlet-port-or-valve"><dt>Inlet, port or valve</dt><dd>A part of a body through which material can enter. A stationary feeder can open the valve facing the most promising patch.</dd></div>
+  <div id="pump"><dt>Pump</dt><dd>A way to transfer energy between two bodies in contact. Some animals can decide whether to give, take or do nothing.</dd></div>
+  <div id="forager"><dt>Forager</dt><dd>A creature that moves around to find something it can consume.</dd></div>
+  <div id="visitor"><dt>Visitor</dt><dd>A body controlled from outside the creature, sometimes by you. It can be visible, feed on contact or hurt on contact.</dd></div>
+  <div id="surface-or-material"><dt>Surface or material</dt><dd>A physical object or its covering. The same kind of light can come from a meal in one world and a hazard in another.</dd></div>
+  <div id="tick-step-or-frame"><dt>Tick, step or frame</dt><dd>A tick is one simulation update. A sensory frame is one observation. A screen can draw extra frames between decisions to make motion smooth.</dd></div>
+  <div id="periodic-world-or-torus"><dt>Periodic world or torus</dt><dd>Leaving one edge brings you back through the opposite edge. A long straight trip can bring you to your starting point.</dd></div>
+  <div id="site-patch-or-tile"><dt>Site, patch or tile</dt><dd>A place, an area with a resource, or one copy of a repeating pattern. Reaching equivalent food can be easier than returning to the original site.</dd></div>
+  <div id="field-deposit-and-diffusion"><dt>Field, deposit and diffusion</dt><dd>A field has a value at each location. Depositing scent increases the value at one spot. Diffusion spreads it to nearby spots over time.</dd></div>
+  <div id="heading-and-displacement"><dt>Heading and displacement</dt><dd>A heading is the way you face. Displacement is the straight line from where you started to where you finished. A lap around a pond involves a lot of movement but zero total displacement.</dd></div>
+  <div id="inertia-and-turn-limit"><dt>Inertia and turn limit</dt><dd>Inertia carries a moving animal forward. A turn limit sets how sharply it can change direction in one step. Both can make a last-second dodge too late.</dd></div>
+  <div id="graph"><dt>Graph</dt><dd>A world made of places and connections. A creature can choose a neighboring place without knowing its compass direction.</dd></div>
+  <div id="swept-contact"><dt>Swept contact</dt><dd>Check the full paths of two moving bodies between decisions. They might cross even if they’re apart at both ends of the step.</dd></div>
 </dl></section>
 <section id="senses"><h2>Senses</h2>
 <dl>
-  <div><dt>Sensor, receptor or probe</dt><dd>A device on the body that measures something nearby, such as light, smell or pressure. A probe can also mean a test of what a brain has learned.</dd></div>
-  <div><dt>Observation</dt><dd>The measurements available to one creature at a decision. Two animals in the same world can have different observations.</dd></div>
-  <div><dt>Channel or band</dt><dd>One number in a reading. An eye with six bands measures six parts of the light in each direction.</dd></div>
-  <div><dt>Spectrum or signature</dt><dd>A pattern of readings that can help a creature recognize a surface. The colors we draw on screen are for the viewer.</dd></div>
-  <div><dt>Ray, bearing or retina</dt><dd>A ray samples a direction. A bearing describes that direction. The retina collects the readings from all directions into one image.</dd></div>
-  <div><dt>Occlusion</dt><dd>A nearby object blocks the view of something behind it.</dd></div>
-  <div><dt>Cue</dt><dd>Something observable that can predict an outcome. The smell of a recently visited patch might be a cue.</dd></div>
-  <div><dt>Encoder, embedding and decoder</dt><dd>An encoder converts a large set of readings into a smaller description called an embedding. A decoder tries to reconstruct the readings. A small reconstruction error can still hide a missed threat.</dd></div>
-  <div><dt>Attention</dt><dd>A way to give some parts of an observation more weight than others. A high weight alone doesn’t prove what caused the action.</dd></div>
-  <div><dt>Looming</dt><dd>A growing image, as when a large moving object comes closer. A growing image can also pass by without touching.</dd></div>
-  <div><dt>Odometry</dt><dd>Estimating movement from the body’s own measurements. Counting steps since a meal gives a rough idea of how far back it lies. Errors can build up.</dd></div>
-  <div><dt>Projection</dt><dd>How much of a movement points along a particular direction. If home is north, a step east makes no northward progress. A step south gives a negative projection.</dd></div>
-  <div><dt>Sensory code or latent feature</dt><dd>A number or pattern produced from a reading. It can carry useful information even if no single number has an obvious meaning to a human.</dd></div>
-  <div><dt>PCA</dt><dd>Principal component analysis. A method for compressing readings by keeping the directions of greatest variation. We can compare a learned encoder with this simpler method.</dd></div>
-  <div><dt>Privileged information</dt><dd>Something the simulator knows that a particular body could not measure. Telling Pip “this is a predator” before any experience would give away part of the task.</dd></div>
+  <div id="sensor-receptor-or-probe"><dt>Sensor, receptor or probe</dt><dd>A device on the body that measures something nearby, such as light, smell or pressure. A probe can also mean a test of what a brain has learned.</dd></div>
+  <div id="observation"><dt>Observation</dt><dd>The measurements available to one creature at a decision. Two animals in the same world can have different observations.</dd></div>
+  <div id="channel-or-band"><dt>Channel or band</dt><dd>One number in a reading. An eye with six bands measures six parts of the light in each direction.</dd></div>
+  <div id="spectrum-or-signature"><dt>Spectrum or signature</dt><dd>A pattern of readings that can help a creature recognize a surface. The colors we draw on screen are for the viewer.</dd></div>
+  <div id="ray-bearing-or-retina"><dt>Ray, bearing or retina</dt><dd>A ray samples a direction. A bearing describes that direction. The retina collects the readings from all directions into one image.</dd></div>
+  <div id="occlusion"><dt>Occlusion</dt><dd>A nearby object blocks the view of something behind it.</dd></div>
+  <div id="cue"><dt>Cue</dt><dd>Something observable that can predict an outcome. The smell of a recently visited patch might be a cue.</dd></div>
+  <div id="encoder-embedding-and-decoder"><dt>Encoder, embedding and decoder</dt><dd>An encoder converts a large set of readings into a smaller description called an embedding. A decoder tries to reconstruct the readings. A small reconstruction error can still hide a missed threat.</dd></div>
+  <div id="attention"><dt>Attention</dt><dd>A way to give some parts of an observation more weight than others. A high weight alone doesn’t prove what caused the action.</dd></div>
+  <div id="looming"><dt>Looming</dt><dd>A growing image, as when a large moving object comes closer. A growing image can also pass by without touching.</dd></div>
+  <div id="odometry"><dt>Odometry</dt><dd>Estimating movement from the body’s own measurements. Counting steps since a meal gives a rough idea of how far back it lies. Errors can build up.</dd></div>
+  <div id="projection"><dt>Projection</dt><dd>How much of a movement points along a particular direction. If home is north, a step east makes no northward progress. A step south gives a negative projection.</dd></div>
+  <div id="sensory-code-or-latent-feature"><dt>Sensory code or latent feature</dt><dd>A number or pattern produced from a reading. It can carry useful information even if no single number has an obvious meaning to a human.</dd></div>
+  <div id="pca"><dt>PCA</dt><dd>Principal component analysis. A method for compressing readings by keeping the directions of greatest variation. We can compare a learned encoder with this simpler method.</dd></div>
+  <div id="privileged-information"><dt>Privileged information</dt><dd>Something the simulator knows that a particular body could not measure. Telling Pip “this is a predator” before any experience would give away part of the task.</dd></div>
 </dl></section>
 <section id="brains-and-memory"><h2>Brains and memory</h2>
 <dl>
-  <div><dt>Controller or brain</dt><dd>The mechanism that turns observations and private state into actions. A controller can use programmed rules, a trained network or both.</dd></div>
-  <div><dt>Neural network</dt><dd>A collection of simple calculations connected by adjustable numbers. Training changes those numbers to produce different outputs.</dd></div>
-  <div><dt>Weight or parameter</dt><dd>A number that controls how strongly one part of a network affects another.</dd></div>
-  <div><dt>Policy</dt><dd>How the controller chooses an action given what it senses and remembers. It may give several actions different chances of being chosen.</dd></div>
-  <div><dt>Private state</dt><dd>Everything one individual carries forward from its own experience. Two creatures can share identical network weights and have different private states.</dd></div>
-  <div><dt>Recurrent</dt><dd>A calculation uses some of its own earlier output. What a creature saw a moment ago can affect what it does now.</dd></div>
-  <div><dt>Feedforward network</dt><dd>A network without its own loop back from earlier decisions. It can still see earlier events if we give it a stack of recent images or a separate memory.</dd></div>
-  <div><dt>Gate or selector</dt><dd>A mechanism that controls how much a signal matters or which skill to use. If two steering systems disagree, a gate can give more weight to one of them.</dd></div>
-  <div><dt>GRU</dt><dd>A gated recurrent unit. This type of network learns which parts of its internal state to replace and which to keep when a new observation arrives.</dd></div>
-  <div><dt>Synapse or connection</dt><dd>A link carrying a signal between units of a network. In one experiment an animal changes 54 such links as it learns which smells go with which sights.</dd></div>
-  <div><dt>Contact or episodic memory</dt><dd>A stored experience. Pip stores a pattern of light together with the food or injury that followed touch. Other studies store paths or events.</dd></div>
-  <div><dt>Key, slot and capacity</dt><dd>A key is what you look up, a slot holds one record, and capacity is how many records fit. Some reports use “slot” for a space occupied by a living body in the simulator.</dd></div>
-  <div><dt>Recall or retrieval</dt><dd>Using a current observation to look up a past experience. Turning recall off can leave the stored records intact.</dd></div>
-  <div><dt>Regulator, gland or endocrine system</dt><dd>A mechanism that changes internal signals, loosely inspired by hormones. Some experiments train a small network to control those changes.</dd></div>
-  <div><dt>Concentration, decay and retention</dt><dd>A concentration measures how much signal is present. A signal that loses 1% per step has 99% retention in the absence of new input.</dd></div>
-  <div><dt>Secretion, saturation and inhibition</dt><dd>Secretion adds signal. Saturation limits how high it goes. Inhibition lets another signal reduce it. These rules can shape how long a reaction lasts.</dd></div>
-  <div><dt>Planner</dt><dd>A way to look ahead by following possible actions through a model. In the route experiments we wrote the search procedure. Each creature fills in its own records of where its actions led.</dd></div>
-  <div><dt>Alarm or fear-like behavior</dt><dd>A name for a measured signal or behavior, such as increased avoidance after harm. The measurement cannot establish that the creature feels fear.</dd></div>
-  <div><dt>Hybrid or modular brain</dt><dd>A brain with several cooperating parts. A shared trained network can use memories that only one creature has formed.</dd></div>
+  <div id="controller-or-brain"><dt>Controller or brain</dt><dd>The mechanism that turns observations and private state into actions. A controller can use programmed rules, a trained network or both.</dd></div>
+  <div id="neural-network"><dt>Neural network</dt><dd>A collection of simple calculations connected by adjustable numbers. Training changes those numbers to produce different outputs.</dd></div>
+  <div id="weight-or-parameter"><dt>Weight or parameter</dt><dd>A number that controls how strongly one part of a network affects another.</dd></div>
+  <div id="policy"><dt>Policy</dt><dd>How the controller chooses an action given what it senses and remembers. It may give several actions different chances of being chosen.</dd></div>
+  <div id="private-state"><dt>Private state</dt><dd>Everything one individual carries forward from its own experience. Two creatures can share identical network weights and have different private states.</dd></div>
+  <div id="recurrent"><dt>Recurrent</dt><dd>A calculation uses some of its own earlier output. What a creature saw a moment ago can affect what it does now.</dd></div>
+  <div id="feedforward-network"><dt>Feedforward network</dt><dd>A network without its own loop back from earlier decisions. It can still see earlier events if we give it a stack of recent images or a separate memory.</dd></div>
+  <div id="gate-or-selector"><dt>Gate or selector</dt><dd>A mechanism that controls how much a signal matters or which skill to use. If two steering systems disagree, a gate can give more weight to one of them.</dd></div>
+  <div id="gru"><dt>GRU</dt><dd>A gated recurrent unit. This type of network learns which parts of its internal state to replace and which to keep when a new observation arrives.</dd></div>
+  <div id="synapse-or-connection"><dt>Synapse or connection</dt><dd>A link carrying a signal between units of a network. In one experiment an animal changes 54 such links as it learns which smells go with which sights.</dd></div>
+  <div id="contact-or-episodic-memory"><dt>Contact or episodic memory</dt><dd>A stored experience. Pip stores a pattern of light together with the food or injury that followed touch. Other studies store paths or events.</dd></div>
+  <div id="key-slot-and-capacity"><dt>Key, slot and capacity</dt><dd>A key is what you look up, a slot holds one record, and capacity is how many records fit. Some reports use “slot” for a space occupied by a living body in the simulator.</dd></div>
+  <div id="recall-or-retrieval"><dt>Recall or retrieval</dt><dd>Using a current observation to look up a past experience. Turning recall off can leave the stored records intact.</dd></div>
+  <div id="regulator-gland-or-endocrine-system"><dt>Regulator, gland or endocrine system</dt><dd>A mechanism that changes internal signals, loosely inspired by hormones. Some experiments train a small network to control those changes.</dd></div>
+  <div id="concentration-decay-and-retention"><dt>Concentration, decay and retention</dt><dd>A concentration measures how much signal is present. A signal that loses 1% per step has 99% retention in the absence of new input.</dd></div>
+  <div id="secretion-saturation-and-inhibition"><dt>Secretion, saturation and inhibition</dt><dd>Secretion adds signal. Saturation limits how high it goes. Inhibition lets another signal reduce it. These rules can shape how long a reaction lasts.</dd></div>
+  <div id="planner"><dt>Planner</dt><dd>A way to look ahead by following possible actions through a model. In the route experiments we wrote the search procedure. Each creature fills in its own records of where its actions led.</dd></div>
+  <div id="alarm-or-fear-like-behavior"><dt>Alarm or fear-like behavior</dt><dd>A name for a measured signal or behavior, such as increased avoidance after harm. The measurement cannot establish that the creature feels fear.</dd></div>
+  <div id="hybrid-or-modular-brain"><dt>Hybrid or modular brain</dt><dd>A brain with several cooperating parts. A shared trained network can use memories that only one creature has formed.</dd></div>
 </dl></section>
 <section id="learning"><h2>Learning</h2>
 <dl>
-  <div><dt>Training</dt><dd>Repeated experience used to change a model. Pip’s shared brain trained in earlier worlds before you opened the pond.</dd></div>
-  <div><dt>Frozen policy</dt><dd>Network weights stay fixed during a test. Private memories and other internal state can still change.</dd></div>
-  <div><dt>Conditioning</dt><dd>A response changes after a cue is linked to a consequence. A new color can become a warning after one bite.</dd></div>
-  <div><dt>Reinforcement learning or RL</dt><dd>Learning from the consequences of actions. A creature might learn which movements help it stay alive without receiving a correct direction at each step.</dd></div>
-  <div><dt>PPO</dt><dd>Proximal policy optimization. A reinforcement learning method that limits the incentive to make a very large change to an action’s probability in one round of training.</dd></div>
-  <div><dt>Reward and return</dt><dd>Reward is feedback from a step. In reinforcement learning, return is the combined reward over time. In navigation reports a “return” often means a physical trip back to a site.</dd></div>
-  <div><dt>Actor and critic</dt><dd>The actor proposes actions. The critic estimates how well things are likely to go, helping the actor learn from unexpectedly good or bad outcomes.</dd></div>
-  <div><dt>Credit assignment</dt><dd>Deciding which earlier choices deserve credit or blame for an outcome that arrives later.</dd></div>
-  <div><dt>Plasticity or lifetime learning</dt><dd>One individual changes as it gains experience. Some experiments store new events. Others change the individual’s own neural weights.</dd></div>
-  <div><dt>Exploration</dt><dd>Trying something uncertain, such as a route the creature rarely takes. It can reveal new food but cost a meal in the meantime.</dd></div>
-  <div><dt>Learning rate</dt><dd>How strongly a new experience changes a weight. A high rate can help after a sudden change and make learning too sensitive to one lucky meal.</dd></div>
-  <div><dt>Loss and gradient</dt><dd>A loss measures the error a model is trained to reduce. A gradient describes how changing each weight a little would change the loss. A training algorithm uses it to adjust the network.</dd></div>
-  <div><dt>Log loss</dt><dd>A penalty for a probability forecast. A confident wrong prediction costs much more than a hesitant wrong one. Lower is better.</dd></div>
-  <div><dt>Softmax</dt><dd>A way to turn scores into probabilities that add up to one. The highest-scoring action need not happen every time.</dd></div>
-  <div><dt>Reversal</dt><dd>A familiar relationship changes. A source stops being safe or a steering command starts turning the opposite way.</dd></div>
-  <div><dt>Transfer</dt><dd>Use a learned ability under different conditions. A swimmer trained with one eye might get a new eye or a different body.</dd></div>
+  <div id="training"><dt>Training</dt><dd>Repeated experience used to change a model. Pip’s shared brain trained in earlier worlds before you opened the pond.</dd></div>
+  <div id="frozen-policy"><dt>Frozen policy</dt><dd>Network weights stay fixed during a test. Private memories and other internal state can still change.</dd></div>
+  <div id="conditioning"><dt>Conditioning</dt><dd>A response changes after a cue is linked to a consequence. A new color can become a warning after one bite.</dd></div>
+  <div id="reinforcement-learning-or-rl"><dt>Reinforcement learning or RL</dt><dd>Learning from the consequences of actions. A creature might learn which movements help it stay alive without receiving a correct direction at each step.</dd></div>
+  <div id="ppo"><dt>PPO</dt><dd>Proximal policy optimization. A reinforcement learning method that limits the incentive to make a very large change to an action’s probability in one round of training.</dd></div>
+  <div id="reward-and-return"><dt>Reward and return</dt><dd>Reward is feedback from a step. In reinforcement learning, return is the combined reward over time. In navigation reports a “return” often means a physical trip back to a site.</dd></div>
+  <div id="actor-and-critic"><dt>Actor and critic</dt><dd>The actor proposes actions. The critic estimates how well things are likely to go, helping the actor learn from unexpectedly good or bad outcomes.</dd></div>
+  <div id="credit-assignment"><dt>Credit assignment</dt><dd>Deciding which earlier choices deserve credit or blame for an outcome that arrives later.</dd></div>
+  <div id="plasticity-or-lifetime-learning"><dt>Plasticity or lifetime learning</dt><dd>One individual changes as it gains experience. Some experiments store new events. Others change the individual’s own neural weights.</dd></div>
+  <div id="exploration"><dt>Exploration</dt><dd>Trying something uncertain, such as a route the creature rarely takes. It can reveal new food but cost a meal in the meantime.</dd></div>
+  <div id="learning-rate"><dt>Learning rate</dt><dd>How strongly a new experience changes a weight. A high rate can help after a sudden change and make learning too sensitive to one lucky meal.</dd></div>
+  <div id="loss-and-gradient"><dt>Loss and gradient</dt><dd>A loss measures the error a model is trained to reduce. A gradient describes how changing each weight a little would change the loss. A training algorithm uses it to adjust the network.</dd></div>
+  <div id="log-loss"><dt>Log loss</dt><dd>A penalty for a probability forecast. A confident wrong prediction costs much more than a hesitant wrong one. Lower is better.</dd></div>
+  <div id="softmax"><dt>Softmax</dt><dd>A way to turn scores into probabilities that add up to one. The highest-scoring action need not happen every time.</dd></div>
+  <div id="reversal"><dt>Reversal</dt><dd>A familiar relationship changes. A source stops being safe or a steering command starts turning the opposite way.</dd></div>
+  <div id="transfer"><dt>Transfer</dt><dd>Use a learned ability under different conditions. A swimmer trained with one eye might get a new eye or a different body.</dd></div>
 </dl></section>
 <section id="evolution"><h2>Evolution</h2>
 <dl>
-  <div><dt>Founder, lineage and generation</dt><dd>A founder starts a family. Its descendants form a lineage. Generation counts parent-to-child links from the founder.</dd></div>
-  <div><dt>Genome, gene and trait</dt><dd>A genome is a set of inheritable values. A gene is one part of that set. A trait is a resulting property, such as turn speed.</dd></div>
-  <div><dt>Mutation</dt><dd>A change to an inherited value at birth. A child can turn a little faster or slower than its parent.</dd></div>
-  <div><dt>Selection</dt><dd>Individuals leave different numbers of surviving children. If that depends on an inherited trait, the trait can become more or less common.</dd></div>
-  <div><dt>Group selection or population search</dt><dd>In some studies we copy a candidate brain into an entire group, score the group and keep variants of successful brains for another round. This differs from letting individual parents reproduce inside one world.</dd></div>
-  <div><dt>Selection pressure</dt><dd>A condition that changes which variants are more likely to persist. A hunter might favor avoidance, speed or something we didn’t anticipate.</dd></div>
-  <div><dt>Expressed or silent</dt><dd>An expressed gene can affect the body or behavior. We can let a silent copy pass to children and mutate while blocking its effect.</dd></div>
-  <div><dt>Common garden</dt><dd>Give descendants from different worlds the same fresh surroundings. This helps separate what they inherited from the conditions their ancestors happened to live in.</dd></div>
-  <div><dt>Time lived or resident steps</dt><dd>Add up the steps alive across individuals. Two animals alive for five steps each contribute ten. A family can gain share by having more children, living longer or both.</dd></div>
-  <div><dt>Occupancy and persistence</dt><dd>A world is occupied when at least one individual is alive. A population can persist even after all its original members have died.</dd></div>
-  <div><dt>Drift and neutral marker</dt><dd>Chance alone can make a family common. A neutral marker is inherited but has no effect on behavior, so it helps estimate how much change chance can produce.</dd></div>
-  <div><dt>Emergence</dt><dd>A larger pattern arises from interactions among simpler parts. Before calling a flock an example, check whether the code or reward explicitly asks neighbors to line up.</dd></div>
-  <div><dt>Alignment, cohesion and flocking</dt><dd>Alignment means moving in similar directions. Cohesion means staying close. The flocking studies check both together and also count time alive.</dd></div>
-  <div><dt>Polarization and translation</dt><dd>Polarization measures agreement in direction from zero to one. Translation asks whether a group keeps going somewhere over time. Neighbors circling together might agree at each instant yet travel very little overall.</dd></div>
+  <div id="founder-lineage-and-generation"><dt>Founder, lineage and generation</dt><dd>A founder starts a family. Its descendants form a lineage. Generation counts parent-to-child links from the founder.</dd></div>
+  <div id="genome-gene-and-trait"><dt>Genome, gene and trait</dt><dd>A genome is a set of inheritable values. A gene is one part of that set. A trait is a resulting property, such as turn speed.</dd></div>
+  <div id="mutation"><dt>Mutation</dt><dd>A change to an inherited value at birth. A child can turn a little faster or slower than its parent.</dd></div>
+  <div id="selection"><dt>Selection</dt><dd>Individuals leave different numbers of surviving children. If that depends on an inherited trait, the trait can become more or less common.</dd></div>
+  <div id="group-selection-or-population-search"><dt>Group selection or population search</dt><dd>In some studies we copy a candidate brain into an entire group, score the group and keep variants of successful brains for another round. This differs from letting individual parents reproduce inside one world.</dd></div>
+  <div id="selection-pressure"><dt>Selection pressure</dt><dd>A condition that changes which variants are more likely to persist. A hunter might favor avoidance, speed or something we didn’t anticipate.</dd></div>
+  <div id="expressed-or-silent"><dt>Expressed or silent</dt><dd>An expressed gene can affect the body or behavior. We can let a silent copy pass to children and mutate while blocking its effect.</dd></div>
+  <div id="common-garden"><dt>Common garden</dt><dd>Give descendants from different worlds the same fresh surroundings. This helps separate what they inherited from the conditions their ancestors happened to live in.</dd></div>
+  <div id="time-lived-or-resident-steps"><dt>Time lived or resident steps</dt><dd>Add up the steps alive across individuals. Two animals alive for five steps each contribute ten. A family can gain share by having more children, living longer or both.</dd></div>
+  <div id="occupancy-and-persistence"><dt>Occupancy and persistence</dt><dd>A world is occupied when at least one individual is alive. A population can persist even after all its original members have died.</dd></div>
+  <div id="drift-and-neutral-marker"><dt>Drift and neutral marker</dt><dd>Chance alone can make a family common. A neutral marker is inherited but has no effect on behavior, so it helps estimate how much change chance can produce.</dd></div>
+  <div id="emergence"><dt>Emergence</dt><dd>A larger pattern arises from interactions among simpler parts. Before calling a flock an example, check whether the code or reward explicitly asks neighbors to line up.</dd></div>
+  <div id="alignment-cohesion-and-flocking"><dt>Alignment, cohesion and flocking</dt><dd>Alignment means moving in similar directions. Cohesion means staying close. The flocking studies check both together and also count time alive.</dd></div>
+  <div id="polarization-and-translation"><dt>Polarization and translation</dt><dd>Polarization measures agreement in direction from zero to one. Translation asks whether a group keeps going somewhere over time. Neighbors circling together might agree at each instant yet travel very little overall.</dd></div>
 </dl></section>
 <section id="experiments"><h2>Experiments</h2>
 <dl>
-  <div><dt>Hypothesis</dt><dd>A proposed explanation with a prediction that could fail. “Pip needs the bite memory to escape this attack” predicts a different result when the record is gone.</dd></div>
-  <div><dt>Baseline or control</dt><dd>A simpler or unchanged case that gives the comparison meaning. How often would an animal escape if it could not read a memory?</dd></div>
-  <div><dt>Intervention or ablation</dt><dd>An intervention changes one thing. An ablation removes or disables something so we can test its contribution.</dd></div>
-  <div><dt>Fork, branch or counterfactual</dt><dd>Copy a life at a decision and let the copies continue differently. The alternate history asks what would have happened if something changed.</dd></div>
-  <div><dt>Paired or matched trials</dt><dd>Compare copies that share a starting situation. This helps separate the effect of a change from differences in the worlds.</dd></div>
-  <div><dt>Twin or clone</dt><dd>An exact copy at a particular moment. Its life can diverge after even a tiny change to the world or its own memory.</dd></div>
-  <div><dt>Masking and scrambling</dt><dd>Masking hides a signal. Scrambling rearranges it. A creature might still see the usual amounts of motion but see them on the wrong neighbors.</dd></div>
-  <div><dt>Assay or probe</dt><dd>A focused test with a specific measurement. Returning an object along the same path after a bite is one way to test avoidance.</dd></div>
-  <div><dt>Replay</dt><dd>Either a saved sequence you can watch, or a fresh simulation using choices or readings from that sequence. A saved film alone cannot tell us how a creature would respond to a new event.</dd></div>
-  <div><dt>Seed</dt><dd>A number that recreates a sequence of random choices. A world seed changes the setup. A training seed can give you a different brain.</dd></div>
-  <div><dt>Fit or checkpoint</dt><dd>A fit is a model produced by one training run. A checkpoint stores it, or the state of a simulation, for later use.</dd></div>
-  <div><dt>Pilot, follow-up and held-out test</dt><dd>A pilot helps develop the idea. A follow-up repeats or extends it. Held-out examples are kept away from the design and training process until evaluation.</dd></div>
-  <div><dt>Audit, rerun and replication</dt><dd>An audit checks stored evidence. A rerun executes the same procedure again. A replication asks if a result holds with new runs, data or an independent implementation.</dd></div>
+  <div id="hypothesis"><dt>Hypothesis</dt><dd>A proposed explanation with a prediction that could fail. “Pip needs the bite memory to escape this attack” predicts a different result when the record is gone.</dd></div>
+  <div id="baseline-or-control"><dt>Baseline or control</dt><dd>A simpler or unchanged case that gives the comparison meaning. How often would an animal escape if it could not read a memory?</dd></div>
+  <div id="intervention-or-ablation"><dt>Intervention or ablation</dt><dd>An intervention changes one thing. An ablation removes or disables something so we can test its contribution.</dd></div>
+  <div id="fork-branch-or-counterfactual"><dt>Fork, branch or counterfactual</dt><dd>Copy a life at a decision and let the copies continue differently. The alternate history asks what would have happened if something changed.</dd></div>
+  <div id="paired-or-matched-trials"><dt>Paired or matched trials</dt><dd>Compare copies that share a starting situation. This helps separate the effect of a change from differences in the worlds.</dd></div>
+  <div id="twin-or-clone"><dt>Twin or clone</dt><dd>An exact copy at a particular moment. Its life can diverge after even a tiny change to the world or its own memory.</dd></div>
+  <div id="masking-and-scrambling"><dt>Masking and scrambling</dt><dd>Masking hides a signal. Scrambling rearranges it. A creature might still see the usual amounts of motion but see them on the wrong neighbors.</dd></div>
+  <div id="assay-or-probe"><dt>Assay or probe</dt><dd>A focused test with a specific measurement. Returning an object along the same path after a bite is one way to test avoidance.</dd></div>
+  <div id="replay"><dt>Replay</dt><dd>Either a saved sequence you can watch, or a fresh simulation using choices or readings from that sequence. A saved film alone cannot tell us how a creature would respond to a new event.</dd></div>
+  <div id="seed"><dt>Seed</dt><dd>A number that recreates a sequence of random choices. A world seed changes the setup. A training seed can give you a different brain.</dd></div>
+  <div id="fit-or-checkpoint"><dt>Fit or checkpoint</dt><dd>A fit is a model produced by one training run. A checkpoint stores it, or the state of a simulation, for later use.</dd></div>
+  <div id="pilot-follow-up-and-held-out-test"><dt>Pilot, follow-up and held-out test</dt><dd>A pilot helps develop the idea. A follow-up repeats or extends it. Held-out examples are kept away from the design and training process until evaluation.</dd></div>
+  <div id="audit-rerun-and-replication"><dt>Audit, rerun and replication</dt><dd>An audit checks stored evidence. A rerun executes the same procedure again. A replication asks if a result holds with new runs, data or an independent implementation.</dd></div>
 </dl></section>
 <section id="numbers"><h2>Numbers</h2>
 <dl>
-  <div><dt>Rate and denominator</dt><dd>If 9 of 12 animals escape, the rate is 75%. The denominator is 12. Check whether a report counted all animals or only those still alive.</dd></div>
-  <div><dt>Lower store</dt><dd>When an animal needs two foods we often track whichever reserve is less full at each step. At 90% fruit and 10% seeds the lower store is 10%. It is a way to notice a shortage a simple average could hide.</dd></div>
-  <div><dt>Percentage point</dt><dd>A rate rising from 20% to 30% gains 10 percentage points. Relative to its starting rate, that’s a 50% increase.</dd></div>
-  <div><dt>Mean or median</dt><dd>The mean adds all values and divides by their count. The median is the middle value after sorting.</dd></div>
-  <div><dt>Contrast or effect</dt><dd>The difference between two measurements. Check which one was subtracted before interpreting a negative number.</dd></div>
-  <div><dt>Conditional result</dt><dd>A result for a subset, such as creatures that survived long enough to meet a second visitor.</dd></div>
-  <div><dt>Interval or bootstrap interval</dt><dd>A range showing how much an estimate varies under a sampling procedure. A bootstrap repeatedly resamples observed units, such as whole training runs. A narrow range across ponds can still hide big differences between brains.</dd></div>
-  <div><dt>Unit of replication</dt><dd>What was independently repeated. Six brains each tested in a thousand worlds give six independently trained brains, even though there were six thousand trials.</dd></div>
-  <div><dt>Chance level</dt><dd>The score expected if a choice carries no useful information. For two equally likely alternatives, guessing gives 50% correct on average. Misses and more than two choices can change that reference.</dd></div>
+  <div id="rate-and-denominator"><dt>Rate and denominator</dt><dd>If 9 of 12 animals escape, the rate is 75%. The denominator is 12. Check whether a report counted all animals or only those still alive.</dd></div>
+  <div id="lower-store"><dt>Lower store</dt><dd>When an animal needs two foods we often track whichever reserve is less full at each step. At 90% fruit and 10% seeds the lower store is 10%. It is a way to notice a shortage a simple average could hide.</dd></div>
+  <div id="percentage-point"><dt>Percentage point</dt><dd>A rate rising from 20% to 30% gains 10 percentage points. Relative to its starting rate, that’s a 50% increase.</dd></div>
+  <div id="mean-or-median"><dt>Mean or median</dt><dd>The mean adds all values and divides by their count. The median is the middle value after sorting.</dd></div>
+  <div id="contrast-or-effect"><dt>Contrast or effect</dt><dd>The difference between two measurements. Check which one was subtracted before interpreting a negative number.</dd></div>
+  <div id="conditional-result"><dt>Conditional result</dt><dd>A result for a subset, such as creatures that survived long enough to meet a second visitor.</dd></div>
+  <div id="interval-or-bootstrap-interval"><dt>Interval or bootstrap interval</dt><dd>A range showing how much an estimate varies under a sampling procedure. A bootstrap repeatedly resamples observed units, such as whole training runs. A narrow range across ponds can still hide big differences between brains.</dd></div>
+  <div id="unit-of-replication"><dt>Unit of replication</dt><dd>What was independently repeated. Six brains each tested in a thousand worlds give six independently trained brains, even though there were six thousand trials.</dd></div>
+  <div id="chance-level"><dt>Chance level</dt><dd>The score expected if a choice carries no useful information. For two equally likely alternatives, guessing gives 50% correct on average. Misses and more than two choices can change that reference.</dd></div>
 </dl></section>
 <section id="running-the-code"><h2>Running the code</h2>
 <dl>
-  <div><dt>Headless</dt><dd>Run the world without a window or animation. This makes it easier to repeat a test many times.</dd></div>
-  <div><dt>Host or adapter</dt><dd>The host owns the simulation. An adapter translates between the host’s representation of the world and a creature’s measurements and actions.</dd></div>
-  <div><dt>PyTorch, tensor and batch</dt><dd>PyTorch is the numerical library used here. A tensor is an array of numbers. A batch groups many examples so they can be processed together.</dd></div>
-  <div><dt>CPU, GPU and CUDA</dt><dd>The CPU is the computer’s general processor. A GPU can run many calculations in parallel. CUDA is the software platform used here for NVIDIA GPU runs.</dd></div>
+  <div id="headless"><dt>Headless</dt><dd>Run the world without a window or animation. This makes it easier to repeat a test many times.</dd></div>
+  <div id="host-or-adapter"><dt>Host or adapter</dt><dd>The host owns the simulation. An adapter translates between the host’s representation of the world and a creature’s measurements and actions.</dd></div>
+  <div id="pytorch-tensor-and-batch"><dt>PyTorch, tensor and batch</dt><dd>PyTorch is the numerical library used here. A tensor is an array of numbers. A batch groups many examples so they can be processed together.</dd></div>
+  <div id="cpu-gpu-and-cuda"><dt>CPU, GPU and CUDA</dt><dd>The CPU is the computer’s general processor. A GPU can run many calculations in parallel. CUDA is the software platform used here for NVIDIA GPU runs.</dd></div>
 </dl></section>
 <!-- /entries -->
         </div>

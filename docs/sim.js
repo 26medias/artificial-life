@@ -2,6 +2,8 @@
 function createTrial(weights, options) {
   const {
     key = null,
+    strength = 1,
+    deferred = false,
     mode = "full",
     hue = 1,
     danger = 1,
@@ -28,7 +30,7 @@ function createTrial(weights, options) {
     harvest = 0;
   const brain = {};
   const states = [];
-  const save = (recall, affect, injury) =>
+  const save = (recall, affect, injury, contact = false) =>
     states.push({
       pos,
       other,
@@ -44,6 +46,7 @@ function createTrial(weights, options) {
       memory,
       hit,
       injury,
+      contact,
     });
   save(0, [0, 0, 1, 0], false);
   for (let t = 0; t < 32; t++) {
@@ -60,7 +63,8 @@ function createTrial(weights, options) {
       weights,
       brain,
       { d, c, hue, x, y, vx, vy: dot(vel, side), food, energy, pain },
-      (h) => (memory === null ? 0 : Math.exp(-2 * (memory - h) ** 2)),
+      (h) =>
+        memory === null ? 0 : strength * Math.exp(-2 * (memory - h) ** 2),
       mode,
     );
     alarm = brain.alarm;
@@ -68,11 +72,11 @@ function createTrial(weights, options) {
     vel = add(mul(vel, 0.35), add(mul(axis, u), side, w), 0.65 * 0.078);
     pos = add(pos, vel);
     other = add(other, axis, -speed);
-    const injury =
-      !hit && hue === danger && length(add(pos, other, -1)) < 0.115;
+    const contact = length(add(pos, other, -1)) < 0.115;
+    const injury = !hit && hue === danger && contact;
     if (injury) {
       hit = true;
-      memory = decodedHue;
+      if (!deferred) memory = decodedHue;
     }
     pain = injury ? 1 : pain * 0.7;
     food = Math.exp(-24 * length(add(pos, target, -1)) ** 2);
@@ -84,7 +88,7 @@ function createTrial(weights, options) {
         energy + 0.02 * food - 0.012 * (u * u + w * w) - 0.25 * Number(injury),
       ),
     );
-    save(recall, affect, injury);
+    save(recall, affect, injury, contact);
   }
   return states;
 }
@@ -92,6 +96,42 @@ if (typeof module !== "undefined") {
   module.exports = createTrial;
   module.exports.infer = infer;
   module.exports.contactUpdate = contactUpdate;
+  module.exports.runReversal = runReversal;
+}
+
+// Same observation, controller and 32-step body as the first experiment.
+// As in alife/reversal.py, only a touch can update the memory between bouts.
+// The schedule supplies a visitor and the physical outcome IF contact occurs.
+function runReversal(weights, contactNet, schedule, mode = "slot") {
+  if (!["slot", "frozen", "blocked", "gru", "binary"].includes(mode))
+    throw new Error("Unknown reversal memory");
+  let last = null,
+    cell;
+  const learned = mode === "gru" || mode === "binary";
+  return schedule.map(({ hue, danger, ...geometry }, i) => {
+    const key = learned ? hue : last;
+    const score = cell?.risk[hue > 0 ? 1 : 0] ?? 0;
+    const strength = !learned
+      ? 1
+      : mode === "binary"
+        ? Number(score > 0.5)
+        : score;
+    const frames = createTrial(weights, {
+      ...geometry,
+      hue,
+      danger,
+      key,
+      strength,
+      deferred: true,
+      mode: mode === "blocked" ? "amnesia" : "full",
+    });
+    const touched = frames.some((f) => f.contact);
+    const hit = frames.at(-1).hit;
+    if (learned && touched)
+      cell = contactUpdate(contactNet, cell?.hidden, hue, hit);
+    if (hit && (mode === "slot" || (mode === "frozen" && i < 8))) last = hue;
+    return { frames, touched, hit, last, risk: cell?.risk ?? [0, 0] };
+  });
 }
 
 // Stateless weights, private state. The host supplies egocentric observations,

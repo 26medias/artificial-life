@@ -7,6 +7,18 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8738/"
 CASES = {
+    "conditioning": {
+        "remember": "Clover dodged the bite.",
+        "forget": "Bitten a second time.",
+        "safe": "Clover kept eating.",
+        "fast": "Too fast for Clover.",
+    },
+    "reversal": {
+        "update": "Clover learned the switch.",
+        "freeze": "Two bites in a row.",
+        "doubt": "The first bite comes later.",
+        "network": "A score changed the chase.",
+    },
     "routes": {
         "berry": "Three hops to the berry.",
         "star": "Two hops to the star.",
@@ -64,6 +76,18 @@ def test_scene(page, name, outcomes):
             button.click()
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(at(".ec-current h2")).to_have_text(result)
+            if name == "conditioning":
+                expect(at("#mode")).to_have_value(
+                    "amnesia" if key == "forget" else "full"
+                )
+                expect(at("#pace")).to_have_value("1.5" if key == "fast" else "1")
+                assert page.evaluate("trial") == (2 if key == "safe" else 1)
+                assert page.evaluate("states.at(-1).hit") == (key in {"forget", "fast"})
+            if name == "reversal":
+                expect(at("#pair")).to_have_value("6")
+                expect(at("#model")).to_have_value("mean")
+                if key == "network":
+                    expect(at("#ec-body")).to_contain_text("2% to 99%")
             if name == "routes":
                 rule = "immediate" if key == "short" else "plan"
                 refill = {"star": "Move 2", "berry": "Move 3"}.get(key, "No refill")
@@ -117,6 +141,10 @@ def test_scene(page, name, outcomes):
         page.goto(BASE + "routes.html?need=1")
         expect(at('[data-setting="star"]')).to_have_attribute("aria-pressed", "true")
         expect(at("#need button").last).to_have_attribute("aria-pressed", "true")
+    if name in {"conditioning", "reversal"}:
+        term = "seed" if name == "conditioning" else "gru"
+        at(f'a[href="glossary.html#{term}"]').click()
+        expect(at(f"#{term}:target")).to_be_in_viewport()
     assert not errors, errors
     print(name, len(outcomes), "decisions, playback, details and layouts passed")
 

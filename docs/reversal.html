@@ -4,47 +4,54 @@
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Artificial Life · Reversal learning</title>
+    <title>When danger changes color · Artificial Life</title>
+    <meta
+      name="description"
+      content="Change which visitor can bite, then watch a creature with a trained brain recover or keep getting hurt. Compare four ways the next two visits can play out."
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="colony.css" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="visitors.css" />
+    <script defer src="pond-art.js"></script>
+    <script defer src="encounter.js"></script>
+    <script defer src="visitor-view.js"></script>
+    <script defer src="reversal-scene.js"></script>
   </head>
   <body>
     <header>
       <div class="wrap nav">
-        <div class="brand">
-          <svg viewBox="0 0 40 40" width="32" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="3">
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(-45 20 20)"
-              />
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="9"
-                transform="rotate(45 20 20)"
-              />
-            </g>
-            <circle cx="20" cy="20" r="4" fill="currentColor" /></svg
-          >Artificial Life
-        </div>
-        <nav>
-          <a href="conditioning.html">Conditioning</a
-          ><a href="colony.html">Living colony</a
-          ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+        <a href="index.html" class="brand"
+          ><img src="mark.svg" width="32" height="32" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Main">
+          <a href="conditioning.html">First bite</a
+          ><a href="index.html#experiments">Experiments</a
+          ><a href="glossary.html">Glossary</a>
         </nav>
       </div>
     </header>
-    <main inert class="wrap study">
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Can Clover <em>change its mind?</em></h1>
+          <p>
+            Coral used to bite. Blue was safe. We’ve just switched which visitor
+            can bite, and Clover has no way to know until they touch.
+          </p>
+        </div>
+        <a href="#measurements">Compare the results ↓</a>
+      </div>
+    </article>
+    <main id="measurements" inert class="wrap study">
       <div class="eyebrow">Experiment 02 &nbsp; / &nbsp; Reversal learning</div>
-      <h1>When danger changes color</h1>
+      <h2 class="ec-measure-title">How often does the new visitor bite?</h2>
       <p>
-        After eight encounters, the familiar threat becomes harmless. How
-        quickly can a forager change what it avoids?
+        Each point is a pair of visits, one coral and one blue. Danger switches
+        after pair four. Look for the sudden rise in bites at five. Which lines
+        drop again by six? Each line gives the same creatures a different way to
+        remember danger.
       </p>
       <div class="studygrid">
         <section class="box">
@@ -91,9 +98,10 @@
         <section class="box">
           <h2>Try the memory network</h2>
           <p>
-            Send a sequence of contacts. The GRU estimates which color is
-            dangerous from the color and outcome alone. You can give it
-            contradictory evidence.
+            Build your own history, one touch at a time. A
+            <a href="glossary.html#gru">GRU</a> is a small neural network that
+            remembers earlier inputs. It sees the color and whether the touch
+            hurt. Try several safe touches and then one bite.
           </p>
           <div id="examples" class="tools">
             <button data-h="1" data-hurt="1">Coral bite</button
@@ -139,6 +147,7 @@
         Experiment 02 <a href="colony.html">Return to the colony →</a>
       </footer>
     </main>
+    <script src="weights.js"></script>
     <script src="reversal-data.js"></script>
     <script src="contact.js"></script>
     <script src="sim.js"></script>

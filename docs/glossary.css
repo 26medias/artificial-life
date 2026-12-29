@@ -150,11 +150,20 @@ dl {
   margin: 20px 0;
 }
 dl div {
+  scroll-margin-top: 18vh;
   display: grid;
   grid-template-columns: 1fr 2.38fr;
   padding: 18px 0;
   border-top: 1px solid var(--book-stroke);
   gap: 25px;
+}
+dl div:target {
+  background: #e2efd3;
+  box-shadow:
+    10px 0 #e2efd3,
+    -10px 0 #e2efd3;
+  border-radius: 8px;
+  border-color: transparent;
 }
 dt {
   font-weight: 700;

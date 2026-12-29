@@ -1,0 +1,90 @@
+/* Shared navigation and small-screen measurements for the first two studies. */
+.nav {
+  gap: 18px;
+}
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 32px);
+}
+.nav nav a {
+  color: var(--book-green);
+  font-size: inherit;
+}
+main.ec-detail {
+  max-width: 1090px;
+  border-top: 1px solid var(--book-stroke);
+  font-family: var(--book-type);
+  padding: 0;
+}
+.ec-detail .ec-measure-title {
+  font: 500 clamp(1.68rem, 3.2vw, 2.15rem)/1.15 var(--book-display);
+  letter-spacing: -0.04em;
+}
+.ec-detail > p {
+  max-width: 82ch;
+}
+.ec-detail p a {
+  text-decoration: underline;
+  font-size: inherit;
+  text-underline-offset: 3px;
+}
+.ec-detail .tip,
+.ec-detail #sequence {
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .nav {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0;
+    gap: 11px;
+  }
+  .nav nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .nav nav a {
+    font-size: 0.86rem;
+  }
+  .ec-detail .field {
+    min-height: 310px;
+  }
+  .ec-detail .tabs button {
+    font-size: 11px;
+    line-height: 1.45;
+    padding: 6px;
+  }
+  .ec-detail .field .legend {
+    gap: 12px;
+  }
+  .ec-detail .collection {
+    padding-inline: 0;
+  }
+  #runs div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(5, 34px);
+  }
+  #runs span {
+    width: auto;
+  }
+  #runs button {
+    width: 34px;
+    padding-inline: 4px;
+  }
+  .ec-detail .row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ec-detail .box {
+    min-width: 0;
+  }
+  .ec-detail p {
+    font-size: 15px;
+  }
+  .ec-detail .studygrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,17 +1,77 @@
 import json
+import math
 import shutil
 import subprocess
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import torch
 
 from alife.evaluate import load_brain
 from alife.export import read_bundle
 from alife.reversal import assay, bundle
+from alife.world import Arena
 
 
 class ReversalTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node.js required")
+    def test_browser_replays_whole_reversal_lives(self):
+        """Compare all 512 movement steps, including cases with no contact."""
+        brain = load_brain(read_bundle()["cost4"]["seed2"])
+        memory = bundle()
+        torch.set_num_threads(2)
+
+        class RecordingArena(Arena):
+            def start(self, hue):
+                super().start(hue)
+                self.first = True
+
+            def step(self, command):
+                if self.first:
+                    x, y = self.other[0].tolist()
+                    schedule.append(
+                        {
+                            "angle": math.atan2(y, x),
+                            "distance": math.hypot(x, y),
+                            "target": self.target[0].tolist(),
+                            "hue": self.hue.item(),
+                            "danger": self.danger.item(),
+                            "speed": self.speed.item(),
+                        }
+                    )
+                    self.first = False
+                super().step(command)
+                steps.append(
+                    [
+                        *self.pos[0].tolist(),
+                        self.body.recall.item(),
+                        float(self.contact.item()),
+                        float(self.hit.item()),
+                    ]
+                )
+
+        js = """
+const {runReversal} = require('./docs/sim.js');
+const {models} = require('./tools/ecosystem.cjs');
+const schedule = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+const life = runReversal(models.policies.cost4.seed2, models.contact, schedule, process.argv[1]);
+console.log(JSON.stringify(life.flatMap(visit=>visit.frames.slice(1)
+  .map(f=>[...f.pos,f.recall,+f.contact,+f.hit]))));
+"""
+        for mode in ("slot", "frozen", "blocked", "gru", "binary"):
+            schedule, steps = [], []
+            with self.subTest(mode=mode), patch("alife.reversal.Arena", RecordingArena):
+                assay(brain, memory, mode, True, n=1)
+                browser = json.loads(
+                    subprocess.check_output(
+                        ["node", "-e", js, mode], text=True, input=json.dumps(schedule)
+                    )
+                )
+                torch.testing.assert_close(
+                    torch.tensor(steps), torch.tensor(browser), atol=2e-4, rtol=0
+                )
+
     @unittest.skipUnless(shutil.which("node"), "Node.js required")
     def test_contact_gru_matches_torch(self):
         x = torch.tensor(

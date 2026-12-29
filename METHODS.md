@@ -8,6 +8,12 @@ There’s a meal nearby and a visitor closing in. It can be blue or coral. For t
 
 This report documents the early conditioning prototype. Later experiments ask a harder question. Can an animal learn to dodge when it has to [work out motion from images](research/escape.md)? [Pip](POND.md) uses another brain trained to weigh hunger against injury.
 
+## Follow the chase
+
+In the [browser example](https://26medias.github.io/artificial-life/conditioning.html), watch **Clover** leave the food just before the visitor would have reached it. Try **Block recall**. Now try speeding up the visitor. Both changes lead to a bite, for different reasons. With recall blocked, Clover stays by the fruit. With the faster visitor, Clover turns and still gets caught.
+
+We hold the picture at the first touch so you can see what happened. The [brain inspector](https://26medias.github.io/artificial-life/conditioning.html#measurements) shows the entire 32-step encounter, including movement after the touch. The example uses one particular trained brain (cost 4, seed 2). Pick seed 1 from the first row to see a brain that often leaves before it has ever been bitten.
+
 ## Task
 
 The simulator runs independent 2D worlds in a PyTorch batch. A life starts with a randomly chosen dangerous color (coral or blue, coded ±1). Either color uses exactly the same pursuit rule. Only contact with the dangerous color produces an injury. The environment checks the hidden assignment after movement. No sensory channel contains that assignment.
