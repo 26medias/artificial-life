@@ -88,6 +88,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | GRU | A gated recurrent unit. This type of network learns which parts of its internal state to replace and which to keep when a new observation arrives. |
 | Synapse or connection | A link carrying a signal between units of a network. In one experiment an animal changes 54 such links as it learns which smells go with which sights. |
 | Contact or episodic memory | A stored experience. Pip stores a pattern of light together with the food or injury that followed touch. Other studies store paths or events. |
+| Warning | In the pond, a memory that links an appearance to an injury. In a warning experiment we copy this record into another animal. The original keeps it. We have yet to show that these swimmers can send each other messages. |
 | Key, slot and capacity | A key is what you look up, a slot holds one record, and capacity is how many records fit. Some reports use “slot” for a space occupied by a living body in the simulator. |
 | Recall or retrieval | Using a current observation to look up a past experience. Turning recall off can leave the stored records intact. |
 | Regulator, gland or endocrine system | A mechanism that changes internal signals, loosely inspired by hormones. Some experiments train a small network to control those changes. |
@@ -152,6 +153,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Intervention or ablation | An intervention changes one thing. An ablation removes or disables something so we can test its contribution. |
 | Fork, branch or counterfactual | Copy a life at a decision and let the copies continue differently. The alternate history asks what would have happened if something changed. |
 | Paired or matched trials | Compare copies that share a starting situation. This helps separate the effect of a change from differences in the worlds. |
+| One-way visibility | One animal sees the other while remaining invisible to it. Both bodies can still collide. A biter behind an invisible swimmer can come into view. |
 | Twin or clone | An exact copy at a particular moment. Its life can diverge after even a tiny change to the world or its own memory. |
 | Masking and scrambling | Masking hides a signal. Scrambling rearranges it. A creature might still see the usual amounts of motion but see them on the wrong neighbors. |
 | Assay or probe | A focused test with a specific measurement. Returning an object along the same path after a bite is one way to test avoidance. |
@@ -170,6 +172,7 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Percentage point | A rate rising from 20% to 30% gains 10 percentage points. Relative to its starting rate, that’s a 50% increase. |
 | Mean or median | The mean adds all values and divides by their count. The median is the middle value after sorting. |
 | Contrast or effect | The difference between two measurements. Check which one was subtracted before interpreting a negative number. |
+| Transition table | Read across a row to see how one outcome changes after an intervention. A bite might be prevented entirely, land on the other swimmer or still hit the same one. |
 | Conditional result | A result for a subset, such as creatures that survived long enough to meet a second visitor. |
 | Interval or bootstrap interval | A range showing how much an estimate varies under a sampling procedure. A bootstrap repeatedly resamples observed units, such as whole training runs. A narrow range across ponds can still hide big differences between brains. |
 | Unit of replication | What was independently repeated. Six brains each tested in a thousand worlds give six independently trained brains, even though there were six thousand trials. |
@@ -182,6 +185,8 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | --- | --- |
 | Headless | Run the world without a window or animation. This makes it easier to repeat a test many times. |
 | Host or adapter | The host owns the simulation. An adapter translates between the host’s representation of the world and a creature’s measurements and actions. |
+| JSON file | A text file containing numbers, lists and named pieces of data. A recording can supply a diagram with the readings from one decision. A network file gives the browser the connections to make new decisions. |
+| Inference | Running a trained network on new input. In the pond each animal gets a movement request from its current view, body and private state. |
 | PyTorch, tensor and batch | PyTorch is the numerical library used here. A tensor is an array of numbers. A batch groups many examples so they can be processed together. |
 | CPU, GPU and CUDA | The CPU is the computer’s general processor. A GPU can run many calculations in parallel. CUDA is the software platform used here for NVIDIA GPU runs. |
 

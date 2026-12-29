@@ -93,6 +93,7 @@ def main():
         page.evaluate("drawDetour")
         page.evaluate("drawHazel")
         page.evaluate("drawEngine")
+        page.evaluate("drawCodeMap")
         page.evaluate("drawTraining")
         page.evaluate("drawEndocrine")
         page.evaluate("drawSight")
@@ -107,6 +108,7 @@ def main():
             "forest",
             "hazel",
             "engine",
+            "code-map",
             "swim",
             "endocrine",
             "sight",

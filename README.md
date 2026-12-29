@@ -2,55 +2,51 @@
 
 **Can a virtual creature learn to avoid something that hurt it, even if nobody taught it what danger looks like?**
 
-Artificial Life is a research framework for building simulated organisms and finding out **why they behave the way they do**. Give a creature senses, a body that needs energy, and a brain that can learn from contact. Let it live. Then rewind to a decision and change one memory.
+Artificial Life is a **research framework for building simulated organisms**. We give them senses, bodies and brains, then ask what they can learn in one life and what their descendants inherit. To find out why a creature acted as it did, we can rewind its life, change one memory and watch it choose again.
 
-[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Take a beetle around a log](https://26medias.github.io/artificial-life/detour.html) · [Build a creature](https://26medias.github.io/artificial-life/build.html) · [Architecture](#how-a-creature-works) · [Try more experiments](https://26medias.github.io/artificial-life/#experiments) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
+[**Meet Pip in the live pond →**](https://26medias.github.io/artificial-life/vivarium.html) · [Architecture](#how-a-creature-works) · [Build a creature](https://26medias.github.io/artificial-life/build.html) · [Run locally](#reproduce) · [Research log](research/README.md) · [Glossary](GLOSSARY.md)
 
 [![Two copies of Pip face the same returning predator. The one that remembers a bite moves out of the way. The one missing only that memory gets bitten again.](results/guide/one-bite.gif)](https://26medias.github.io/artificial-life/vivarium.html)
 
 ### Try it in 20 seconds
 
-Open the pond and watch Pip eat the green fruit. The red biter strikes. When it comes back, watch which way Pip turns. Choose **Test the memory** to replay the encounter with two copies of Pip. Tap either pond to move the biter.
+Watch Pip eat the green fruit. The red biter strikes. When it returns, choose **Test the memory**. Both copies of Pip have the same brain, hunger, injury and starting view. We erase just the record of the bite from one.
 
-Both copies have the same brain, hunger, injury and starting view. We remove just the record of the bite from one. In [256 fresh ponds](POND.md#does-it-repeat), the swimmer with that memory escaped **227 times**. The one without it never escaped. In the remaining 29, both were caught. [Watch a failure.](https://26medias.github.io/artificial-life/vivarium.html?pond=10014)
-
-One network powered all those ponds. This tells us something specific about that brain in this setting. It leaves open whether a different brain, a faster predator or a much hungrier swimmer would react the same way.
+In [256 fresh ponds](POND.md#does-it-repeat), Pip escaped **227 times with the memory and zero times without it**. One trained brain powered all 256 tests. [Watch a time both copies get caught.](https://26medias.github.io/artificial-life/vivarium.html?pond=10014)
 
 ## Why build this?
 
-Imagine a player who feeds an animal, then chases it. On the next visit the animal keeps its distance. Did it recognize the player? Is it avoiding everything because it’s injured? Or was it already heading somewhere else?
+A player feeds a creature, then hurts it. Next time, the creature keeps its distance. Did it recognize the player, learn to avoid a color, or grow wary of everything after the injury?
 
-In a simulation we can separate those explanations. Give the player a different appearance. Heal the animal. Exchange two animals’ memories. Repeat the encounter after each change. In our [visitor experiment](research/visitors.md), swapping two visitors’ appearances largely reversed which one made contact first. The creatures learned a visible cue. They could be fooled.
+In our [visitor experiment](research/visitors.md), two visitors traded appearances. The creatures usually followed the disguise. **A convincing behavior can have a surprising cause.**
 
-[**Be the visitor →**](https://26medias.github.io/artificial-life/vivarium.html?firefly=Pip) You’re a firefly. You fed one swimmer and stung the other. When you return, only the one you fed comes close. Change **Energy** to **22%**. Now both come back. Watch who gets there first, then [try a brain that keeps its distance](https://26medias.github.io/artificial-life/vivarium.html?firefly=B&energy=22).
+[**Be the visitor →**](https://26medias.github.io/artificial-life/vivarium.html?firefly=Pip) You fed one swimmer and stung the other. Only the one you fed comes close. Set **Energy** to **22%**. Now both come back. [Try a different brain.](https://26medias.github.io/artificial-life/vivarium.html?firefly=B&energy=22)
 
-That ability to **change one cause and replay the consequences** makes this useful in three ways.
-
-| If you want to… | You can start here |
+| What would you like to do? | Start here |
 | --- | --- |
-| Experiment with learning and evolution | [Follow a research question](research/README.md) from a surprising behavior to the test that challenged it. |
-| Give animals in a game their own history | [Download the creature kit](https://26medias.github.io/artificial-life/creature-kit.zip). Supply sights and physical contact from your world, and [use the resulting movement](HOSTING.md). |
-| Evaluate another AI system | [Try the navigation test](PROBES.md). Change what an agent needs and see whether it can return to the right place or just keep going straight. |
+| Experiment with learning or evolution | [Choose an experiment](https://26medias.github.io/artificial-life/#experiments) or [follow a discovery](research/README.md#follow-one-discovery). |
+| Give game characters individual histories | [Download the creature kit](https://26medias.github.io/artificial-life/creature-kit.zip) and [connect a brain to your world](HOSTING.md). |
+| Evaluate another AI system | [Test whether an agent remembers a place](PROBES.md) or succeeds just by going straight. |
 
 ## How a creature works
 
-[**Explore the diagram →**](https://26medias.github.io/artificial-life/anatomy.html) Pick a beetle, a feeder or a hopper. A beetle can steer. A rooted feeder can open one of its mouths. The hopper chooses between five places. All three run through the same cycle.
+[**Explore the diagram →**](https://26medias.github.io/artificial-life/anatomy.html) A beetle can steer. A rooted feeder can open a mouth. A hopper can choose between five pads. All three use the same four steps.
 
 [![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)](https://26medias.github.io/artificial-life/anatomy.html)
 
-The world knows where everything is. Each creature has to sense its surroundings. Something nearby can block its view of something farther away. An unfamiliar object can look distinctive without giving away whether it helps or hurts.
+The world knows where everything is. An animal gets only what its own receptors can measure. A new object can look distinctive without giving away whether it helps or hurts. A closer object can block the view.
 
-The [Python framework](alife/core/) runs many worlds together using PyTorch, a library for training neural networks. An experiment can run on a CPU or a GPU without drawing anything. The pond is a small JavaScript world that runs a trained brain in your browser. Other experiments use [smell](research/rewiring.md), [different bodies](research/mosaic.md) or [a network of connected places](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds).
+We can change the [senses](research/rewiring.md), [body](research/mosaic.md) or [world](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds) independently. The [Python engine](alife/core/) runs many worlds together on a CPU or GPU. The [pond](POND.md) runs in your browser.
 
 | Follow one part | Look inside |
 | --- | --- |
 | One swimmer’s brain | [Brain diagram](#inside-pips-brain) · [The eye](#what-can-pip-see) · [Training](#how-did-pip-learn-to-swim) · [Internal signals](#can-four-quiet-seconds-change-a-life) |
 | Different ways to live | [A beetle’s steering](#how-does-a-beetle-choose-a-direction) · [Two kinds of memory](#can-one-miss-change-the-next-trip) · [One brain in two bodies](#one-brain-two-bodies) |
-| The next generation | [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [Flocking](#can-they-discover-flocking) |
-| Build one yourself | [Python example](#build-a-different-creature) · [Use a brain in a game](HOSTING.md) · [Reproduce the results](#reproduce) |
+| Groups and generations | [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [Flocking](#can-they-discover-flocking) |
+| Build one yourself | [Python example](#build-a-different-creature) · [Software architecture](#where-does-the-code-run) · [Reproduce the results](#reproduce) |
 
 <details>
-<summary>See how three organisms fit together in Python</summary>
+<summary>Open the component diagram for three creatures built in Python</summary>
 
 Read down a column for one animal’s decision. Read across a row for different ways to build the same part. Each bold name is a class in the repository.
 
@@ -62,47 +58,52 @@ Read down a column for one animal’s decision. Read across a row for different 
 
 ## Inside Pip’s brain
 
-Pip’s eye measures light in 64 directions. A **visual encoder** turns four recent images into a compact description of motion. **Contact memory** supplies a different kind of information. Has anything that looked like this touched me before? What happened?
+Pip sees light in 64 directions. A **visual encoder** turns four recent pictures into a compact description of motion. **Contact memory** answers a different question. Has something that looked like this touched me before, and what happened?
 
 [![Pip’s neural controller. A visual encoder and contact memory provide information for each direction. A neural regulator uses recent sensory and body signals to adjust four slowly changing concentrations. These influence the steering network together with the view and recalled contacts.](results/guide/brain.png)](https://26medias.github.io/artificial-life/brain.html#measurements)
 
-[**Step through the working brain →**](https://26medias.github.io/artificial-life/brain.html#measurements) Start on decision 13, when the biter charges. Choose **Hide it**. The same light reaches the eye, yet the brain’s steering request swings about 150°. Select **Body** to see why the swimmer can’t turn that far in one stroke. On [the first decision](https://26medias.github.io/artificial-life/brain.html?step=1#measurements), both versions aim almost exactly the same way.
+[**Step through the working brain →**](https://26medias.github.io/artificial-life/brain.html#measurements) On decision 13, choose **Hide it** to hide a memory. The same light reaches the eye. The requested direction swings about 150°. Select **Body** to see why Pip can’t turn that far in one stroke. [Try decision 1](https://26medias.github.io/artificial-life/brain.html?step=1#measurements). The two copies barely differ.
 
-The internal signals work a little like hormones. A small neural network adjusts them, and each fades over time. A change in hunger can therefore influence how the swimmer responds to the same sight. The [training experiment](research/risk.md) rewarded survival. We didn’t tell the network which way to turn when it saw a particular color.
+Four internal signals work a little like hormones. A neural network adjusts them and each fades over time. Hunger can change how the swimmer responds to the same sight.
 
 | Where does the behavior come from? | In the pond |
 | --- | --- |
 | **We programmed** | How light reaches the eye, how a touch becomes a memory, how bodies move and how the biter attacks. |
-| **Training taught the brain** | How to use sights, past contacts and internal signals to choose movement. The network’s weights stay fixed during a visit. |
+| **[Survival training](research/risk.md)** | The brain learns how to use sight, contact history and internal signals to choose movement. Its connections stay fixed during a visit. |
 | **Each individual learns** | Which unfamiliar appearances led to food or injury in this life. The memories belong to that swimmer. |
 | **Children inherit** | Traits such as swimming speed and turning ability, with small variations. A baby has to learn its own lessons about the biter. |
 
-Some [other creatures](research/motor-learning.md) also update the connections in their brains as they live. Each study spells out which parts can change.
+Some [other creatures](research/motor-learning.md) also change their neural connections as they live.
 
 ### What can Pip see?
 
-[**Move Moss, the blue swimmer →**](https://26medias.github.io/artificial-life/vivarium.html?eye=0) At first Moss blocks the biter. Choose **A little aside**, then **Farther aside**. Watch the three red lines and the gold arrow.
+[**Move Moss, the blue swimmer →**](https://26medias.github.io/artificial-life/vivarium.html?eye=0) Choose **A little aside**, then **Farther aside**. The same three red rays reach Pip from the biter. Watch the gold arrow reverse as the brain asks to swim away.
+
+[**Let both animals move →**](https://26medias.github.io/artificial-life/vivarium.html?chase=4&case=46135) A copy of Pip’s bite memory saves Moss. Choose **Farther aside**. Now Moss gets bitten only with the warning.
+
+<details>
+<summary>See the eye diagram and find out who gets bitten across thousands of chases</summary>
 
 [![Pip sees the biter in the same three directions. With Moss nearby those directions get 4% of the steering attention and Pip requests a push toward the biter. Farther aside they get 67% and Pip asks to swim away.](results/guide/sight.png)](https://26medias.github.io/artificial-life/vivarium.html?eye=4)
 
-The same three parts of the eye receive exactly the same light from the biter. Moving Moss changes how the brain weighs that light. The gold arrow shows what the brain asks for, even when the body is still traveling the other way. Try **Take the biter away** to see how much difference its presence makes.
+Moving Moss changes how the brain weighs the light from the biter. The arrow shows the request, even when the body is still traveling the other way. Try **Take the biter away**. In [seven other brains](research/line-of-sight.md), moving a neighbor farther aside strengthened the response in four brains and weakened it in three.
 
-That’s one selected stroke. In [seven other brains](research/line-of-sight.md) we could change the response to a fully visible biter by moving a neighbor. A wider gap strengthened the response in four brains and weakened it in three.
+[**Watch a bite switch swimmers →**](https://26medias.github.io/artificial-life/vivarium.html?chase=0&case=46002&net=B) The warning saves Moss. The biter keeps going and catches Pip. In [8,960 paired chases](research/two-swimmers.md), the warned animals took 320 fewer bites but the other swimmers took 193 more. One trained brain accounted for 192 of those extra bites.
 
-[**Let both animals move →**](https://26medias.github.io/artificial-life/vivarium.html?chase=4&case=46135) The biter aims at Pip. We give Moss a copy of Pip’s bite memory. It saves Moss. Choose **Farther aside**. Now Moss gets bitten only with the warning. [How often does that happen?](research/two-swimmers.md)
+[**Inspect your own animal →**](https://26medias.github.io/artificial-life/vivarium.html) Choose **Pip’s view**. Tap a fruit, visitor or neighbor. Removing it changes a copy of the next decision. Close the view to return to your pond.
 
-[**Inspect your own animal →**](https://26medias.github.io/artificial-life/vivarium.html) Choose **Pip’s view** on the pond. Tap a fruit, visitor or neighbor. Removing it here changes a copy of the next decision. Close the view to return to the animal you were watching.
+</details>
 
 ### How did Pip learn to swim?
 
 [**Rewind training →**](https://26medias.github.io/artificial-life/brain.html#training) Two swimmers feel a bite. We erase the warning from one. With the first brain both get caught. Choose **Halfway**. Now both escape. Choose **Near the end**. This time only the one with the warning gets away.
 
+<details>
+<summary>See the training curves and follow the brain from Python to JavaScript</summary>
+
 [![Pip’s two training stages. A visual network learns to reconstruct a scene and predict touch. With that eye fixed, a second network learns to regulate internal signals and steer. Python exports a network file. At birth each swimmer gets its own empty memory. A bite changes that memory during life.](results/guide/swim.png)](https://26medias.github.io/artificial-life/brain.html#training)
 
 The two curves come from Pip’s actual training run. On the left, the eye gets better at predicting a touch from four pictures. On the right, swimmers live longer in a world of moving food. Some meals also hurt them. The [browser](docs/creature-brain.js) loads the trained connections from [one file](docs/brains/197011.json). Each new life starts with a fresh set of internal signals and memories.
-
-<details>
-<summary>Follow the training through Python and JavaScript</summary>
 
 | Stage | What changes? | Where to look |
 | --- | --- | --- |
@@ -118,13 +119,18 @@ The first plot shows the prediction error averaged over groups of 50 updates. A 
 
 ### Can four quiet seconds change a life?
 
-[**Try the same bite twice →**](https://26medias.github.io/artificial-life/brain.html#signals) This swimmer has a different brain from Pip’s. Let it wait four seconds **before** the first bite and it struggles to escape the second. How can the wait matter if the memory is just as fresh?
+[**Try the same bite twice →**](https://26medias.github.io/artificial-life/brain.html#signals) With a different brain, a swimmer escaped 256 times in [256 tests](research/second-chances.md). Give its brain four quiet seconds **before** the first bite and it escapes only 35 times. Why should waiting matter if the memory is just as fresh?
+
+<details>
+<summary>Follow the four internal signals and try changing one</summary>
 
 [![A neural regulator reads three recent frames and four internal signals. Both swimmers wait four seconds. Giving one the fourth signal from a quick start increases its speed at the charge from 0.27 to 1.02 units per second. Only that swimmer escapes.](results/guide/endocrine.png)](https://26medias.github.io/artificial-life/brain.html?restore=4#signals)
 
-While the body is still, the brain keeps working. Each signal starts at zero and builds up at its own pace. Choose **Restore signal 4** and [**Pause at the charge**](https://26medias.github.io/artificial-life/brain.html?restore=4&move=13#signals). We changed one number at the start of the chase. Watch how much faster the swimmer on the right is moving by the time the biter lunges.
+While the body is still, the brain keeps working. Each signal starts at zero and builds up at its own pace. Choose **Restore signal 4** and [**pause at the charge**](https://26medias.github.io/artificial-life/brain.html?restore=4&move=13#signals). Watch how fast the swimmer on the right is moving.
 
-In [256 fresh tests](research/second-chances.md) this brain escaped **256 times** with a quick start, **35** after the wait and **256** with that one change. [Try Pip](https://26medias.github.io/artificial-life/brain.html?network=197011#signals). Pip and six other brains escaped every time either way. Testing only freshly started brains would have hidden this difference.
+Replacing that one value at the start of the chase restored all 256 escapes. [Try Pip](https://26medias.github.io/artificial-life/brain.html?network=197011#signals). Pip and six other brains escaped every time either way. Testing only freshly started brains would have hidden the problem.
+
+</details>
 
 ## How does a beetle choose a direction?
 
@@ -132,23 +138,26 @@ A berry lies just beyond a log. Bean can smell it through the wood. The only way
 
 [![A diagram of the beetle at step nine. Six readings and four values saved at step eight feed four neurons. A final neuron requests a turn 27.5 degrees left. Without touch it requests 2.4 degrees right.](results/guide/detour.png)](https://26medias.github.io/artificial-life/detour.html#inside)
 
-Follow the two gold readings. Both feelers touch wood. Each neuron combines the six readings with its own copy of the four previous values. The green lines carry positive weights and the rust lines carry negative weights. The four new values go to the legs through one steering neuron. They also become the memory for step 10.
+The two gold readings show both feelers touching wood. **Δ** is how much stronger the scent is at each tip than at the body. Four neurons combine the six readings with their four previous values. One more neuron requests a turn.
 
-**Δ** is the change in scent from the body to each tip. The right tip smells more food. [Hide touch for one decision →](https://26medias.github.io/artificial-life/detour.html#inside) The dotted arrow shows the turn that the scent and the same recent history would have produced.
+[**Hide touch for one decision →**](https://26medias.github.io/artificial-life/detour.html#inside) The scent and recent history stay the same. A sharp left becomes a slight right.
 
 ### What happens when one route is too long?
 
 [![Two real walks with the same logs and berry. Bean follows the long top barrier and runs out of energy. Fig takes the short bottom route and eats on step 72.](results/guide/forest.gif)](https://26medias.github.io/artificial-life/detour.html?layout=lower)
 
-[**Move the logs →**](https://26medias.github.io/artificial-life/detour.html) With short logs, both beetles get around the wood. Try **Long top**, then **Fig**. Tap the moss to move the berry, or [rewind training](https://26medias.github.io/artificial-life/detour.html#training) to see where these two ways of steering came from.
+[**Move the logs →**](https://26medias.github.io/artificial-life/detour.html) Choose **Long top**, then **Fig**. Bean runs out of energy. Fig reaches the berry. [Rewind training](https://26medias.github.io/artificial-life/detour.html#training) or tap the moss to move the food.
 
-Training rewarded finding a meal quickly. We gave the beetles no map, directions or points for following walls. In a [separate test with 24 new brains](research/detours.md), we identified each brain’s favorite side beforehand. When that side was short they reached **12,288 of 12,288 meals**. When only the other side was short they reached **zero**. A perfect score had hidden a habit. Each walk starts with fresh memory.
+Training rewarded quick meals. We measured [24 other brains’ preferred sides](research/detours.md) before testing them. When that side was short they reached **12,288 of 12,288 meals**. When only the other side was short they reached **zero**. A perfect score had hidden a habit.
 
 [Build a ground animal](DETOUR.md) · [Python](examples/detour.py) · [JavaScript](examples/detour.cjs)
 
 ### Can one miss change the next trip?
 
 [**Give Hazel another try →**](https://26medias.github.io/artificial-life/again.html) Four meals in a row, all by the bottom path. Swap the logs. Hazel follows the old route and runs out of energy. We return the beetle to the start. Which way will it go now?
+
+<details>
+<summary>Compare two types of memory in Hazel’s brain</summary>
 
 Hazel has two kinds of memory. Four neurons carry information **between steps**. Three more values survive **between trips**. A small network updates them when the body reports a meal or a miss. The three values then adjust the sum inside each steering neuron on every step of the next walk.
 
@@ -158,51 +167,68 @@ Hazel has two kinds of memory. Four neurons carry information **between steps**.
 
 [Try a beetle where forgetting changes no meals](https://26medias.github.io/artificial-life/again.html?pair=361002&trip=6#memory) · [How to wire the second memory](DETOUR.md#carry-a-result-into-another-trip)
 
+</details>
+
 ## One brain, two bodies
 
-Meet Nori. Its brain learned to feed through two openings as food drifted past. We gave the same network four feeding arms and changed what happens when one opens. **Can the body turn a useful memory into a trap?**
+Nori’s brain learned to feed through two openings as food drifted past. We give the same network four arms and change what happens when one opens.
 
 [![The same neural network opens arm 4. One body stays rooted and touches the depleted patch again. The other pulls itself to the patch, bringing fresh ground within reach.](results/guide/bodies.png)](https://26medias.github.io/artificial-life/bloom.html)
 
-[**Watch both bodies →**](https://26medias.github.io/artificial-life/bloom.html) Nori can recognize the surface of a patch but can’t sense how much food is left. The rooted copy keeps returning to a harmless meal until it starves with full health.
+[**Watch both bodies →**](https://26medias.github.io/artificial-life/bloom.html) Nori recognizes a food patch but can’t sense how much is left. The rooted copy keeps returning until it starves.
+
+<details>
+<summary>Change one decision, then compare seven brains on fresh ground</summary>
 
 [**Change just step 5 →**](https://26medias.github.io/artificial-life/bloom.html?step=5#fork) Hide the memory for one decision and this copy survives all 48 steps. Choose **Later** once. Hiding it on step 6 instead costs Nori a step of life.
 
 This is a selected example. In [seven trained brains tested on fresh ground](research/roaming.md), access to memory cost rooted animals about six steps on average and helped walkers live about seven steps longer. [Try a shore where the walker dies first](https://26medias.github.io/artificial-life/bloom.html?shore=2) or [put the feeding network in your own simulation](BLOOM.md).
 
+</details>
+
 ### Can an unused arm change a life?
 
 [**Edit the body diagram →**](https://26medias.github.io/artificial-life/build.html) Tap the gold arm B to remove it. Both creatures now starve on step 14. Grow it back and one survives to step 48, even though it never opens B.
 
-The extra arm changes the odds of using the others. [Move the line through the possible choices](https://26medias.github.io/artificial-life/build.html?step=4#chance) and both can survive. On [shore 2](https://26medias.github.io/artificial-life/build.html?shore=2), the same new arm leads to a fatal first meal. [Save your design and run it in Python or JavaScript.](BODY_PLAN.md)
+The extra arm changes the odds of using the others. [Change the draw](https://26medias.github.io/artificial-life/build.html?step=4#chance), [try another shore](https://26medias.github.io/artificial-life/build.html?shore=2) or [save your design and run it in Python or JavaScript](BODY_PLAN.md).
 
 ## What does a baby inherit?
 
-Meet Pebble, born in a different experiment called [the colony](https://26medias.github.io/artificial-life/colony.html). The picture below uses the parent's and newborn's actual readings at birth. Five traits can vary, including sight range and swimming speed. Pebble gets a fresh body and an empty memory.
+Meet Pebble, born in [the colony](https://26medias.github.io/artificial-life/colony.html). Here are the parent’s and newborn’s actual readings at birth. Five traits can vary, including sight range and swimming speed.
 
 [![At birth Pebble shares the parent’s movement network, can see slightly farther, starts at full health and has no memory of the coral visitor that bit its parent.](results/guide/family.png)](https://26medias.github.io/artificial-life/colony.html)
 
 **What if we pass on one warning?** [Give Pebble the parent's memory](https://26medias.github.io/artificial-life/colony.html), then switch which visitor can bite. The same warning that helped the first time can now lead Pebble into trouble.
 
+<details>
+<summary>Does a parent’s memory help a newborn in other families?</summary>
+
 Across [1,949 other families](research/warnings.md), copying the warning cut the share of newborns bitten from **15.29% to 5.64%** when danger stayed the same. After a switch, it rose from **5.59% to 8.21%**. We copied the memory ourselves. Whether a way of passing on warnings could evolve is a separate question.
+
+</details>
 
 To see what happens over generations, [follow Mica’s family tree](https://26medias.github.io/artificial-life/nursery.html). Try changing the food supply. Even a pond that stays full can lose a whole family.
 
 ### Can a body shape disappear?
 
-A creature eats **thirteen times in a row and dies of hunger**. Its two arms point opposite ways. One bite pulls the animal to a meal. The other arm takes it straight back. The problem starts on the third bite.
+A creature eats **thirteen times in a row and dies of hunger**. Its arms point opposite ways. One bite pulls it to a meal. The other takes it straight back. [Change how fast the food grows back](https://26medias.github.io/artificial-life/lineage.html) and [watch 24 generations](https://26medias.github.io/artificial-life/lineage.html#families).
+
+<details>
+<summary>Trace the path from arm angle to the next generation</summary>
 
 [![A loop from an inherited arm angle to surface readings, a trained brain, feeding and reproduction. The same return trip brings in either 2.19 or 1.17 food. Each step costs two. Longer lives give a parent more chances to pass on its angle.](results/guide/inheritance.png)](https://26medias.github.io/artificial-life/lineage.html)
 
-[**Try moving the food →**](https://26medias.github.io/artificial-life/lineage.html) Then [watch 24 generations](https://26medias.github.io/artificial-life/lineage.html#families). Each group starts with 16 straight bodies out of 64. In the first group, that grows to 54 on the fast shore and falls to zero on the slow one.
+Each group starts with 16 straight bodies out of 64. In the first group, that grows to 54 on the fast shore and falls to zero on the slow one.
 
-Is that typical? With [six other trained brains](research/angles.md), straight bodies accounted for **39%** of descendants with fast regrowth and **3.4%** with slow regrowth. We designed the way parents are chosen. The only inherited trait here is the angle between the arms.
+With [six other trained brains](research/angles.md), straight bodies accounted for **39%** of descendants with fast regrowth and **3.4%** with slow regrowth. We designed the way parents are chosen. The only inherited trait here is the angle between the arms.
+
+</details>
 
 ## What surprised us?
 
-**Forgetting can help.** Imagine waking up with your left and right controls reversed. In [one movement task](research/motor-learning.md), only 12 of 1,024 creatures gained more energy than they spent when they kept everything they had learned about moving. When those old habits faded by 1% each step, 1,017 did.
+**Forgetting can help.** After [a reversal of movement controls](research/motor-learning.md), only 12 of 1,024 creatures gained more energy than they spent when they kept all their old habits. When those habits faded by 1% each step, 1,017 did.
 
-**Finding food again can look like remembering a place.** In a landscape made of identical repeating tiles, a creature can reach another copy of a meal by continuing forward. [Tracking the actual locations](research/tiles.md) showed that 82.79% of later meals came from a different copy. [Change the direction of arrival](https://26medias.github.io/artificial-life/returns.html) to see how a turn can reveal a hidden preference.
+**Finding food again can look like remembering a place.** In a repeating landscape, [82.79% of later meals](research/tiles.md) came from a different copy of the original meal. [Change the direction of arrival](https://26medias.github.io/artificial-life/returns.html) to expose a hidden preference.
 
 ### Can they discover flocking?
 
@@ -210,9 +236,9 @@ Is that typical? With [six other trained brains](research/angles.md), straight b
 
 [**Scatter the flock →**](https://26medias.github.io/artificial-life/flock.html) · [How the 50-weight brain works](FLOCKING.md#follow-a-turn)
 
-Sometimes. The swimmers above have a much simpler brain than Pip’s. We selected groups for surviving hunger and pursuit. There was no reward for lining up. In [the original study](research/pressures.md), they traveled close together in the same direction on **53.65%** of measured steps. [Scrambling the motion they saw](FLOCKING.md#how-often-does-it-happen) was enough to break up the flocks.
+Sometimes. We selected groups for surviving hunger and pursuit, with no reward for lining up. In [one experiment](research/pressures.md), groups traveled close together in the same direction on **53.65%** of measured steps. [Scrambling the motion they saw](FLOCKING.md#how-often-does-it-happen) broke up the flocks.
 
-Did flocking itself help them survive? That’s harder to establish. In [a separate experiment with competing families](research/turnover.md), descendants lived longer while traveling together **less** than comparison groups.
+Did flocking help them survive? In [a separate experiment](research/turnover.md), descendants lived longer while traveling together **less** than comparison groups.
 
 [Explore the findings by question](FINDINGS.md) · [See what the evidence supports](RESEARCH.md) · [Read the long-term mission](MISSION.md)
 
@@ -247,6 +273,14 @@ print(step.state.groups["population"].body["node"].item())  # 10
 The hopper uses a rule we wrote so you can check every number. A body with thrusters can use the **same controller** and combine the weights into a push. The body determines what the signals can actually do.
 
 [**Build it, change its brain and compare two lives →**](BUILD_A_CREATURE.md) · [See the shared interfaces](FRAMEWORK.md#what-belongs-where)
+
+## Where does the code run?
+
+The [interactive anatomy diagram](https://26medias.github.io/artificial-life/anatomy.html) opens a recording of decisions made in Python. In the [live pond](https://26medias.github.io/artificial-life/vivarium.html), your browser runs the neural network again for every animal on every stroke. Both work without a GPU on your device.
+
+[![Software architecture. Python’s Engine records paired beetle decisions for the anatomy viewer. A separate training loop learns a swimming brain and exports its weights. The JavaScript pond sends new readings to that brain, then applies its movement requests.](results/guide/code-map.png)](FRAMEWORK.md#where-does-the-code-run)
+
+[Follow both paths through the code](FRAMEWORK.md#where-does-the-code-run) · [Use a trained brain in your own world](HOSTING.md)
 
 ## Build or test a mechanism
 

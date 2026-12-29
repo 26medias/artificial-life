@@ -28,6 +28,7 @@ You can [try removing a bite memory yourself](../POND.md). The opening pond is a
 | Growing up | [Can an animal learn how to steer its own body?](motor-learning.md) | Reverse the controls. Does remembering the old way make things worse? |
 | Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
 | Attention | [Can another swimmer hide a predator?](https://26medias.github.io/artificial-life/vivarium.html?eye=0) | [Put both in plain sight.](line-of-sight.md) Does it matter where the neighbor is? |
+| Warnings | [Give Moss a copy of Pip’s memory.](https://26medias.github.io/artificial-life/vivarium.html?chase=0&case=46002&net=B) Does Moss escape? | [Follow both animals.](two-swimmers.md) Did the warning prevent a bite or change who got bitten? |
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
 | Detours | [Will a beetle walk away from food to eat?](https://26medias.github.io/artificial-life/detour.html) | [Make its usual route too long.](detours.md) Can it turn the other way? |
 | Memory | [Watch Hazel miss a meal.](https://26medias.github.io/artificial-life/again.html) Will the next trip be different? | [Give the same brain a false report of dinner.](return-trips.md) Was the miss responsible? |

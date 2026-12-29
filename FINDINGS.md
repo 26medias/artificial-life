@@ -217,6 +217,10 @@ One visitor gave a meal. A second visitor caused an injury. When they [returned 
 
 **When does the memory help?** We hid one bite memory for one second. Across seven trained brains, an average of 50.8% escaped if the interruption came while the biter aimed. Just 34.2% escaped if it came as the charge started. [Freeze a decision](https://26medias.github.io/artificial-life/brain.html#measurements) · [See the timing comparison](research/timing.md)
 
+**Was the memory necessary?** [Rewind training](https://26medias.github.io/artificial-life/brain.html#training). Halfway through, seven brains escaped every controlled chase, including when the memory was gone. By the end of training, [removing it cost 497 escapes](research/swimming.md). In one of those brains even [waiting four seconds before the first bite](research/second-chances.md) changed the next escape. Testing only brand new animals missed a dependence on one slowly changing signal.
+
+**What else was in view?** [Move the blue swimmer](https://26medias.github.io/artificial-life/vivarium.html?eye=4). A turn toward danger becomes a turn away. The same parts of the eye still see the predator. [Seven other networks](research/line-of-sight.md) also responded to the position of a neighbor, with mixed results for which position made a visible predator matter most.
+
 First the creature has to see an approach coming. Then it needs a reason to dodge. With four pictures and a record of an earlier injury, many creatures escaped. A faster return or a near miss could expose a costly mistake.
 
 [Test the eye](https://26medias.github.io/artificial-life/vision.html) · [When dodging hurts](research/passing.md)
@@ -504,6 +508,8 @@ By [generation 512](research/discovery.md), 88 of 160 populations made contact i
 ## Can a neighbor benefit from another's experience?
 
 An observer can learn to refuse something after seeing it hurt a neighbor. The effect depended on where the observer looked and how we trained its brain. In a different world, even the amount of food left after a stranger’s meal could teach a newcomer what to eat.
+
+We also tried giving a swimmer the memory of a bite directly. [Watch Moss get away](https://26medias.github.io/artificial-life/vivarium.html?chase=0&case=46002&net=B). Now follow the red biter to the end. In [8,960 paired chases](research/two-swimmers.md), warned swimmers suffered 320 fewer bites, while their companions took 193 more. One of the seven trained brains accounted for 192 of those extra bites.
 
 [Change what the observer sees](https://26medias.github.io/artificial-life/witness.html) · [Send a preference down a chain](research/chains.md)
 

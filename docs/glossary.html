@@ -118,6 +118,7 @@
   <div id="gru"><dt>GRU</dt><dd>A gated recurrent unit. This type of network learns which parts of its internal state to replace and which to keep when a new observation arrives.</dd></div>
   <div id="synapse-or-connection"><dt>Synapse or connection</dt><dd>A link carrying a signal between units of a network. In one experiment an animal changes 54 such links as it learns which smells go with which sights.</dd></div>
   <div id="contact-or-episodic-memory"><dt>Contact or episodic memory</dt><dd>A stored experience. Pip stores a pattern of light together with the food or injury that followed touch. Other studies store paths or events.</dd></div>
+  <div id="warning"><dt>Warning</dt><dd>In the pond, a memory that links an appearance to an injury. In a warning experiment we copy this record into another animal. The original keeps it. We have yet to show that these swimmers can send each other messages.</dd></div>
   <div id="key-slot-and-capacity"><dt>Key, slot and capacity</dt><dd>A key is what you look up, a slot holds one record, and capacity is how many records fit. Some reports use “slot” for a space occupied by a living body in the simulator.</dd></div>
   <div id="recall-or-retrieval"><dt>Recall or retrieval</dt><dd>Using a current observation to look up a past experience. Turning recall off can leave the stored records intact.</dd></div>
   <div id="regulator-gland-or-endocrine-system"><dt>Regulator, gland or endocrine system</dt><dd>A mechanism that changes internal signals, loosely inspired by hormones. Some experiments train a small network to control those changes.</dd></div>
@@ -176,6 +177,7 @@
   <div id="intervention-or-ablation"><dt>Intervention or ablation</dt><dd>An intervention changes one thing. An ablation removes or disables something so we can test its contribution.</dd></div>
   <div id="fork-branch-or-counterfactual"><dt>Fork, branch or counterfactual</dt><dd>Copy a life at a decision and let the copies continue differently. The alternate history asks what would have happened if something changed.</dd></div>
   <div id="paired-or-matched-trials"><dt>Paired or matched trials</dt><dd>Compare copies that share a starting situation. This helps separate the effect of a change from differences in the worlds.</dd></div>
+  <div id="one-way-visibility"><dt>One-way visibility</dt><dd>One animal sees the other while remaining invisible to it. Both bodies can still collide. A biter behind an invisible swimmer can come into view.</dd></div>
   <div id="twin-or-clone"><dt>Twin or clone</dt><dd>An exact copy at a particular moment. Its life can diverge after even a tiny change to the world or its own memory.</dd></div>
   <div id="masking-and-scrambling"><dt>Masking and scrambling</dt><dd>Masking hides a signal. Scrambling rearranges it. A creature might still see the usual amounts of motion but see them on the wrong neighbors.</dd></div>
   <div id="assay-or-probe"><dt>Assay or probe</dt><dd>A focused test with a specific measurement. Returning an object along the same path after a bite is one way to test avoidance.</dd></div>
@@ -192,6 +194,7 @@
   <div id="percentage-point"><dt>Percentage point</dt><dd>A rate rising from 20% to 30% gains 10 percentage points. Relative to its starting rate, that’s a 50% increase.</dd></div>
   <div id="mean-or-median"><dt>Mean or median</dt><dd>The mean adds all values and divides by their count. The median is the middle value after sorting.</dd></div>
   <div id="contrast-or-effect"><dt>Contrast or effect</dt><dd>The difference between two measurements. Check which one was subtracted before interpreting a negative number.</dd></div>
+  <div id="transition-table"><dt>Transition table</dt><dd>Read across a row to see how one outcome changes after an intervention. A bite might be prevented entirely, land on the other swimmer or still hit the same one.</dd></div>
   <div id="conditional-result"><dt>Conditional result</dt><dd>A result for a subset, such as creatures that survived long enough to meet a second visitor.</dd></div>
   <div id="interval-or-bootstrap-interval"><dt>Interval or bootstrap interval</dt><dd>A range showing how much an estimate varies under a sampling procedure. A bootstrap repeatedly resamples observed units, such as whole training runs. A narrow range across ponds can still hide big differences between brains.</dd></div>
   <div id="unit-of-replication"><dt>Unit of replication</dt><dd>What was independently repeated. Six brains each tested in a thousand worlds give six independently trained brains, even though there were six thousand trials.</dd></div>
@@ -202,6 +205,8 @@
 <dl>
   <div id="headless"><dt>Headless</dt><dd>Run the world without a window or animation. This makes it easier to repeat a test many times.</dd></div>
   <div id="host-or-adapter"><dt>Host or adapter</dt><dd>The host owns the simulation. An adapter translates between the host’s representation of the world and a creature’s measurements and actions.</dd></div>
+  <div id="json-file"><dt>JSON file</dt><dd>A text file containing numbers, lists and named pieces of data. A recording can supply a diagram with the readings from one decision. A network file gives the browser the connections to make new decisions.</dd></div>
+  <div id="inference"><dt>Inference</dt><dd>Running a trained network on new input. In the pond each animal gets a movement request from its current view, body and private state.</dd></div>
   <div id="pytorch-tensor-and-batch"><dt>PyTorch, tensor and batch</dt><dd>PyTorch is the numerical library used here. A tensor is an array of numbers. A batch groups many examples so they can be processed together.</dd></div>
   <div id="cpu-gpu-and-cuda"><dt>CPU, GPU and CUDA</dt><dd>The CPU is the computer’s general processor. A GPU can run many calculations in parallel. CUDA is the software platform used here for NVIDIA GPU runs.</dd></div>
 </dl></section>

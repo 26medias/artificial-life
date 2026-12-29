@@ -20,6 +20,14 @@ There are two ways to count trees in that first example. Imagine a small map whe
 
 To test whether a creature can change its destination, we [removed both supplies after a guided trip](research/sites.md) and changed which food it needed. Five brains seemed to ignore hunger until we changed the direction they arrived from. You can [try that turn](https://26medias.github.io/artificial-life/returns.html) or [run the same test on another agent](PROBES.md) with just the Python standard library.
 
+## Follow both animals
+
+[Give one swimmer a warning](https://26medias.github.io/artificial-life/vivarium.html?chase=0&case=46002&net=B). The swimmer gets away. Did the warning make the pond safer?
+
+The predator keeps going. In this example, it bites the other animal. Across [8,960 matched starts with seven trained brains](research/two-swimmers.md), the warning prevented 501 bites and caused 374 new ones. In 191 more it changed which swimmer got hurt. Counting only the warned animal would have missed much of the effect. Counting only the total number of injuries would have missed who paid for it.
+
+We supplied the warning by copying a memory. In [another chase](https://26medias.github.io/artificial-life/vivarium.html?chase=12), the original swimmer changed course after seeing its warned neighbor move. Whether a creature could learn to issue such a warning remains an open question.
+
 ## Where this fits
 
 There is substantial prior work on these questions. This is a selective reading guide. It makes no claim to priority.
