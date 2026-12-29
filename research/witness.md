@@ -57,7 +57,7 @@ Each row changes one thing after paired training. Intervals describe the gap in 
 
 Exchanging just the matrix reversed the response. Hiding the earlier change made the two decisions identical. In either history the trained observer usually opened when the relevant evidence was missing. A longer delay mainly increased harmful openings.
 
-The aligned geometry makes a shortcut possible. A single ray can see a material and then the dark surface exposed when it disappears. An association between those two readings could be enough. Moving the paths or changing the recipients' bearings disrupted the effect even though damage still occurred. We have evidence for a useful association across time. This experiment cannot establish whether a body recognized another individual or understood its injury. [A follow-up](neighborhood-design.md) separates the two events across different rays.
+The aligned geometry makes a shortcut possible. A single ray can see a material and then the dark surface exposed when it disappears. An association between those two readings could be enough. Moving the paths or changing the recipients' bearings disrupted the effect even though damage still occurred. We have evidence for a useful association across time. This experiment cannot establish whether a body recognized another individual or understood its injury. [A follow-up](neighborhood.md) separates the two events across different rays.
 
 ## Inspect a life
 

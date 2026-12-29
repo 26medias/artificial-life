@@ -627,7 +627,9 @@ An observer opened for a new material with probability 96.40% if the earlier rec
 
 ## 103 · Can an observer connect events on different parts of its eye?
 
-[Experiment design](neighborhood-design.md)
+When the incoming material and a neighboring body never appeared at the same bearing, observers that compared nearby readings opened 48.30 percentage points more often after a harmless outcome than after an injury. Comparing each bearing only with itself gave almost no difference. Shuffling the rays reversed the effect.
+
+[Study](neighborhood.md) · [Design](neighborhood-design.md) · [Measurements](../results/neighborhood/)
 
 ## 104 · Can the same brain learn to feed without repeating sources?
 

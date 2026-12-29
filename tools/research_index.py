@@ -13,7 +13,7 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55, 101),
+        (9, 51, 53, 77, 57, 55, 101, 103),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
@@ -43,12 +43,12 @@ PATHS = {
     ),
     "senses": (
         "Sight and smell",
-        (58, 59, 60, 61, 63, 64, 101),
+        (58, 59, 60, 61, 63, 64, 101, 103),
         "Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage.",
     ),
 }
 TOPICS = {
-    "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58),
+    "Bodies and senses": (1, 2, 4, 5, 21, 51, 52, 58, 103),
     "Learning and memory": (
         3,
         7,
