@@ -2,7 +2,9 @@
 
 import json
 import re
+import struct
 import unittest
+from html import unescape
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from tools.glossary import build as glossary
@@ -44,11 +46,35 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             resource("../../elsewhere", ROOT)
 
+    def test_readme_diagrams_have_readable_alternatives(self):
+        readme = (ROOT / "README.md").read_text()
+        diagrams = re.findall(r"<picture>(.*?)</picture>", readme, re.S)
+        self.assertTrue(diagrams)
+        for diagram in diagrams:
+            image = dict(re.findall(r'(\w+)="([^"]*)"', diagram))
+            with self.subTest(figure=image.get("src")):
+                self.assertTrue(image["alt"].strip())
+                self.assertIn("max-width", image["media"])
+                wide, narrow = (ROOT / image[k] for k in ("src", "srcset"))
+                self.assertEqual(wide.name, narrow.name)
+                for path, portrait in ((wide, False), (narrow, True)):
+                    with path.open("rb") as png:
+                        header = png.read(24)
+                    self.assertTrue(header.startswith(b"\x89PNG\r\n\x1a\n"))
+                    width, height = struct.unpack(">II", header[16:])
+                    self.assertEqual(height > width, portrait, path)
+
     def test_relative_references_and_shared_recordings(self):
         docs = [*ROOT.glob("*.md"), *(ROOT / "research").glob("*.md")]
         for doc in docs:
             markup = re.sub(r"```.*?```", "", doc.read_text(), flags=re.S)
-            for ref in re.findall(r"\[[^\]]*\]\(([^)]+)\)", markup):
+            refs = re.findall(r"\[[^\]]*\]\(([^)]+)\)", markup)
+            # Responsive README figures use linked HTML pictures.
+            refs.extend(
+                unescape(url)
+                for url in re.findall(r'\b(?:href|src|srcset)="([^"]+)"', markup)
+            )
+            for ref in refs:
                 url = urlsplit(ref)
                 msg = f"{doc.name} links to {ref}"
                 if url.netloc == "26medias.github.io" and url.path.startswith(

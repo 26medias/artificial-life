@@ -108,7 +108,7 @@ def main():
         page.evaluate("drawTraining")
         page.evaluate("drawEndocrine")
         page.evaluate("drawSight")
-        for name in (
+        names = (
             "organism",
             "brain",
             "hopper",
@@ -122,9 +122,26 @@ def main():
             "swim",
             "endocrine",
             "sight",
-        ):
+        )
+        for name in names:
             panel(page, "#" + name).screenshot(path=out / f"{name}.png")
         panel(page, "#poster").screenshot(path=cover / "forest.jpg", quality=91)
+        # Use the same measured values and drawings for phone-width readers.
+        page.add_style_tag(path=ROOT / "tools/narrow-guide.css")
+        page.add_script_tag(path=ROOT / "tools/narrow-guide.js")
+        page.evaluate("document.fonts.ready")
+        (out / "narrow").mkdir(exist_ok=True)
+        for name in names:
+            figure = panel(page, "#" + name + ".stack")
+            # Avoid including a sliver of the next diagram after a fractional line height.
+            figure.evaluate(
+                "f => f.style.height = Math.ceil(f.getBoundingClientRect().height) + 'px'"
+            )
+            if not figure.evaluate(
+                "f => f.scrollWidth <= f.clientWidth + 1 && f.scrollHeight <= f.clientHeight + 1"
+            ):
+                raise ValueError(f"Clipped diagram on mobile: {name}")
+            figure.screenshot(path=out / "narrow" / f"{name}.png")
         editor = browser.new_page(
             viewport={"width": 1250, "height": 1500},
             device_scale_factor=2,

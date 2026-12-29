@@ -1,0 +1,529 @@
+/* The same examples reflowed for the narrower GitHub reading column. */
+:is(
+  #organism,
+  #brain,
+  #swim,
+  #family,
+  #code-map,
+  #sight,
+  #engine,
+  #endocrine,
+  #detour,
+  #hazel,
+  #hopper,
+  #bodies,
+  #inheritance
+).stack {
+  width: 464px;
+  height: auto;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 20px;
+  line-height: 1.23;
+}
+.stack .caption,
+.stack .cap {
+  font: 790 16px/1.2 var(--pond-type);
+  color: #175848;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: static;
+}
+.stack > .cap,
+.stack > .caption {
+  padding: 4px 0 0 5px;
+}
+.stack .next {
+  width: 20px;
+  height: 23px;
+  background: #336458;
+  align-self: center;
+  clip-path: polygon(41% 0, 59% 0, 59% 50%, 100% 45%, 50% 100%, 0 45%, 41% 50%);
+  margin: -7px 0;
+}
+.stack .cycle {
+  font-weight: 650;
+  color: #215c50;
+  text-align: center;
+  line-height: 1.2;
+}
+.stack .cycle:before {
+  content: "↺";
+  margin-right: 7px;
+  font-family: system-ui;
+}
+:is(
+    #organism,
+    #brain,
+    #swim,
+    #family,
+    #endocrine,
+    #bodies,
+    #inheritance,
+    #detour,
+    #hazel
+  ).stack
+  .node {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  gap: 6px;
+  padding: 14px;
+}
+main.stack:not(#hopper) > svg {
+  display: none;
+}
+.stack .linked,
+.stack .paths,
+.stack .first {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stack .linked {
+  gap: 31px;
+}
+.stack .linked .node:first-child::after {
+  content: "";
+  position: absolute;
+  right: -29px;
+  width: 25px;
+  height: 18px;
+  top: calc(50% - 9px);
+  background: #336458;
+  clip-path: polygon(0 41%, 55% 41%, 49% 0, 100% 50%, 49% 100%, 55% 59%, 0 59%);
+}
+.stack .node h2 {
+  font-size: 24px;
+}
+#organism.stack .linked,
+.stack .first {
+  grid-template-columns: 222px auto;
+}
+#organism.stack .linked .node:first-child::after {
+  clip-path: polygon(
+    100% 41%,
+    45% 41%,
+    51% 0,
+    0 50%,
+    51% 100%,
+    45% 59%,
+    100% 59%
+  );
+}
+#organism.stack .linked .mint:first-child::after {
+  clip-path: polygon(
+    0 50%,
+    35% 0,
+    35% 41%,
+    65% 41%,
+    65% 0,
+    100% 50%,
+    65% 100%,
+    65% 59%,
+    35% 59%,
+    35% 100%
+  );
+}
+#organism.stack .linked .right {
+  font-size: 19px;
+  padding: 12px;
+}
+#organism.stack .linked .right p {
+  font-size: inherit;
+}
+#organism.stack .first {
+  background: #e1ede2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#organism.stack #portrait {
+  position: static;
+  align-self: center;
+  justify-self: center;
+  width: 148px;
+  height: 134px;
+}
+#organism.stack #habitat {
+  position: static;
+  display: flex;
+  gap: 14px;
+  width: auto;
+  height: auto;
+  align-items: center;
+}
+#organism.stack #scene {
+  width: 188px;
+  height: 156px;
+  align-self: stretch;
+  object-fit: contain;
+}
+#organism.stack .effect {
+  padding: 12px 10px 12px 0;
+}
+#organism.stack .effect h2 {
+  padding: 0;
+  font-size: 24px;
+}
+#organism.stack .effect p {
+  padding: 6px 0 0;
+  line-height: 1.2;
+  font-size: 19px;
+}
+#organism.stack .effect p + p {
+  display: none;
+}
+#organism.stack > .next {
+  margin-right: 208px;
+}
+#brain.stack .linked {
+  grid-template-columns: 155px auto;
+}
+#brain.stack .node {
+  font-size: 19px;
+  padding: 13px;
+}
+#brain.stack .node h2 {
+  font-size: 23px;
+}
+#brain.stack .small h2 {
+  font: 750 20px/1.2 var(--pond-type);
+}
+#brain.stack .small p {
+  font-size: 19px;
+}
+#brain.stack .steer {
+  position: relative;
+}
+#brain.stack .steer .wide {
+  padding: 15px 104px 15px 17px;
+}
+#brain.stack #heading {
+  width: 109px;
+  height: 93px;
+  right: 3px;
+  top: calc(50% - 46px);
+}
+#engine.stack {
+  gap: 8px;
+}
+#engine.stack .header {
+  height: 68px;
+}
+#engine.stack .header > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+#engine.stack .header p {
+  font-size: 19px;
+}
+#engine.stack .part {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: 127px auto;
+}
+#engine.stack .row {
+  height: auto;
+  padding: 8px 11px;
+  gap: 1px;
+}
+#engine.stack .row b {
+  font-size: 21px;
+}
+#engine.stack .row span {
+  font-size: 19px;
+}
+#engine.stack .row.flow::after {
+  display: none;
+}
+#engine.stack .role {
+  font: 550 21px/1.1 var(--pond-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #13584a;
+  color: white;
+  border-radius: 13px;
+  letter-spacing: -0.02em;
+}
+#engine.stack .bottom {
+  display: block;
+  font-size: 18.5px;
+  line-height: 1.55;
+  padding: 10px;
+}
+#code-map.stack .head h2 {
+  font-size: 28px;
+}
+#code-map.stack article {
+  padding: 11px 14px;
+  font-size: 19.5px;
+}
+#code-map.stack article code {
+  font-size: 20px;
+}
+#code-map.stack .live code {
+  font-size: 18.5px;
+}
+#code-map.stack article p {
+  margin-top: 4px;
+}
+#code-map.stack article .caption {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+#code-map.stack article.flow::after {
+  height: 22px;
+  bottom: -19px;
+}
+#code-map.stack footer {
+  display: block;
+  padding: 16px;
+}
+#code-map.stack footer p {
+  margin-top: 5px;
+  font-size: 19px;
+}
+#sight.stack h1 {
+  font-size: 30px;
+  text-wrap: balance;
+}
+#sight.stack .subtitle {
+  margin: 0 0 5px;
+}
+#sight.stack .eyes {
+  grid-template-columns: 1fr;
+}
+#endocrine.stack > p {
+  text-align: center;
+  text-wrap: balance;
+}
+#endocrine.stack .challenge {
+  margin: 13px 0 0;
+}
+#endocrine.stack h1 {
+  font-size: 30px;
+  text-wrap: balance;
+}
+#endocrine.stack .variants {
+  flex-direction: column;
+  gap: 13px;
+}
+#endocrine.stack section {
+  width: auto;
+}
+#endocrine.stack canvas {
+  width: 100%;
+  height: auto;
+}
+#swim.stack .graph {
+  padding: 14px 18px;
+}
+#swim.stack .bridge {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+#swim.stack .bridge strong {
+  position: absolute;
+  right: 10px;
+  top: 13px;
+  font-size: 16px;
+  padding: 7px;
+}
+#swim.stack .bridge h2 {
+  font-size: 25px;
+}
+#swim.stack .bridge p {
+  font-size: 19px;
+}
+#swim.stack #sw-bite {
+  width: 109px;
+  height: 116px;
+  right: 7px !important;
+  top: 8px !important;
+}
+#swim.stack .mauve p {
+  font-size: 19px;
+}
+#bodies.stack .panel {
+  position: static;
+  width: auto;
+}
+#bodies.stack .panel canvas {
+  width: 100%;
+  height: auto;
+}
+#bodies.stack .panel + .panel {
+  margin-top: 12px;
+}
+#inheritance.stack .crop {
+  position: relative;
+  top: auto;
+  width: auto;
+}
+#inheritance.stack .node {
+  font-size: 20px;
+}
+#inheritance.stack .crop .total {
+  font-size: 19px;
+}
+#family.stack .who {
+  flex-direction: column;
+  gap: 1px;
+}
+#family.stack .node h2 {
+  font-size: 23px;
+}
+#family.stack .node p {
+  font-size: 19px;
+}
+#family.stack .caption {
+  text-align: center;
+  padding: 3px 0 0;
+}
+#hazel.stack .source {
+  flex-direction: column;
+  padding: 16px;
+  text-align: center;
+}
+#hazel.stack .source > p {
+  text-align: center;
+}
+#hazel.stack .half {
+  position: static;
+  width: auto;
+  height: auto;
+}
+#hazel.stack .half canvas {
+  height: auto;
+  aspect-ratio: 447/207;
+}
+#hazel.stack .info div:nth-child(2) b {
+  font-size: 17px;
+}
+#hopper.stack section {
+  gap: 0;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 13px 8px 17px;
+}
+#hopper.stack aside {
+  grid-column: 1/-1;
+  padding: 0 8px 13px;
+  font-size: 19px;
+}
+#hopper.stack aside p {
+  font-size: 19px;
+}
+#hopper.stack section svg {
+  width: 76px;
+  height: 64px;
+}
+#hopper.stack span {
+  font-size: 20px;
+}
+#hopper.stack .top {
+  margin: 0;
+}
+#hopper.stack .jump {
+  top: 114px;
+  left: 142px;
+  width: 68px;
+  height: 34px;
+  stroke: #ffe9a0;
+  stroke-width: 4px;
+}
+#hopper.stack .where {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 9px;
+}
+#hopper.stack i {
+  display: none;
+}
+#hopper.stack .where strong {
+  font-size: 23px;
+}
+#detour.stack {
+  width: 500px;
+  gap: 10px;
+  padding: 18px;
+}
+#detour.stack h1,
+#detour.stack .scene,
+#detour.stack .total,
+#detour.stack .alternate,
+#detour.stack .key {
+  position: static;
+}
+#detour.stack .scene {
+  width: auto;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+#detour.stack .scene canvas {
+  width: 158px;
+  height: 151px;
+}
+#detour.stack .scene p {
+  font-size: 21px;
+  margin: 0;
+}
+#detour.stack .circuit-wrap {
+  position: relative;
+  width: 500px;
+  height: 341px;
+  margin: -8px -18px;
+}
+#detour.stack .circuit-wrap > svg {
+  fill: none;
+  stroke: #366458;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#detour.stack .circuit {
+  left: 14px;
+  top: 36px;
+}
+#detour.stack .circuit div {
+  font-size: 19px;
+}
+#detour.stack .circuit div:not(.unit) {
+  width: 189px;
+}
+#detour.stack .prior {
+  padding: 12px;
+}
+#detour.stack .motor {
+  text-align: left;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+#detour.stack .motor p {
+  max-width: 234px;
+  font-size: 20px;
+}
+#detour.stack .alternate {
+  gap: 11px;
+  height: auto;
+  padding: 12px 14px;
+}
+#detour.stack .alternate b {
+  white-space: nowrap;
+}
+#detour.stack .alternate span::before {
+  display: none;
+}
+#detour.stack .key {
+  align-self: center;
+  text-align: center;
+}

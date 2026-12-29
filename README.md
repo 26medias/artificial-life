@@ -32,7 +32,12 @@ In our [visitor experiment](research/visitors.md), two visitors traded appearanc
 
 [**Explore the diagram →**](https://26medias.github.io/artificial-life/anatomy.html) A beetle can steer. A rooted feeder can open a mouth. A hopper can choose between five pads. All three use the same four steps.
 
-[![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)](https://26medias.github.io/artificial-life/anatomy.html)
+<a href="https://26medias.github.io/artificial-life/anatomy.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/organism.png">
+    <img src="results/guide/organism.png" alt="Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.">
+  </picture>
+</a>
 
 The world knows where everything is. An animal gets only what its own receptors can measure. A new object can look distinctive without giving away whether it helps or hurts. A closer object can block the view.
 
@@ -48,9 +53,14 @@ We can change the [senses](research/rewiring.md), [body](research/mosaic.md) or 
 <details>
 <summary>Open the component diagram for three creatures built in Python</summary>
 
-Read down a column for one animal’s decision. Read across a row for different ways to build the same part. Each bold name is a class in the repository.
+Follow one animal from sensor to habitat, then compare the same step in all three animals. The bold names are classes you can find in the code.
 
-[![Each column shows one Python Engine step. Read down to see which sensor, controller, body and habitat turn a beetle, feed Nori or move a hopper. The step contains both a record of the decision and a new state.](results/guide/engine.png)](https://26medias.github.io/artificial-life/anatomy.html#build)
+<a href="https://26medias.github.io/artificial-life/anatomy.html#build">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/engine.png">
+    <img src="results/guide/engine.png" alt="One Python Engine step per animal. Follow the sensor, controller, body and habitat that turn a beetle, feed Nori or move a hopper. The step contains both a record of the decision and a new state.">
+  </picture>
+</a>
 
 [**Compare the actual inputs and outputs →**](https://26medias.github.io/artificial-life/anatomy.html?animal=feeder&part=body#inside) Both copies of Nori open arm 4. Look at `velocity` to see which body moves. The [same engine](alife/core/runtime.py) records both steps. Run `python -m examples.anatomy` to [reproduce all three comparisons](examples/anatomy.py).
 
@@ -60,11 +70,16 @@ Read down a column for one animal’s decision. Read across a row for different 
 
 Pip sees light in 64 directions. A **visual encoder** turns four recent pictures into a compact description of motion. **Contact memory** answers a different question. Has something that looked like this touched me before, and what happened?
 
-[![Pip’s neural controller. A visual encoder and contact memory provide information for each direction. A neural regulator uses recent sensory and body signals to adjust four slowly changing concentrations. These influence the steering network together with the view and recalled contacts.](results/guide/brain.png)](https://26medias.github.io/artificial-life/brain.html#measurements)
+<a href="https://26medias.github.io/artificial-life/brain.html#measurements">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/brain.png">
+    <img src="results/guide/brain.png" alt="Pip’s neural controller. A visual encoder and contact memory provide information for each direction. A neural regulator uses recent sensory and body signals to adjust four slowly changing concentrations. These influence the steering network together with the view and recalled contacts.">
+  </picture>
+</a>
 
 [**Step through the working brain →**](https://26medias.github.io/artificial-life/brain.html#measurements) On decision 13, choose **Hide it** to hide a memory. The same light reaches the eye. The requested direction swings about 150°. Select **Body** to see why Pip can’t turn that far in one stroke. [Try decision 1](https://26medias.github.io/artificial-life/brain.html?step=1#measurements). The two copies barely differ.
 
-Four internal signals work a little like hormones. A neural network adjusts them and each fades over time. Hunger can change how the swimmer responds to the same sight.
+Four internal signals work a little like hormones. A neural network adjusts them and each fades over time. They help decide which sights get attention on the next stroke. Hunger can change how the swimmer responds to the same sight.
 
 | Where does the behavior come from? | In the pond |
 | --- | --- |
@@ -84,7 +99,12 @@ Some [other creatures](research/motor-learning.md) also change their neural conn
 <details>
 <summary>See the eye diagram and find out who gets bitten across thousands of chases</summary>
 
-[![Pip sees the biter in the same three directions. With Moss nearby those directions get 4% of the steering attention and Pip requests a push toward the biter. Farther aside they get 67% and Pip asks to swim away.](results/guide/sight.png)](https://26medias.github.io/artificial-life/vivarium.html?eye=4)
+<a href="https://26medias.github.io/artificial-life/vivarium.html?eye=4">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/sight.png">
+    <img src="results/guide/sight.png" alt="Pip sees the biter in the same three directions. With Moss nearby those directions get 4% of the steering attention and Pip requests a push toward the biter. Farther aside they get 67% and Pip asks to swim away.">
+  </picture>
+</a>
 
 Moving Moss changes how the brain weighs the light from the biter. The arrow shows the request, even when the body is still traveling the other way. Try **Take the biter away**. In [seven other brains](research/line-of-sight.md), moving a neighbor farther aside strengthened the response in four brains and weakened it in three.
 
@@ -101,9 +121,14 @@ Moving Moss changes how the brain weighs the light from the biter. The arrow sho
 <details>
 <summary>See the training curves and follow the brain from Python to JavaScript</summary>
 
-[![Pip’s two training stages. A visual network learns to reconstruct a scene and predict touch. With that eye fixed, a second network learns to regulate internal signals and steer. Python exports a network file. At birth each swimmer gets its own empty memory. A bite changes that memory during life.](results/guide/swim.png)](https://26medias.github.io/artificial-life/brain.html#training)
+<a href="https://26medias.github.io/artificial-life/brain.html#training">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/swim.png">
+    <img src="results/guide/swim.png" alt="Pip’s two training stages. A visual network learns to reconstruct a scene and predict touch. With that eye fixed, a second network learns to regulate internal signals and steer. Python exports a network file. At birth each swimmer gets its own empty memory. A bite changes that memory during life.">
+  </picture>
+</a>
 
-The two curves come from Pip’s actual training run. On the left, the eye gets better at predicting a touch from four pictures. On the right, swimmers live longer in a world of moving food. Some meals also hurt them. The [browser](docs/creature-brain.js) loads the trained connections from [one file](docs/brains/197011.json). Each new life starts with a fresh set of internal signals and memories.
+The curves show how Pip learned. First, the eye gets better at predicting a touch from four pictures. Then the swimmers learn to live longer in a world of moving food. Some meals also hurt them. The [browser](docs/creature-brain.js) loads the trained connections from [one file](docs/brains/197011.json). Each new life starts with a fresh set of internal signals and memories.
 
 | Stage | What changes? | Where to look |
 | --- | --- | --- |
@@ -124,9 +149,14 @@ The first plot shows the prediction error averaged over groups of 50 updates. A 
 <details>
 <summary>Follow the four internal signals and try changing one</summary>
 
-[![A neural regulator reads three recent frames and four internal signals. Both swimmers wait four seconds. Giving one the fourth signal from a quick start increases its speed at the charge from 0.27 to 1.02 units per second. Only that swimmer escapes.](results/guide/endocrine.png)](https://26medias.github.io/artificial-life/brain.html?restore=4#signals)
+<a href="https://26medias.github.io/artificial-life/brain.html?restore=4#signals">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/endocrine.png">
+    <img src="results/guide/endocrine.png" alt="A neural regulator reads three recent frames and four internal signals. Both swimmers wait four seconds. Giving one the fourth signal from a quick start increases its speed at the charge from 0.27 to 1.02 units per second. Only that swimmer escapes.">
+  </picture>
+</a>
 
-While the body is still, the brain keeps working. Each signal starts at zero and builds up at its own pace. Choose **Restore signal 4** and [**pause at the charge**](https://26medias.github.io/artificial-life/brain.html?restore=4&move=13#signals). Watch how fast the swimmer on the right is moving.
+While the body is still, the brain keeps working. Each signal starts at zero and builds up at its own pace. Choose **Restore signal 4** and [**pause at the charge**](https://26medias.github.io/artificial-life/brain.html?restore=4&move=13#signals). Compare the speed of each swimmer when the biter starts to charge.
 
 Replacing that one value at the start of the chase restored all 256 escapes. [Try Pip](https://26medias.github.io/artificial-life/brain.html?network=197011#signals). Pip and six other brains escaped every time either way. Testing only freshly started brains would have hidden the problem.
 
@@ -136,7 +166,12 @@ Replacing that one value at the start of the chase restored all 256 escapes. [Tr
 
 A berry lies just beyond a log. Bean can smell it through the wood. The only way out is behind Bean. **Can a brain with just 49 adjustable numbers learn to walk away from food to reach it?**
 
-[![A diagram of the beetle at step nine. Six readings and four values saved at step eight feed four neurons. A final neuron requests a turn 27.5 degrees left. Without touch it requests 2.4 degrees right.](results/guide/detour.png)](https://26medias.github.io/artificial-life/detour.html#inside)
+<a href="https://26medias.github.io/artificial-life/detour.html#inside">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/detour.png">
+    <img src="results/guide/detour.png" alt="A diagram of the beetle at step nine. Six readings and four values saved at step eight feed four neurons. A final neuron requests a turn 27.5 degrees left. Without touch it requests 2.4 degrees right.">
+  </picture>
+</a>
 
 The two gold readings show both feelers touching wood. **Δ** is how much stronger the scent is at each tip than at the body. Four neurons combine the six readings with their four previous values. One more neuron requests a turn.
 
@@ -161,7 +196,12 @@ Training rewarded quick meals. We measured [24 other brains’ preferred sides](
 
 Hazel has two kinds of memory. Four neurons carry information **between steps**. Three more values survive **between trips**. A small network updates them when the body reports a meal or a miss. The three values then adjust the sum inside each steering neuron on every step of the next walk.
 
-[![Two copies of Hazel after trip five. The real miss and a false meal produce different memory values. The resulting first turns are 5.6 and 26.7 degrees left. The first copy walks around the top and eats. The other follows the long log and misses.](results/guide/hazel.png)](https://26medias.github.io/artificial-life/again.html#memory)
+<a href="https://26medias.github.io/artificial-life/again.html#memory">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/hazel.png">
+    <img src="results/guide/hazel.png" alt="Two copies of Hazel after trip five. The real miss and a false meal produce different memory values. The resulting first turns are 5.6 and 26.7 degrees left. The first copy walks around the top and eats. The other follows the long log and misses.">
+  </picture>
+</a>
 
 [**Watch both copies →**](https://26medias.github.io/artificial-life/again.html#memory) We picked Hazel because the difference is easy to see. In [24 other pairs of brains](research/return-trips.md), training with occasional changes helped after a swap. They reached **62%** of meals on trips 6–8, compared with **33%** for brains trained on steady ground. Leave the logs alone and steady training wins, **84% to 66%**.
 
@@ -173,7 +213,12 @@ Hazel has two kinds of memory. Four neurons carry information **between steps**.
 
 Nori’s brain learned to feed through two openings as food drifted past. We give the same network four arms and change what happens when one opens.
 
-[![The same neural network opens arm 4. One body stays rooted and touches the depleted patch again. The other pulls itself to the patch, bringing fresh ground within reach.](results/guide/bodies.png)](https://26medias.github.io/artificial-life/bloom.html)
+<a href="https://26medias.github.io/artificial-life/bloom.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/bodies.png">
+    <img src="results/guide/bodies.png" alt="The same neural network opens arm 4. One body stays rooted and touches the depleted patch again. The other pulls itself to the patch, bringing fresh ground within reach.">
+  </picture>
+</a>
 
 [**Watch both bodies →**](https://26medias.github.io/artificial-life/bloom.html) Nori recognizes a food patch but can’t sense how much is left. The rooted copy keeps returning until it starves.
 
@@ -200,7 +245,12 @@ The extra arm changes the odds of using the others. [Change the draw](https://26
 
 **Which parts get passed on?** Here’s Pebble at birth in [a different world, the colony](https://26medias.github.io/artificial-life/colony.html). Five traits can vary, including sight range and swimming speed.
 
-[![At birth Pebble shares the parent’s movement network, can see slightly farther, starts at full health and has no memory of the coral visitor that bit its parent.](results/guide/family.png)](https://26medias.github.io/artificial-life/colony.html)
+<a href="https://26medias.github.io/artificial-life/colony.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/family.png">
+    <img src="results/guide/family.png" alt="At birth Pebble shares the parent’s movement network, can see slightly farther, starts at full health and has no memory of the coral visitor that bit its parent.">
+  </picture>
+</a>
 
 **What if we pass on one warning?** [Give Pebble the parent's memory](https://26medias.github.io/artificial-life/colony.html), then switch which visitor can bite. The same warning that helped the first time can now lead Pebble into trouble.
 
@@ -220,7 +270,12 @@ A creature eats **thirteen times in a row and dies of hunger**. Its arms point o
 <details>
 <summary>Trace the path from arm angle to the next generation</summary>
 
-[![A loop from an inherited arm angle to surface readings, a trained brain, feeding and reproduction. The same return trip brings in either 2.19 or 1.17 food. Each step costs two. Longer lives give a parent more chances to pass on its angle.](results/guide/inheritance.png)](https://26medias.github.io/artificial-life/lineage.html)
+<a href="https://26medias.github.io/artificial-life/lineage.html">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/inheritance.png">
+    <img src="results/guide/inheritance.png" alt="A loop from an inherited arm angle to surface readings, a trained brain, feeding and reproduction. The same return trip brings in either 2.19 or 1.17 food. Each step costs two. Longer lives give a parent more chances to pass on its angle.">
+  </picture>
+</a>
 
 Each group starts with 16 straight bodies out of 64. In the first group, that grows to 54 on the fast shore and falls to zero on the slow one.
 
@@ -252,7 +307,12 @@ These are experiments with simplified organisms. An escape is observable. Subjec
 
 Imagine a hopper on a chain of lily pads. Its entire world is a network of 43 places. It can sense the food on five reachable pads, including the one under its feet. We can follow its first decision all the way through the [Python code](examples/hopper.py).
 
-[![A real first step. The world connects site 11 to sites 9 through 13. Five food readings become five weights. The body chooses the second connection and lands at site 10. When the food there is removed it stays where it is.](results/guide/hopper.png)](BUILD_A_CREATURE.md)
+<a href="BUILD_A_CREATURE.md">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/hopper.png">
+    <img src="results/guide/hopper.png" alt="A real first step. The world connects site 11 to sites 9 through 13. Five food readings become five weights. The body chooses the second connection and lands at site 10. When the food there is removed it stays where it is.">
+  </picture>
+</a>
 
 With the [Python setup](#reproduce), run this from the repository root. Change the connections in `links` to change where the animal can hop.
 
@@ -282,7 +342,12 @@ The hopper uses a rule we wrote so you can check every number. A body with thrus
 
 The [interactive anatomy diagram](https://26medias.github.io/artificial-life/anatomy.html) opens a recording of decisions made in Python. In the [live pond](https://26medias.github.io/artificial-life/vivarium.html), your browser runs the neural network again for every animal on every stroke. Both work without a GPU on your device.
 
-[![Software architecture. Python’s Engine records paired beetle decisions for the anatomy viewer. A separate training loop learns a swimming brain and exports its weights. The JavaScript pond sends new readings to that brain, then applies its movement requests.](results/guide/code-map.png)](FRAMEWORK.md#where-does-the-code-run)
+<a href="FRAMEWORK.md#where-does-the-code-run">
+  <picture>
+    <source media="(max-width: 680px)" srcset="results/guide/narrow/code-map.png">
+    <img src="results/guide/code-map.png" alt="Software architecture. Python’s Engine records paired beetle decisions for the anatomy viewer. A separate training loop learns a swimming brain and exports its weights. The JavaScript pond sends new readings to that brain, then applies its movement requests.">
+  </picture>
+</a>
 
 [Follow both paths through the code](FRAMEWORK.md#where-does-the-code-run) · [Use a trained brain in your own world](HOSTING.md)
 
