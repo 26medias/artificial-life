@@ -118,6 +118,7 @@ def study(
     *,
     policy=r.SEEDS[0],
     seed=257001,
+    birth_at=h.SCENE.life.birth_at,
     policies=POLICIES,
     root=r.ROOT,
     design=PILOT,
@@ -138,7 +139,9 @@ def study(
     rows = {}
     for number in sources:
         started = monotonic()
-        cfg = replace(h.SCENE, surfaces=number)
+        cfg = replace(
+            h.SCENE, surfaces=number, life=replace(h.SCENE.life, birth_at=birth_at)
+        )
         meta = settings(policy, seed, cfg, design, policies, root)
         census = Census(cfg, h.LAW, design.founders, design.capacity)
         path = out / f"{number}.json.gz"
@@ -207,4 +210,9 @@ def parser(description):
 
 if __name__ == "__main__":
     torch.set_num_threads(2)
-    study(**vars(parser(__doc__).parse_args()))
+    cli = parser(__doc__)
+    cli.add_argument("--birth-at", type=int, default=h.SCENE.life.birth_at)
+    args = cli.parse_args()
+    if args.birth_at != h.SCENE.life.birth_at and args.out == OUT:
+        args.out = OUT.with_name(f"threshold-{args.birth_at}")
+    study(**vars(args))

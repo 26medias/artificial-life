@@ -42,3 +42,9 @@ python -m unittest tests.test_nursery
 python -m alife.experiments.nursery --out results/disposition/calibration --audit
 python -m alife.experiments.nursery --device cuda --capture 4
 ```
+
+## Can a parent reproduce before the next injury?
+
+Repeat the same six conditions with the same seed and the same acceptance rule. Lower only the energy needed to offer a birth, from 22 to 18. A successful parent still pays 12, so it can have as little as six energy left. A parent that reproduces sooner might also die sooner. Keep maturity, growth, repair, lifespan, initial states and both causes of metabolic death unchanged.
+
+Use `python -m alife.experiments.nursery --birth-at 18 --device cuda --capture 4`. Use no genetic connections in this check either. Retain the original calibration separately.

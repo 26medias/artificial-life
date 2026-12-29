@@ -141,6 +141,8 @@ class Calibration(unittest.TestCase):
             summary = n.study(path, **opts)
             self.assertEqual(n.study(path, **opts, reproduce=True), summary)
             self.assertEqual(n.study(path, **opts, audit=True), summary)
+            with self.assertRaises(ValueError):
+                n.study(path, **opts, birth_at=18, audit=True)
             encoder.write_bytes(b"other eye")
             with self.assertRaises(ValueError):
                 n.study(path, **opts, audit=True)
