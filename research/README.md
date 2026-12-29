@@ -726,3 +726,7 @@ A creature has eaten two different foods in two places. When we changed which fo
 We copied a parent's last bite warning into a newborn. When the same color could still bite, 5.64% were bitten with the warning, down from 15.29% without it. When danger changed color, the warning made things worse. We supplied the warning by hand. Most newborns avoided a bite either way.
 
 [Study](warnings.md) · [Design](warnings-design.md) · [Watch Pebble](https://26medias.github.io/artificial-life/colony.html) · [Measurements](../results/warnings/)
+
+## 113 · When does a bite memory matter?
+
+[Experiment design](timing-design.md)
