@@ -915,6 +915,32 @@ python -m examples.record_succession --out runs/fields
 
 Load either recording from `runs/fields` using **Open JSON**. Supply `--seed` for a different world or `--fit` for a saved controller pair. These examples use frozen policies. The surface changes with use, and in the second example reproduction changes which policies remain in the population.
 
+### Rebuild every parent link and mutation
+
+The [pedigree reader](alife/analysis/pedigree.py) follows a single asexual population through overlapping generations. It uses the engine's settlement records. A parent may die on the same step that it reproduces. A slot may be occupied by a different individual immediately after an exit.
+
+For a population named `group`, save `state.groups[group].alive.cpu()` before the first action. At every step run the following observer with the old state and the engine's response.
+
+```python
+from alife.analysis.pedigree import Pedigree, events
+
+before = state.groups[group]
+after = step.state.groups[group]
+codes.append(events(before, after, step.records[group]).cpu())
+```
+
+Stack these integer arrays in time order. An optional fourth argument to `events` gives an integer cause of death per previous occupant. Use zero for survivors and empty slots, and positive codes for exits. The observer never sends these values to a brain.
+
+```python
+tree = Pedigree.reconstruct(initial_mask, torch.stack(codes))
+rows = tree.living(10)
+line = tree.ancestry(world=0, uid=0)
+```
+
+`living` returns a row index per slot or −1 for a vacancy. Mask empty slots before indexing. `ancestry` takes a lifetime identifier and returns the rows from the founder to that individual, even if all have died. An exit time of −1 means the observation ended while that body was alive.
+
+To save an inherited vector, collect the founders' vectors and then the vectors of all newborns in each step. Within each group of births keep world order followed by slot order. Call `tree.changes(vectors)` with the resulting float32 matrix on CPU. It saves the founders and the values of all changed coordinates. Call `tree.inherit(archive, width)` to rebuild the full matrix in birth order. This records actual changes, including a return to zero. A mutation attempt that leaves the value unchanged is invisible. Private weights and other memories require their own recording. The [tests](tests/test_pedigree.py) reconstruct every living genome at every step in a small simulation.
+
 ## Let each body learn which sensory comparisons to trust
 
 [Memory module](alife/neural/evidence.py) · [Paired forecast study](research/evidence.md) · [Movement adapter](alife/neural/anticipation.py) · [Controlled return design](research/anticipation-design.md)
