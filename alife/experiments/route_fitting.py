@@ -30,13 +30,14 @@ class ActorFits:
     report: int
     rates: tuple[str, ...]
     check: Callable | None = None
+    read_sensor: Callable = routes.read
 
     def train(
         self, seed, *, root=ROOT, fit=None, device="cpu", graph=False, verbose=False
     ):
         fit = self.fit if fit is None else fit
         cfg = self.settings(seed, root, fit)
-        mixture, model = routes.read(root, seed - self.offset)
+        mixture, model = self.read_sensor(root, seed - self.offset)
         actor = self.create(seed)
         begin = monotonic()
 
