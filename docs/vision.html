@@ -12,7 +12,11 @@
     <link rel="stylesheet" href="research.css" />
     <link rel="stylesheet" href="vision.css" />
     <script src="eye.js" defer></script>
-    <script src="vision.js" defer></script>
+    <link rel="stylesheet" href="encounter.css" />
+    <script defer src="encounter.js"></script>
+    <script defer src="motion-view.js"></script>
+    <script defer src="vision.js"></script>
+    <script defer src="vision-scene.js"></script>
   </head>
   <body>
     <a href="#controls" class="skip">Skip to controls</a>
@@ -33,12 +37,24 @@
         </nav>
       </div>
     </header>
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Will the float <em>bump Dot?</em></h1>
+          <p>
+            The little green creature stays still. Watch the orange float, then
+            send it the other way. How much can Dot tell from a single picture?
+          </p>
+        </div>
+        <a href="#measurements">Build your own path ↓</a>
+      </div>
+    </article>
     <main class="wrap">
       <div class="opening">
         <div class="eyebrow">
           Experiment 51 &nbsp; / &nbsp; Panoramic vision
         </div>
-        <h1>Will it <em>touch?</em></h1>
+        <h2 class="ec-measure-title">What did the eye actually see?</h2>
         <p>
           Switch from approach to retreat. The last image stays the same. Can a
           body use the preceding three images to tell what happens next?
@@ -196,8 +212,8 @@
           <div>
             <h2>How to read a forecast</h2>
             <p>
-              Darker cells mean higher probability. Each row spans one turn
-              from east, counterclockwise. The model assigns probability to 320
+              Darker cells mean higher probability. Each row spans one turn from
+              east, counterclockwise. The model assigns probability to 320
               combinations of time and direction plus no touch. The frame slider
               moves your view only. Predictions always use images up to now.
             </p>

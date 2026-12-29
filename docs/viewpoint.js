@@ -1,5 +1,5 @@
 "use strict";
-(() => {
+const activeEyeModel = (() => {
   const el = (id) => document.getElementById(id);
   const angle = (k) => (k ? (k - 1) * 45 + "°" : "Center");
   const labels = ["Center", "E", "NE", "N", "NW", "W", "SW", "S", "SE"];
@@ -240,15 +240,14 @@
     el("loading").hidden = true;
   }
 
-  fetch("active-eyes.json")
-    .then((r) => {
-      if (!r.ok) throw new Error("Missing model");
-      return r.json();
-    })
-    .then(start)
-    .catch((error) => {
-      console.error(error);
-      el("loading").textContent =
-        "Unable to load the trained controllers. Reload the page to try again.";
-    });
+  const weights = fetch("active-eyes.json").then((r) => {
+    if (!r.ok) throw new Error("Missing model");
+    return r.json();
+  });
+  weights.then(start).catch((error) => {
+    console.error(error);
+    el("loading").textContent =
+      "Unable to load the trained controllers. Reload the page to try again.";
+  });
+  return weights;
 })();

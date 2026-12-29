@@ -1,6 +1,6 @@
 "use strict";
 
-(() => {
+const visionModel = (() => {
   const find = (id) => document.getElementById(id);
   const paint = ["#ffb35f", "#90a6f1", "#e98992", "#91cda5", "#ceadf7"];
   const percent = (x) => (x * 100).toFixed(1) + "%";
@@ -271,15 +271,14 @@
     find("bench").hidden = false;
   }
 
-  fetch("eyes.json")
-    .then((r) => {
-      if (!r.ok) throw new Error("Weights failed to load");
-      return r.json();
-    })
-    .then(start)
-    .catch((err) => {
-      console.error(err);
-      find("loading").textContent =
-        "Cannot load the models. Check your connection and reload this page.";
-    });
+  const weights = fetch("eyes.json").then((r) => {
+    if (!r.ok) throw new Error("Weights failed to load");
+    return r.json();
+  });
+  weights.then(start).catch((err) => {
+    console.error(err);
+    find("loading").textContent =
+      "Cannot load the models. Check your connection and reload this page.";
+  });
+  return weights;
 })();

@@ -7,6 +7,18 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8738/"
 CASES = {
+    "vision": {
+        "approach": "The float touched Dot.",
+        "retreat": "The float moved away.",
+        "miss": "It slipped past.",
+        "edge": "The eye missed a hit.",
+    },
+    "aperture": {
+        "auto": "Only the small one hit.",
+        "center": "One view, two outcomes.",
+        "other": "A move that told Dot little.",
+        "ordinary": "This brain stayed put.",
+    },
     "witness": {
         "visible": "Moss refused the berry.",
         "other": "Moss ate it safely.",
@@ -46,6 +58,27 @@ def test_scene(page, name, outcomes):
             button.click()
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(at(".ec-current h2")).to_have_text(result)
+            if name == "vision":
+                expect(at("#angle")).to_have_value("0" if key == "edge" else "42")
+                path = "approach" if key == "edge" else key
+                expect(at(f'[data-path="{path}"]')).to_have_attribute(
+                    "aria-pressed", "true"
+                )
+                expected = {
+                    "approach": "61.7%",
+                    "retreat": "0.8%",
+                    "miss": "7.9%",
+                    "edge": "4.1%",
+                }
+                expect(at("#history")).to_have_text(expected[key])
+            if name == "aperture":
+                pos = {"auto": 1, "center": 0, "other": 3, "ordinary": 0}
+                expect(at(f'[data-action="{pos[key]}"]')).to_have_attribute(
+                    "aria-pressed", "true"
+                )
+                expect(at("#effect")).to_contain_text(
+                    "2 rays differ" if key == "auto" else "still match"
+                )
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
                 name,
                 w,

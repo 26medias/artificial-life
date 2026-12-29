@@ -15,6 +15,10 @@
     <script defer src="eye.js"></script>
     <script defer src="aperture.js"></script>
     <script defer src="viewpoint.js"></script>
+    <link rel="stylesheet" href="encounter.css" />
+    <script defer src="encounter.js"></script>
+    <script defer src="motion-view.js"></script>
+    <script defer src="aperture-scene.js"></script>
   </head>
   <body>
     <a href="#controls" class="skip">Skip to controls</a>
@@ -35,12 +39,24 @@
         </nav>
       </div>
     </header>
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Can Dot tell <em>which is closer?</em></h1>
+          <p>
+            You can see two different floats. From the middle of Dot’s eye, they
+            look exactly alike. Which one will touch Dot in the next five steps?
+          </p>
+        </div>
+        <a href="#measurements">Try every viewpoint ↓</a>
+      </div>
+    </article>
     <main class="wrap">
       <div class="opening">
         <div class="eyebrow">
           Experiment 52 &nbsp; / &nbsp; Active perception
         </div>
-        <h1>A second <em>look</em></h1>
+        <h2 class="ec-measure-title">Where could the eye move?</h2>
         <p>
           Two scenes give the eye four identical images. Only one surface will
           touch the body within five ticks. Can the controller find a better
