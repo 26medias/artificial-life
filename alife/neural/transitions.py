@@ -29,6 +29,27 @@ class TraceSpec:
             raise ValueError("Use positive widths and a retention fraction")
 
 
+class CircularMean(nn.Module):
+    """Average codes across neighboring receptors on a closed ring."""
+
+    def __init__(self, radius):
+        super().__init__()
+        if type(radius) is not int or radius < 0:
+            raise ValueError("Expected a nonnegative number of neighbors per side")
+        self.radius = radius
+
+    def forward(self, code):
+        width = 2 * self.radius + 1
+        if code.ndim < 2 or code.shape[-2] < width:
+            raise ValueError("Use a ring at least as wide as the receptive field")
+        if not self.radius:
+            return code
+        total = code
+        for i in range(1, self.radius + 1):
+            total = total + (code.roll(i, -2) + code.roll(-i, -2))
+        return total / width
+
+
 class TransitionField(nn.Module):
     """A matrix shared across a body's receptors, written using the preceding keys.
 
@@ -36,9 +57,10 @@ class TransitionField(nn.Module):
     current keys precedes the write. No world identities enter the matrix.
     """
 
-    def __init__(self, spec=TraceSpec()):
+    def __init__(self, spec=TraceSpec(), *, context=None):
         super().__init__()
         self.spec = spec
+        self.context = nn.Identity() if context is None else context
         self.codec = PointCodec(spec.channels, spec.code, spec.hidden)
         self.address = nn.Linear(spec.code, spec.keys)
         self.writer = nn.Sequential(
@@ -75,7 +97,7 @@ class TransitionField(nn.Module):
         error = (self.codec.decode(code) - readings).square().mean((-2, -1))
         recall = self.keys(code) @ matrix
         keys = self.keys(old)
-        proposals = self.writer(torch.cat((old, code), -1))
+        proposals = self.writer(torch.cat((old, self.context(code)), -1))
         # One silent alternative competes with all bearings for write strength.
         weights = F.pad(proposals[..., -1], (0, 1)).softmax(-1)[..., :-1]
         weights = weights * memory["ready"].unsqueeze(-1)

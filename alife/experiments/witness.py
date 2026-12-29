@@ -21,17 +21,17 @@ POLICIES = Path("results/witness/policies")
 SPEC = TraceSpec()
 
 
-def create(seed, scene=DEFAULT, spec=SPEC):
+def create(seed, scene=DEFAULT, spec=SPEC, *, radius=0):
     if scene.bands != spec.channels:
         raise ValueError("Match the network inputs to the receptor bands")
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
-        return Aperture(scene.rays, spec)
+        return Aperture(scene.rays, spec, radius=radius)
 
 
-def settings(seed, scene, spec, fit):
-    if seed not in SEEDS:
-        raise ValueError("Unknown observer training seed")
+def settings(seed, scene, spec, fit, *, radius=0):
+    if type(seed) is not int or not 0 < seed < 2**31:
+        raise ValueError("Expected a valid observer training seed")
     # The first development archive predates paired sampling.
     schedule = asdict(fit)
     if not fit.paired:
@@ -41,6 +41,7 @@ def settings(seed, scene, spec, fit):
         "scene": asdict(scene),
         "spec": asdict(spec),
         "fit": schedule,
+        **({"radius": radius} if radius else {}),
     }
 
 
@@ -50,12 +51,13 @@ def train(
     scene=DEFAULT,
     spec=SPEC,
     fit=learn.FIT,
+    radius=0,
     device="cpu",
     graph=False,
     verbose=False,
 ):
-    cfg = settings(seed, scene, spec, fit)
-    brain = create(seed, scene, spec)
+    cfg = settings(seed, scene, spec, fit, radius=radius)
+    brain = create(seed, scene, spec, radius=radius)
     start = monotonic()
 
     def report(row):
@@ -90,8 +92,8 @@ def train(
     }
 
 
-def validate(data, seed, *, scene=DEFAULT, spec=SPEC, fit=learn.FIT):
-    if data["settings"] != settings(seed, scene, spec, fit):
+def validate(data, seed, *, scene=DEFAULT, spec=SPEC, fit=learn.FIT, radius=0):
+    if data["settings"] != settings(seed, scene, spec, fit, radius=radius):
         raise ValueError("Wrong observation or training settings")
     rows = data["curve"]
     fields = {
@@ -120,7 +122,7 @@ def validate(data, seed, *, scene=DEFAULT, spec=SPEC, fit=learn.FIT):
         or not torch.tensor([list(row.values()) for row in rows]).isfinite().all()
     ):
         raise ValueError("Invalid training curve")
-    brain = create(seed, scene, spec)
+    brain = create(seed, scene, spec, radius=radius)
     weights = data["weights"]
     if set(weights) != dict(brain.named_parameters()).keys():
         raise ValueError("Missing or extra weights")
@@ -141,6 +143,8 @@ def study(
     out=OUT,
     *,
     seeds=SEEDS,
+    registry=SEEDS,
+    radius=0,
     scene=DEFAULT,
     spec=SPEC,
     fit=learn.FIT,
@@ -152,12 +156,12 @@ def study(
 ):
     if (
         not seeds
-        or set(seeds) - set(SEEDS)
+        or set(seeds) - set(registry)
         or len(seeds) != len(set(seeds))
         or sum((resume, audit, reproduce)) > 1
     ):
         raise ValueError("Choose distinct fits and one archive operation")
-    cfg = {"scene": scene, "spec": spec, "fit": fit}
+    cfg = {"scene": scene, "spec": spec, "fit": fit, "radius": radius}
     for seed in seeds:
         path = out / f"{seed}.json.gz"
         reuse = audit or reproduce or (resume and path.exists())

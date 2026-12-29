@@ -47,7 +47,7 @@ class Scene:
             or self.delay < 0
             or type(self.background) is not int
             or self.background < 0
-            or not 0 <= self.lateral <= 0.2
+            or not 0 <= self.lateral <= 0.22
             or not math.isfinite(self.noise)
             or self.noise < 0
         ):
@@ -138,21 +138,31 @@ def surfaces(fields, integrity, mode):
 class Eye(Sensor):
     """Sample the complete panorama. No object or body channel reaches the brain."""
 
-    def __init__(self, cfg=DEFAULT, mode="visible"):
+    def __init__(self, cfg=DEFAULT, mode="visible", *, stride=1):
         super().__init__()
         if mode not in OPTICS:
             raise ValueError("Unknown optical treatment")
+        if type(stride) is not int or math.gcd(stride, cfg.rays) != 1:
+            raise ValueError("Each receptor must still be sampled once")
         self.cfg, self.mode = cfg, mode
+        order = None if stride == 1 else (torch.arange(cfg.rays) * stride) % cfg.rays
+        self.register_buffer("order", order)
         self.register_buffer("axes", torch.eye(2))
         self.register_buffer("rays", circle(cfg.rays))
         self.register_buffer("reach", torch.tensor(2.2))
 
     def forward(self, state, group, rng):
+        values = self.image(state, rng)
+        if self.order is not None:
+            values = values.index_select(-2, self.order)
+        return {"spectrum": values}
+
+    def image(self, state, rng):
         cfg, fields = self.cfg, state.fields
         w = state.worlds
         noise = rng.normal(w, 1, cfg.rays, cfg.bands, dtype=self.rays.dtype)
         if 4 <= state.tick < cfg.offer:
-            return {"spectrum": noise * cfg.noise}
+            return noise * cfg.noise
         if state.tick < 4:
             integrity = state.groups[FEEDERS].body["integrity"]
             mode = "visible" if self.mode == "rotated" and state.tick < 2 else self.mode
@@ -171,7 +181,7 @@ class Eye(Sensor):
             self.rays,
             self.reach,
         )
-        return {"spectrum": light.material + cfg.noise * noise}
+        return light.material + cfg.noise * noise
 
 
 class Tissue(Sensor):
@@ -254,12 +264,12 @@ class Exposure(Habitat):
         )
 
 
-def build(actor, cfg=DEFAULT, *, mode="visible", debug=False):
+def build(actor, cfg=DEFAULT, *, mode="visible", debug=False, stride=1):
     return Engine(
         Exposure(cfg),
         {
             FEEDERS: Organism(2, Tissue(), Passive()),
-            OBSERVER: Organism(1, Eye(cfg, mode), actor),
+            OBSERVER: Organism(1, Eye(cfg, mode, stride=stride), actor),
         },
         debug=debug,
     )

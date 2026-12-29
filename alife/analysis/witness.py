@@ -50,13 +50,14 @@ def assignment(initial):
     )
 
 
-def apparatus(brain, treatment, device):
-    cfg = SCENES[treatment]
+def apparatus(brain, treatment, device, *, scenes=SCENES, stride=1):
+    cfg = scenes[treatment]
     # Resolution changes the number of private records, never the weights.
-    actor = Aperture(cfg.rays, brain.field.spec)
+    radius = round(brain.radius * cfg.rays / brain.rays)
+    actor = Aperture(cfg.rays, brain.field.spec, radius=radius)
     actor.load_state_dict(brain.state_dict())
     mode = treatment if treatment in h.OPTICS else "visible"
-    return h.build(actor.eval(), cfg, mode=mode).to(device)
+    return h.build(actor.eval(), cfg, mode=mode, stride=stride).to(device)
 
 
 def intervene(state, edit):
@@ -74,12 +75,12 @@ def intervene(state, edit):
 
 
 @torch.inference_mode()
-def before_offer(engine, worlds, seed):
+def before_offer(engine, worlds, seed, *, length=LENGTH):
     """Hold errors and motor draws fixed even across differences in retention time."""
     state = assignment(engine.start(worlds, seed=seed))
     eye = engine.groups[OBSERVER].sensor
     draws = matched_draws(
-        LENGTH, state.device, seed, signature(engine, state), worlds=worlds, copies=2
+        length, state.device, seed, signature(engine, state), worlds=worlds, copies=2
     )
     checks = []
     for t in range(eye.cfg.offer):
@@ -106,7 +107,7 @@ def before_offer(engine, worlds, seed):
 
 @torch.inference_mode()
 def offer(engine, state, draws):
-    step = engine(state, stream=draws.at(LENGTH - 1))
+    step = engine(state, stream=draws.at(draws.steps - 1))
     subject = step.records[OBSERVER]
     net = subject.events["net"]
     opening = subject.actions["open"]
@@ -124,14 +125,23 @@ def offer(engine, state, draws):
 
 
 @torch.inference_mode()
-def sample(brain, design, seed, device="cpu"):
+def sample(brain, design, seed, device="cpu", *, scenes=SCENES, strides=None):
     """Keep every probability, shared random draw, command and physical return."""
     shared = []
-    records = {key: [] for key in ARMS}
-    for name in SCENES:
-        engine = apparatus(brain, name, device)
+    if not scenes or next(iter(scenes)) != "visible" or set(scenes).intersection(EDITS):
+        raise ValueError(
+            "Begin with unmodified optics and reserve the two memory edits"
+        )
+    length = max(cfg.steps for cfg in scenes.values())
+    records = {key: [] for key in (*scenes, *EDITS)}
+    for name in scenes:
+        engine = apparatus(
+            brain, name, device, scenes=scenes, stride=(strides or {}).get(name, 1)
+        )
         for i in range(design.batches):
-            state, draws = before_offer(engine, design.worlds, (seed << 32) + i + 1)
+            state, draws = before_offer(
+                engine, design.worlds, (seed << 32) + i + 1, length=length
+            )
             u = draws.series[MOTOR][-1, : design.worlds, 0]
             if name == "visible":
                 shared.append(u)
@@ -151,8 +161,9 @@ def sample(brain, design, seed, device="cpu"):
     return result
 
 
-def inspect(data, design=DESIGN):
-    if set(data) != {"draw", *ARMS}:
+def inspect(data, design=DESIGN, *, scenes=SCENES):
+    arms = (*scenes, *EDITS)
+    if set(data) != {"draw", *arms}:
         raise ValueError("Missing or extra treatment")
     n = design.batches * design.worlds
     u = floats(data["draw"], torch.Size([n]))
@@ -161,7 +172,7 @@ def inspect(data, design=DESIGN):
     result = {}
     reference = None
     shape = torch.Size([2, n])
-    for name in ARMS:
+    for name in arms:
         item = data[name]
         p = floats(item["p"], shape)
         chosen = decode(item["open"], shape)
@@ -192,14 +203,14 @@ def inspect(data, design=DESIGN):
         }
         for key, value in measures.items():
             result[name + "." + key] = value.mean().view(1)
-    for key in ARMS[1:]:
+    for key in arms[1:]:
         result[f"visible-{key}.gap"] = result["visible.gap"] - result[key + ".gap"]
     return result
 
 
-def protocol(design):
+def protocol(design, *, scenes=SCENES):
     return {
         "design": asdict(design),
-        "scenes": {k: asdict(v) for k, v in SCENES.items()},
+        "scenes": {k: asdict(v) for k, v in scenes.items()},
         "edits": list(EDITS),
     }

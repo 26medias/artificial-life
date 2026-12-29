@@ -5,16 +5,19 @@ from torch import nn
 from torch.nn import functional as F
 
 from alife.core import Controller, Decision
-from alife.neural.transitions import TraceSpec, TransitionField
+from alife.neural.transitions import CircularMean, TraceSpec, TransitionField
 
 DEFAULT = TraceSpec()
 
 
 class Aperture(Controller):
-    def __init__(self, rays, spec=DEFAULT):
+    def __init__(self, rays, spec=DEFAULT, *, radius=0):
         super().__init__()
+        if 2 * radius + 1 > rays:
+            raise ValueError("The eye is narrower than the receptive field")
         self.rays = rays
-        self.field = TransitionField(spec)
+        self.radius = radius
+        self.field = TransitionField(spec, context=CircularMean(radius))
         self.motor = nn.Sequential(
             nn.Linear(spec.code + spec.values, spec.hidden),
             nn.Tanh(),

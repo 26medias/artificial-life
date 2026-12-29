@@ -100,14 +100,14 @@ class Optics(unittest.TestCase):
         for kwargs in (
             {"delay": -1},
             {"rays": 2},
-            {"lateral": 0.21},
+            {"lateral": 0.23},
             {"noise": float("nan")},
         ):
             with self.assertRaises(ValueError):
                 h.Scene(**kwargs)
         with self.assertRaises(ValueError):
             h.build(Fixed(False), mode="invalid")
-        for lateral in (0.0, 0.2):
+        for lateral in (0.0, 0.2, 0.22):
             cfg = replace(SCENE, lateral=lateral, delay=0)
             engine = h.build(Fixed(True), cfg)
             s = engine.start(40, seed=830)
