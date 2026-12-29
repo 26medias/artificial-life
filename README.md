@@ -43,6 +43,7 @@ When [families started with independent random brains](research/turnover.md) and
 | Can I use a brain in my own simulator? | [External interface](FRAMEWORK.md#run-a-brain-in-another-simulator) | [Python example](examples/hosted.py) · [Equivalence tests](tests/test_host.py) |
 | Can the same brain work in a different body? | [Runtime and component boundaries](FRAMEWORK.md#what-belongs-where) | [2D, 3D and graph worlds](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds) |
 | Can smell retrieve a visual memory? | [Private sensory projection](FRAMEWORK.md#learn-a-sensory-association-inside-one-life) | [Change the wiring](research/rewiring.md) |
+| Can a body learn from seeing another get hurt? | [Memory of a sensory change](FRAMEWORK.md#remember-what-followed-a-sensation) | [Run the trained networks](https://26medias.github.io/artificial-life/witness.html) · [Study](research/witness.md) |
 | Can a body learn routes before it needs them? | [Private transition memory](FRAMEWORK.md#learn-routes-from-sensory-changes) | [Inspect a decision](https://26medias.github.io/artificial-life/routes.html) · [Study](research/routes.md) |
 | Which action should a body reinforce? | [Neural control of learning](FRAMEWORK.md#regulate-which-private-weights-change) | [Movement and exchange](research/credit.md) |
 | Does an internal signal cause a choice? | [Regulation and bodily needs](FRAMEWORK.md#sense-two-competing-needs) | [Change the signal](research/aftereffect.md) |

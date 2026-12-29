@@ -13,7 +13,7 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55),
+        (9, 51, 53, 77, 57, 55, 101),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
@@ -43,7 +43,7 @@ PATHS = {
     ),
     "senses": (
         "Sight and smell",
-        (58, 59, 60, 61, 63, 64),
+        (58, 59, 60, 61, 63, 64, 101),
         "Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage.",
     ),
 }
@@ -76,7 +76,24 @@ TOPICS = {
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79),
     "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66, 80, 99),
-    "Social behavior": (14, 16, 22, 30, 31, 33, 36, 39, 40, 41, 62, 65, 72, 75, 82),
+    "Social behavior": (
+        14,
+        16,
+        22,
+        30,
+        31,
+        33,
+        36,
+        39,
+        40,
+        41,
+        62,
+        65,
+        72,
+        75,
+        82,
+        101,
+    ),
     "Evolution": (
         11,
         15,
@@ -203,6 +220,8 @@ def render(root=ROOT):
             links["Move the eye →"] = "aperture.html"
         if n == 94:
             links["Inspect routes →"] = "routes.html"
+        if n == 101:
+            links["Change the observation →"] = "witness.html"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

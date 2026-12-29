@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Before the first bite · Artificial Life</title>
+    <meta
+      name="description"
+      content="Replay two histories through a trained neural network. Change what an observer can see when another body gets hurt and test its first decision."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="research.css" />
+    <link rel="stylesheet" href="witness.css" />
+    <script src="witness-brain.js" defer></script>
+    <script src="witness.js" defer></script>
+  </head>
+  <body>
+    <a href="#controls" class="skip">Skip to controls</a>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="31" height="31" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Main">
+          <a href="index.html#study-101">Studies</a>
+          <a href="inspect.html">Inspector</a>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/witness.md"
+            >Full study ↗</a
+          >
+          <a
+            href="https://github.com/26medias/artificial-life/tree/main/results/witness"
+            >Data ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div class="eyebrow">Study 101 · Learning by observation</div>
+          <h1>Before the <em>first bite</em></h1>
+        </div>
+        <p>
+          Two copies of the same observer watch different bodies get hurt. Then
+          both see exactly the same offer. Can a memory of what happened change
+          the decision to eat?
+        </p>
+      </div>
+      <noscript
+        >This inspector needs JavaScript. The
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/witness.md"
+          >study</a
+        >
+        includes the results and a static figure.</noscript
+      >
+      <div id="notice" role="status">Loading the trained observers…</div>
+      <form id="controls">
+        <label
+          >Training
+          <select id="training">
+            <option value="paired">Matched pairs</option>
+            <option value="independent">Independent scenes</option>
+          </select>
+        </label>
+        <label>Starting weights<select id="seed"></select></label>
+        <label>Test scene<select id="world"></select></label>
+        <label
+          >Intervention
+          <select id="arm">
+            <option value="visible">Original scene</option>
+            <option value="constant">Hide the injury</option>
+            <option value="reverse">Reverse the visible injury</option>
+            <option value="unrelated">Change earlier materials</option>
+            <option value="rotated">Rotate the recipients</option>
+            <option value="offset">Shift approach paths</option>
+            <option value="erase">Erase memory</option>
+            <option value="exchange">Swap memories</option>
+          </select>
+        </label>
+        <button type="button" id="reset">Reset</button>
+      </form>
+      <div id="reading" hidden>
+        <div class="lab-grid">
+          <figure>
+            <div class="stage">
+              <div class="viewports">
+                <div>
+                  <h2><span>A</span> Safe offer</h2>
+                  <canvas
+                    id="scene0"
+                    width="780"
+                    height="720"
+                    role="img"
+                    aria-label="Recipient of the returning material stays intact"
+                  ></canvas>
+                </div>
+                <div>
+                  <h2><span>B</span> Harmful offer</h2>
+                  <canvas
+                    id="scene1"
+                    width="780"
+                    height="720"
+                    role="img"
+                    aria-label="Recipient of the returning material is hurt"
+                  ></canvas>
+                </div>
+              </div>
+              <div class="time">
+                <button type="button" id="play">Play</button>
+                <input
+                  type="range"
+                  aria-label="Frame"
+                  id="frame"
+                  min="1"
+                  max="8"
+                  step="1"
+                  value="3"
+                />
+                <output id="count" for="frame"></output>
+              </div>
+            </div>
+            <figcaption>
+              <strong id="phase"></strong>
+              <span id="now"></span>
+            </figcaption>
+            <div class="legend">
+              <span><i class="observer"></i>Observer</span>
+              <span><i class="recipient"></i>Recipient</span>
+              <span><i class="disc"></i>Material</span>
+              <span
+                ><i class="marker">R</i>Returning material or its
+                recipient</span
+              >
+            </div>
+          </figure>
+          <section class="decision" aria-labelledby="decision">
+            <div class="eyebrow">Final frame</div>
+            <h2 id="decision">Will it open?</h2>
+            <p class="caption">
+              Both copies see this material from the same new direction.
+            </p>
+            <div id="offer" aria-label="Six optical bands of the offer"></div>
+            <div id="choices" aria-live="polite"></div>
+            <p id="draw"></p>
+            <div class="tune">
+              <label for="dim"
+                >Dimming after injury
+                <output id="amount" for="dim">80%</output></label
+              >
+              <input
+                id="dim"
+                type="range"
+                min="0"
+                max="100"
+                value="80"
+                step="1"
+              />
+              <p id="edit"></p>
+              <p id="match"></p>
+            </div>
+          </section>
+        </div>
+        <section class="inside" aria-labelledby="signals">
+          <div class="heading">
+            <div>
+              <div class="eyebrow">Inside the observer</div>
+              <h2 id="signals">From light to memory</h2>
+            </div>
+            <p>
+              The body samples 64 directions. Each column shows six noisy
+              readings at the current frame. Choose a direction on either scene
+              or move the slider.
+            </p>
+          </div>
+          <div class="ray-select">
+            <label for="ray" id="direction">Bearing</label>
+            <input id="ray" type="range" min="1" max="64" step="1" />
+            <button id="follow" type="button">Follow R</button>
+          </div>
+          <div class="readouts">
+            <article>
+              <h3>A · Safe offer</h3>
+              <canvas
+                class="heat"
+                id="eye0"
+                role="img"
+                aria-label="All six optical bands and writes for the safe history"
+                width="1024"
+                height="124"
+              ></canvas>
+              <div class="values" id="values0"></div>
+              <div class="memory" id="memory0"></div>
+            </article>
+            <article>
+              <h3>B · Harmful offer</h3>
+              <canvas
+                class="heat"
+                id="eye1"
+                role="img"
+                aria-label="All six optical bands and writes for the harmful history"
+                width="1024"
+                height="124"
+              ></canvas>
+              <div class="values" id="values1"></div>
+              <div class="memory" id="memory1"></div>
+            </article>
+          </div>
+          <p class="caption">
+            Brighter cells mean more reflected light. The separate bottom row
+            shows the strength of each proposed memory write. The matrices use
+            the same scale in both histories. Teal is positive, rust is negative
+            and white is zero.
+          </p>
+        </section>
+        <section class="notes" aria-label="About this experiment">
+          <div>
+            <h2>What did it learn?</h2>
+            <p>
+              The network trained on the consequences of its own choices in many
+              short lives. Each new observer starts with an empty memory. It can
+              remember seeing a material followed by a dim surface. All the
+              weights stay fixed during a life.
+            </p>
+            <p>
+              The two copies cannot communicate. Matched training gives the
+              optimizer two opposite outcomes in the same layout when both open.
+              Independent training draws a new layout for each observer. Change
+              training to see how often this matters.
+            </p>
+          </div>
+          <div>
+            <h2>What can it see?</h2>
+            <p>
+              The diagram uses false colors and marks the returning material for
+              you. The brain has only six numbers per direction. No labels,
+              identities, health readings or future outcomes reach it. The
+              physical consequence stays fixed in each history when you edit the
+              view.
+            </p>
+            <p>
+              These are the first 16 test scenes for every pair of trained
+              networks. The published comparison uses all 2,048 scenes per pair
+              and excludes the development run. The browser runs the networks
+              locally. The address records your settings.
+            </p>
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/witness.md"
+              >Read the measurements and limitations ↗</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

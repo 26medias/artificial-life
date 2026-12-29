@@ -279,6 +279,7 @@ class Comparisons(unittest.TestCase):
     def test_sampling_comparison_uses_identical_test_draws(self):
         from alife.experiments.archive import save
         from tools.compare_witness import compare
+        from tools.record_witness import record
 
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -291,6 +292,19 @@ class Comparisons(unittest.TestCase):
                     out=where / "evaluation", seeds=[SEED], design=design
                 )
             metrics = compare(root, SEED, fit=TINY, design=design)
+            replay = record(root, SEED, "cpu", count=3, design=design, fit=TINY)
+            self.assertEqual(len(replay["worlds"]), 3)
+            first = replay["worlds"][0]
+            self.assertEqual(len(first["hits"]["probe"]), 64)
+            self.assertNotIn("harm", first)
+            self.assertEqual(set(replay["models"]), {"independent", "paired"})
+            for model in replay["models"].values():
+                safe, harmful = model["reference"]["visible"]
+                self.assertEqual(len(safe), 3)
+                self.assertNotIn("field.codec.2.weight", model["weights"])
+                self.assertEqual(model["reference"]["exchange"], [harmful, safe])
+            with self.assertRaisesRegex(ValueError, "prefix"):
+                record(root, SEED, "cpu", count=9, design=design, fit=TINY)
             self.assertEqual(
                 metrics["difference.visible.gap"],
                 metrics["paired.visible.gap"] - metrics["independent.visible.gap"],
@@ -301,3 +315,5 @@ class Comparisons(unittest.TestCase):
             save(path, sample)
             with self.assertRaisesRegex(ValueError, "Unmatched test draws"):
                 compare(root, SEED, fit=TINY, design=design)
+            with self.assertRaisesRegex(ValueError, "measurements"):
+                record(root, SEED, "cpu", count=3, design=design, fit=TINY)

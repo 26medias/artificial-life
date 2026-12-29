@@ -252,6 +252,12 @@ By [generation 512](research/discovery.md), 88 of 160 populations made contact i
 
 ## Can a neighbor benefit from another's experience?
 
+An observer saw two other bodies absorb unfamiliar materials. One body was injured and reflected less light. When the observer received its first offer, it opened with probability **96.40%** if the earlier recipient stayed intact and **2.60%** if it got hurt. Exchanging the memories reversed the choices. The effect depended on the arrangement of the scene. Moving the paths sideways by .18 units left a gap of just **7.50 percentage points**.
+
+The strongest result came from training on matched pairs of lives. With independent scenes the mean gap was 21.25 points. Six of eleven independently trained networks gained nothing in the paired test.
+
+[Try hiding the injury](https://26medias.github.io/artificial-life/witness.html?arm=constant) · [Compare sampling methods](research/witness.md) · [Build a memory for a new receptor array](FRAMEWORK.md#remember-what-followed-a-sensation)
+
 One body ate while a second could only observe the local stores. We refilled every store and shuffled their positions before the second body's first meal. [Watching the supply change](research/observation.md) raised the probability of a helpful choice from **49.99% to 99.72%**. A one-frame rule did just as well. When the first body had opposite needs, a strong acquired preference made recovery difficult.
 
 [![Memory updates during a delay and recovery after a misleading observation](results/observation/memory.png)](research/observation.md#why-did-the-preference-disappear-during-the-wait)

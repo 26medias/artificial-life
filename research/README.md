@@ -617,7 +617,9 @@ Moving off the grid, all 1,056 individuals in the disturbed plane test reached b
 
 ## 101 · Can a body learn what to avoid by seeing another body get hurt?
 
-[Experiment design](witness-design.md)
+An observer opened for a new material with probability 96.40% if the earlier recipient stayed intact and 2.60% if it got hurt. Training on matched lives gave a more consistent result than independent training. Moving the paths sideways reduced the gap to 7.50 percentage points.
+
+[Run the observers](https://26medias.github.io/artificial-life/witness.html) · [Study](witness.md) · [Design](witness-design.md) · [Measurements](../results/witness/)
 
 ## 102 · When a creature eats again, does it return to the same place?
 

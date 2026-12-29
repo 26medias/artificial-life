@@ -1558,3 +1558,33 @@ assert waits["other"].tolist() == [0., .5, 1.]
 ```
 
 Each starting event needs a full future window. Only the first two events qualify here. The two waits for the other event are three and two moves. A simultaneous pair counts as two starts, and neither event counts as a later visit for the other. A body with no qualifying event cannot contribute a wait. Check `contributors` alongside the conditional estimates. Use a separate time axis for each life when slots can be recycled. See the [continuous transfer test](research/wayfinding.md#after-a-meal) for comparisons with different movement systems.
+
+## Remember what followed a sensation
+
+Use [TransitionField](alife/neural/transitions.py) when an organism can learn from a change at a receptor and encounter the earlier sensation again elsewhere. The field encodes every reading with shared weights. At the next step it can write about a previous reading. It can later recall that association at any receptor. There is no central table of materials or recognized objects.
+
+Here two bodies in each of three worlds have a ring of 24 receptors with four channels apiece. Each body owns its previous codes, a flag that enables writes and a 12 × 4 matrix. The first reading initializes the history. The second can update the matrix. A new reading can then retrieve the change.
+
+```python
+import torch
+from alife.core import Layout
+from alife.neural.transitions import TraceSpec, TransitionField, CircularMean
+
+layout = Layout(3, 2, torch.device("cpu"))
+trace = TransitionField(TraceSpec(channels=4), context=CircularMean(2))
+state = trace.initial(layout, 24)
+first = torch.rand(3, 2, 24, 4)
+second = torch.rand_like(first)
+_, _, state, signals = trace(first, state)
+assert not signals["writes"].any()
+_, early, state, signals = trace(second, state)
+assert not early.any()
+assert state["links"].shape == (3, 2, 12, 4)
+code, recall, next_state, signals = trace(first.roll(5, -2), state)
+assert recall.shape == (3, 2, 24, 4)
+motor_input = torch.cat((code, recall), -1)
+```
+
+The example uses random weights. It checks data flow. For a trained application see [the observer study](research/witness.md) and [run the networks](https://26medias.github.io/artificial-life/witness.html). A training loss can combine the consequences of the chosen action with `signals["reconstruction"]`. Readout happens before writing on each step. A memory intervention should therefore act on the input state, before passing in a probe.
+
+Omit `context` for independent processing at each receptor. With `CircularMean(2)` the current code used to calculate each write is the mean over five adjacent receptors. This assumes a ring. On a different sensory surface supply an operator with the appropriate adjacency or use the default. Keep the receptor ordering stable from one frame to the next. Allocate new private state when a slot gets a newborn.
