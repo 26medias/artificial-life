@@ -16,12 +16,25 @@ SITE = "https://26medias.github.io/artificial-life/"
 FILES = (
     "HOSTING.md",
     "VIVARIUM.md",
+    "POND.md",
     "docs/creature-brain.js",
     "docs/surface-eye.js",
     "docs/vision.wasm",
     "docs/living-world.js",
     "docs/decision-probe.js",
     "docs/vivarium.html",
+    "docs/pond.js",
+    "docs/pond-world.js",
+    "docs/pond-lab.js",
+    "docs/pond-art.js",
+    "docs/pond.css",
+    "docs/pond.webp",
+    "docs/type/dm-sans.woff2",
+    "docs/type/dm-sans-OFL.txt",
+    "docs/type/fraunces.woff2",
+    "docs/type/fraunces-it.woff2",
+    "docs/type/fraunces-OFL.txt",
+    "docs/nursery.html",
     "docs/vivarium.js",
     "docs/vivarium-worker.js",
     "docs/vivarium-art.js",
@@ -30,6 +43,7 @@ FILES = (
     "examples/decision.cjs",
     "examples/visitor.cjs",
     "examples/vivarium.cjs",
+    "examples/pond.cjs",
     *(
         f"docs/brains/{n}.json"
         for n in (197011, 197017, 197029, 197037, 197049, 197061, 197071, 197079)
@@ -54,7 +68,7 @@ def entry(root, path):
         data = re.sub(r"\]\(([^)]+)\)", reference, data.decode()).encode()
         if path == "HOSTING.md":
             target = "README.md"
-    if path == "docs/vivarium.html":
+    if path in ("docs/vivarium.html", "docs/nursery.html"):
         data = data.replace(b'href="index.html', f'href="{SITE}'.encode())
     return target, data
 

@@ -19,16 +19,19 @@ class Download(TestCase):
             names = kit.namelist()
             self.assertEqual(len(names), len(set(names)))
             self.assertEqual(sum(x.startswith("docs/brains/") for x in names), 8)
-            for name in ("README.md", "VIVARIUM.md"):
+            for name in ("README.md", "VIVARIUM.md", "POND.md"):
                 for ref in re.findall(r"\]\(([^)]+)\)", kit.read(name).decode()):
                     url = urlsplit(ref)
                     if not url.scheme and url.path:
                         self.assertIn(url.path, names)
-            page = kit.read("docs/vivarium.html").decode()
-            for ref in re.findall(r'(?:src|href)="([^"]+)"', page):
-                url = urlsplit(ref)
-                if not url.scheme and url.path:
-                    self.assertIn("docs/" + url.path, names)
+            for path in ("docs/vivarium.html", "docs/nursery.html", "docs/pond.css"):
+                page = kit.read(path).decode()
+                refs = re.findall(r'(?:src|href)="([^"]+)"', page)
+                refs.extend(re.findall(r'url\("?([^)"\s]+)"?\)', page))
+                for ref in refs:
+                    url = urlsplit(ref)
+                    if not url.scheme and url.path:
+                        self.assertIn("docs/" + url.path, names)
 
     @skipUnless(shutil.which("node"), "Use Node for the external host")
     def test_headless_examples_in_clean_directory(self):
@@ -37,6 +40,7 @@ class Download(TestCase):
             for name, phrase in (
                 ("visitor", "Injury same miss"),
                 ("decision", "66.12%"),
+                ("pond", "forget: 'bite'"),
             ):
                 out = subprocess.check_output(
                     ["node", Path("examples") / (name + ".cjs")],

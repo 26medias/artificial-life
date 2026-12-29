@@ -102,7 +102,7 @@ With [eight competitors](research/visible-rivals.md), we changed who could consu
 
 One visitor gave a meal. A second visitor caused an injury. When they [returned from opposite sides](research/visitors.md), the previous feeder reached the vulnerable creature first in 77.85% of returns. Exchange their appearances and this dropped to 15.01%. Swapping their host identifiers had no effect. One of the seven follow-up brains showed the opposite result even though it avoided every solitary return by the one that had hurt it.
 
-[Steer a visitor](https://26medias.github.io/artificial-life/vivarium.html) · [Put the brain in another simulation](HOSTING.md)
+[Steer a visitor](https://26medias.github.io/artificial-life/nursery.html) · [Put the brain in another simulation](HOSTING.md)
 
 ### Avoiding a second collision
 
@@ -272,7 +272,7 @@ These tests isolate different parts of the life cycle. The transfer test uses su
 
 ## From personal memory to inheritance
 
-**Can a newborn distinguish surfaces its ancestors encountered?** After about 100 generations, [inherited connections between light and a memory circuit](research/disposition.md) increased the gap in first contact between safe and harmful materials by 7.19 percentage points compared with an independently mutating silent copy. In fresh worlds it was 4.50 points. Personal experience could reverse the tendency. [Visit a related population](https://26medias.github.io/artificial-life/vivarium.html) and inspect a child's weights and empty records.
+**Can a newborn distinguish surfaces its ancestors encountered?** After about 100 generations, [inherited connections between light and a memory circuit](research/disposition.md) increased the gap in first contact between safe and harmful materials by 7.19 percentage points compared with an independently mutating silent copy. In fresh worlds it was 4.50 points. Personal experience could reverse the tendency. [Visit a related population](https://26medias.github.io/artificial-life/nursery.html) and inspect a child's weights and empty records.
 
 The same frozen controller can operate in a spatial habitat with limited local stores, births and deaths. [Changing the body](research/mosaic.md) reveals a failure mode. Momentum can carry an organism past the material it sensed. Moving its receptor tips to the possible landing points more than doubled mean net benefit in the tested body.
 

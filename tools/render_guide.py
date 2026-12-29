@@ -1,0 +1,97 @@
+"""Draw the README from the browser renderer and the actual paired decisions.
+
+Requires Playwright and Chrome. GIF output also uses a local ffmpeg executable
+or the optional imageio-ffmpeg package. No public web server is needed.
+"""
+
+import argparse
+import functools
+import shutil
+import subprocess
+import tempfile
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Serve(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def animation(page, out):
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        from imageio_ffmpeg import get_ffmpeg_exe
+
+        ffmpeg = get_ffmpeg_exe()
+    with tempfile.TemporaryDirectory() as d:
+        directory = Path(d)
+        screen = page.locator("#movie")
+        for n in range(99):
+            page.evaluate("n=>showFrame(n*0.4)", n)
+            screen.screenshot(path=directory / f"{n:03d}.png")
+        # Fixed palette and ordered dithering keep a static pond still. Two
+        # longer frames give a reader time to see the start and the outcome.
+        subprocess.run(
+            [
+                ffmpeg,
+                "-v",
+                "error",
+                "-framerate",
+                "20",
+                "-i",
+                str(directory / "%03d.png"),
+                "-filter_complex",
+                r"setpts=PTS+if(gt(N\,0)\,14\,0),split[a][b];[a]palettegen=max_colors=256[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
+                "-fps_mode",
+                "vfr",
+                "-loop",
+                "0",
+                "-final_delay",
+                "195",
+                "-y",
+                str(out / "one-bite.gif"),
+            ],
+            check=True,
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--movie", action="store_true")
+    parser.add_argument("--out", type=Path, default=ROOT / "results/guide")
+    args = parser.parse_args()
+    args.out.mkdir(exist_ok=True, parents=True)
+    serve = functools.partial(Serve, directory=str(ROOT))
+    with (
+        ThreadingHTTPServer(("127.0.0.1", 0), serve) as server,
+        sync_playwright() as driver,
+    ):
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{server.server_port}/tools/guide.html"
+        browser = driver.chromium.launch(executable_path=shutil.which("google-chrome"))
+        page = browser.new_page(
+            viewport={"width": 1000, "height": 1750}, device_scale_factor=2
+        )
+        page.on("pageerror", lambda e: print("error", e))
+        page.goto(url, wait_until="networkidle")
+        page.wait_for_function("!!window.showFrame")
+        for name in ("organism", "brain"):
+            page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
+        if args.movie:
+            movie = browser.new_page(viewport={"width": 960, "height": 430})
+            movie.goto(url, wait_until="networkidle")
+            movie.wait_for_function("!!window.showFrame")
+            animation(movie, args.out)
+        browser.close()
+        server.shutdown()
+
+
+if __name__ == "__main__":
+    main()

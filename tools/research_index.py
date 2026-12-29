@@ -249,7 +249,7 @@ def render(root=ROOT):
         if n == 101:
             links["Change the observation →"] = "witness.html"
         if n == 107:
-            links["Visit a population →"] = "vivarium.html"
+            links["Visit a population →"] = "nursery.html"
         if n == 108:
             links["Change the approach →"] = "returns.html"
         if n in REPLAYS:
@@ -277,6 +277,16 @@ def render(root=ROOT):
 
 
 def build(page, root=ROOT):
+    # The standalone pond and the opening of the research site have the
+    # same accessible controls. Keep a single source of authorable markup.
+    pond = (root / "docs/vivarium.html").read_text()
+    for region in ("pond assets", "pond experience"):
+        block = re.compile(rf"<!-- {region} -->.*?<!-- /{region} -->", re.S)
+        match = block.search(pond)
+        if not match or not block.search(page):
+            raise ValueError(f"Missing {region} region")
+        shared = match[0].replace('href="index.html#', 'href="#')
+        page = block.sub(lambda _, shared=shared: shared, page)
     count, options, studies = render(root)
     paths = []
     for slug, (title, sequence, note) in PATHS.items():

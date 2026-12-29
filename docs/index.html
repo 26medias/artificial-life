@@ -5,42 +5,532 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Explore experiments on sensing, learning and evolution in simulated organisms. Compare recorded lives and reproduce each study in PyTorch.">
-    <title>Artificial Life · Research</title>
+    <title>Artificial Life · Meet Pip and explore the experiments</title>
     <link rel="stylesheet" href="research.css">
+    <!-- pond assets -->
+    <link rel="stylesheet" href="pond.css" />
+    <link rel="preload" as="image" href="pond.webp" />
+    <script defer src="surface-eye.js"></script>
+    <script defer src="creature-brain.js"></script>
+    <script defer src="pond-world.js"></script>
+    <script defer src="pond-lab.js"></script>
+    <script defer src="pond-art.js"></script>
+    <script defer src="pond.js"></script>
+    <!-- /pond assets -->
+    <link rel="stylesheet" href="discovery.css">
+    <script src="discovery.js" defer></script>
     <script src="recording.js" defer></script>
     <script src="scene.js" defer></script>
     <script src="research.js" defer></script>
   </head>
   <body>
     <a href="#studies" class="skip">Skip to studies</a>
-    <header>
-      <div class="wrap mast">
-        <a class="brand" href="index.html">
-          <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="2.6">
-              <ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate(-45 20 20)"/>
-              <ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate(45 20 20)"/>
-            </g>
-            <circle cx="20" cy="20" r="4" fill="currentColor"/>
-          </svg>
-          Artificial Life
-        </a>
-        <nav aria-label="Main">
-          <a href="#studies">Studies</a>
-          <a href="vivarium.html">Vivarium</a>
-          <a href="vision.html">Vision</a>
-          <a href="inspect.html">Inspector</a>
-          <a href="https://github.com/26medias/artificial-life/blob/main/FRAMEWORK.md">Framework ↗</a>
-          <a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
-        </nav>
-      </div>
-    </header>
+    <!-- pond experience -->
+    <div class="pond-app" id="pond">
+      <svg
+        class="pd-symbols"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <symbol id="pd-pause" viewBox="0 0 24 24">
+          <path d="M8 5v14M16 5v14" stroke-width="4.4" />
+        </symbol>
+        <symbol id="pd-play" viewBox="0 0 24 24">
+          <path d="M6 4 19 12 6 20Z" fill="currentColor" />
+        </symbol>
+        <symbol id="pd-restart" viewBox="0 0 24 24">
+          <path d="M3 5v6h6M3 11a9 9 0 1 1 2.4 7" />
+        </symbol>
+        <symbol id="pd-options" viewBox="0 0 24 24">
+          <path d="M3 6h3m5 0h10M3 18h10m5 0h3M3 12h8m5 0h5" />
+          <circle cx="8.5" cy="6" r="2.4" />
+          <circle cx="13.5" cy="12" r="2.4" />
+          <circle cx="15.5" cy="18" r="2.4" />
+        </symbol>
+        <symbol id="pd-tip" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.6" />
+          <path d="M12 11v5m0-9v.2" />
+        </symbol>
+        <symbol id="pd-x" viewBox="0 0 24 24">
+          <path d="M6 6l12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="pd-split" viewBox="0 0 24 24">
+          <path
+            d="M4 12h4c4 0 4-7 8-7h4m-4-3 4 3-4 3M8 12c4 0 4 7 8 7h4m-4-3 4 3-4 3"
+          />
+        </symbol>
+        <symbol id="pd-hand" viewBox="0 0 24 24">
+          <path
+            d="m8 14-3-3a1.7 1.7 0 0 0-2 2l5 7q1 2 5 2h1q6 0 6-7v-4q-1-2-3-1-1-3-4-1-1.5-2-3-.5V4.4A1.6 1.6 0 0 0 7 5v8M3 5a5 5 0 0 1 10-1"
+          />
+        </symbol>
+        <symbol id="pd-link" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M7 5h12v12" />
+        </symbol>
+        <symbol id="pd-heart" viewBox="0 0 24 24">
+          <path
+            d="M12 21 4 13C-3 6 7 0 12 7 17 0 27 6 20 13Z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </symbol>
+        <symbol id="pd-energy" viewBox="0 0 24 24">
+          <path d="M14 2 4 13h7l-1 9 10-12h-7Z" fill="currentColor" />
+        </symbol>
+        <symbol id="pd-next" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" />
+        </symbol>
+        <symbol id="pd-sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6m2-10q7 7 0 14" />
+        </symbol>
+        <symbol id="pd-muted" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3Zm13 0 5 6m-5 0 5-6" />
+        </symbol>
+      </svg>
+      <a class="pd-skip" href="#pd-stage">Skip to the pond</a>
+      <header class="pd-header">
+        <div class="pd-shell pd-row">
+          <a class="pd-logo" href="index.html" aria-label="Artificial Life home"
+            ><svg viewBox="0 0 42 42" aria-hidden="true">
+              <path
+                d="M20 4C7 4 2 12 4 22s8 16 17 16 17-5 17-16S31 4 20 4Z"
+                fill="#14564a"
+                stroke="none"
+              />
+              <circle cx="18" cy="23" r="8.4" fill="#f5f7db" stroke="none" />
+              <circle cx="26" cy="14" r="4.4" fill="#c3e675" stroke="none" />
+              <circle
+                cx="17"
+                cy="22"
+                r="3.5"
+                fill="#14564a"
+                stroke="none"
+              /></svg
+            >Artificial Life</a
+          >
+          <nav aria-label="Explore Artificial Life">
+            <a href="#pond" class="pd-active" aria-current="page">Pond</a>
+            <a href="#experiments">Experiments</a>
+            <a href="#studies">Research</a>
+            <a
+              class="pd-repo"
+              href="https://github.com/26medias/artificial-life"
+              >GitHub <svg><use href="#pd-link" /></svg
+            ></a>
+          </nav>
+        </div>
+      </header>
+      <section class="pd-shell pd-page" aria-labelledby="pd-title">
+        <div class="pd-head">
+          <div class="pd-titlebox">
+            <h1 id="pd-title">Can Pip learn from <em>one bite?</em></h1>
+            <p>
+              Watch a tiny creature meet a predator twice. You can change what
+              happens.
+            </p>
+          </div>
+          <div class="pd-controls">
+            <button
+              class="pd-round"
+              id="pd-audio"
+              title="Turn on pond sounds"
+              aria-label="Turn on pond sounds"
+              aria-pressed="false"
+            >
+              <svg><use href="#pd-muted" /></svg>
+            </button>
+            <button id="pd-toggle" disabled>
+              <svg><use href="#pd-pause" /></svg><span>Pause</span>
+            </button>
+            <button
+              id="pd-reset"
+              aria-label="Restart the pond"
+              title="Restart the pond"
+            >
+              <svg><use href="#pd-restart" /></svg><span>Restart</span>
+            </button>
+            <button
+              class="pd-round"
+              id="pd-settings"
+              aria-label="Pond settings and saves"
+              title="Pond settings and saves"
+            >
+              <svg><use href="#pd-options" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pd-layout">
+          <div class="pd-water">
+            <div class="pd-frame">
+              <canvas
+                tabindex="0"
+                id="pd-stage"
+                aria-label="Interactive pond. Select a creature or tap the water to drop food. Use arrow keys to move a pointer and press Enter to act."
+                aria-describedby="pd-hint"
+                >Pip swims among fruit and predators. JavaScript is needed to
+                run the simulation.</canvas
+              >
+              <span id="pd-clock"
+                ><i></i><span>Live</span><time>0:00</time></span
+              >
+              <div id="pd-progress" role="status">
+                <span>Waking up Pip…</span
+                ><button id="pd-reload" hidden>Reload</button>
+              </div>
+              <div id="pd-message" role="status" hidden></div>
+              <div id="pd-end" hidden>
+                <h2>The pond is quiet.</h2>
+                <p id="pd-ending"></p>
+                <button class="pd-primary" id="pd-begin">
+                  Hatch a new creature
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="pd-tools">
+            <div
+              role="group"
+              aria-label="Choose what to place in the water"
+              class="pd-actions"
+            >
+              <button data-do="fruit" aria-pressed="true">
+                <canvas data-icon="apple" aria-hidden="true"></canvas
+                ><span>Drop food</span>
+              </button>
+              <button data-do="hunter" aria-pressed="false">
+                <canvas data-icon="hunter" aria-hidden="true"></canvas
+                ><span>Send a biter</span>
+              </button>
+              <button data-do="light" aria-pressed="false">
+                <canvas data-icon="light" aria-hidden="true"></canvas
+                ><span>Be a firefly</span>
+              </button>
+              <button data-do="hatch" aria-pressed="false">
+                <canvas data-icon="hatch" aria-hidden="true"></canvas
+                ><span>Add a friend</span>
+              </button>
+            </div>
+            <p class="pd-subline">
+              <svg><use href="#pd-hand" /></svg>
+              <span id="pd-hint"
+                >Tap the water to drop fruit. Tap a swimmer to follow it.</span
+              >
+            </p>
+          </div>
+          <div class="pd-character">
+            <div class="pd-profile">
+              <div class="pd-portrait">
+                <canvas id="pd-avatar" aria-hidden="true"></canvas>
+              </div>
+              <div>
+                <div class="pd-name">
+                  <h2 id="pd-name">Pip</h2>
+                  <button
+                    id="pd-choose"
+                    aria-label="Follow another creature"
+                    hidden
+                  >
+                    <svg><use href="#pd-next" /></svg>
+                  </button>
+                </div>
+                <p id="pd-family">First swimmer</p>
+              </div>
+              <button
+                class="pd-info"
+                id="pd-about"
+                title="How the pond works"
+                aria-label="How the pond works"
+              >
+                <svg><use href="#pd-tip" /></svg>
+              </button>
+            </div>
+            <div class="pd-meters">
+              <div class="pd-store">
+                <label for="pd-energyBar"
+                  ><svg><use href="#pd-energy" /></svg>Energy
+                  <span id="pd-energyPct"></span></label
+                ><progress id="pd-energyBar" value=".23" max="1"></progress>
+              </div>
+              <div class="pd-store">
+                <label for="pd-healthBar"
+                  ><svg><use href="#pd-heart" /></svg>Health
+                  <span id="pd-healthPct"></span></label
+                ><progress id="pd-healthBar" value="1" max="1"></progress>
+              </div>
+            </div>
+          </div>
+          <div class="pd-story">
+            <div class="pd-chapter">
+              <span id="pd-scene">First meal</span>
+              <div class="pd-beats" aria-hidden="true">
+                <b class="on"></b><b></b><b></b>
+              </div>
+            </div>
+            <div role="status" aria-atomic="true">
+              <h2 id="pd-event">Pip is hungry.</h2>
+              <p id="pd-storyText">
+                The green fruit can fill Pip up. Will Pip swim straight to it?
+              </p>
+            </div>
+            <button class="pd-primary" id="pd-test" hidden>
+              <svg><use href="#pd-split" /></svg>Test the memory
+            </button>
+            <button id="pd-recallOn" hidden>Turn memory back on</button>
+          </div>
+          <div class="pd-memory">
+            <h3 id="pd-remembers">What Pip remembers</h3>
+            <div id="pd-contacts">
+              <div>
+                <canvas data-icon="apple" aria-hidden="true"></canvas>Fruit<span
+                  >Unknown</span
+                >
+              </div>
+              <div>
+                <canvas data-icon="hunter" aria-hidden="true"></canvas
+                >Biter<span>Unknown</span>
+              </div>
+            </div>
+          </div>
+          <div class="pd-more">
+            <button id="pd-history">
+              Life story <svg><use href="#pd-next" /></svg>
+            </button>
+            <button id="pd-explain">
+              How it works <svg><use href="#pd-next" /></svg>
+            </button>
+          </div>
+        </div>
+        <noscript
+          ><p>
+            Enable JavaScript to run the pond, or
+            <a href="https://github.com/26medias/artificial-life"
+              >read the illustrated guide</a
+            >.
+          </p></noscript
+        >
+      </section>
+
+      <dialog id="pd-trial" aria-labelledby="pd-question">
+        <div class="pd-dlg-head">
+          <div>
+            <div class="pd-kicker" id="pd-when">The second encounter</div>
+            <h2 id="pd-question">Did the memory help?</h2>
+          </div>
+          <button class="pd-close" aria-label="Close comparison">
+            <svg><use href="#pd-x" /></svg>
+          </button>
+        </div>
+        <p id="pd-method"></p>
+        <div class="pd-pair">
+          <figure>
+            <figcaption>
+              Remembers the bite <output id="pd-a"></output>
+            </figcaption>
+            <canvas
+              tabindex="0"
+              aria-label="Creature with its memory. Tap to move the biter."
+              id="pd-with"
+            ></canvas>
+          </figure>
+          <figure>
+            <figcaption>
+              Forgets the bite <output id="pd-b"></output>
+            </figcaption>
+            <canvas
+              tabindex="0"
+              aria-label="Same creature without the bite memory. Tap to move the biter."
+              id="pd-without"
+            ></canvas>
+          </figure>
+        </div>
+        <div class="pd-playbar">
+          <button id="pd-start">
+            <svg><use href="#pd-play" /></svg><span>Play</span>
+          </button>
+          <input
+            id="pd-scrub"
+            aria-label="Replay time"
+            type="range"
+            min="0"
+            max="39"
+            step="1"
+            value="0"
+          />
+          <button id="pd-original" title="Restore the original attack">
+            Original attack
+          </button>
+        </div>
+        <div id="pd-conclusion" role="status"></div>
+        <div class="pd-bottom">
+          <span>Tap either pond to move the biter.</span>
+          <button class="pd-close pd-primary">Resume</button>
+        </div>
+      </dialog>
+      <dialog id="pd-guide" aria-labelledby="pd-guideTitle">
+        <div class="pd-dlg-head">
+          <h2 id="pd-guideTitle">Inside a swimmer</h2>
+          <button class="pd-close" aria-label="Close guide">
+            <svg><use href="#pd-x" /></svg>
+          </button>
+        </div>
+        <p>
+          Imagine smelling a new fruit, taking a bite and remembering the taste.
+          Pip does something similar with light.
+        </p>
+        <ol class="pd-guide">
+          <li>
+            <b>See.</b> Pip’s eye samples light in 64 directions. A nearby body
+            can hide a fruit. The labels and warning colors are for you.
+          </li>
+          <li>
+            <b>Move.</b> A small neural network learned in earlier simulations.
+            It uses recent sights, hunger, health and memories to steer. Pip can
+            make mistakes.
+          </li>
+          <li>
+            <b>Remember.</b> A bite leaves a private record of what touched Pip
+            and how it felt in the body. That record can change the next
+            decision.
+          </li>
+          <li>
+            <b>Start a family.</b> A well-fed adult can spend energy to have a
+            baby. Swimming speed and turning ability can change a little at
+            birth. The baby starts with no memories.
+          </li>
+        </ol>
+        <p>
+          We chose an opening that makes the difference easy to see. Fruit
+          drops, bites and the biter’s lunge follow rules. The swimmer’s path
+          runs live in your browser.
+        </p>
+        <div class="pd-links">
+          <a
+            href="https://github.com/26medias/artificial-life#how-a-creature-works"
+            >See the brain diagram ↗</a
+          >
+          <a href="nursery.html">Open the population lab →</a>
+        </div>
+      </dialog>
+      <dialog id="pd-journal" aria-labelledby="pd-journalTitle">
+        <div class="pd-dlg-head">
+          <h2 id="pd-journalTitle">Life in the pond</h2>
+          <button class="pd-close" aria-label="Close life story">
+            <svg><use href="#pd-x" /></svg>
+          </button>
+        </div>
+        <p id="pd-census"></p>
+        <div id="pd-list" aria-label="Choose a swimmer to follow"></div>
+        <h3>Recent events</h3>
+        <ol id="pd-timeline"></ol>
+      </dialog>
+      <dialog id="pd-menu" aria-labelledby="pd-menuTitle">
+        <div class="pd-dlg-head">
+          <h2 id="pd-menuTitle">Pond settings</h2>
+          <button class="pd-close" aria-label="Close settings">
+            <svg><use href="#pd-x" /></svg>
+          </button>
+        </div>
+        <label for="pd-speed"
+          >Speed<select id="pd-speed">
+            <option value=".5">Half speed</option>
+            <option value="1" selected>Normal</option>
+            <option value="2">Twice as fast</option>
+            <option value="5">Five times as fast</option>
+          </select></label
+        >
+        <label
+          >Drop fruit and send biters automatically<input
+            id="pd-weather"
+            type="checkbox"
+            checked
+        /></label>
+        <label
+          >Let swimmers use their contact memories<input
+            id="pd-recall"
+            type="checkbox"
+            checked
+        /></label>
+        <label
+          >Draw a path behind the selected swimmer<input
+            id="pd-trace"
+            type="checkbox"
+        /></label>
+        <h3>Your pond</h3>
+        <p id="pd-seed"></p>
+        <div class="pd-files">
+          <button id="pd-new">New pond</button><button id="pd-save">Save</button
+          ><button id="pd-open">Load</button>
+          <input
+            type="file"
+            id="pd-file"
+            hidden
+            accept=".json,application/json"
+          />
+        </div>
+        <p>
+          Saved ponds live on your device. To open a save from the earlier
+          vivarium, use the <a href="nursery.html">population lab</a>.
+        </p>
+        <span id="pd-fileStatus" role="status"></span>
+      </dialog>
+    </div>
+    <!-- /pond experience -->
     <main class="wrap">
-      <section class="lead" aria-labelledby="title">
+      <section id="experiments" class="stories" aria-labelledby="story-title">
+        <div class="purpose">
+          <div>
+            <h2 id="story-title">What makes a creature <em>adapt?</em></h2>
+            <p>Pip’s pond is one experiment in Artificial Life. We build small virtual organisms and study what they learn. The useful trick is being able to rewind a life, change one thing and see what happens next.</p>
+          </div>
+          <div>
+            <p>When Pip gets away, did a memory help? Try the same encounter twice. Remove only the memory of the bite from one copy of Pip. Watch where each goes.</p>
+            <a href="https://github.com/26medias/artificial-life#how-a-creature-works">See how a creature is built ↗</a>
+          </div>
+        </div>
+        <h2>Try another experiment</h2>
+        <div class="try">
+          <a href="witness.html">
+            <canvas data-still="observe" aria-hidden="true"></canvas>
+            <h3>Learn by watching <span>→</span></h3>
+            <p>One creature gets hurt. Will a neighbor refuse the same food?</p>
+          </a>
+          <a href="returns.html">
+            <canvas data-still="return" aria-hidden="true"></canvas>
+            <h3>Find the way back <span>→</span></h3>
+            <p>Two meals, two places. Change which meal is missing and watch the first turn.</p>
+          </a>
+          <a href="#groups">
+            <canvas data-still="group" aria-hidden="true"></canvas>
+            <h3>Travel together <span>↓</span></h3>
+            <p>See what happens to a group when staying close makes it harder to get caught.</p>
+          </a>
+        </div>
+        <div class="other">
+          <div>
+            <h3>Through a creature’s eyes</h3>
+            <a href="vision.html">Will an object hit or miss? <span>→</span></a>
+            <a href="aperture.html">Move an eye to tell near from far <span>→</span></a>
+            <a href="routes.html">Look inside a remembered path <span>→</span></a>
+          </div>
+          <div>
+            <h3>Learning from danger</h3>
+            <a href="conditioning.html">Watch one bite change a choice <span>→</span></a>
+            <a href="reversal.html">Switch which visitor bites <span>→</span></a>
+            <a href="colony.html">Follow a forager through a day <span>→</span></a>
+          </div>
+          <div>
+            <h3>For a closer look</h3>
+            <a href="nursery.html">Split a population into two worlds <span>→</span></a>
+            <a href="inspect.html">Scrub through recorded lives <span>→</span></a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/HOSTING.md">Use a brain in your own world <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="lead" id="groups" aria-labelledby="title">
         <div class="intro">
-          <div class="eyebrow">A research framework in PyTorch</div>
-          <h1 id="title">How does behavior <em>emerge?</em></h1>
-          <p>Give an organism a body, senses and a way to learn. Which behaviors can it discover in a lifetime? Which traits survive across generations?</p>
+          <div class="eyebrow">A recorded comparison</div>
+          <h2 id="title">Do they stick together?</h2>
+          <p id="group-question">Each arrow is a creature. The point shows where it’s heading. Press play and watch the distance between neighbors. Which group moves like a flock, and which forms a tight cluster?</p>
           <div class="actions">
             <a class="primary" href="#studies">Explore <!-- count -->107<!-- /count --> studies ↓</a>
             <a href="https://github.com/26medias/artificial-life/blob/main/MISSION.md">Research mission ↗</a>
@@ -67,7 +557,7 @@
           <p id="notice" role="status" hidden></p>
           <figcaption>
             <a id="source" href="https://github.com/26medias/artificial-life/blob/main/research/coordination.md">Study 06 ↗</a>
-            <span id="note">No attacker is present here. Under direct attack, aligned travel evolved. When crowds could disrupt a strike, tight groups evolved. Alignment reaches 1 when all headings agree.</span>
+            <span id="note">These creatures faced two kinds of predator in earlier generations. On the left the predator could strike an individual. On the right a crowd could disrupt a strike. Here there is no predator. A score of 1 means everyone heads the same way.</span>
           </figcaption>
           <noscript>Open the study for measurements. Playback requires JavaScript.</noscript>
         </figure>
@@ -131,7 +621,7 @@
             <a href="https://github.com/26medias/artificial-life/blob/main/research/visitors.md">Read study ↗</a>
             <a href="https://github.com/26medias/artificial-life/blob/main/research/visitors-design.md">Design ↗</a>
             <a href="https://github.com/26medias/artificial-life/tree/main/results/visitors">Data ↗</a>
-            <a href="vivarium.html">Visit a population →</a>
+            <a href="nursery.html">Visit a population →</a>
           </div>
         </details>
         <details class="study" id="study-105">

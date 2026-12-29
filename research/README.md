@@ -1,10 +1,43 @@
 # Research log
 
-[Search the studies](https://26medias.github.io/artificial-life/#studies) · [Research context](../RESEARCH.md) · [Project mission](../MISSION.md) · [Framework guide](../FRAMEWORK.md)
+**A creature turns away from a moving shape. How could we tell if it learned to do that?**
 
-This log tracks the evidence for each capability and the limits of that evidence. Previous studies remain available as task-specific baselines in [conditioning](../METHODS.md) and [reversal learning](../REVERSAL.md).
+In Artificial Life we build simulated organisms that can sense their surroundings, make choices and live with the consequences. We can pause a life, copy it and give each copy a different past. This log follows the experiments that helped us understand what changed a creature’s behavior.
+
+[See how a creature works](../README.md#how-a-creature-works) · [Try the live pond](https://26medias.github.io/artificial-life/vivarium.html) · [Search by question](https://26medias.github.io/artificial-life/#studies) · [Glossary](../GLOSSARY.md)
+
+## Follow one discovery
+
+Imagine that the moving shape hurt the creature once before. We initially have at least three explanations for the turn. The creature could see a collision coming. An injury could make it wary of everything. Or it could remember this particular shape.
+
+1. **What could the animal see?** A single picture of a nearby object looks the same whether it is coming or going. [Give the eye four pictures](looming.md) and it can usually tell the difference. In some scenes even four pictures are ambiguous.
+2. **Would it get away?** [Let the same object come back](escape.md). Animals with the four-picture eye often escaped after being hurt once. Faster approaches still caught many of them.
+3. **What did the bite change?** [Move just the record of the injury](recall.md) into a copy that had been fed instead. That copy escaped almost as often as the injured one. Moving the other internal changes together produced no escapes in that test.
+4. **What did it recognize?** [Send back two visitors](visitors.md), one who fed it and one who hurt it. Swap their appearances and the animals often follow the disguise. The experiment gives us a reason to be careful about saying they recognize a person.
+
+You can [try removing a bite memory yourself](../POND.md). The pond is an illustration with one trained brain. The four reports above describe separate experiments, with different brains and different tests.
+
+## Pick a question
+
+| If you’re curious about… | Start here | Then try to rule out an easier explanation |
+| --- | --- | --- |
+| Growing up | [Can an animal learn how to steer its own body?](motor-learning.md) | Reverse the controls. Does remembering the old way make things worse? |
+| Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
+| Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
+| Inheritance | [What can a newborn avoid before its first injury?](disposition.md) | Compare copies with different inherited connections and no personal memories. |
+| Navigation | [Does another meal mean an animal remembered a place?](tiles.md) | [Move the point of arrival.](sites.md) Can it change course when it needs a different food? |
+
+## How to read the notebook
+
+The numbers track questions in the order we asked them. A **design** records what we planned to test. A **study** explains what happened, including failures. **Measurements** are the saved numbers behind it. A **replay** shows one life. A study with no results yet is an open question.
+
+Some tasks use rules we wrote by hand. Others use brains trained before the test, changes during an individual’s life, or inherited differences that spread over generations. A result about one kind of learning may say very little about the others. [How to read the numbers](../GLOSSARY.md#numbers) explains why thousands of encounters with one brain still count as one trained brain.
+
+[Research context](../RESEARCH.md) · [Mission](../MISSION.md) · [Framework guide](../FRAMEWORK.md) · Earlier prototypes on [conditioning](../METHODS.md) and [reversal learning](../REVERSAL.md)
 
 ## 01 · Can the same lifecycle support unlike bodies and worlds?
+
+Can a rooted organism and a mobile one share the same simulation? We gave each a way to sense nearby resources and a body that could use them. The same simple rule worked on a flat surface, in a volume and on a network of connected places. We supplied that rule. This first test checks whether we can swap bodies and worlds.
 
 **Test.** Run one designed local response on two distinct topologies and four body types. Keep the engine, observation boundary, controller, inheritance and identity rules fixed. The field version uses local directional probes. The graph version observes the same scalar quantity at adjacent sites. Both use a concurrent stock allocation rule. Each world starts with six individuals and has capacity for 16.
 

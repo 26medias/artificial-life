@@ -1,12 +1,14 @@
-# A living world you can fork
+# Population lab · What happens when food becomes dangerous?
 
-[Open the vivarium](https://26medias.github.io/artificial-life/vivarium.html) · [Start paused with the example seed](https://26medias.github.io/artificial-life/vivarium.html?seed=31415&brain=197011&paused=1) · [Run the same host without a browser](examples/vivarium.cjs) · [Use these brains in another game](HOSTING.md)
+Start with [Pip in the pond](POND.md) to see how one animal remembers a bite. This guide takes you to the larger population experiment. Here you can watch what happens to whole families when the world changes. The two worlds use different bodies and save formats.
+
+[Open the population lab](https://26medias.github.io/artificial-life/nursery.html) · [Start paused with the example seed](https://26medias.github.io/artificial-life/nursery.html?seed=31415&brain=197011&paused=1) · [Run the same host without a browser](examples/vivarium.cjs) · [Use these brains in another game](HOSTING.md)
 
 **If yesterday’s food becomes poisonous, will a good memory help or hurt?** In this population experiment you can split the same world in two, make the switch in one copy and watch which families survive. Computation and save files stay on your device.
 
 ### Read the scene
 
-Start [paused](https://26medias.github.io/artificial-life/vivarium.html?seed=31415&brain=197011&paused=1). The twelve little swimmers are the first inhabitants. Find **#1** with its white ring. Press the single-step button six times and look at its memory. It has eaten one kind of food. It can use that experience the next time it sees something similar.
+Start [paused](https://26medias.github.io/artificial-life/nursery.html?seed=31415&brain=197011&paused=1). The twelve little swimmers are the first inhabitants. Find **#1** with its white ring. Press the single-step button six times and look at its memory. It has eaten one kind of food. It can use that experience the next time it sees something similar.
 
 - A **round green fruit** gives energy. A **red spike** gives just as much energy but also hurts. Only the viewer gets these warning colors. The creatures see four different patterns of light and have to experience the consequences.
 - Running out of either energy or health kills a creature. With enough energy it can have a child. The child inherits some of its parent's wiring and starts with an empty memory.
@@ -76,7 +78,7 @@ Save downloads the evolving world, including private memories, recent history an
 
 ## Run locally
 
-Serve `docs` over HTTP so the worker can load the neural parameters. Open [the local page](http://127.0.0.1:8713/vivarium.html).
+Serve `docs` over HTTP so the worker can load the neural parameters. Open [the local page](http://127.0.0.1:8713/nursery.html).
 
 ```bash
 python -m http.server 8713 --bind 127.0.0.1 --directory docs

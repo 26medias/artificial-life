@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Illustrations for the project guide</title>
+    <base href="../docs/" />
+    <link rel="stylesheet" href="pond.css" />
+    <script src="surface-eye.js"></script>
+    <script src="creature-brain.js"></script>
+    <script src="pond-world.js"></script>
+    <script src="pond-lab.js"></script>
+    <script src="pond-art.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 480 19px/1.27 var(--pond-type);
+        letter-spacing: -0.014em;
+      }
+      main {
+        width: 960px;
+        background: #faf8f1;
+        position: relative;
+        overflow: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font: 540 28px/1.1 var(--pond-display);
+        letter-spacing: -0.035em;
+      }
+      .node,
+      .cap,
+      .aside,
+      .wide,
+      .area,
+      .drawn {
+        position: absolute;
+      }
+      .node,
+      .area {
+        border-radius: 18px;
+      }
+      .node {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        padding: 9px 18px;
+        gap: 6px;
+        background: white;
+        border: 1.8px solid #c1d5c9;
+      }
+      .node h2 {
+        font-size: 25px;
+      }
+      .node p {
+        color: #364e45;
+      }
+      .node.mint {
+        background: #165648;
+        color: #fffefa;
+        border-color: #165648;
+      }
+      .node.mint p {
+        color: #f6f7df;
+      }
+      .node.gold {
+        background: #fcf0d1;
+        border-color: #ecd59c;
+      }
+      .node.peach {
+        background: #ffeadb;
+        border-color: #f3d1b8;
+      }
+      .node.mauve {
+        background: #ede9fc;
+        border-color: #cfc8eb;
+      }
+      .cap {
+        font: 790 14.5px/1.23 var(--pond-type);
+        letter-spacing: 0.102em;
+        color: #175848;
+        text-transform: uppercase;
+      }
+      .area {
+        background: #e3ede2;
+        border-radius: 25px;
+      }
+      .aside {
+        color: #455b51;
+        line-height: 1.35;
+      }
+      main > svg {
+        position: absolute;
+        inset: 0;
+        fill: none;
+        stroke: #366458;
+        stroke-width: 2.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #organism {
+        height: 576px;
+      }
+      #habitat {
+        position: absolute;
+        top: 80px;
+        left: 30px;
+        width: 257px;
+        height: 445px;
+        border-radius: 25px;
+        background: #113f38;
+        color: #fffdf7;
+        overflow: hidden;
+      }
+      #habitat canvas {
+        display: block;
+        width: 100%;
+        height: 211px;
+        background: url(pond.webp) center/cover;
+      }
+      #habitat h2 {
+        padding: 23px 21px 0;
+      }
+      #habitat p {
+        padding: 12px 21px 0;
+        color: #ecf7e7;
+        line-height: 1.36;
+      }
+      #organism .node {
+        height: 122px;
+      }
+      .steps {
+        left: 395px;
+        width: 266px;
+      }
+      .right {
+        left: 714px;
+        width: 204px;
+      }
+      .right h2 {
+        font-size: 23px;
+      }
+      .right p {
+        font-size: 18px;
+      }
+      #brain {
+        height: 659px;
+      }
+      #brain .node {
+        width: 272px;
+        height: 125px;
+      }
+      #brain .small {
+        height: 91px;
+        border: 0;
+        background: #e2ece1;
+      }
+      #brain .small h2 {
+        font: 740 19.5px/1.21 var(--pond-type);
+        letter-spacing: -0.012em;
+      }
+      #brain .small p {
+        font-size: 18px;
+      }
+      #brain .pair {
+        width: 438px;
+      }
+      #brain .pair h2 {
+        font-size: 26px;
+      }
+      #brain .wide {
+        width: 900px;
+        height: 116px;
+        padding: 16px 158px 16px 24px;
+      }
+      #movie {
+        width: 920px;
+        height: 384px;
+        padding: 21px 18px 14px;
+      }
+      #movie > div {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1fr 1fr;
+      }
+      #movie article {
+        position: relative;
+      }
+      #movie h2 {
+        font-size: 25px;
+        letter-spacing: -0.037em;
+      }
+      #movie canvas {
+        display: block;
+        background: url(pond.webp) center/100% 100%;
+        width: 100%;
+        aspect-ratio: 19/12;
+        margin-top: 12px;
+        border-radius: 16px;
+      }
+      #movie .end {
+        position: absolute;
+        right: 10px;
+        top: 0;
+        font-size: 17px;
+        padding: 4px 12px;
+        font-weight: 760;
+        border-radius: 10px;
+        background: #e1efcc;
+        color: #305c25;
+      }
+      #movie article + article .end {
+        background: #f9decf;
+        color: #892527;
+      }
+      #movie footer {
+        margin-top: 15px;
+        text-align: center;
+        color: #37564b;
+        font-weight: 560;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <marker
+          id="head"
+          markerWidth="6"
+          markerHeight="7"
+          refX="5.2"
+          refY="3.5"
+          orient="auto-start-reverse"
+        >
+          <path fill="#366458" d="M0 0L6 3.5L0 7L1.2 3.5Z" />
+        </marker>
+      </defs>
+    </svg>
+    <main id="movie">
+      <div>
+        <article>
+          <h2>Remembers the bite</h2>
+          <span class="end" hidden></span><canvas></canvas>
+        </article>
+        <article>
+          <h2>Forgets the bite</h2>
+          <span class="end" hidden></span><canvas></canvas>
+        </article>
+      </div>
+      <footer>The same predator returns. Only one memory is different.</footer>
+    </main>
+    <main id="organism">
+      <div
+        class="area"
+        style="top: 24px; left: 363px; width: 575px; height: 528px"
+      ></div>
+      <div class="cap" style="left: 32px; top: 45px">Shared environment</div>
+      <div class="cap" style="left: 395px; top: 45px">One organism</div>
+      <div id="habitat">
+        <canvas id="scene" width="514" height="422"></canvas>
+        <h2>4. World</h2>
+        <p>
+          Resolve movement, meals and injuries for all creatures.
+        </p>
+        <p>The new scene feeds the next decision.</p>
+      </div>
+      <div class="node steps" style="top: 80px">
+        <h2>1. Senses</h2>
+        <p>Measure light, contact and the state of the body.</p>
+      </div>
+      <div class="node steps mint" style="top: 241px">
+        <h2>2. Brain</h2>
+        <p>Use those signals and past experience to pick an action.</p>
+      </div>
+      <div class="node steps" style="top: 402px">
+        <h2>3. Body</h2>
+        <p>Turn that choice into movement within the body’s limits.</p>
+      </div>
+      <div class="node right gold" style="top: 241px">
+        <h2>Private state</h2>
+        <p>Memories and slow signals belong to one life.</p>
+      </div>
+      <div class="node right mauve" style="top: 402px">
+        <h2>Genes</h2>
+        <p>At birth a parent passes on traits like turning speed.</p>
+      </div>
+      <canvas
+        class="drawn"
+        id="portrait"
+        width="308"
+        height="280"
+        style="left: 733px; top: 74px; width: 154px; height: 140px"
+      ></canvas>
+      <svg viewBox="0 0 960 576" marker-end="url(#head)">
+        <path d="M288 141H389" />
+        <path d="M526 204V235" />
+        <path d="M526 365V396" />
+        <path d="M393 464H293" />
+        <path d="M667 302H708" marker-start="url(#head)" />
+        <path d="M712 463H667" />
+      </svg>
+    </main>
+    <main id="brain">
+      <div class="cap" style="top: 24px; left: 30px">What reaches Pip</div>
+      <div class="node small" style="left: 30px; top: 55px">
+        <h2>Sight</h2>
+        <p>Light arriving from 64 directions.</p>
+      </div>
+      <div class="node small" style="left: 344px; top: 55px">
+        <h2>Touch</h2>
+        <p>A surface’s signature and its effect on the body.</p>
+      </div>
+      <div class="node small" style="left: 658px; top: 55px">
+        <h2>Body</h2>
+        <p>Current energy and health.</p>
+      </div>
+      <div class="node" style="left: 30px; top: 181px">
+        <h2>Visual encoder</h2>
+        <p>Four images reveal motion and possible contact.</p>
+      </div>
+      <div class="node gold" style="left: 344px; top: 181px">
+        <h2>Contact memory</h2>
+        <p>Match visible colors to the outcomes of earlier touches.</p>
+      </div>
+      <div class="node" style="left: 658px; top: 181px">
+        <h2>Recent history</h2>
+        <p>Keep a short record of body readings and contacts.</p>
+      </div>
+      <div class="node pair" style="left: 30px; top: 354px">
+        <h2>Which sights matter now?</h2>
+        <p>
+          Combine the view and memories in each direction. Give some directions
+          more weight.
+        </p>
+      </div>
+      <div class="node pair peach" style="left: 492px; top: 354px">
+        <h2>Internal signals</h2>
+        <p>
+          Use recent sights and bodily changes to adjust four signals. Each
+          fades over time.
+        </p>
+      </div>
+      <div class="node wide mint" style="left: 30px; top: 519px">
+        <h2>Steering</h2>
+        <p>
+          Weigh eight directions and rest using the view, recalled outcomes and
+          internal signals. The body blends those choices into a swimming
+          stroke.
+        </p>
+      </div>
+      <canvas
+        class="drawn"
+        id="heading"
+        width="242"
+        height="208"
+        style="left: 795px; top: 523px; width: 121px; height: 104px"
+      ></canvas>
+      <svg viewBox="0 0 960 659" marker-end="url(#head)">
+        <path d="M166 147V175" />
+        <path d="M480 147V175" />
+        <path d="M794 147V175" />
+        <path d="M166 307V348" />
+        <path d="M480 307V320H349V348" />
+        <path d="M794 307V348" />
+        <path d="M303 110H318V232H338" />
+        <path d="M617 110H636V232H652" />
+        <path d="M248 480V513" />
+        <path d="M711 480V513" />
+        <path d="M409 353V333H551V348" />
+      </svg>
+    </main>
+    <script>
+      const A = PondArt,
+        L = PondLab;
+      function pen(id) {
+        const c = document.getElementById(id).getContext("2d");
+        c.scale(2, 2);
+        return c;
+      }
+      function draw(c, x, y, size, f) {
+        c.save();
+        c.translate(x, y);
+        c.scale(size, size);
+        f(c);
+        c.restore();
+      }
+      const scene = pen("scene");
+      draw(scene, 63, 124, 0.94, (c) => A.swimmer(c, 1, -0.38, 1.4, 0.3, 0.6));
+      draw(scene, 190, 57, 0.97, (c) => A.apple(c, 2));
+      draw(scene, 181, 157, 0.94, (c) => A.biter(c, 3.46, 5));
+      draw(pen("portrait"), 90, 65, 1.69, (c) =>
+        A.swimmer(c, 1, -0.59, 0.5, 3.1, 0.3),
+      );
+      draw(pen("heading"), 74, 50, 1.22, (c) =>
+        A.swimmer(c, 1, -0.42, 1.4, -1.2, 0.83),
+      );
+      async function start() {
+        await document.fonts.ready;
+        const model = await fetch("brains/197011.json").then((r) => r.json());
+        const wasm = await WebAssembly.compile(
+          await fetch("vision.wasm").then((r) => r.arrayBuffer()),
+        );
+        const brain = CreatureBrain.compile(model, wasm);
+        const life = new L.Life(brain, 87);
+        for (let i = 0; i < 240; i++) life.step();
+        const encounter = life.forBody(1),
+          pair = L.compare(encounter, brain, A.record);
+        window.showFrame = function (time) {
+          const section = document.getElementById("movie");
+          for (const [k, row] of pair.entries()) {
+            const el = section.querySelectorAll("article")[k];
+            const impact = row.result.tick - row.frames[0].tick + 1;
+            const at = Math.min(time, impact + 1, row.frames.length - 1),
+              i = Math.ceil(at);
+            A.render(el.querySelector("canvas"), row.frames.slice(0, i + 1), {
+              fraction: at - i + 1,
+              labels: false,
+              trace: true,
+            });
+            const tag = el.querySelector(".end");
+            tag.hidden = time < impact;
+            tag.textContent = row.result.type === "miss" ? "Escaped" : "Bitten";
+          }
+          section.querySelector("footer").textContent =
+            time < 39
+              ? "The same predator returns. Only one memory is different."
+              : "Pip escapes only with the memory of the first bite.";
+        };
+        window.showFrame(0);
+      }
+      start();
+    </script>
+  </body>
+</html>

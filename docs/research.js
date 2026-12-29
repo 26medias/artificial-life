@@ -22,7 +22,8 @@
     mimicry: "37 38 39",
     communication: "14 15 16 17 19 22 40 41",
     rl: "14 26 27 28 29 30 34 35 46 53 67 68",
-    vision: "2 6 9 13 18 25 36 37 38 39 42 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 70 72 74 75 77",
+    vision:
+      "2 6 9 13 18 25 36 37 38 39 42 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 70 72 74 75 77",
     smell: "14 15 16 17 19 22 58 59 60 61 63 64",
   };
   const paths = [...document.querySelectorAll("[data-path]")];
@@ -125,6 +126,9 @@
 
   const cases = {
     motion: {
+      title: $("title").textContent,
+      question: $("group-question").textContent,
+      panes: ["Moving in step", "Staying close"],
       file: "free-3001.json",
       study: 6,
       label: "Alignment",
@@ -134,6 +138,10 @@
       note: $("note").textContent,
     },
     contact: {
+      title: "Does a bite change the next move?",
+      question:
+        "One creature received food. Another was hurt. Press play to see what happens when the same object returns. The diamond is the object. Watch which creature moves away.",
+      panes: ["After a meal", "After an injury"],
       file: "encounter-contact-503.json",
       study: 9,
       label: "Balance",
@@ -143,6 +151,10 @@
       note: "The first contact helps one body and hurts the other. The same material returns at tick 14. The diamond marks its position.",
     },
     memory: {
+      title: "What can a baby inherit?",
+      question:
+        "Each dot is a living creature. The two groups start with the same families. Press play and watch the average number of memories each body can hold as parents have young.",
+      panes: ["Predictable meals", "Unpredictable meals"],
       file: "community-503.json",
       study: 11,
       label: "Capacity",
@@ -252,7 +264,7 @@
           (row) => new Map(row[2].map((b) => [b[0], b])),
         );
         const pane = panes[side];
-        pane.querySelector("h3").textContent = panel.title;
+        pane.querySelector("h3").textContent = entry.panes[side];
         pane
           .querySelector(".measurement")
           .replaceChildren(entry.label, document.createElement("strong"));
@@ -270,6 +282,8 @@
         "Study " + String(entry.study).padStart(2, "0") + " ↗";
       $("source").href = $("study-" + entry.study).querySelector("a").href;
       $("note").textContent = entry.note;
+      $("title").textContent = entry.title;
+      $("group-question").textContent = entry.question;
       notice.hidden = true;
       draw();
     } catch {

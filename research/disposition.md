@@ -2,7 +2,7 @@
 
 **A small inherited difference appeared in both sets of worlds. One personal encounter was much more influential.** Before any contact, newborns in vulnerable bodies touched a formerly safe material more often than a formerly harmful one. Compared with an independently mutating set of silent connections from the same family, the gap was **7.19 percentage points** across founding worlds and **4.50 points** in a repeat on fresh ground. The same seven trained brains contributed to both results.
 
-[Design and failed habitat calibration](disposition-design.md) · [Family histories](../results/disposition/populations/) · [Newborn decisions](../results/disposition/evaluation/) · [Control investigation](disposition-check.md) · [Replication](../results/disposition-check/) · [Enter a related live population](https://26medias.github.io/artificial-life/vivarium.html)
+[Design and failed habitat calibration](disposition-design.md) · [Family histories](../results/disposition/populations/) · [Newborn decisions](../results/disposition/evaluation/) · [Control investigation](disposition-check.md) · [Replication](../results/disposition-check/) · [Enter a related live population](https://26medias.github.io/artificial-life/nursery.html)
 
 ![The contact gap was larger with expressed weights in stable worlds in both runs. An arbitrary grouping changed direction. Personal experience reversed the sign when it contradicted ancestral outcomes.](../results/disposition/disposition.png)
 

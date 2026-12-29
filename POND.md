@@ -1,0 +1,72 @@
+# Can Pip learn from one bite?
+
+[**Open the pond**](https://26medias.github.io/artificial-life/vivarium.html) · [See a case where Pip gets caught twice](https://26medias.github.io/artificial-life/vivarium.html?pond=10014) · [Run this example without a browser](examples/pond.cjs)
+
+You’re looking at a small animal in a simulated world. You can change the world. Pip controls its own movement. The question is whether something that happens to Pip now changes a decision later.
+
+## Watch the first 20 seconds
+
+Let the pond run once without touching it. If you prefer reduced motion, press **Play**.
+
+1. **Look at the green fruit.** Pip starts hungry. Watch the energy bar rise when the fruit disappears.
+2. **Watch the red jaws.** The dashed line shows where the biter is aiming. Pip swims close, gets bitten and loses health. A new entry appears under **What Pip remembers**.
+3. **Look at Pip when the biter returns.** Pip moves away. Did the bite make that happen? Pip has eaten again and may simply be less hungry.
+4. **Choose Test the memory.** Both copies of Pip have exactly the same hunger, injury and view at the start of the second attack. Only one keeps the record of the bite. The pale trail shows Pip’s path. The red dashed line shows the biter’s path. A view stops when that copy gets bitten.
+5. **Tap a different spot in either replay.** Both biters now start there. Try near a bank. Sometimes both copies get caught. Return to the original attack, or close the replay to continue the live pond.
+
+The first pond was chosen to make the difference easy to see. After you intervene, events can take a different course. The comparison becomes available after a biter returns to a swimmer that remembers being hurt. If the first attack misses, there’s no bite to remember yet.
+
+## Things you can change
+
+| Try this | Watch for |
+| --- | --- |
+| Choose **Drop food**, then tap open water. | Which swimmer turns toward the fruit? A nearby swimmer can eat it first. |
+| Choose **Send a biter**, then tap the water. | The predator aims for one second, then charges straight. A swimmer can move out of its path or get trapped near a bank. |
+| Choose **Be a firefly**. Drag the light until it touches a swimmer. Then place the light again. | The touch feeds that swimmer. Watch its memory, then try leading it across the pond. It may have other priorities. |
+| Choose **Add a friend**, then tap the water. | The new swimmer has never experienced food, fireflies or bites. Compare it with the first swimmer. |
+| Tap a swimmer or choose **Life story**. | The portrait, energy, health and memories belong to that individual. Parents pay energy to have a baby. Children can swim and turn a little differently. |
+
+The sliders button opens **Pond settings**. Stop automatic arrivals to set up an encounter yourself. Turn off memory to block access to all contact records while still allowing new ones to form. The comparison above is more specific. It removes only one record.
+
+You can focus the pond with Tab, use the arrow keys to move a pointer, and press Enter to place something. Arrow keys over a comparison pond move the starting biter. **Save** downloads the pond number and your actions. **Load** repeats them and pauses. The file stays on your device. Use the [population lab](VIVARIUM.md) for saves from the earlier vivarium.
+
+## What did we put in the animal?
+
+| Part | Who supplied it? |
+| --- | --- |
+| Eyes | We gave each animal 64 directions of vision. Nearby surfaces can hide distant ones. A surface reflects six bands of light. Each new pond assigns different patterns to the same things. The creature never receives the words “fruit,” “biter,” “player” or a target position. |
+| Steering | The [network](research/risk.md) learned in other simulations through reinforcement learning. Its weights stay fixed in the pond. It combines the current image, the last three images, remembered contacts and slowly changing internal signals to choose movement. |
+| Memory | We wrote the mechanism that stores a touch and its effect. Each swimmer fills its own eight places in memory. A similar touch can replace an earlier one. Twice touching something without food or injury reduces that pattern’s visibility. This rule helps swimmers stop pressing against each other. |
+| Body | We wrote the turning limit, gradual acceleration, short pause while eating, energy costs, growth, healing and death. The body blends the network’s nine movement outputs into one steering force. No rule points it at fruit or away from biters. |
+| Offspring | An adult can transfer energy to a baby after 36 seconds. Babies inherit speed and turning traits with small changes. They have fresh memories. You can watch families change here. That alone cannot tell you that natural selection improved a trait. |
+| Pond | We chose the opening positions, fruit schedule, attack timing and how a biter aims. Illumination, names, labels and expressions are for the viewer. The plants around the edges are scenery. |
+
+## Does it repeat?
+
+We ran **256 additional ponds** with the same trained brain and no player interventions. Each began with fruit in the same place. All 256 swimmers reached it before the first attack. The average trip took 3.25 seconds. The first attack caught every swimmer. We then repeated the return from the same starting state in each pond.
+
+| On the second attack | Number of ponds |
+| --- | ---: |
+| Only the swimmer with the bite memory escaped | 227 |
+| Both got bitten | 29 |
+| Only the swimmer without that memory escaped | 0 |
+| Both escaped | 0 |
+
+This is evidence that one stored experience changed behavior in a particular setup. It doesn’t show that a swimmer experiences fear or that any trained brain would behave this way. The biter starts in the same position in the two copies. Because it aims at a moving swimmer for one second, its final direction can differ. The [two-visitor study](research/visitors.md) tests more brains under different conditions.
+
+### Repeat the check
+
+With Node 24, run these commands from the repository or the [downloadable kit](https://26medias.github.io/artificial-life/creature-kit.zip). The first runs the opening example. The second repeats the 256 fresh ponds, starting at pond 10001. Different computers can occasionally disagree on a close encounter.
+
+```bash
+node examples/pond.cjs 87
+node examples/pond.cjs 10001 256
+```
+
+To run the browser version locally, serve `docs` over HTTP and open [the pond](http://127.0.0.1:8713/vivarium.html).
+
+```bash
+python -m http.server 8713 --bind 127.0.0.1 --directory docs
+```
+
+The [world](docs/pond-world.js), [private brain](docs/creature-brain.js), [paired replay](docs/pond-lab.js) and [drawing code](docs/pond-art.js) are separate. The [tests](tests/pond.test.cjs) compare the two copies before they move, check that an obstacle blocks light, and replay a visitor intervention from a save.

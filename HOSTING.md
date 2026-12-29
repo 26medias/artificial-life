@@ -1,20 +1,25 @@
 # Give a creature a place in another simulation
 
-A host supplies light, contact and bodily state. The creature supplies movement. It can learn the consequences of touching the player, another creature or an object through the same channels.
+Imagine a player who feeds one animal and hurts another. On the next visit, the two animals might make different decisions even with identical brains. Each one has its own history of what the player looked like and what happened on contact.
+
+Your game or simulation is the **host**. It supplies light, touch and bodily state. The creature supplies movement. You can [see this loop in a diagram](README.md#how-a-creature-works) or [try it in the pond](https://26medias.github.io/artificial-life/vivarium.html) by choosing **Be a firefly**.
 
 [Run a visitor encounter](examples/visitor.cjs) · [Browser and Node runtime](docs/creature-brain.js) · [Optics and contact](docs/surface-eye.js) · [Python host interface](FRAMEWORK.md#run-a-brain-in-another-simulator)
 
-[**Download the creature kit**](https://26medias.github.io/artificial-life/creature-kit.zip) · [Open the living population](https://26medias.github.io/artificial-life/vivarium.html) · [Save and inspect one decision](#inspect-a-decision)
+[**Download the creature kit**](https://26medias.github.io/artificial-life/creature-kit.zip) · [Open the living population](https://26medias.github.io/artificial-life/nursery.html) · [Save and inspect one decision](#inspect-a-decision)
 
-The kit contains eight trained controllers, their inference code, three headless examples and a local copy of the vivarium. Unzip it and run these commands from the extracted folder. The examples use Node 24 with no package installation. No GPU, Python or model service is needed for inference.
+## Try the kit
+
+The kit contains eight trained brains, the code that runs them, four examples you can run without graphics and two browser worlds. Unzip it and run these commands from the extracted folder. The examples use Node 24. You don’t need to install any packages, use a GPU or connect to a model service.
 
 ```bash
-node examples/visitor.cjs
-node examples/decision.cjs
-node examples/vivarium.cjs
+node examples/pond.cjs        # watch what changes when Pip forgets a bite
+node examples/visitor.cjs     # let a visitor return after feeding or hurting an animal
+node examples/decision.cjs    # examine a single choice
+node examples/vivarium.cjs    # follow several families
 ```
 
-For a browser, serve `docs` over HTTP and open `vivarium.html`. [Local instructions](VIVARIUM.md#run-locally) include a Python server option. All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
+For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimmer](POND.md) or `nursery.html` to [compare populations](VIVARIUM.md#run-locally). All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
 
 ## Try a return
 
@@ -71,7 +76,7 @@ The research body moves up to .065 per choice, sees to 2.2 and has radius .085. 
 
 ## Inspect a decision
 
-In the [vivarium](https://26medias.github.io/artificial-life/vivarium.html), choose **Test next move → Save decision**. Use `node examples/decision.cjs path/to/decision.json` to replay it. This file records what a single brain received before acting. It includes the recent sensory history, personal contact book, pending consequences, current regulatory state, inherited weights and motor draw. It omits the world, body IDs, positions and future events. A decision file cannot resume a population.
+In the [population lab](https://26medias.github.io/artificial-life/nursery.html), choose **Test next move → Save decision**. Use `node examples/decision.cjs path/to/decision.json` to replay it. This file records what a single brain received before acting. It includes the recent sensory history, personal contact book, pending consequences, current regulatory state, inherited weights and motor draw. It omits the world, body IDs, positions and future events. A decision file cannot resume a population.
 
 An external host can create the same file with [DecisionProbe](docs/decision-probe.js). Supply the input to `brain.step` before updating memory. The optional `alternate` and `repaint` panoramas let the host remove a surface or change its coating. Render them with the same noise and viewpoint. The real decision never gets these alternate views.
 
