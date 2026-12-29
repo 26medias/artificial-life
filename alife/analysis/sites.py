@@ -100,7 +100,7 @@ class Batch:
             memory = {**out.memory, "command": executed}
         return memory
 
-    def free(self, brain, memory, *, hide=False):
+    def free(self, brain, memory, *, hide=False, on_release=None):
         # The last forced displacement closes at release. The brain's two
         # active records both add that same vector, so exchanging them commutes
         # with this final update. No intake occurs at or after release.
@@ -113,6 +113,8 @@ class Batch:
                 self.length + j, movement, stores, self.layout.zeros(2)
             )
             out = brain(obs, memory, {}, draws)
+            if j == 0 and on_release is not None:
+                out = on_release(brain, memory, draws, out)
             k = out.actions["motor"][:, 0]
             logs.append(k)
             memory = out.memory

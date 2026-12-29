@@ -14,9 +14,9 @@ from alife.analysis import sites as a
 from alife.analysis.measurements import decode, encode
 from alife.experiments import sites as study
 from alife.neural.odometry import MotionController
+from alife.probes import approaches as release
 from alife.probes import sites as p
 from tests.test_tiles import models
-from tools import inspect_release as release
 
 
 class Host(unittest.TestCase):
