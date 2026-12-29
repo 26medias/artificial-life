@@ -759,3 +759,9 @@ A four-arm feeder with two ways to use each arm has almost the same initial chan
 Opposite arms let a creature move back and forth between two meals. If the food grows back too slowly, the same trip can leave it starving. We gave longer-lived animals more chances to pass on their arm angle. After 24 generations, straight bodies made up 39.0% of descendants with fast regrowth and 3.4% with slow regrowth. Carry the food across the ground and that share rose to 34.7%, even though the food still grew back slowly.
 
 [Study](angles.md) · [Design](angles-design.md) · [Follow the families](https://26medias.github.io/artificial-life/lineage.html#families) · [Measurements](../results/angles/)
+
+## 117 · Can a reliable detour hide a one-sided habit?
+
+A small land animal can smell food through a wall. Will it turn away from the meal to reach it? Extend one side of the barrier and see whether it can take the other route.
+
+[Design](detours-design.md)
