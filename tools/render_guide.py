@@ -86,7 +86,7 @@ def main():
         page.goto(url, wait_until="networkidle")
         page.wait_for_function("!!window.showFrame")
         page.evaluate("drawHopper", compare())
-        for name in ("organism", "brain", "hopper"):
+        for name in ("organism", "brain", "hopper", "family"):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
         if args.movie or args.flock:
             movie = browser.new_page(viewport={"width": 960, "height": 490})

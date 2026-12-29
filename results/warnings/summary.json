@@ -1,0 +1,449 @@
+{
+  "pilot": {
+    "families": 497,
+    "stable": {
+      "empty": {
+        "injury": 73,
+        "bites": 79,
+        "feeding": 10611,
+        "alive": 497
+      },
+      "copy": {
+        "injury": 33,
+        "bites": 38,
+        "feeding": 10405,
+        "alive": 497,
+        "helped": 48,
+        "hurt": 8,
+        "both": 25,
+        "neither": 416
+      }
+    },
+    "switched": {
+      "empty": {
+        "injury": 35,
+        "bites": 35,
+        "feeding": 11109,
+        "alive": 497
+      },
+      "copy": {
+        "injury": 48,
+        "bites": 48,
+        "feeding": 10544,
+        "alive": 497,
+        "helped": 14,
+        "hurt": 27,
+        "both": 21,
+        "neither": 435
+      }
+    }
+  },
+  "replication": {
+    "families": 1949,
+    "stable": {
+      "empty": {
+        "injury": 298,
+        "bites": 323,
+        "feeding": 43022,
+        "alive": 1949
+      },
+      "copy": {
+        "injury": 110,
+        "bites": 122,
+        "feeding": 41046,
+        "alive": 1949,
+        "helped": 220,
+        "hurt": 32,
+        "both": 78,
+        "neither": 1619
+      },
+      "opposite": {
+        "injury": 397,
+        "bites": 431,
+        "feeding": 42712,
+        "alive": 1949,
+        "helped": 46,
+        "hurt": 145,
+        "both": 252,
+        "neither": 1506
+      }
+    },
+    "switched": {
+      "empty": {
+        "injury": 109,
+        "bites": 118,
+        "feeding": 43434,
+        "alive": 1949
+      },
+      "copy": {
+        "injury": 160,
+        "bites": 169,
+        "feeding": 40888,
+        "alive": 1949,
+        "helped": 40,
+        "hurt": 91,
+        "both": 69,
+        "neither": 1749
+      },
+      "opposite": {
+        "injury": 40,
+        "bites": 45,
+        "feeding": 43337,
+        "alive": 1949,
+        "helped": 84,
+        "hurt": 15,
+        "both": 25,
+        "neither": 1825
+      }
+    }
+  },
+  "byPolicy": {
+    "cost4-seed1": {
+      "families": 123,
+      "stable": {
+        "empty": {
+          "injury": 6,
+          "bites": 6,
+          "feeding": 2536,
+          "alive": 123
+        },
+        "copy": {
+          "injury": 4,
+          "bites": 5,
+          "feeding": 2437,
+          "alive": 123,
+          "helped": 5,
+          "hurt": 3,
+          "both": 1,
+          "neither": 114
+        },
+        "opposite": {
+          "injury": 20,
+          "bites": 23,
+          "feeding": 2580,
+          "alive": 123,
+          "helped": 2,
+          "hurt": 16,
+          "both": 4,
+          "neither": 101
+        }
+      },
+      "switched": {
+        "empty": {
+          "injury": 1,
+          "bites": 2,
+          "feeding": 2564,
+          "alive": 123
+        },
+        "copy": {
+          "injury": 9,
+          "bites": 10,
+          "feeding": 2593,
+          "alive": 123,
+          "helped": 0,
+          "hurt": 8,
+          "both": 1,
+          "neither": 114
+        },
+        "opposite": {
+          "injury": 3,
+          "bites": 4,
+          "feeding": 2654,
+          "alive": 123,
+          "helped": 0,
+          "hurt": 2,
+          "both": 1,
+          "neither": 120
+        }
+      }
+    },
+    "cost4-seed2": {
+      "families": 725,
+      "stable": {
+        "empty": {
+          "injury": 145,
+          "bites": 160,
+          "feeding": 16681,
+          "alive": 725
+        },
+        "copy": {
+          "injury": 50,
+          "bites": 54,
+          "feeding": 15659,
+          "alive": 725,
+          "helped": 109,
+          "hurt": 14,
+          "both": 36,
+          "neither": 566
+        },
+        "opposite": {
+          "injury": 185,
+          "bites": 202,
+          "feeding": 16394,
+          "alive": 725,
+          "helped": 23,
+          "hurt": 63,
+          "both": 122,
+          "neither": 517
+        }
+      },
+      "switched": {
+        "empty": {
+          "injury": 57,
+          "bites": 61,
+          "feeding": 16886,
+          "alive": 725
+        },
+        "copy": {
+          "injury": 67,
+          "bites": 72,
+          "feeding": 15496,
+          "alive": 725,
+          "helped": 22,
+          "hurt": 32,
+          "both": 35,
+          "neither": 636
+        },
+        "opposite": {
+          "injury": 18,
+          "bites": 20,
+          "feeding": 16659,
+          "alive": 725,
+          "helped": 44,
+          "hurt": 5,
+          "both": 13,
+          "neither": 663
+        }
+      }
+    },
+    "cost4-seed5": {
+      "families": 634,
+      "stable": {
+        "empty": {
+          "injury": 127,
+          "bites": 134,
+          "feeding": 15366,
+          "alive": 634
+        },
+        "copy": {
+          "injury": 45,
+          "bites": 50,
+          "feeding": 14943,
+          "alive": 634,
+          "helped": 89,
+          "hurt": 7,
+          "both": 38,
+          "neither": 500
+        },
+        "opposite": {
+          "injury": 149,
+          "bites": 160,
+          "feeding": 15249,
+          "alive": 634,
+          "helped": 16,
+          "hurt": 38,
+          "both": 111,
+          "neither": 469
+        }
+      },
+      "switched": {
+        "empty": {
+          "injury": 45,
+          "bites": 49,
+          "feeding": 15342,
+          "alive": 634
+        },
+        "copy": {
+          "injury": 67,
+          "bites": 70,
+          "feeding": 14781,
+          "alive": 634,
+          "helped": 16,
+          "hurt": 38,
+          "both": 29,
+          "neither": 551
+        },
+        "opposite": {
+          "injury": 16,
+          "bites": 18,
+          "feeding": 15399,
+          "alive": 634,
+          "helped": 37,
+          "hurt": 8,
+          "both": 8,
+          "neither": 581
+        }
+      }
+    },
+    "varied-seed1": {
+      "families": 260,
+      "stable": {
+        "empty": {
+          "injury": 6,
+          "bites": 7,
+          "feeding": 4616,
+          "alive": 260
+        },
+        "copy": {
+          "injury": 5,
+          "bites": 6,
+          "feeding": 4532,
+          "alive": 260,
+          "helped": 4,
+          "hurt": 3,
+          "both": 2,
+          "neither": 251
+        },
+        "opposite": {
+          "injury": 19,
+          "bites": 21,
+          "feeding": 4683,
+          "alive": 260,
+          "helped": 1,
+          "hurt": 14,
+          "both": 5,
+          "neither": 240
+        }
+      },
+      "switched": {
+        "empty": {
+          "injury": 4,
+          "bites": 4,
+          "feeding": 4718,
+          "alive": 260
+        },
+        "copy": {
+          "injury": 7,
+          "bites": 7,
+          "feeding": 4589,
+          "alive": 260,
+          "helped": 1,
+          "hurt": 4,
+          "both": 3,
+          "neither": 252
+        },
+        "opposite": {
+          "injury": 2,
+          "bites": 2,
+          "feeding": 4782,
+          "alive": 260,
+          "helped": 2,
+          "hurt": 0,
+          "both": 2,
+          "neither": 256
+        }
+      }
+    },
+    "varied-seed3": {
+      "families": 207,
+      "stable": {
+        "empty": {
+          "injury": 14,
+          "bites": 16,
+          "feeding": 3823,
+          "alive": 207
+        },
+        "copy": {
+          "injury": 6,
+          "bites": 7,
+          "feeding": 3475,
+          "alive": 207,
+          "helped": 13,
+          "hurt": 5,
+          "both": 1,
+          "neither": 188
+        },
+        "opposite": {
+          "injury": 24,
+          "bites": 25,
+          "feeding": 3806,
+          "alive": 207,
+          "helped": 4,
+          "hurt": 14,
+          "both": 10,
+          "neither": 179
+        }
+      },
+      "switched": {
+        "empty": {
+          "injury": 2,
+          "bites": 2,
+          "feeding": 3924,
+          "alive": 207
+        },
+        "copy": {
+          "injury": 10,
+          "bites": 10,
+          "feeding": 3429,
+          "alive": 207,
+          "helped": 1,
+          "hurt": 9,
+          "both": 1,
+          "neither": 196
+        },
+        "opposite": {
+          "injury": 1,
+          "bites": 1,
+          "feeding": 3843,
+          "alive": 207,
+          "helped": 1,
+          "hurt": 0,
+          "both": 1,
+          "neither": 205
+        }
+      }
+    }
+  },
+  "pebblePattern": 12,
+  "benefit": {
+    "interaction": {
+      "points": 12.2627,
+      "interval": [
+        10.4156,
+        14.16111
+      ]
+    },
+    "stable": {
+      "points": 9.64597,
+      "interval": [
+        8.10672,
+        11.23653
+      ]
+    },
+    "switched": {
+      "points": -2.61673,
+      "interval": [
+        -3.74551,
+        -1.43663
+      ]
+    },
+    "oppositeStable": {
+      "points": -5.07953,
+      "interval": [
+        -6.46485,
+        -3.6942
+      ]
+    },
+    "oppositeSwitched": {
+      "points": 3.54028,
+      "interval": [
+        2.56542,
+        4.51514
+      ]
+    },
+    "copyVsOppositeStable": {
+      "points": 14.7255,
+      "interval": [
+        13.03232,
+        16.46998
+      ]
+    },
+    "copyVsOppositeSwitched": {
+      "points": -6.157,
+      "interval": [
+        -7.3371,
+        -4.97691
+      ]
+    }
+  }
+}

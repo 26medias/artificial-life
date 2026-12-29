@@ -440,6 +440,8 @@ These tests isolate different parts of the life cycle. The transfer test uses su
 
 ## From personal memory to inheritance
 
+**Would you pass on a warning?** When we [gave a baby its parent's last bite memory](research/warnings.md), the share bitten fell from 15.29% to 5.64% if the same visitor remained dangerous. If the danger switched, the old warning made the average outcome worse. Try the switch with [Pebble](https://26medias.github.io/artificial-life/colony.html). We chose what to copy.
+
 A child can start life without any of its parents’ memories and still treat a familiar family food differently from a dangerous one. In our test, one experience of its own could outweigh that inherited tendency.
 
 [Watch the first encounter in the data](research/disposition.md) · [Compete on familiar ground](research/home-ground.md)

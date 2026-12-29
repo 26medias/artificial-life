@@ -168,6 +168,13 @@
       if (!clips.has(mode))
         clips.set(mode, [film(false, flip), film(true, flip)]);
       pair = clips.get(mode);
+      // The published replication uses a different set of families.
+      const counts = flip ? [109, 160] : [298, 110];
+      document.querySelectorAll(".birth-evidence .rate").forEach((el, i) => {
+        const pct = (counts[i] * 100) / 1949;
+        el.querySelector("strong").textContent = pct.toFixed(2) + "%";
+        el.style.setProperty("--rate", (pct / 20) * 100 + "%");
+      });
       for (const target of ["copy", "empty"]) {
         $("birth-" + target).href =
           "colony.html?start=" + target + "&danger=" + mode + "#measurements";
@@ -237,8 +244,18 @@
       ];
     },
     explain:
-      '<strong>Do newborns really inherit memories?</strong> Here they normally inherit a movement network and physical traits. We copied one warning as an experiment. The close-up shows Pebble and two visitors through step 34. The full colony keeps running for 100 steps. <a href="https://github.com/26medias/artificial-life/blob/main/ECOSYSTEM.md#pebbles-family">See how we chose this family ↗</a>',
+      '<strong>How typical is Pebble?</strong> Just 12 of 1,949 other newborns showed this exact reversal. We chose Pebble to make it visible. The camera shows the first 34 steps. We count bites over 100. Normally only the movement network and physical traits pass to the child. We copied the warning ourselves. <a href="https://github.com/26medias/artificial-life/blob/main/research/warnings.md">Read the study ↗</a>',
     more: "Follow the family",
   });
+  document.querySelector(".ec-notes").insertAdjacentHTML(
+    "beforeend",
+    `
+    <div class="birth-evidence" aria-live="polite">
+      <h3>How many got bitten?</h3>
+      <p>First 100 steps in 1,949 other families</p>
+      <div class="rate"><span>No warning</span><b aria-hidden="true"></b><strong></strong></div>
+      <div class="rate"><span>Coral warning</span><b aria-hidden="true"></b><strong></strong></div>
+    </div>`,
+  );
   lesson.start();
 })();

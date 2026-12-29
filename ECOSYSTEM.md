@@ -17,7 +17,7 @@ We made two copies of the colony at birth and wrote the parent's last warning in
 | Coral, as before | Bitten on step 33 | Unhurt |
 | Blue, after the switch | Unhurt | Bitten on step 34 |
 
-This family was **picked for the visible reversal** after exploring 214 worlds. Most families in a separate check did equally well or equally badly with either starting memory. In 497 eligible families, the extra warning prevented a bite in 48 cases and introduced one in 8 if danger stayed the same. After the switch those counts were 14 and 27. [How we picked families and planned a further check](research/warnings-design.md)
+This family was **picked for the visible reversal** after exploring 214 worlds. Most families in a separate check did equally well or equally badly with either starting memory. In 497 eligible families, the extra warning prevented a bite in 48 cases and introduced one in 8 if danger stayed the same. After the switch those counts were 14 and 27. In [1,949 fresh families](research/warnings.md) the same average changes appeared again. Only 12 showed Pebble’s exact reversal. [How we picked families and planned the check](research/warnings-design.md)
 
 The switch changes the physical consequences of touching a visitor. The observer sees a ring around a visitor able to bite. The newborn never receives that label. A remembered color changes how the creature picks which visitor to track and how its trained movement network reacts. The copying step is something we did to the newborn. The parent has no way to teach this warning to a child.
 

@@ -81,6 +81,9 @@ def test_scene(page, name, outcomes):
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(at(".ec-current h2")).to_have_text(result)
             if name == "colony":
+                expect(at(".birth-evidence .rate strong")).to_have_text(
+                    ["15.29%", "5.64%"] if key == "coral" else ["5.59%", "8.21%"]
+                )
                 for item in ("empty", "copy"):
                     expect(at("#birth-" + item)).to_have_attribute(
                         "href", f"colony.html?start={item}&danger={key}#measurements"

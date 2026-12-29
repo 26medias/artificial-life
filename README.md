@@ -57,6 +57,16 @@ The internal signals work a little like hormones. A small neural network adjusts
 
 Some [other creatures](research/motor-learning.md) also update the connections in their brains as they live. Each study spells out which parts can change.
 
+## What does a baby inherit?
+
+Meet Pebble, born in a different experiment called [the colony](https://26medias.github.io/artificial-life/colony.html). The picture below uses the parent's and newborn's actual readings at birth. Five traits can vary, including sight range and swimming speed. Pebble gets a fresh body and an empty memory.
+
+[![At birth Pebble shares the parent’s movement network, can see slightly farther, starts at full health and has no memory of the coral visitor that bit its parent.](results/guide/family.png)](https://26medias.github.io/artificial-life/colony.html)
+
+**What if we pass on one warning?** [Give Pebble the parent's memory](https://26medias.github.io/artificial-life/colony.html), then switch which visitor can bite. The same warning that helped the first time can now lead Pebble into trouble.
+
+Across [1,949 other families](research/warnings.md), copying the warning cut the share of newborns bitten from **15.29% to 5.64%** when danger stayed the same. After a switch, it rose from **5.59% to 8.21%**. We copied the memory ourselves. Whether a way of passing on warnings could evolve is a separate question.
+
 ## What surprised us?
 
 **Forgetting can help.** Imagine waking up with your left and right controls reversed. In [one movement task](research/motor-learning.md), only 12 of 1,024 creatures gained more energy than they spent when they kept everything they had learned about moving. When those old habits faded by 1% each step, 1,017 did.

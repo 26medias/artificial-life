@@ -723,4 +723,6 @@ A creature has eaten two different foods in two places. When we changed which fo
 
 ## 112 · Would a parent's warning help a newborn?
 
-[Experiment design](warnings-design.md)
+We copied a parent's last bite warning into a newborn. When the same color could still bite, 5.64% were bitten with the warning, down from 15.29% without it. When danger changed color, the warning made things worse. We supplied the warning by hand. Most newborns avoided a bite either way.
+
+[Study](warnings.md) · [Design](warnings-design.md) · [Watch Pebble](https://26medias.github.io/artificial-life/colony.html) · [Measurements](../results/warnings/)
