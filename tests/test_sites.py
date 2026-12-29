@@ -150,6 +150,34 @@ class Adapter(unittest.TestCase):
                     )
 
     @torch.inference_mode()
+    def test_exchange_changes_only_two_displacement_vectors_at_release(self):
+        batch = a.Batch(release.approach(812, 7)["side"])
+        controls = []
+        run = batch.free
+
+        def record(actor, memory, *, hide):
+            controls.append(
+                (actor.condition, hide, {k: x.clone() for k, x in memory.items()})
+            )
+            return run(actor, memory, hide=hide)
+
+        with patch.object(batch, "free", side_effect=record):
+            batch.measure(self.eye, dict.fromkeys(a.FITS, self.net))
+        for intact, hidden, erased, exchanged in (controls[:4], controls[4:]):
+            self.assertEqual(intact[:2], ("intact", False))
+            self.assertEqual(hidden[:2], ("intact", True))
+            self.assertEqual(erased[:2], ("erase", False))
+            self.assertEqual(exchanged[:2], ("intact", False))
+            for k, v in intact[2].items():
+                self.assertTrue(v.equal(hidden[2][k]))
+                self.assertTrue(v.equal(erased[2][k]))
+                expected = v.flip(-2) if k == "displacement" else v
+                self.assertTrue(expected.equal(exchanged[2][k]))
+            self.assertFalse(
+                intact[2]["displacement"].equal(exchanged[2]["displacement"])
+            )
+
+    @torch.inference_mode()
     def test_every_free_choice_matches_a_sequential_actor(self):
         trials = a.cases(908, 3, 2, "corner")
         batch = a.Batch(trials)

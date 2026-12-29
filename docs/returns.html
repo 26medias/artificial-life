@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f1" />
+    <title>What brings a creature back? · Artificial Life</title>
+    <meta
+      name="description"
+      content="Give two copies of a trained agent different needs and replay six decisions. See when the approach to a choice can hide a learned skill."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="returns.css" />
+    <script defer src="return-replay.js"></script>
+    <script defer src="returns.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#controls">Skip to the experiment</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="33" height="33" alt="" />Artificial
+          Life</a
+        >
+        <nav>
+          <a href="#evidence">All brains</a
+          ><a
+            href="https://github.com/26medias/artificial-life/blob/main/research/sites.md"
+            >Study ↗</a
+          ><a href="return-test.zip" download>Python kit ↓</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <p class="kicker">Experiment 108 <span>/</span> Spatial memory</p>
+          <h1>What brings a creature <em>back?</em></h1>
+        </div>
+        <p class="deck">
+          A creature ate at two places. We remove the food, make two copies of
+          the creature and change which nutrient each one needs.
+          <strong>Will they go different ways?</strong>
+        </p>
+      </section>
+      <p role="alert" id="error" hidden></p>
+      <noscript
+        >Enable JavaScript to step through the paths. The
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/sites.md"
+          >study</a
+        >
+        includes a static figure.</noscript
+      >
+      <section id="controls" aria-label="Paired return test">
+        <div class="topline">
+          <div class="settings" role="group" aria-label="Final approach">
+            <span>Arrive moving</span>
+            <div id="routes">
+              <button data-route="forward" aria-pressed="true">
+                <i>←</i> Left
+              </button>
+              <button data-route="reverse" aria-pressed="false">
+                <i>→</i> Right
+              </button>
+              <button data-route="side" aria-pressed="false">
+                <i>↑</i> Across
+              </button>
+            </div>
+          </div>
+          <div class="settings">
+            <label
+              >Brain
+              <select id="brain" aria-label="Brain"></select
+            ></label>
+            <div class="stepper" role="group" aria-label="Situation">
+              <button id="previous" aria-label="Previous situation">−</button>
+              <label
+                ><span>Case </span
+                ><input
+                  type="number"
+                  id="case"
+                  aria-label="Case"
+                  min="1"
+                  max="512"
+                  value="1"
+                />
+                / 512</label
+              >
+              <button id="next" aria-label="Next situation">+</button>
+            </div>
+          </div>
+        </div>
+        <figure id="field" aria-busy="true">
+          <div id="twins">
+            <div class="twin" data-need="0">
+              <div class="title">
+                <h2><b>A</b> Needs A</h2>
+                <span id="out0"></span>
+              </div>
+              <canvas
+                id="view0"
+                role="img"
+                aria-label="Path of copy needing nutrient A"
+              ></canvas>
+            </div>
+            <div class="twin" data-need="1">
+              <div class="title">
+                <h2><b>B</b> Needs B</h2>
+                <span id="out1"></span>
+              </div>
+              <canvas
+                id="view1"
+                role="img"
+                aria-label="Path of copy needing nutrient B"
+              ></canvas>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play"><span aria-hidden="true">▶</span> Replay</button>
+            <div class="time">
+              <input
+                type="range"
+                min="-4"
+                max="6"
+                value="6"
+                step="1"
+                id="move"
+                aria-label="Movement relative to release"
+              />
+              <div class="guide">
+                <span>Guided</span><span>Release</span><span>Free</span>
+              </div>
+            </div>
+            <output id="phase" for="move">Move 6 / 6</output>
+          </div>
+        </figure>
+        <div id="what" aria-live="polite">
+          <span id="answer">Loading recorded paths…</span
+          ><button type="button" id="try">Try across ↑</button>
+        </div>
+        <div class="inputs">
+          <label
+            >Controller
+            <select id="policy">
+              <optgroup label="Trained">
+                <option value="fixed">Single sources</option>
+                <option value="repeated">Repeating sources</option>
+              </optgroup>
+              <optgroup label="Programmed">
+                <option value="repeat">Keep moving</option>
+                <option value="last">Most recent meal</option>
+                <option value="scarce">Current need</option>
+                <option value="uniform">Uniform random</option>
+              </optgroup>
+            </select>
+          </label>
+          <label
+            >Intervention
+            <select id="change">
+              <option value="intact">None</option>
+              <option value="hide">Hide both needs</option>
+              <option value="erase">Hide both directions</option>
+              <option value="exchange">Swap memories</option>
+            </select>
+          </label>
+          <label
+            >First meal
+            <select id="first">
+              <option value="0">A on the left</option>
+              <option value="1">B on the left</option>
+            </select>
+          </label>
+          <div class="share">
+            <button id="copy">Copy link</button
+            ><button id="reset">Reset</button>
+          </div>
+        </div>
+        <p id="details"></p>
+        <p class="caption">
+          Recorded decisions. The earlier site is always on the left. The arrow
+          shows the last forced movement. The solid path ends at first entry.
+          Later moves appear dotted. The view follows a common scale for both
+          copies.
+        </p>
+      </section>
+
+      <section id="evidence">
+        <div class="story">
+          <p class="kicker">Across all 512 cases</p>
+          <h2>One choice can hide a skill.</h2>
+          <p>
+            Five of the eleven brains trained on single sources always reached
+            the site straight ahead. Reversing the approach sent all five to
+            the other site. When they arrived at right angles, all five reached
+            the site they needed more often than the other one.
+          </p>
+          <p>
+            The score is the percentage reaching the needed site first minus the
+            percentage reaching the other one first. Misses count as zero.
+            Heading straight to one site regardless of need scores zero, even
+            with perfect navigation.
+          </p>
+          <div class="reading">
+            <span>Selected brain · <strong id="fitLabel">…</strong></span>
+            <div id="breakdown"></div>
+            <div id="counts"></div>
+            <small id="pairedRate"></small>
+          </div>
+        </div>
+        <div class="overview">
+          <div class="legend">
+            <span>Return score <small>points</small></span
+            ><span id="summaryName"></span>
+          </div>
+          <table
+            aria-label="Return score across all eleven independently fitted pairs and all three approach directions"
+          >
+            <thead>
+              <tr>
+                <th scope="col">Brain</th>
+                <th scope="col">← Left</th>
+                <th scope="col">→ Right</th>
+                <th scope="col">↑ Across</th>
+              </tr>
+            </thead>
+            <tbody id="table"></tbody>
+            <tfoot id="mean"></tfoot>
+          </table>
+          <p class="caption">
+            Select a score to replay that condition. Each cell includes 2,048
+            releases, covering both assignments of nutrients to places and both
+            needs in each case. Each brain contributes equally to the mean.
+            Programmed controls run on the same cases as the brain in each row.
+          </p>
+        </div>
+      </section>
+      <section class="notes">
+        <h2>How to read the experiment</h2>
+        <div>
+          <h3>What can the body sense?</h3>
+          <p>
+            Each life starts with unfamiliar motor wiring. The body senses noisy
+            movement, nutrient intake, reserves and a chemical background.
+            During guidance, the test supplies the commands and two meals. At
+            release both sites are empty. Only the observer knows where they
+            were.
+          </p>
+          <h3>What did the agent learn?</h3>
+          <p>
+            We built a mechanism to estimate each command’s effect and integrate
+            displacement since a meal. Reinforcement learning trained the policy
+            that uses these records. It was rewarded for keeping both reserves
+            up. The return test supplies no reward.
+          </p>
+        </div>
+        <div>
+          <h3>Why vary the approach?</h3>
+          <p>
+            A reversal can distinguish going to the earlier meal from continuing
+            straight. The final four guided movements change, with matched
+            timing, endpoint and random draws. Other aspects of history change
+            too. This test alone cannot isolate the effect of a single signal.
+          </p>
+          <h3>What did we select?</h3>
+          <p>
+            These are all eleven follow-up pairs from the original study. We
+            added the approach test after seeing those results. The opening
+            example is one of the five brains that scored zero on aligned
+            approaches. The development fit is excluded.
+          </p>
+        </div>
+      </section>
+      <footer>
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/sites.md"
+          >Results &amp; limits ↗</a
+        >
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/sites-design.md"
+          >Study design ↗</a
+        >
+        <a
+          id="source"
+          href="https://github.com/26medias/artificial-life/tree/main/results/sites/approaches"
+          >Recording ↗</a
+        >
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/PROBES.md"
+          >Test another agent ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 **Sometimes the route into a test can hide an ability.** Five of eleven brains trained with fixed supplies always went to the same place when we changed their need. Reversing the direction of arrival made all five go to the other place. Coming in from the side let them choose the right site in **71.52%** of tests. They went to the wrong site in 4.53% and missed both in 23.95%.
 
-[Design and exploratory follow-up](sites-design.md) · [Use the test on another agent](../PROBES.md) · [All commands](../results/sites/) · [Approach comparison](../results/sites/approaches/)
+[**Change the approach in your browser**](https://26medias.github.io/artificial-life/returns.html) · [Design and exploratory follow-up](sites-design.md) · [Use the test on another agent](../PROBES.md) · [All commands](../results/sites/) · [Approach comparison](../results/sites/approaches/)
 
 ![Changing need has no effect in two columns where the body moves directly along the line between the two sites. On arrival from the side it turns toward the earlier or later site according to need.](../results/sites/approaches.png)
 
@@ -99,3 +99,16 @@ python -m tools.plot_sites
 ```
 
 Substitute `--reproduce` for `--audit` to regenerate the decisions. Omit both flags and the output arguments to generate fresh records under `runs/sites`. Use the original [fixed](../results/homing/policies/) and [repeated](../results/odometry/policies/) weights or follow [the training instructions](homing.md#scope-and-reproduction).
+
+## Reconstruct the interactive figure
+
+The [interactive comparison](https://26medias.github.io/artificial-life/returns.html) covers all eleven follow-up pairs in the exploratory test. The [exporter](../tools/export_returns.py) verifies each generated situation against the recorded history. It preserves the motor vectors, sites and execution disturbances in integer units of 1/65,536. Two bits store each recorded motor command. Each browser download covers the selected fit. No trained network is needed to replay the trajectories.
+
+The [JavaScript reader](../docs/return-replay.js) reconstructs every movement from the origin and solves for the first crossing of either circle. It checks the nine summarized outcomes for each displayed condition against the Python results. Only the display is rotated and reflected to place the earlier site on the left and make the sideways approach face up. The three control directions refer to this view. The final four guided movements begin at the later site.
+
+```bash
+python -m tools.export_returns --check
+node --test tests/returns.test.cjs
+```
+
+The Node test makes all 811,008 comparisons, including the four programmed controllers. These are repeated measurements, with 11 independent pairs of trained agents. Run `python tools/check_returns.py` with `docs` served on port 8713 for the interface checks.

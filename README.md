@@ -6,7 +6,7 @@ A headless PyTorch framework for studying artificial life. Assemble bodies, rece
 
 [**What can we learn from a simulated life?**](RESEARCH.md) Follow three claims that changed under testing, see where they fit in prior research and check the limits of the evidence.
 
-[**Test your own agent**](PROBES.md) · [Download the Python kit](https://26medias.github.io/artificial-life/return-test.zip) · [See the recorded paths](research/sites.md). Change a creature's need and see which of two former feeding sites it revisits. Runs with the Python standard library.
+[**What brings a creature back?**](https://26medias.github.io/artificial-life/returns.html) Try three approaches to the same choice. Compare every [recorded return](research/sites.md), [test your own agent](PROBES.md) or [download the Python kit](https://26medias.github.io/artificial-life/return-test.zip).
 
 [**Enter the vivarium**](https://26medias.github.io/artificial-life/vivarium.html) · [Explore recorded lives](https://26medias.github.io/artificial-life/) · [Mission](MISSION.md) · [Framework guide](FRAMEWORK.md) · [Findings by question](FINDINGS.md) · [All studies and data](research/README.md)
 

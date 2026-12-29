@@ -248,6 +248,10 @@ def render(root=ROOT):
             links["Inspect routes →"] = "routes.html"
         if n == 101:
             links["Change the observation →"] = "witness.html"
+        if n == 107:
+            links["Visit a population →"] = "vivarium.html"
+        if n == 108:
+            links["Change the approach →"] = "returns.html"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():
