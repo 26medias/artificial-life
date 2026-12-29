@@ -48,3 +48,39 @@ python -m alife.experiments.nursery --device cuda --capture 4
 Repeat the same six conditions with the same seed and the same acceptance rule. Lower only the energy needed to offer a birth, from 22 to 18. A successful parent still pays 12, so it can have as little as six energy left. A parent that reproduces sooner might also die sooner. Keep maturity, growth, repair, lifespan, initial states and both causes of metabolic death unchanged.
 
 Use `python -m alife.experiments.nursery --birth-at 18 --device cuda --capture 4`. Use no genetic connections in this check either. Retain the original calibration separately.
+
+The [second check](../results/disposition/threshold-18/) selected **144 slots and a threshold of 18**. At this supply a median of 1,425.5 births can coexist with most parents dying young. Of 66,102 deaths, only 19 were due to the maximum age. The following counts use the same allocation of draws as the first check. Lives diverge once an extra birth changes the population.
+
+| Surface slots | Occupied at 256 | At 1,024 | At 2,048 | Median births | Starvation | Injury | Age |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 48 | 6 | 0 | 0 | 46 | 2,434 | 443 | 0 |
+| 64 | 24 | 0 | 0 | 89.5 | 4,567 | 1,334 | 1 |
+| 80 | 48 | 11 | 2 | 229 | 12,687 | 5,231 | 9 |
+| 96 | 47 | 35 | 19 | 943.5 | 26,638 | 15,331 | 24 |
+| 112 | 48 | 43 | 32 | 1,262 | 30,632 | 23,303 | 28 |
+| 144 | 48 | 46 | 42 | 1,425.5 | 30,439 | 35,644 | 19 |
+
+## Inheritance test
+
+Use the same policies and supplies for two histories. In **stable** worlds the four materials have their original effects for the full run. In **random** worlds draw a fresh 50% chance of injury for each released surface, independently of its light. Keep the unused assignment of two materials per world as arbitrary test labels. Both treatments begin with the same spectra, positions and motor draws. The histories can subsequently diverge. In neither case do we rank bodies, pick parents or fit weights during the run.
+
+The added [connections](../alife/neural/disposition.py) apply a 3 × 6 matrix to the normalized local spectrum. Apply the hyperbolic tangent to each of the three results before adding them to the three recalled values. This is a signed contribution to neural inputs, with no interpretation imposed on the inherited weights. The same operation runs everywhere the eye samples. Each of 18 coordinates independently mutates with probability 1/18 at each birth, by a normal increment with standard deviation .16, limited to [−1.5, 1.5] after addition. Repeat the same process with separate draws for a silent set. Save all changes down the family tree. Neither set has an explicit energy cost.
+
+Start 96 new independent squares per policy and history. Use seed 60,500 above the policy seed. Record the population at steps 64, 256, 512, 1,024 and 2,048 in blocks of 32. Account for every birth, exit, meal and reserve debit. Check that surviving adults keep the same weights and newborns match the recorded parent and mutations. Use the first policy 197011 for development. Reserve the other seven for follow-up. Keep all populations including extinctions.
+
+## Test the newborns separately
+
+Take the genes of **every body alive after step 2,048** and use them to develop a new body in isolation. Copy the weights exactly without further mutation, and never copy a contact or any other private state. Some donors may be related or have identical genes. In separate branches use the connections that affected their ancestors, the silent copy from those same births, or a matrix of zeros.
+
+Give each newborn four approaches from each of its world's four materials, one new life per approach. Use seed 70,500 above the policy seed. Keep the approach geometry, optical noise and motor draws identical across materials of a given donor and repetition. Start .9 units away with a lateral offset of up to .08. Count any contact within eight choices including a fatal one. A surface vanishes on contact. The body receives no other source of experience during the approach. Use two initial needs in separate tests.
+
+- A vulnerable body starts with 24 energy and six integrity. An injurious contact within eight moves kills it.
+- A hungry body starts with eight energy and 28 integrity. It needs a meal to survive eight moves.
+
+For the **first approach** begin with no sensory history. For the **return** tests first force one contact with the same material. Make this earlier contact either harmless or injurious. Restore full reserves immediately after the contact, hold the body stationary for seven more steps, and then set its starting need. Leave the memory and the internal signals untouched. The approach, stores and random numbers are the same under both past experiences. Compare the two histories to measure the effect of individual experience. Also compare the earlier outcomes that agree and disagree with the original assignment. We can ask whether an ancestral preference remains when an individual's experience contradicts it.
+
+## Analysis fixed before the inheritance runs
+
+For each body compute the contact rate with originally harmless materials minus the contact rate with originally injurious materials, called the gap. A positive gap indicates greater contact with the originally harmless materials. In random worlds there was no stable relationship to learn, so the grouping is arbitrary. Average over donors within each occupied world. Define the **primary contrast** as the gap using the expressed genes minus the gap using their paired silent copy, in stable worlds for a vulnerable newborn's first approach. Count extinct worlds as zero for this difference. This specifies an effect per founding population. Show survival and estimates among occupied worlds separately. Leave conditional estimates undefined for a policy with no donors.
+
+Report the analogous contrast in random worlds, its difference from stable worlds, the zero-matrix control, sensitivity to current need and both outcomes of prior contact as secondary analyses. For each comparison first average within a policy, then give each of the seven follow-up policies equal weight. Use descriptive pointwise 95% intervals from 32,768 paired draws of whole policies with seed 257201. Exclude development throughout. The assay can reveal a response to an ancestral material under a new arrangement. A selective response alone does not establish that descendants would prevail in a new contest.
