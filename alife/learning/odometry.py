@@ -45,11 +45,12 @@ def train(
     graph=False,
     callback=None,
     habitat=build,
+    controller_type=MotionController,
 ):
     if graph and torch.device(device).type != "cuda":
         raise ValueError("Captured training needs a CUDA host")
     space = SPACES["plane"]
-    controller = MotionController(
+    controller = controller_type(
         model.requires_grad_(False), network, space.actions, len(space.shape)
     )
     simulation = habitat(space, mixture, controller, motion_noise=NOISE).to(device)
