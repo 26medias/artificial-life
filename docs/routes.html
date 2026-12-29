@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="routes.css" />
     <script src="route-book.js" defer></script>
     <script src="routes.js" defer></script>
+    <link rel="stylesheet" href="encounter.css" />
+    <script defer src="encounter.js"></script>
+    <script defer src="routes-scene.js"></script>
   </head>
   <body>
     <a href="#controls" class="skip">Skip to controls</a>
@@ -36,11 +39,23 @@
         </nav>
       </div>
     </header>
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Can Sprig find the way <em>back?</em></h1>
+          <p>
+            Sprig has explored these lily pads on a full stomach. Now one food
+            runs low. Watch where Sprig hops, then change which food is missing.
+          </p>
+        </div>
+        <a href="#measurements">Inspect the records ↓</a>
+      </div>
+    </article>
     <main class="wrap">
       <div class="heading">
         <div>
           <div class="eyebrow">Study 94 · Recorded decisions</div>
-          <h1>Finding the way <em>back</em></h1>
+          <h2 class="ec-measure-title">How does Sprig remember a path?</h2>
         </div>
         <p>
           After 192 moves with full stores, one store empties. Can a body use
@@ -195,8 +210,8 @@
           <h2>What the body knows</h2>
           <p>
             The observer supplies both layouts. Repeating textures use four
-            materials across the world. The body senses local texture,
-            recent intake and its stores. It remembers what happened after each
+            materials across the world. The body senses local texture, recent
+            intake and its stores. It remembers what happened after each
             command. The planner scores the best single intake up to six moves
             ahead, discounting each extra move by 20%. Ties use a random draw.
             During exploration all scores are zero.

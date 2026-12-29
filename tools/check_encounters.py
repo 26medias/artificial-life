@@ -7,6 +7,12 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8738/"
 CASES = {
+    "routes": {
+        "berry": "Three hops to the berry.",
+        "star": "Two hops to the star.",
+        "short": "Six hops, no berry.",
+        "same": "Still missing the berry.",
+    },
     "vision": {
         "approach": "The float touched Dot.",
         "retreat": "The float moved away.",
@@ -58,6 +64,14 @@ def test_scene(page, name, outcomes):
             button.click()
             expect(button).to_have_attribute("aria-pressed", "true")
             expect(at(".ec-current h2")).to_have_text(result)
+            if name == "routes":
+                rule = "immediate" if key == "short" else "plan"
+                refill = {"star": "Move 2", "berry": "Move 3"}.get(key, "No refill")
+                expect(at("#policy")).to_have_value(rule)
+                expect(at(f"#results [data-value={rule}] strong")).to_have_text(refill)
+                expect(at("#match")).to_contain_text(
+                    "site 6" if key == "same" else "site 17"
+                )
             if name == "vision":
                 expect(at("#angle")).to_have_value("0" if key == "edge" else "42")
                 path = "approach" if key == "edge" else key
@@ -99,6 +113,10 @@ def test_scene(page, name, outcomes):
     at(".ec-links a").first.click()
     expect(at("#measurements")).to_be_attached()
     assert page.url.endswith("#measurements")
+    if name == "routes":
+        page.goto(BASE + "routes.html?need=1")
+        expect(at('[data-setting="star"]')).to_have_attribute("aria-pressed", "true")
+        expect(at("#need button").last).to_have_attribute("aria-pressed", "true")
     assert not errors, errors
     print(name, len(outcomes), "decisions, playback, details and layouts passed")
 

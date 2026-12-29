@@ -1,6 +1,6 @@
 "use strict";
 
-(() => {
+const RouteLab = (() => {
   const $ = (id) => document.getElementById(id);
   const book = RouteBook;
   const start = {
@@ -538,6 +538,7 @@
         : "No refill";
     }
     selectGroup("results", state.policy);
+    url.hash = location.hash;
     for (const k of Object.keys(start)) url.searchParams.set(k, state[k]);
     clearTimeout(push);
     if (test) history.replaceState(null, "", url);
@@ -647,6 +648,13 @@
       stream = stream.pipeThrough(new DecompressionStream("gzip"));
     archive = await new Response(stream).json();
     setup();
+    return archive;
   }
-  load().catch(error);
+  const ready = load();
+  ready.catch(error);
+  return {
+    ready,
+    show: (options) => choose({ ...start, ...options }),
+    current: () => ({ ...state }),
+  };
 })();
