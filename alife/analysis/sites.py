@@ -202,34 +202,45 @@ def outcomes(row):
     return out
 
 
+def check_commands(trials, raw, *, hide, independent=False, locations=False):
+    """Validate a single policy and score its paths using both copies of each need."""
+    commands = decode(raw, torch.Size((4, len(trials), p.MOVES)))
+    if hide and not commands[0::2].equal(commands[1::2]):
+        raise ValueError("Unavailable reserve readings affected commands")
+    who = arrivals(trials, commands)
+    if independent:
+        # Compute the result separately with just the portable host.
+        other = as_batch(
+            [
+                [t.arrival(path) for t, path in zip(trials, rows, strict=True)]
+                for rows in commands.tolist()
+            ],
+            torch.long,
+        )
+        if not other.equal(who):
+            raise ValueError("Independent arrival geometry disagrees")
+    row = outcomes(who)
+    if locations:
+        row["first_site"] = float((who == 0).double().mean())
+        row["second_site"] = float((who == 1).double().mean())
+    if hide and (row["score"] or row["both"] or row["opposite"]):
+        raise ValueError("A reserve-independent policy scored a preference")
+    return row
+
+
 def inspect(trials, archives, *, independent=False, locations=False):
     expected = {f"{a}.{b}" for a in FITS for b in ARMS} | set(p.MODES)
     if set(archives) != expected:
         raise ValueError("Missing trained or designed policy")
     metrics = {}
     for key, raw in archives.items():
-        commands = decode(raw, torch.Size((4, len(trials), p.MOVES)))
-        hide = key.endswith(".hide") or key in ("last", "uniform")
-        if hide and not commands[0::2].equal(commands[1::2]):
-            raise ValueError("Unavailable reserve readings affected commands")
-        who = arrivals(trials, commands)
-        if independent:
-            # Compute the result separately with just the portable host.
-            other = as_batch(
-                [
-                    [t.arrival(path) for t, path in zip(trials, rows, strict=True)]
-                    for rows in commands.tolist()
-                ],
-                torch.long,
-            )
-            if not other.equal(who):
-                raise ValueError("Independent arrival geometry disagrees")
-        row = outcomes(who)
-        if locations:
-            row["first_site"] = float((who == 0).double().mean())
-            row["second_site"] = float((who == 1).double().mean())
-        if hide and (row["score"] or row["both"] or row["opposite"]):
-            raise ValueError("A reserve-independent policy scored a preference")
+        row = check_commands(
+            trials,
+            raw,
+            hide=key.endswith(".hide") or key in ("last", "uniform"),
+            independent=independent,
+            locations=locations,
+        )
         for name, value in row.items():
             metrics[f"{key}.{name}"] = [value]
     for arm in ARMS:

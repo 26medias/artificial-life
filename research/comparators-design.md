@@ -32,3 +32,22 @@ The primary measure is mean lower store during movements 385–768, including al
 On the plane also run the two-site test on 512 new situations per fit with seeds 740,000 above the fit for opposite sites and 741,000 above for diagonal sites. Use the original guided routes. Test all architectures with their ordinary readings and with both current reserves hidden after release. Methods without access to current need after release must have a score of zero. A high reserve in free feeding does not by itself establish need-dependent return.
 
 Average within each fit and give all eleven follow-ups equal weight. Use pointwise descriptive intervals from 32,768 resamples of whole paired fits with seed 877201. Results other than the named training and test comparison are secondary. Repeated world seeds for a trained agent are not new trained agents.
+
+## Development check
+
+We checked the six new training records for 227101 before continuing to 227102–227112. All three alternatives finished the fixed training run with a lower store below 0.2% of capacity late in training. Follow-up training began while we finished the evaluation code. We kept the plan, evaluation seeds, training settings and reporting rules above.
+
+These are the [development results](../results/comparators/evaluation/227101.json.gz) on new worlds, excluded from inference. The first two numeric columns give the late lower store as a percentage of capacity. The last two are need-dependent first-arrival scores in percentage points. A zero can indicate a miss, a consistent choice, or errors that cancel successes.
+
+| Training | Controller | Single sources | Repeating sources | Opposite | Diagonal |
+|---|---|---:|---:|---:|---:|
+| Single | Structured | 48.65 | 65.12 | +91.41 | +100.00 |
+| Single | Lengths | 0.03 | 2.73 | −0.05 | 0.00 |
+| Single | Recurrent | 0.03 | 2.79 | +0.54 | 0.00 |
+| Single | Feedforward | 0.02 | 2.83 | 0.00 | 0.00 |
+| Repeating | Structured | 11.17 | 63.50 | +15.53 | +58.40 |
+| Repeating | Lengths | 0.01 | 8.88 | 0.00 | 0.00 |
+| Repeating | Recurrent | 0.00 | 4.93 | 0.00 | 0.00 |
+| Repeating | Feedforward | 0.00 | 6.89 | 0.00 | 0.00 |
+
+The records include full command paths, the initial configuration and checks of motion and intake. We reproduced the development evaluation on the GPU, then reconstructed all consequences on the CPU. An independent CPU simulation from the same numerical seed draws different free worlds, giving 46.59% for the first entry. Use the recorded paths for cross-device audits.

@@ -20,13 +20,41 @@ SUPPLY = ("nearest", "repeated")
 
 
 @torch.inference_mode()
+def paired_lives(actor, mixture, terrain, seed, layout, design, device, capture):
+    """Share the same noise and starting state across actors and supplies."""
+    n = design.worlds
+    dim = len(terrain.shape)
+    engine = h.build(terrain, mixture, actor, motion_noise=NOISE).to(device)
+    first = engine.start(n, seed=seed)
+    for key, x in w.geometry(first).items():
+        if layout.setdefault(key, x) != x:
+            raise ValueError("Unmatched starting geometry or wiring")
+    branches = [h.restrict(first, key) for key in SUPPLY]
+    simulation = PairedSegment(
+        engine, o.measure, worlds=n, block=design.block, capture=capture
+    )
+    _, trace = simulation(stack_worlds(branches), design.end)
+    row = {}
+    for key, state, data in zip(SUPPLY, branches, trace.cpu().split(n, 1), strict=True):
+        error = w.pack_disturbance(w.quantum(data[..., 6 + dim :]))
+        if layout.setdefault("disturbance", error) != error:
+            raise ValueError("Movement disturbances changed between conditions")
+        row[key] = {
+            "motor": encode(data[..., 0].T),
+            "effects": s.digest(data[..., 1:6]),
+            "positions": w.position_digest(w.quantum(data[..., 6 : 6 + dim])),
+            "keep": state.fields["keep"].tolist(),
+        }
+    return row
+
+
+@torch.inference_mode()
 def sample(
     model, mixture, networks, terrain, seed, *, design=DESIGN, device="cpu", capture=0
 ):
     """Draw one set of disturbances by time across all sixteen histories."""
     if set(networks) != set(TRAINING):
         raise ValueError("Expected both training environments")
-    n = design.worlds
     dim = len(terrain.shape)
     layout = {}
     records = {}
@@ -36,30 +64,9 @@ def sample(
             actor = MotionController(
                 model, network, terrain.actions, dim, condition=arm
             )
-            engine = h.build(terrain, mixture, actor, motion_noise=NOISE).to(device)
-            first = engine.start(n, seed=seed)
-            for key, x in w.geometry(first).items():
-                if layout.setdefault(key, x) != x:
-                    raise ValueError("Unmatched starting geometry or wiring")
-            branches = [h.restrict(first, key) for key in SUPPLY]
-            simulation = PairedSegment(
-                engine, o.measure, worlds=n, block=design.block, capture=capture
+            records[method][arm] = paired_lives(
+                actor, mixture, terrain, seed, layout, design, device, capture
             )
-            _, trace = simulation(stack_worlds(branches), design.end)
-            row = {}
-            for key, state, data in zip(
-                SUPPLY, branches, trace.cpu().split(n, 1), strict=True
-            ):
-                error = w.pack_disturbance(w.quantum(data[..., 6 + dim :]))
-                if layout.setdefault("disturbance", error) != error:
-                    raise ValueError("Movement disturbances changed between conditions")
-                row[key] = {
-                    "motor": encode(data[..., 0].T),
-                    "effects": s.digest(data[..., 1:6]),
-                    "positions": w.position_digest(w.quantum(data[..., 6 : 6 + dim])),
-                    "keep": state.fields["keep"].tolist(),
-                }
-            records[method][arm] = row
     return {"layout": layout, "records": records}
 
 

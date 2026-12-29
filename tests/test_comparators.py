@@ -6,15 +6,31 @@ from tempfile import TemporaryDirectory
 
 import torch
 
+from alife.analysis import comparators as a
+from alife.analysis.measurements import decode, encode
 from alife.analysis.sites import Batch, cases
 from alife.core import Layout
 from alife.experiments import comparators as e
+from alife.experiments import evaluate_comparators as trial
+from alife.experiments.archive import load
 from alife.habitats.wayfinding import SPACES
 from alife.learning.windows import Windows
 from tests.test_exploration import SMALL, source
 from tests.test_tiles import models
 
 SEED = e.SEEDS[0]
+DESIGN = a.Design(4, 4, 4)
+
+
+def actors():
+    mix, eye, net = models()
+    systems = {}
+    for ground in e.GROUNDS:
+        for family in e.ALL:
+            brain = net if family == "structured" else e.create(SEED, family=family)
+            systems[f"{ground}.{family}"] = e.controller(family)(eye, brain, 4, 2)
+    systems["uniform"] = e.MotionController(eye, net, 4, 2, condition="uniform")
+    return systems, mix
 
 
 class Policies(unittest.TestCase):
@@ -84,6 +100,72 @@ class Policies(unittest.TestCase):
                     fit=SMALL,
                     policies=root / "test" / "recurrent-repeated",
                 )
+            fixed = root / "fixed"
+            repeated = root / "repeated"
+            e.homing.study(**{**opt, "out": fixed})
+            e.homing.prior.study(**{**opt, "out": repeated})
+            evaluate = trial.experiment(root / "test", fixed, repeated, SMALL)
+            args = {
+                "root": root,
+                "out": root / "evaluation",
+                "count": 6,
+                "design": DESIGN,
+            }
+            scores = evaluate.trial(SEED, **args)
+            reference = "nearest.fixed.structured.late_reserve"
+            control = "nearest.fixed.recurrent.late_reserve"
+            self.assertTrue(
+                scores[trial.PRIMARY].equal(scores[reference] - scores[control])
+            )
+            for op in ("audit", "reproduce", "resume"):
+                other = evaluate.trial(SEED, **args, **{op: True})
+                for k, v in scores.items():
+                    self.assertTrue(v.equal(other[k]), k)
+            with self.assertRaisesRegex(ValueError, "Changed"):
+                evaluate.trial(SEED, **{**args, "count": 7}, audit=True)
+            with self.assertRaisesRegex(ValueError, "Changed"):
+                trial.experiment(root / "test", repeated, fixed, SMALL).trial(
+                    SEED, **args, audit=True
+                )
+            data = load(args["out"] / f"{SEED}.json.gz")
+            self.assertEqual(len(data["settings"]["models"]), 8)
+            self.assertEqual(
+                data["settings"]["probes"]["diagonal"]["seed"], SEED + 741000
+            )
+
+    def test_audit_every_controller_and_check_that_needs_really_were_hidden(self):
+        assay = a.plan(SEED, DESIGN, 6, True)
+        data = a.sample(*actors(), assay, {"birth": 7331}, "cpu")
+        scores = a.inspect(data, assay, families=e.ALL)
+        for k, v in scores.items():
+            if ".hide.score" in k:
+                self.assertEqual(float(v), 0.0)
+        row = data["guided"]["diagonal"]
+        key = "fixed.recurrent.hide"
+        original = row.pop(key)
+        with self.assertRaisesRegex(ValueError, "guided"):
+            a.inspect(data, assay, families=e.ALL)
+        moves = decode(original, torch.Size([4, 6, 6]))
+        moves[0, 0, 0] ^= 1
+        row[key] = encode(moves)
+        with self.assertRaisesRegex(ValueError, "reserve readings"):
+            a.inspect(data, assay, families=e.ALL)
+        row[key] = original
+        del data["lives"]["repeated.feedforward"]["nearest"]
+        with self.assertRaisesRegex(ValueError, "supply"):
+            a.inspect(data, assay, families=e.ALL)
+        del data["lives"]["uniform"]
+        with self.assertRaisesRegex(ValueError, "policy"):
+            a.inspect(data, assay, families=e.ALL)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
+    def test_evaluation_cuda_capture_preserves_every_world_and_command(self):
+        assay = a.plan(SEED, DESIGN, 8, True)
+        args = (*actors(), assay, {"birth": 7331}, "cuda")
+        ordinary = a.sample(*args)
+        captured = a.sample(*args, capture=2)
+        self.assertEqual(ordinary, captured)
+        a.inspect(captured, assay, families=e.ALL)
 
     @unittest.skipUnless(
         torch.cuda.is_available(), "matched comparator training on device"
