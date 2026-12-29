@@ -41,6 +41,7 @@ When [families started with independent random brains](research/turnover.md) and
 | Question | Reusable components | Evidence |
 |---|---|---|
 | Can I use a brain in my own simulator? | [External interface](FRAMEWORK.md#run-a-brain-in-another-simulator) | [Python example](examples/hosted.py) · [Equivalence tests](tests/test_host.py) |
+| Can an NPC respond to a player's return? | [Game integration guide](HOSTING.md) | [Node example](examples/visitor.cjs) · [Two-visitor test plan](research/visitors-design.md) |
 | Can the same brain work in a different body? | [Runtime and component boundaries](FRAMEWORK.md#what-belongs-where) | [2D, 3D and graph worlds](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds) |
 | Can smell retrieve a visual memory? | [Private sensory projection](FRAMEWORK.md#learn-a-sensory-association-inside-one-life) | [Change the wiring](research/rewiring.md) |
 | Can a body learn from seeing another get hurt? | [Memory of a sensory change](FRAMEWORK.md#remember-what-followed-a-sensation) | [Run the trained networks](https://26medias.github.io/artificial-life/witness.html) · [Study](research/witness.md) |

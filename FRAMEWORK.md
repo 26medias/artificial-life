@@ -47,6 +47,8 @@ Run a set of worlds together by increasing `worlds`. Set `engine.to("cuda")` **b
 
 ## Run a brain in another simulator
 
+For Node and browser hosts, [load the trained visual controller](HOSTING.md) and run `node examples/visitor.cjs`. The JavaScript host computes a full circular image, receives a movement and decides contact using both trajectories.
+
 Use [BrainBatch](alife/core/host.py) if your host already owns the scene, physics and life cycle. Send one frame of sensory measurements per individual. Receive motor requests in the same row order. Keep the returned state for the next frame.
 
 The [working example](examples/hosted.py) connects a [trained controller](research/adaptation.md) to a circular track. Try `python -m examples.hosted`. Each body measures three surfaces with six channels each. It picks a site, moves there and feels the result at the next decision. The host reverses surface effects at tick 11. Both bodies sample the old location once more and change position at tick 12. This is one trace. The example verifies the wiring and does not estimate how often that behavior occurs.
