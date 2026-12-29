@@ -205,7 +205,7 @@
             />
             <div class="scale"><span>Off</span><span>Rich</span></div>
             <label
-              >Reverse food effects<input
+              >Swap which types hurt<input
                 type="checkbox"
                 role="switch"
                 id="reversed"
@@ -229,13 +229,17 @@
             <h2>Materials</h2>
             <div id="legend"></div>
             <p class="hint">
-              Every material gives energy. Two also cause injury. Creatures
-              learn from contact.
+              Every bite gives 14 energy. Red spikes also cost 18 health. Only
+              you see the warning colors.
             </p>
           </section>
         </aside>
 
         <div class="center">
+          <div class="food-key">
+            <span><canvas id="safeIcon"></canvas> Safe food</span>
+            <span><canvas id="riskIcon"></canvas> Hurts when eaten</span>
+          </div>
           <div class="views">
             <figure id="reference" hidden>
               <figcaption>
@@ -354,7 +358,7 @@
                 ><span id="energyText"></span>
               </div>
               <div class="bar">
-                <label for="health">Integrity</label
+                <label for="health">Health</label
                 ><meter id="health" min="0" max="28"></meter
                 ><span id="healthText"></span>
               </div>

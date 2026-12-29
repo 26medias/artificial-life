@@ -18,15 +18,23 @@ const VivariumArt = (() => {
     "#f782b6",
     "#d2e887",
   ];
-  const materials = ["#9ae56d", "#ff9572", "#55d2f4", "#e59cff"];
   const names = [
-    "Lime",
-    "Coral",
-    "Sky",
-    "Lilac",
+    "Type A",
+    "Type B",
+    "Type C",
+    "Type D",
     "Gold visitor",
     "Violet visitor",
   ];
+  function pigment(i, safe) {
+    if (i < 0) return "#a0aba6";
+    if (i >= 4) return i === 4 ? "#e4a12b" : "#b57de4";
+    return (
+      safe
+        ? ["#d5f85c", "#9bfb83", "#8ee994", "#c5fb89"]
+        : ["#ff6958", "#ff9052", "#ff857e", "#ff666b"]
+    )[i];
+  }
   const family = (n) => colors[(n - 1) % colors.length];
   const tint = (c, a) =>
     c +
@@ -144,62 +152,63 @@ const VivariumArt = (() => {
     seeds.set(seed, pad);
     return pad;
   }
-  function texture(i) {
-    if (textures.has(i)) return textures.get(i);
+  // A spectator sees the cost of contact. Changing the cost changes the
+  // drawing immediately, even in just one branch. The optical image is
+  // unchanged and an old memory continues to show the outcome at the time.
+  function texture(i, safe) {
+    const id = i + (safe ? 0 : 4);
+    if (textures.has(id)) return textures.get(id);
     const pad = document.createElement("canvas");
     pad.width = pad.height = 144;
     const c = pad.getContext("2d"),
-      color = materials[i];
+      color = pigment(i, safe);
     c.translate(72, 72);
     c.scale(32, 32);
-    glow(c, 0, 0, 2.2, color, 0.34);
-    // Different petal counts and shapes keep types distinguishable without color.
-    const n = [6, 3, 5, 4][i];
-    c.save();
-    for (let k = 0; k < n; k++) {
-      c.rotate(tau / n);
+    glow(c, 0, 0, 1.66, color, 0.21);
+    if (safe) {
+      dot(c, 0, 0.085, 0.55, "#479843");
+      dot(c, 0, 0.04, 0.508, color);
+      dot(c, -0.16, -0.12, 0.135, "#ffffd6");
       c.beginPath();
-      if (i === 0) c.ellipse(0.36, 0, 0.32, 0.141, 0, 0, tau);
-      if (i === 1) {
-        c.moveTo(-0.1, 0.05);
-        c.lineTo(0.69, -0.23);
-        c.lineTo(0.46, 0.33);
-        c.closePath();
+      c.ellipse(0.185, -0.61, 0.31, 0.14, -0.48, 0, tau);
+      c.fillStyle = color;
+      c.fill();
+    } else {
+      c.beginPath();
+      const points = 6 + i;
+      for (let k = 0; k < 2 * points; k++) {
+        const d = k % 2 ? 0.38 : 0.78;
+        c.lineTo(
+          d * Math.cos((k * Math.PI) / points),
+          d * Math.sin((k * Math.PI) / points),
+        );
       }
-      if (i === 2) c.arc(0.42, 0, 0.198, 0, tau);
-      if (i === 3) {
-        c.moveTo(0.76, 0);
-        c.quadraticCurveTo(0.23, 0.4, 0, 0);
-        c.quadraticCurveTo(0.23, -0.4, 0.76, 0);
-      }
-      c.fillStyle = tint(color, 0.7);
+      c.closePath();
+      c.fillStyle = "#cf323e";
       c.strokeStyle = color;
-      c.lineWidth = 0.065;
+      c.lineWidth = 0.086;
       c.fill();
       c.stroke();
-      dot(c, 0.44, -0.04, 0.077, "#f5fff4be");
+      dot(c, 0, 0, 0.25, "#601a2b");
     }
-    c.restore();
-    dot(c, 0, 0, 0.27, "#0a485086");
-    dot(c, 0, 0, 0.14, "#fffedd");
-    for (let k = 0; k < 3; k++)
+    for (let k = 0; k < i; k++)
       dot(
         c,
-        0.88 * Math.cos(2.4 * k),
-        0.88 * Math.sin(2.4 * k),
-        0.053,
-        tint(color, 0.68),
+        (k - (i - 1) * 0.5) * 0.2,
+        0.16,
+        0.07,
+        safe ? "#326936" : "#fff2d4",
       );
-    textures.set(i, pad);
+    textures.set(id, pad);
     return pad;
   }
-  function key(canvas, i) {
+  function key(canvas, i, safe) {
     const frame = prepare(canvas);
     if (!frame) return;
     const { c, w, h } = frame;
     c.fillStyle = "#10383c";
     c.fillRect(0, 0, w, h);
-    c.drawImage(texture(i), -w * 0.6, -h * 0.6, 2.2 * w, 2.2 * h);
+    c.drawImage(texture(i, safe), -w * 0.6, -h * 0.6, 2.2 * w, 2.2 * h);
   }
 
   // One soft-bodied form. The visible nucleus and cilia are illustrative.
@@ -395,9 +404,9 @@ const VivariumArt = (() => {
     for (const a of s.field) {
       const p = interpolate(a, prior.get(a.i), f);
       place(p, 2.2 * disc, () => {
-        c.rotate(a.i * 1.607 + t * (a.i % 2 ? 0.11 : -0.11));
+        c.rotate(0.24 * Math.sin(a.i + t * 0.44));
         const d = 4.3 * disc;
-        c.drawImage(texture(p.kind), -d / 2, -d / 2, d, d);
+        c.drawImage(texture(p.kind, s.safe[p.kind]), -d / 2, -d / 2, d, d);
       });
     }
     c.globalAlpha = 1;
@@ -573,5 +582,5 @@ const VivariumArt = (() => {
     c.strokeStyle = "#104539";
     c.stroke();
   }
-  return { scene, worldPoint, detail, history, key, materials, names, family };
+  return { scene, worldPoint, detail, history, key, pigment, names, family };
 })();

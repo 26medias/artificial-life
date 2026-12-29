@@ -2,11 +2,21 @@
 
 [Open the vivarium](https://26medias.github.io/artificial-life/vivarium.html) · [Start paused with the example seed](https://26medias.github.io/artificial-life/vivarium.html?seed=31415&brain=197011&paused=1) · [Run the same host without a browser](examples/vivarium.cjs) · [Use these brains in another game](HOSTING.md)
 
-Twelve founders share a square habitat. They move, compete for drifting materials, learn what a contact did to them and sometimes have offspring. You can interact with them and run two copies of the same population side by side. Computation and save files stay on your device.
+**If yesterday’s food becomes poisonous, will a good memory help or hurt?** In this population experiment you can split the same world in two, make the switch in one copy and watch which families survive. Computation and save files stay on your device.
+
+### Read the scene
+
+Start [paused](https://26medias.github.io/artificial-life/vivarium.html?seed=31415&brain=197011&paused=1). The twelve little swimmers are the first inhabitants. Find **#1** with its white ring. Press the single-step button six times and look at its memory. It has eaten one kind of food. It can use that experience the next time it sees something similar.
+
+- A **round green fruit** gives energy. A **red spike** gives just as much energy but also hurts. Only the viewer gets these warning colors. The creatures see four different patterns of light and have to experience the consequences.
+- Running out of either energy or health kills a creature. With enough energy it can have a child. The child inherits some of its parent's wiring and starts with an empty memory.
+- Each strip in the population chart is a family. A strip grows thicker as the family grows. When a strip disappears, the last member has died.
+
+This deliberately crowded world turns over quickly. Food drifts past faster than a swimmer can move. Use half speed and **Follow** to track one individual. A death can change who you are following, so check the number above the ring.
 
 ## Three things to try
 
-**Be a visitor.** Choose **Visit**. Move the diamond with a click, tap, drag or the arrow keys while the habitat has focus. **Feed** gives energy. **Sting** costs integrity without adding energy. **Pass by** offers only a visible surface. After touching a creature, move completely clear of the population to make another contact. Look for a gold or violet association in its memory. A creature can die before its next choice. When several contacts coincide it senses a mixture.
+**Be a visitor.** Choose **Visit**. Move the diamond with a click, tap, drag or the arrow keys while the habitat has focus. **Feed** gives energy. **Sting** costs health without adding energy. **Pass by** offers only a visible surface. After touching a creature, move completely clear of the population to make another contact. Look for a gold or violet association in its memory. A creature can die before its next choice. When several contacts coincide it senses a mixture.
 
 Visit again with the same appearance, then change it. Movement depends on other surfaces, recent experience, current bodily needs and chance. The creature sees a pattern of light. It has no input for your identity, goal or selected action. We study [responses to two returning visitors](research/visitors-design.md) separately from these free interactions.
 
@@ -50,7 +60,7 @@ There were initially more births on the side that later went extinct. The existi
 | Offline training | Choose one of eight [buffered steering networks](research/risk.md) under New world. All residents use the same frozen visual encoder, recurrent regulator and movement readout. |
 | Personal experience | Each body sees 64 bearings and keeps the last three images for a four-image encoder. It hears nothing and has no map. The organism remembers sensory signatures and intake or injury. Other private state includes regulatory history and concentrations. |
 | Inheritance | Founders have zero optical weights. Offspring inherit the parent's weights. Each of eighteen entries independently has probability 1/18 of a Gaussian change with standard deviation .16, clipped to ±1.5 after addition. An independently mutating silent set is saved for comparison. |
-| Selection | Energy falls by one per step. A meal adds 14. Integrity recovers by one. Harm subtracts 18. Capacities are 24 and 28. Emptying either store ends life, as does reaching 128 steps. Survivors at least eight steps old with at least 18 energy can reproduce. Only a successful parent pays the child's 12 energy. Newborns have full integrity and blank private state. |
+| Selection | Energy falls by one per step. A meal adds 14. Health (called integrity in code) recovers by one. Harm subtracts 18. Capacities are 24 and 28. Emptying either store ends life, as does reaching 128 steps. Survivors at least eight steps old with at least 18 energy can reproduce. Only a successful parent pays the child's 12 energy. Newborns have full health and blank private state. |
 
 At each step 1.25% of active materials turn over in addition to consumption. Each previously empty slot has a 0%, 4%, 20% or 50% chance to propose a replacement according to the slider. A proposal overlapping a surviving body fails. **Add food** inserts one currently safe material, replacing a random material if all slots are in use. **Introduce** adds a new founder when space is available. Neither action depends on the creature's decisions.
 

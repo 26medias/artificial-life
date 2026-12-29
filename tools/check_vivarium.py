@@ -39,6 +39,18 @@ def steps(page, start, end):
         expect(page.locator("#tick")).to_have_text(f"Step {i}")
 
 
+def green_icons(page):
+    # Legend and habitat use the very same texture function. Sample its
+    # center, including after changing the cost of contact in one copy.
+    return page.locator("#legend canvas").evaluate_all(
+        """icons => icons.map(c => {
+            const [red, green] = c.getContext('2d')
+              .getImageData(c.width/2,c.height/2,1,1).data;
+            return green > red;
+        })"""
+    )
+
+
 def decision(page, name, *, visiting=False):
     at = page.locator
     at("#probe").click()
@@ -93,6 +105,7 @@ def check(page):
     steps(page, 0, 6)
     first = checkpoint(page, "six")
     assert first["current"]["tick"] == 6 and first["control"] is None
+    assert green_icons(page) == first["current"]["safe"]
     forecast = decision(page, "six")
     assert checkpoint(page, "same-six") == first
     at("#probe").click()
@@ -133,6 +146,7 @@ def check(page):
     a, b = edited["current"], edited["control"]
     assert a["tick"] == b["tick"] == 11
     assert a["reversed"] and not b["reversed"]
+    assert green_icons(page) == [not safe for safe in a["safe"]]
     assert a["supply"] == 0 and b["supply"] == 2
     assert not a["mutation"] and not a["recall"]
     assert a["visitor"]["mode"] == "injury" and a["visitor"]["appearance"] == 1

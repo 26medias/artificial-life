@@ -154,12 +154,9 @@
         .id,
     );
   }
-  function chip(index) {
+  function chip(index, safe = true) {
     const s = el("i", undefined, "symbol");
-    s.style.setProperty(
-      "--dot",
-      [...A.materials, "#e4a12b", "#b57de4"][index] ?? "#a0aba6",
-    );
+    s.style.setProperty("--dot", A.pigment(index, safe));
     return s;
   }
   function profile() {
@@ -199,7 +196,7 @@
             : "Injury"
           : "Meal";
         row.append(
-          chip(index),
+          chip(index, !effect[1]),
           el("span", A.names[index] ?? "Mixed touch"),
           el("span", desc, effect[1] ? "hurt" : ""),
         );
@@ -270,11 +267,13 @@
         const label = el("div"),
           icon = el("canvas");
         icon.setAttribute("aria-label", A.names[i]);
-        label.append(icon, safe ? "Safe" : "Injury");
+        label.append(icon, A.names[i]);
         return label;
       }),
     );
-    all("#legend canvas").forEach((c, i) => A.key(c, i));
+    all("#legend canvas").forEach((c, i) => A.key(c, i, current.safe[i]));
+    A.key($("safeIcon"), 0, true);
+    A.key($("riskIcon"), 0, false);
   }
   function compare() {
     main.classList.toggle("branched", !!control);
@@ -669,7 +668,7 @@
     if (op === "edit" && current.reversed !== prior.reversed)
       toast(
         current.reversed
-          ? "Food effects reversed. The light is unchanged."
+          ? "The spikes changed. The creatures see the same light."
           : "Original food effects restored.",
       );
     if (
