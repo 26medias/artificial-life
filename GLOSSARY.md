@@ -113,6 +113,8 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Word in a report | What to picture |
 | --- | --- |
 | Founder, lineage and generation | A founder starts a family. Its descendants form a lineage. Generation counts parent-to-child links from the founder. |
+| Family tree and trait frequency | A family tree follows actual parents and children. Trait frequency counts everyone with a feature. In one group, 51 creatures descended from the same baby. Of these, 44 still shared its arm angle. Other families also had that angle. |
+| Equal-chance comparison | Every individual has the same chance to pass on a trait. Watching the counts change anyway helps us judge what chance alone can do. |
 | Genome, gene and trait | A genome is a set of inheritable values. A gene is one part of that set. A trait is a resulting property, such as turn speed. |
 | Mutation | A change to an inherited value at birth. A child can turn a little faster or slower than its parent. |
 | Selection | Individuals leave different numbers of surviving children. If that depends on an inherited trait, the trait can become more or less common. |

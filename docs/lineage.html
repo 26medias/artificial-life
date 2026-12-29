@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two meals, 24 generations · Artificial Life</title>
+    <meta
+      name="description"
+      content="A creature eats at every step and still starves. Change how fast food grows back, then follow the fate of an inherited body shape through 24 generations."
+    />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="build.css" />
+    <link rel="stylesheet" href="lineage.css" />
+    <script defer src="feeding-brain.js"></script>
+    <script defer src="bloom-world.js"></script>
+    <script defer src="feeder-art.js"></script>
+    <script defer src="bloom-art.js"></script>
+    <script defer src="angles-world.js"></script>
+    <script defer src="lineage.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="28" height="28" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Project">
+          <a href="#families">24 generations</a
+          ><a href="#evidence">The evidence</a
+          ><a href="build.html">Build a creature</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Can you starve <em>while eating?</em></h1>
+          <p>
+            Two copies of Nori have the same trained brain and opposite arms.
+            Each bite pulls them to a meal. The other arm brings them straight
+            back. Watch what happens when the food takes longer to grow back.
+          </p>
+        </div>
+        <a href="#families">Watch this shape evolve ↓</a>
+      </div>
+      <noscript
+        >This experiment uses JavaScript.
+        <a
+          href="https://github.com/26medias/artificial-life/blob/main/research/angles.md"
+          >Read the illustrated story.</a
+        ></noscript
+      >
+      <div id="loading" role="status">
+        Growing two copies of the same creature…
+      </div>
+      <section id="meals" hidden aria-label="Live feeding experiment">
+        <div class="panel">
+          <div class="pair" id="twins">
+            <figure>
+              <figcaption>
+                <b>Fast regrowth</b><span>¼ refills</span>
+              </figcaption>
+              <div class="result"></div>
+              <canvas role="img" aria-label="Fast regrowth"></canvas>
+              <p class="receipt"></p>
+              <div class="meters"></div>
+            </figure>
+            <figure>
+              <figcaption>
+                <b id="otherTitle">Slow regrowth</b
+                ><span id="fraction">⅛ refills</span>
+              </figcaption>
+              <div class="result"></div>
+              <canvas role="img" aria-label="Slow regrowth"></canvas>
+              <p class="receipt"></p>
+              <div class="meters"></div>
+            </figure>
+          </div>
+          <div class="transport" id="tour">
+            <button class="primary">Play</button>
+            <button class="arrow" aria-label="Previous step">‹</button>
+            <label for="meal">Step 1</label>
+            <input
+              type="range"
+              min="1"
+              max="48"
+              id="meal"
+              value="1"
+              aria-label="Step in the two lives"
+            />
+            <button class="arrow" aria-label="Next step">›</button>
+          </div>
+          <div class="story">
+            <p id="narration" aria-live="polite"></p>
+            <button id="turn">First return</button>
+          </div>
+        </div>
+        <aside>
+          <div id="setup">
+            <p class="eyebrow">Live experiment</p>
+            <h2>Change the trip.</h2>
+            <p>
+              Each step costs <strong>2 energy</strong>. A full patch holds 5.
+              The gold dots show how much is left. Only you can see them.
+            </p>
+            <p id="bend">Angle between the arms</p>
+            <div
+              id="forms"
+              class="group"
+              role="group"
+              aria-labelledby="bend"
+            ></div>
+            <div class="row">
+              <label for="shore">Starting place</label
+              ><select id="shore"></select>
+            </div>
+            <div class="row">
+              <label for="contrast">Right side</label
+              ><select id="contrast"></select>
+            </div>
+            <p id="worldNote"></p>
+            <div class="row">
+              <button id="start">Reset</button
+              ><a id="edit" href="build.html">Edit this body →</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="families" aria-labelledby="familyTitle">
+        <div class="row heading">
+          <div>
+            <p class="eyebrow">Recorded experiment · Nori’s brain</p>
+            <h2 id="familyTitle">Which shape gets passed on?</h2>
+          </div>
+          <a href="#meals">Watch a meal ↑</a>
+        </div>
+        <p class="lead">
+          Each group starts with 16 of each shape. Every creature gets its own
+          shore. Living twice as long gives it twice the chance of being picked
+          as a parent. Each baby copies the angle, with a
+          <strong>4% chance of a new one</strong>.
+        </p>
+        <div id="fate" class="panel">
+          <div class="row context">
+            <div class="group">
+              <select id="group" aria-label="Choose one of 16 groups"></select>
+              <label for="treatment">Compare fast with</label
+              ><select
+                id="treatment"
+                aria-label="Compare fast regrowth with"
+              ></select>
+            </div>
+            <div class="group">
+              <button id="mutation">Find a mutation</button
+              ><button id="permalink">Copy link</button>
+            </div>
+          </div>
+          <p id="status" role="status">Loading the family trees…</p>
+          <div id="census" hidden>
+            <div class="transport" id="clock">
+              <button class="primary" id="evolve">Replay</button>
+              <button class="arrow" aria-label="Previous generation">‹</button>
+              <label for="generation">Generation 24</label>
+              <input type="range" min="0" max="24" value="24" id="generation" />
+              <button class="arrow" aria-label="Next generation">›</button>
+            </div>
+            <div class="row" id="highlight" hidden>
+              <strong></strong><button id="remove">Clear family</button>
+            </div>
+            <div class="row guide">
+              <div class="group" id="keyShapes"><b>Arms</b></div>
+              <span>Pick a creature to see its family ↓</span>
+            </div>
+            <div id="groups">
+              <section aria-label="First group">
+                <div class="headcount">
+                  <h3>Fast regrowth</h3>
+                  <p></p>
+                </div>
+                <div
+                  class="school"
+                  role="group"
+                  aria-label="Creatures in the first group"
+                ></div>
+                <svg role="img" viewBox="0 0 460 96"></svg>
+              </section>
+              <section aria-label="Second group">
+                <div class="headcount">
+                  <h3 id="groupTitle">Slow regrowth</h3>
+                  <p></p>
+                </div>
+                <div
+                  class="school"
+                  role="group"
+                  aria-label="Creatures in the second group"
+                ></div>
+                <svg role="img" viewBox="0 0 460 96"></svg>
+              </section>
+            </div>
+            <div class="story">
+              <p id="outcome" aria-live="polite"></p>
+              <button id="current">Let food drift →</button>
+            </div>
+          </div>
+        </div>
+        <p id="sampling" class="help"></p>
+        <aside id="founder" aria-label="Featured family">
+          <div id="first" aria-hidden="true"></div>
+          <div>
+            <h3>One baby, 51 descendants.</h3>
+            <p>
+              In group 1, baby 55 grew straight arms. Its parent had a 90° bend.
+              With fast regrowth and with drifting food, this baby made the same
+              48 choices. By generation 24, one branch had 51 members and the
+              other had just 3.
+            </p>
+          </div>
+          <button id="traceBoth" class="primary">Follow baby 55 →</button>
+        </aside>
+      </section>
+
+      <section id="evidence" class="section" aria-labelledby="evidenceTitle">
+        <div class="row heading">
+          <div>
+            <p class="eyebrow">Six more brains · 16 groups per brain</p>
+            <h2 id="evidenceTitle">Was that just luck?</h2>
+          </div>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/research/angles.md"
+            >Read the study ↗</a
+          >
+        </div>
+        <div class="split">
+          <div>
+            <p>
+              After seeing Nori, we repeated the experiment with six other
+              brains trained independently. <b>Every one</b> ended up with fewer
+              straight bodies on the slow shore than on the fast one.
+            </p>
+            <p>
+              Move the food one patch after each step and the straight shape
+              becomes common again. Returning to the same spot can bring a fresh
+              meal.
+            </p>
+            <p>
+              Luck still matters. Even when every parent had an equal chance,
+              some groups lost almost all their straight bodies. The strongest
+              evidence is for what <b>slow regrowth costs</b>.
+            </p>
+          </div>
+          <figure id="chart" class="panel">
+            <figcaption>
+              Out of 100 descendants, how many have opposite arms?
+            </figcaption>
+            <div id="bars116"></div>
+            <p>
+              All groups began at 25 in 100. Values are averages at generation
+              24. The equal-chance comparison uses one set of 16 groups.
+            </p>
+          </figure>
+        </div>
+        <details>
+          <summary>
+            What changed in the creatures, and what did we design?
+          </summary>
+          <p>
+            <b>Inherited.</b> Only the angle can evolve. Each generation gets
+            the same trained neural network, new energy and health, and an empty
+            memory. The children never see their parents’ meals.
+          </p>
+          <p>
+            <b>Learned in each life.</b> Two tips feel the surface at their
+            ends. A creature remembers what happened when it ate. Its brain can
+            wait or open one tip. A patch can contain food and also cause
+            injury. Energy or health reaching zero ends the life.
+          </p>
+          <p>
+            <b>Built into the world.</b> A feeding arm pulls the body to that
+            patch unless the body is rooted. Half the regrowth rate means one
+            eighth of the missing food returns each step instead of one quarter.
+            Every step costs two energy, even when waiting.
+          </p>
+          <p>
+            <b>Built into the experiment.</b> The creatures never meet. We
+            choose parents according to how long they lived, up to 48 steps. A
+            fatal step counts. We record the children born at generation 24 and
+            stop before they eat. The family viewer replays recorded movements.
+            The two animals at the top make fresh neural decisions using the
+            original random draws on a separate set of shores.
+          </p>
+          <p>
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/angles-design.md"
+              >Original plan</a
+            >
+            ·
+            <a
+              href="https://github.com/26medias/artificial-life/tree/main/results/angles"
+              >Data and family trees</a
+            >
+            ·
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/examples/lineage.cjs"
+              >Run a family history in JavaScript</a
+            >
+          </p>
+        </details>
+      </section>
+    </main>
+    <dialog id="history" aria-labelledby="relative" aria-describedby="relation">
+      <div class="row title">
+        <h2 id="relative"></h2>
+        <button id="close" aria-label="Close family history" autofocus>
+          Close ×
+        </button>
+      </div>
+      <div class="inside">
+        <p id="relation"></p>
+        <div id="branch">
+          <p id="trailLabel"></p>
+          <div id="trail" role="group" aria-labelledby="trailLabel"></div>
+        </div>
+        <div id="ancestor" class="panel">
+          <div class="pair">
+            <figure>
+              <figcaption>
+                <b id="who"></b><span>Recorded life</span>
+              </figcaption>
+              <canvas role="img" aria-label="Ancestor"></canvas>
+              <p class="receipt"></p>
+              <div class="meters"></div>
+            </figure>
+          </div>
+          <div class="transport">
+            <button class="primary">Play</button
+            ><button class="arrow" aria-label="Previous recorded step">‹</button
+            ><label for="past">Step 1</label>
+            <input
+              type="range"
+              min="1"
+              max="48"
+              value="1"
+              id="past"
+              aria-label="Step in the recorded life"
+            />
+            <button class="arrow" aria-label="Next recorded step">›</button>
+          </div>
+        </div>
+        <p id="record"></p>
+        <div id="relatives" class="row">
+          <button id="parentLink">Watch parent</button>
+          <div class="group">
+            <label for="children">Children</label
+            ><select id="children"></select>
+          </div>
+        </div>
+        <div id="familyTrace">
+          <p></p>
+          <button class="primary" id="follow">Follow descendants</button>
+        </div>
+        <div class="row links">
+          <a id="inherit" href="build.html">Try this angle on a new shore →</a
+          ><button id="share">Copy link</button>
+        </div>
+        <p id="message" role="status"></p>
+      </div>
+    </dialog>
+    <footer class="wrap">
+      <a href="index.html#experiments">More experiments</a
+      ><a href="bloom.html">Nori’s first meal</a
+      ><a href="build.html">Build a creature</a
+      ><a href="https://github.com/26medias/artificial-life">GitHub ↗</a>
+    </footer>
+  </body>
+</html>

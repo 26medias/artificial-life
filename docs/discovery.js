@@ -52,6 +52,39 @@
       c.scale(1.35, 1.35);
       A.biter(c, Math.PI, 1, 0.6);
       c.restore();
+    } else if (canvas.dataset.still === "lineage") {
+      for (const h of [56, 143]) {
+        c.beginPath();
+        c.moveTo(154, 105);
+        c.bezierCurveTo(230, 105, 198, h, 292, h);
+        c.strokeStyle = "#c0edafd9";
+        c.lineWidth = 3;
+        c.stroke();
+      }
+      for (const [x, y, deg, size] of [
+        [112, 139, 90, 0.95],
+        [338, 56, 180, 0.64],
+        [338, 152, 90, 0.56],
+      ]) {
+        const a = (deg * Math.PI) / 360;
+        halo(c, x, y, size * 102, "142,241,206");
+        c.save();
+        c.translate(x, y);
+        c.scale(size, size);
+        FeederArt.body(c, {
+          energy: 10,
+          opening: deg === 180 ? 1 : 0,
+          labels: false,
+          arms: [-1, 1].map((i) => ({
+            angle: -Math.PI / 2 + i * a,
+            radius: 91,
+            size: 1.04,
+            color: deg === 180 ? "#ebae52" : "#67d9be",
+          })),
+          base: deg === 180 ? "#e5a74d" : "#45b8a1",
+        });
+        c.restore();
+      }
     } else if (canvas.dataset.still === "bloom") {
       for (const x of [123, 357]) {
         halo(c, x, 100, 109, "130,232,213");

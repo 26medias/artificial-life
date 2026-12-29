@@ -39,6 +39,8 @@ class Download(TestCase):
                 "docs/bloom.css",
                 "docs/build.html",
                 "docs/build.css",
+                "docs/lineage.html",
+                "docs/lineage.css",
                 "docs/pond.css",
                 "docs/encounter.css",
             ):
@@ -61,6 +63,10 @@ class Download(TestCase):
                 ("firefly", '"policy":197011'),
                 ("bloom", "Rooted, hide at 5"),
                 ("body-plan", "Rooted Nori"),
+                (
+                    "lineage",
+                    "51 descendants in generation 24. 44 still share the angle.",
+                ),
             ):
                 out = subprocess.check_output(
                     ["node", Path("examples") / (name + ".cjs")],

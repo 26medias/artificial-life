@@ -110,3 +110,13 @@ python -m tools.export_anatomy --check
 The last command compares 27 plans across 16 shores with the Python engine. The 432 lives included 14,024 decisions. Both hosts agreed on every tip reading, action, contact, meal, injury, change of reserves and survival outcome. The largest difference in action probability was below 0.000002. This check covers selected plans. A separate test checks the sensory channels for all 255 nonempty arm arrangements.
 
 [How Nori’s network works](BLOOM.md#what-is-inside-the-brain) · [Build another kind of animal](BUILD_A_CREATURE.md) · [Research log](research/README.md)
+
+## Can a body shape run in the family?
+
+[**Give two arms to 64 creatures →**](https://26medias.github.io/artificial-life/lineage.html#families) Keep the number of arms fixed this time. The angle between them is the only trait children inherit. At birth they have a 4% chance of growing a different shape.
+
+[![One inheritance cycle. A body determines where its tips can sample. The trained brain alternates arms, and changing the regrowth rate changes how long the body lives. Each step lived gives the parent another chance to pass on its angle.](results/guide/inheritance.png)](https://26medias.github.io/artificial-life/lineage.html)
+
+One child of a 90° parent grew opposite arms. You can [watch its first life](https://26medias.github.io/artificial-life/lineage.html?tree=quarter&born=1&member=55#families), then choose **Follow descendants**. Count the white rings. Do all its relatives have the same shape?
+
+[Run the family history in JavaScript](examples/lineage.cjs) · [See the other brains and groups](research/angles.md)

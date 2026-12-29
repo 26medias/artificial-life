@@ -47,6 +47,8 @@ A single feeding rule can run a rooted organism, a swimmer or a hopper in a netw
 
 **Can a new body make an animal look hungrier?** [Counting every feeding command twice](research/arms.md) raised the probability of eating on the first decision from 40.28% to 44.79%. That almost exactly matched a body with eight real arms. On slowly regrowing ground, however, the eight-arm animals lived 6.19 steps longer than the four-arm animals with the duplicate commands. Let them walk and that difference shrank to 0.97 steps.
 
+**Can a useful body become a trap for its descendants?** Two opposite arms let a creature return to the same two meals. [Slow the regrowth](research/angles.md) and that shape becomes rare. On new shores, those animals lived 19.57 steps against 34.18 with fast regrowth. [Move the food under them](https://26medias.github.io/artificial-life/lineage.html) and they still come back, yet live 33.82 steps. In this experiment we choose parents in proportion to lifetime. Only arm angle can evolve.
+
 <details>
 <summary>Which parts we exchanged</summary>
 

@@ -21,6 +21,12 @@ FILES = (
     "BODY_PLAN.md",
     "results/guide/build.png",
     "results/guide/draw.png",
+    "results/guide/inheritance.png",
+    "docs/lineage.html",
+    "docs/lineage.css",
+    "docs/lineage.js",
+    "docs/angles-world.js",
+    *(f"docs/ancestry/{n}.json" for n in ["shores", *range(1, 17)]),
     "docs/build.html",
     "docs/build.css",
     "docs/build.js",
@@ -77,6 +83,7 @@ FILES = (
     "examples/firefly.cjs",
     "examples/bloom.cjs",
     "examples/body-plan.cjs",
+    "examples/lineage.cjs",
     "examples/family-tree.cjs",
     *(
         f"docs/brains/{n}.json"
@@ -108,12 +115,11 @@ def entry(root, path):
         "docs/brain.html",
         "docs/bloom.html",
         "docs/build.html",
+        "docs/lineage.html",
         "docs/encounter.js",
     ):
         data = data.replace(b'href="index.html', f'href="{SITE}'.encode())
-        data = data.replace(
-            b'href="inspect.html', f'href="{SITE}inspect.html'.encode()
-        )
+        data = data.replace(b'href="inspect.html', f'href="{SITE}inspect.html'.encode())
         data = data.replace(
             b'href="glossary.html', f'href="{SITE}glossary.html'.encode()
         )

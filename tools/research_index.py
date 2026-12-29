@@ -28,12 +28,12 @@ PATHS = {
     ),
     "inheritance": (
         "Inheritance",
-        (11, 24, 37, 38, 39, 84, 85, 87, 91, 92, 105, 106, 112),
+        (11, 24, 37, 38, 39, 84, 85, 87, 91, 92, 105, 106, 112, 116),
         "Follow changes in memory capacity, appearance and the signals that reinforce a parent’s actions. Test descendants on fresh ground.",
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93, 107, 114, 115),
+        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93, 107, 114, 115, 116),
         "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
     "routes": (
@@ -149,6 +149,7 @@ TOPICS = {
         92,
         105,
         106,
+        116,
     ),
 }
 # Each preview opens on one documented trial. Estimates come from the report.
@@ -261,6 +262,8 @@ def render(root=ROOT):
             links["Be the visitor →"] = "vivarium.html?firefly=Pip"
         if n == 115:
             links["Change the arms →"] = "build.html?arms=11111111"
+        if n == 116:
+            links["Follow a family →"] = "lineage.html#families"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

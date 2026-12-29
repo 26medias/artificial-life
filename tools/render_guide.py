@@ -87,7 +87,8 @@ def main():
         page.wait_for_function("!!window.showFrame")
         page.evaluate("drawHopper", compare())
         page.evaluate("drawBodies")
-        for name in ("organism", "brain", "hopper", "family", "bodies"):
+        page.evaluate("drawInheritance")
+        for name in ("organism", "brain", "hopper", "family", "bodies", "inheritance"):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
         editor = browser.new_page(
             viewport={"width": 1250, "height": 1500},

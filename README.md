@@ -36,6 +36,8 @@ That ability to **change one cause and replay the consequences** makes this usef
 
 A creature is a set of parts that can be changed independently. A rooted organism may only open or close to feed. A swimmer can turn and accelerate. Both can run through the same cycle.
 
+[The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
+
 ![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)
 
 The world knows where everything is. Each creature has to sense its surroundings. Something nearby can block its view of something farther away. An unfamiliar object can look distinctive without giving away whether it helps or hurts.
@@ -90,6 +92,16 @@ Meet Pebble, born in a different experiment called [the colony](https://26medias
 Across [1,949 other families](research/warnings.md), copying the warning cut the share of newborns bitten from **15.29% to 5.64%** when danger stayed the same. After a switch, it rose from **5.59% to 8.21%**. We copied the memory ourselves. Whether a way of passing on warnings could evolve is a separate question.
 
 To see what happens over generations, [follow Mica’s family tree](https://26medias.github.io/artificial-life/nursery.html). Try changing the food supply. Even a pond that stays full can lose a whole family.
+
+### Can a body shape disappear?
+
+A creature eats **thirteen times in a row and dies of hunger**. Its two arms point opposite ways. One bite pulls the animal to a meal. The other arm takes it straight back. The problem starts on the third bite.
+
+[![A loop from an inherited arm angle to surface readings, a trained brain, feeding and reproduction. The same return trip brings in either 2.19 or 1.17 food. Each step costs two. Longer lives give a parent more chances to pass on its angle.](results/guide/inheritance.png)](https://26medias.github.io/artificial-life/lineage.html)
+
+[**Try moving the food →**](https://26medias.github.io/artificial-life/lineage.html) Then [watch 24 generations](https://26medias.github.io/artificial-life/lineage.html#families). Each group starts with 16 straight bodies out of 64. In the first group, that grows to 54 on the fast shore and falls to zero on the slow one.
+
+Is that typical? With [six other trained brains](research/angles.md), straight bodies accounted for **39%** of descendants with fast regrowth and **3.4%** with slow regrowth. We designed the way parents are chosen. The only inherited trait here is the angle between the arms.
 
 ## What surprised us?
 

@@ -33,7 +33,7 @@ const BloomWorld = (() => {
       alive: true,
       stock: Array(64).fill(5),
       feedback: [0, 0],
-      state: brain.initial(),
+      state: brain ? brain.initial() : null,
       t: 0,
     };
   }
@@ -56,18 +56,26 @@ const BloomWorld = (() => {
       feedback: s.feedback.slice(),
     };
   }
-  function step(
+  function step(world, brain, s, options = {}) {
+    if (!s.alive || s.t >= world.steps)
+      throw new RangeError("This life has ended");
+    const obs = observe(world, s);
+    const decision = brain.step(s.state, obs, world.draws[s.t], {
+      recall: options.recall ?? true,
+    });
+    return { ...resolve(world, s, decision, options), sites: obs.sites };
+  }
+  // Shared physical transition for live decisions and archived commands.
+  function resolve(
     world,
-    brain,
     s,
-    { walk = false, recall = true, growth = 0.25 } = {},
+    decision,
+    { walk = false, recall = true, growth = 0.25, drift = false } = {},
   ) {
     if (!s.alive || s.t >= world.steps)
       throw new RangeError("This life has ended");
     if (!Number.isFinite(growth) || growth < 0 || growth > 1)
       throw new RangeError("Supply a fraction from zero to one");
-    const obs = observe(world, s);
-    const decision = brain.step(s.state, obs, world.draws[s.t], { recall });
     const { action } = decision;
     if (
       !Number.isInteger(action) ||
@@ -82,10 +90,13 @@ const BloomWorld = (() => {
     const safe = world.harmless[cell],
       damage = received * (1 - safe);
     const feedback = received ? [safe, 1 - safe] : [0, 0];
-    const stock = s.stock.map((value, i) => {
+    const replenished = s.stock.map((value, i) => {
       const left = action && cell === i ? 0 : value;
       return f(left + f(growth * f(5 - left)));
     });
+    const stock = drift
+      ? replenished.slice(-8).concat(replenished.slice(0, -8))
+      : replenished;
     const after = [
       clamp(f(f(s.stores[0] + received) - 2)),
       clamp(f(f(s.stores[1] + 1) - damage)),
@@ -103,7 +114,6 @@ const BloomWorld = (() => {
     };
     return {
       ...decision,
-      sites: obs.sites,
       contact,
       received,
       damage,
@@ -115,6 +125,7 @@ const BloomWorld = (() => {
       walk,
       canRecall: recall,
       growth,
+      drift,
     };
   }
   function run(world, brain, options = {}) {
@@ -137,13 +148,14 @@ const BloomWorld = (() => {
   function branch(world, brain, rows, t) {
     if (!Number.isInteger(t) || !rows[t])
       throw new RangeError("Choose a decision in this life");
-    const { walk, canRecall, growth, before } = rows[t];
+    const { walk, canRecall, growth, drift, before } = rows[t];
     const path = rows.slice(0, t);
     let s = before;
     while (s.alive && s.t < world.steps) {
       const row = step(world, brain, s, {
         walk,
         growth,
+        drift,
         recall: s.t === t ? !canRecall : canRecall,
       });
       path.push(row);
@@ -151,6 +163,17 @@ const BloomWorld = (() => {
     }
     return path;
   }
-  return { load, start, observe, tips, address, step, run, branch, array };
+  return {
+    load,
+    start,
+    observe,
+    tips,
+    address,
+    step,
+    run,
+    branch,
+    array,
+    resolve,
+  };
 })();
 if (typeof module !== "undefined") module.exports = BloomWorld;

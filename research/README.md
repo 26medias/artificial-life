@@ -27,6 +27,7 @@ You can [try removing a bite memory yourself](../POND.md). The opening pond is a
 | Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
 | Inheritance | [What can a newborn avoid before its first injury?](disposition.md) | Compare copies with different inherited connections and no personal memories. |
+| Evolution | [Can a useful arm shape disappear?](angles.md) | [Let every parent have an equal chance.](https://26medias.github.io/artificial-life/lineage.html?setting=neutral#families) How much can a family grow through luck? |
 | Navigation | [Does another meal mean an animal remembered a place?](tiles.md) | [Move the point of arrival.](sites.md) Can it change course when it needs a different food? |
 
 ## How to read the notebook
@@ -755,6 +756,6 @@ A four-arm feeder with two ways to use each arm has almost the same initial chan
 
 ## 116 · Can a useful body shape become a trap for its descendants?
 
-Two arms pointing in opposite directions let a creature walk straight back to its previous meal. Will that body shape become rarer over generations when the meal grows back slowly?
+Opposite arms let a creature move back and forth between two meals. If the food grows back too slowly, the same trip can leave it starving. We gave longer-lived animals more chances to pass on their arm angle. After 24 generations, straight bodies made up 39.0% of descendants with fast regrowth and 3.4% with slow regrowth. Carry the food across the ground and that share rose to 34.7%, even though the food still grew back slowly.
 
-[Experiment design](angles-design.md)
+[Study](angles.md) · [Design](angles-design.md) · [Follow the families](https://26medias.github.io/artificial-life/lineage.html#families) · [Measurements](../results/angles/)

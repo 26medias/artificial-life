@@ -21,6 +21,7 @@
     <script src="colony-family.js"></script>
     <script src="feeding-brain.js"></script>
     <script src="bloom-world.js"></script>
+    <script src="angles-world.js"></script>
     <script src="feeder-art.js"></script>
     <style>
       * {
@@ -423,6 +424,29 @@
       #bodies .panel strong {
         color: #165648;
       }
+      #inheritance {
+        height: 598px;
+        background: #faf8f1;
+      }
+      #inheritance .node { font-size: 18.5px; gap: 7px; padding: 11px 17px; }
+      #inheritance .top { top: 26px; height: 137px; }
+      #inheritance .bottom { top: 444px; height: 126px; }
+      #inheritance .crop {
+        position: absolute;
+        width: 409px;
+        height: 204px;
+        top: 199px;
+        color:#fffefa;
+        border-radius:20px;
+        background: radial-gradient(ellipse at 30% 60%, #165b66, #0c3542);
+        padding: 15px 20px 12px;
+      }
+      #inheritance .crop h2 {font-size:25px;}
+      #inheritance .crop canvas {position:absolute;top:44px;left:14px;width:197px;height:106px}
+      #inheritance .crop .math {margin: 21px 0 0 210px; color: #e2f7ee; font-size:20px}
+      #inheritance .crop strong {color:#ffde8a;font-size:23px; display:block; font-weight:740}
+      #inheritance .crop .total {display:block;position:absolute;bottom:15px;font-weight:630; color:#adf6db}
+      #inheritance .crop + .crop .total {color:#ffcaa9}
     </style>
   </head>
   <body>
@@ -795,7 +819,75 @@
         </p>
       </div>
     </main>
+    <main id="inheritance">
+      <svg width="960" height="598" aria-hidden="true">
+        <path d="M346 95H389 M636 95H676 M811 169V181H293V193 M744 181V193"/>
+        <path d="M380 86L389 95L380 104 M667 86L676 95L667 104 M284 184L293 193L302 184 M735 184L744 193L753 184"/>
+        <path d="M293 410V424H744V410 M744 424V438 M526 507H469 M81 507H52Q28 507 28 483V119Q28 95 52 95H80"/>
+        <path d="M735 429L744 438L753 429 M478 498L469 507L478 516 M71 86L80 95L71 104"/>
+      </svg>
+      <div class="node top" style="left:87px;width:253px">
+        <h2>Inherited body</h2>
+        <p>The angle between two arms sets which patches they can touch.</p>
+      </div>
+      <div class="node mint top" style="left:395px;width:235px">
+        <h2>Trained brain</h2>
+        <p>Feels the surface. Remembers past bites. Can’t sense food left.</p>
+      </div>
+      <div class="node gold top" style="left:682px;width:250px">
+        <h2>Return trip</h2>
+        <p>With opposite arms, alternating bites pull the body back and forth.</p>
+      </div>
+      <div class="crop" style="left:87px">
+        <h2>Third bite · Fast regrowth</h2>
+        <canvas id="fastBite" width="394" height="212"></canvas>
+        <div class="math"><strong></strong>2 energy spent</div>
+        <p class="total"></p>
+      </div>
+      <div class="crop" style="left:523px">
+        <h2>Third bite · Slow regrowth</h2>
+        <canvas id="slowBite" width="394" height="212"></canvas>
+        <div class="math"><strong></strong>2 energy spent</div>
+        <p class="total"></p>
+      </div>
+      <div class="node bottom" style="left:87px;width:376px">
+        <h2>New generation</h2>
+        <p>Copy the parent’s arm angle. Give each child a 4% chance of a different angle. Start with an empty memory.</p>
+      </div>
+      <div class="node bottom mauve" style="left:532px;width:400px">
+        <h2>Choose parents by lifetime</h2>
+        <p>Each animal lives on its own shore. Twice as many steps alive give it twice the chance to be picked as a parent.</p>
+      </div>
+    </main>
     <script>
+      async function drawInheritance(){
+        const get = async name => (await fetch(name)).json();
+        const brain=FeedingBrain.compile(await get("feeding-brain.json"));
+        const data=await get("ancestry/shores.json");
+        const fast=AngleWorld.live(data,brain,"quarter").rows;
+        const slow=AngleWorld.live(data,brain,"eighth").rows;
+        if(fast.length!==48 || !fast.at(-1).alive || slow.length!==13 || slow.at(-1).after[0] ||
+           !slow.every((r,i)=>r.action===fast[i].action && r.action===2-i%2 && r.damage===0 && !fast[i].damage)){
+          throw Error("The paired lives have changed");
+        }
+        for (const [id,rows] of [["fastBite",fast],["slowBite",slow]]){
+          const c=pen(id),r=rows[2], panel=document.getElementById(id).parentNode;
+          // Both plots use the same axis for ease of comparison. Actual
+          // openings, meals, energy, and the event that ends each run.
+          draw(c,99,54,0.69,ctx=>FeederArt.body(ctx,{
+            opening:r.action,food:r.food,energy:r.before.stores[0],compact:true,
+            arms:[{angle:0,radius:83,size:.9,label:"A"},{angle:Math.PI,radius:83,size:.9,label:"E"}]
+          }));
+          c.strokeStyle="#bfe7de";c.lineWidth=1.9;c.lineCap="round";c.lineJoin="round";
+          c.beginPath();
+          c.moveTo(61,20);c.quadraticCurveTo(99,1,138,20);c.lineTo(131,9);
+          c.moveTo(138,20);c.lineTo(125,21);
+          c.moveTo(138,86);c.quadraticCurveTo(99,105,61,86);c.lineTo(67,97);
+          c.moveTo(61,86);c.lineTo(74,85);c.stroke();
+          panel.querySelector("strong").textContent=r.received.toFixed(2)+" food";
+          panel.querySelector(".total").textContent=rows.at(-1).alive?"Lives through all "+rows.length+" steps.":"Eats every step. Starves on step "+rows.length+".";
+        }
+      }
       async function drawBodies() {
         await document.fonts.ready;
         const request = (path) => fetch(path).then((r) => r.json());

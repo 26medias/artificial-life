@@ -45,6 +45,50 @@
 .purpose > div {
   max-width: 56ch;
 }
+.lineage-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 43%) 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 50px);
+  border-block: 1px solid var(--rule);
+  padding: 26px 0;
+  margin: -16px 0 41px;
+}
+.lineage-feature canvas {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  aspect-ratio: 480/199;
+  background: radial-gradient(ellipse, #15575b, #0c3540);
+}
+.lineage-feature h3 {
+  font: 550 clamp(24px, 2.6vw, 33px)/1.13 var(--serif);
+  letter-spacing: -.033em;
+}
+.lineage-feature p {
+  margin: 10px 0 13px;
+  color: #374e44;
+  max-width: 55ch;
+  text-wrap: pretty;
+  line-height: 1.48;
+}
+.lineage-feature .choices {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+}
+.lineage-feature .choices a {
+  color: var(--teal);
+  font-weight: 660;
+}
+@media (max-width:760px) {
+  .lineage-feature {
+    grid-template-columns:1fr;
+    gap:16px;
+    padding:22px 0;
+    margin:0 0 30px;
+  }
+}
 .stories h2,
 .intro h2,
 #study-label {
