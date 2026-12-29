@@ -18,7 +18,14 @@ class Download(TestCase):
         with ZipFile(OUT) as kit:
             names = kit.namelist()
             self.assertEqual(len(names), len(set(names)))
-            self.assertEqual(sum(x.startswith("docs/brains/") for x in names), 8)
+            nets = {
+                Path(x).name for x in names if Path(x).parent == Path("docs/brains")
+            }
+            self.assertEqual(len(nets), 8)
+            self.assertEqual(
+                {Path(x).name for x in names if x.startswith("docs/brains/swimming/")},
+                nets,
+            )
             for name in (
                 "README.md",
                 "VIVARIUM.md",
@@ -67,6 +74,7 @@ class Download(TestCase):
                 ("visitor", "Injury same miss"),
                 ("decision", "66.12%"),
                 ("pond", "forget: 'bite'"),
+                ("swimming", "13 stages of training"),
                 ("firefly", '"policy":197011'),
                 ("bloom", "Rooted, hide at 5"),
                 ("body-plan", "Rooted Nori"),

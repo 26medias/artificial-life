@@ -554,6 +554,21 @@
       #engine .bottom {grid-column:1/-1;padding:13px 19px;background:#e5eddf;font-size:19px;
         display:flex;justify-content:space-between;border-radius:15px;line-height:1.37;}
       #engine .bottom b {font-weight:715;}
+      #swim {height:690px;}
+      #swim .graph {width:438px;height:300px;top:50px;padding:16px 22px;}
+      #swim .node h2 {font-size:27px;}
+      #swim .graph p {line-height:1.27;}
+      #swim .graph div {display:flex;justify-content:space-between;align-items:center;
+        font-size:19px;font-weight:660;margin-top:11px;}
+      #swim .graph b {font-weight:750;font-variant-numeric:tabular-nums;}
+      #swim #sw-loss {color:#9d4a22;}
+      #swim #sw-steps {color:#13735d;}
+      #swim .graph canvas {width:390px;height:132.5px;}
+      #swim .bridge {top:384px;width:912px;left:24px;height:91px;display:flex;
+        padding:0 20px;flex-direction:row;align-items:center;justify-content:space-between;}
+      #swim .bridge p {width:346px;line-height:1.22;}
+      #swim .bridge strong {font:600 19px monospace;background:#fffce7;color:#0a443a;
+        border-radius:10px;padding:12px 17px;}
     </style>
   </head>
   <body>
@@ -1122,6 +1137,81 @@
             color:i?"blue":"gold",companion:copies[1-i].trip,small:true});
           el.querySelector(".end").textContent=trip.arrived?"Ate on step "+trip.arrived:"No meal in "+trip.rows.length+" steps";
         });
+      }
+    </script>
+    <main id="swim">
+      <p class="cap" style="top:21px;left:30px">Python · training across many lives</p>
+      <div class="node graph" style="left:24px">
+        <h2>1. Train an eye</h2>
+        <p>Read four frames. Predict a touch in the next five steps and reconstruct the view.</p>
+        <div>Error predicting contact <b id="sw-loss"></b></div>
+        <canvas id="sw-eye" width="780" height="265"></canvas>
+      </div>
+      <div class="node graph" style="right:24px">
+        <h2>2. Train a swimmer</h2>
+        <p>Keep the eye fixed. Reward survival while adjusting steering and internal signals.</p>
+        <div>Mean steps alive <b id="sw-steps"></b></div>
+        <canvas id="sw-rl" width="780" height="265"></canvas>
+      </div>
+      <div class="node mint bridge">
+        <h2>3. Save one network</h2>
+        <p>Keep the trained weights for<br>vision, regulation and steering.</p>
+        <strong>197011.json</strong>
+      </div>
+      <p class="cap" style="top:495px;left:30px">Browser · one lifetime</p>
+      <div class="node gold" style="left:24px;top:530px;width:400px;height:136px">
+        <h2>4. A fresh start</h2>
+        <p>Load the shared brain.<br>Give Pip a body and<br>an empty memory.</p>
+        <canvas class="drawn" id="sw-pip" width="308" height="244"
+          style="width:154px;height:122px;right:0;top:6px"></canvas>
+      </div>
+      <div class="node mauve" style="right:24px;top:530px;width:467px;height:136px">
+        <h2>5. A private experience</h2>
+        <p>Pip remembers what the biter<br>looked like and how it hurt.<br>The weights stay fixed.</p>
+        <canvas class="drawn" id="sw-bite" width="254" height="270"
+          style="width:127px;height:135px;right:25px;top:0"></canvas>
+      </div>
+      <svg viewBox="0 0 960 690" marker-end="url(#head)">
+        <path d="M462 195H493" />
+        <path d="M717 350V379" />
+        <path d="M365 475V524" />
+        <path d="M424 598H464" />
+      </svg>
+    </main>
+    <script>
+      async function drawTraining(){
+        const {training:t}=await (await fetch("brains/swimming/197011.json")).json();
+        if (t.frames!==4 || t.horizon!==5 || t.steps!==64 || t.interval!==25)
+          throw Error("The training setup has changed");
+        function chart(id, values, report, ceiling, color, decimals, label){
+          const c=pen(id), t=16, b=99, left=39, right=380;
+          const y=n=>b-(b-t)*n/ceiling;
+          const x=i=>left+(right-left)*i/(values.length-1);
+          document.getElementById(label).textContent=
+            values[0].toFixed(decimals)+" → "+values.at(-1).toFixed(decimals);
+          c.font="520 17px 'DM Sans', sans-serif";
+          c.textAlign="right";c.fillStyle="#425f53";c.lineWidth=1.2;
+          for(const v of [0, ceiling/2, ceiling]){
+            c.strokeStyle=v?"#c9ddd3":"#95ab9b";
+            c.beginPath();c.moveTo(left,y(v));c.lineTo(right,y(v));c.stroke();
+            c.fillText(v.toString(),left-9,y(v)+5);
+          }
+          c.textAlign="left";c.fillText(report,left,124);
+          c.textAlign="center";c.fillText("Training updates",(left+right)/2,124);
+          c.textAlign="right";c.fillText((report*values.length).toLocaleString("en-US"),right+5,124);
+          c.beginPath(); c.moveTo(left,b);
+          values.forEach((v,i)=>c.lineTo(x(i),y(v)));
+          c.lineTo(right,b);c.closePath();c.fillStyle=color+"16";c.fill();
+          c.beginPath();values.forEach((v,i)=>c.lineTo(x(i),y(v)));
+          c.strokeStyle=color;c.lineJoin="round";c.lineWidth=3.5;c.stroke();
+          for(const i of [0,values.length-1]){
+            c.beginPath();c.arc(x(i),y(values[i]),5.5,0,Math.PI*2);c.fillStyle=color;c.fill();
+          }
+        }
+        chart("sw-eye",t.contactLoss,50,.8,"#9d4a22",2,"sw-loss");
+        chart("sw-rl",t.alive,t.interval,t.steps,"#13735d",1,"sw-steps");
+        draw(pen("sw-pip"),73,63,1.19,c=>A.swimmer(c,1,-.28,1.4,-1.2,.83));
+        draw(pen("sw-bite"),65,66,1.08,c=>A.biter(c,3.46,5));
       }
     </script>
     <main id="engine">

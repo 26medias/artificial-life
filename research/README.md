@@ -23,6 +23,7 @@ You can [try removing a bite memory yourself](../POND.md). The opening pond is a
 | If you’re curious about… | Start here | Then try to rule out an easier explanation |
 | --- | --- | --- |
 | Bodies | [Give a stationary animal a way to walk.](https://26medias.github.io/artificial-life/bloom.html) Why does it stop starving? | [Change how fast food grows back.](depletion.md) Can an animal starve while eating? |
+| Training | [When did Pip learn to swim?](https://26medias.github.io/artificial-life/brain.html#training) | [Give an early brain exactly the same warning.](swimming.md) Could it escape without it? |
 | Growing up | [Can an animal learn how to steer its own body?](motor-learning.md) | Reverse the controls. Does remembering the old way make things worse? |
 | Flocking | [Can a group learn to move together?](pressures.md) | [Let families compete.](turnover.md) Do the ones that survive longest still flock? |
 | Senses | [Can something seen in daylight help in darkness?](rewiring.md) | [Change the crowd.](arbitration.md) When does smell become misleading? |
@@ -773,3 +774,9 @@ Bean smells a berry through wood. To eat, the beetle has to turn away from the s
 How many failed walks does it take to stop following a familiar path? Hazel needs one. Give the brain a false report of dinner and it takes another. Across 24 new pairs, beetles that experienced occasional changes in training found 62% of meals on the three retries after a route swap, compared with 33% for those trained on steady ground. Leave the logs alone and the advantage reverses. Five apparent winners got the very same meals with their memory erased.
 
 [Study](return-trips.md) · [Design](return-trips-design.md) · [Try again](https://26medias.github.io/artificial-life/again.html) · [Measurements](../results/return-trips/)
+
+## 119 · Does longer training make a bite warning more useful?
+
+Halfway through training, all 1,792 swimmers in a controlled test escaped a returning predator. So did every copy that had forgotten the bite. By the end, removing the warning cost 497 escapes. Of seven brains that scored better after more training, two depended more on the warning, three depended less and two showed no change.
+
+[Study](swimming.md) · [Design](swimming-design.md) · [Rewind training](https://26medias.github.io/artificial-life/brain.html#training) · [Measurements](../results/swimming/)

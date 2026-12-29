@@ -92,6 +92,7 @@ def main():
         page.evaluate("drawDetour")
         page.evaluate("drawHazel")
         page.evaluate("drawEngine")
+        page.evaluate("drawTraining")
         for name in (
             "organism",
             "brain",
@@ -103,6 +104,7 @@ def main():
             "forest",
             "hazel",
             "engine",
+            "swim",
         ):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
         page.locator("#poster").screenshot(path=args.out / "forest.jpg", quality=91)

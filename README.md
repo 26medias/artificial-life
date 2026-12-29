@@ -36,7 +36,7 @@ That ability to **change one cause and replay the consequences** makes this usef
 
 [**Explore the diagram →**](https://26medias.github.io/artificial-life/anatomy.html) Pick a beetle, a feeder or a hopper. A beetle can steer. A rooted feeder can open one of its mouths. The hopper chooses between five places. All three run through the same cycle.
 
-[A complete turn](#how-does-a-beetle-choose-a-direction) · [Two kinds of memory](#can-one-miss-change-the-next-trip) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
+[A complete turn](#how-does-a-beetle-choose-a-direction) · [Two kinds of memory](#can-one-miss-change-the-next-trip) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Training](#how-did-pip-learn-to-swim) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
 
 [![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)](https://26medias.github.io/artificial-life/anatomy.html)
 
@@ -123,6 +123,29 @@ The internal signals work a little like hormones. A small neural network adjusts
 | **Children inherit** | Traits such as swimming speed and turning ability, with small variations. A baby has to learn its own lessons about the biter. |
 
 Some [other creatures](research/motor-learning.md) also update the connections in their brains as they live. Each study spells out which parts can change.
+
+### How did Pip learn to swim?
+
+[**Rewind training →**](https://26medias.github.io/artificial-life/brain.html#training) Two swimmers feel a bite. We erase the warning from one. With the first brain both get caught. Choose **Halfway**. Now both escape. Choose **Near the end**. This time only the one with the warning gets away.
+
+[![Pip’s two training stages. A visual network learns to reconstruct a scene and predict touch. With that eye fixed, a second network learns to regulate internal signals and steer. Python exports a network file. At birth each swimmer gets its own empty memory. A bite changes that memory during life.](results/guide/swim.png)](https://26medias.github.io/artificial-life/brain.html#training)
+
+The two curves come from Pip’s actual training run. On the left, the eye gets better at predicting a touch from four pictures. On the right, swimmers live longer in a world of moving food. Some meals also hurt them. The [browser](docs/creature-brain.js) loads the trained connections from [one file](docs/brains/197011.json). Each new life starts with a fresh set of internal signals and memories.
+
+<details>
+<summary>Follow the training through Python and JavaScript</summary>
+
+| Stage | What changes? | Where to look |
+| --- | --- | --- |
+| 1. Learn to see | Across 256,000 short scenes, an encoder turns the readings into a compact description. A decoder tries to recreate them. A second output predicts future contact. | [Eye training](alife/experiments/looming.py) · [Try the eye](https://26medias.github.io/artificial-life/vision.html) |
+| 2. Learn to move | We freeze the eye. Each update uses 128 new lives of up to 64 steps. Reinforcement learning favors survival. A small extra reward encourages trying different moves. | [Brain](alife/neural/risk.py) · [Training loop](alife/learning/risk.py) |
+| 3. Save a brain | Keep the parts used to make decisions. Leave the image decoder and the training score estimator behind. | [Exporter](tools/export_creatures.py) · [Recover all 13 stages](tools/swim_checkpoints.py) |
+| 4. Start a life | Use the same weights for many swimmers. Give each its own history, body, memory and internal signals. | [JavaScript host](docs/pond-world.js) · [Build your own](HOSTING.md) |
+| 5. Change an experience | Copy the world at the return. Erase one stored touch. Let each swimmer use its next view to decide again. | [Replay](docs/pond-decision.js) · [Run without graphics](examples/swimming.cjs) |
+
+The first plot shows the prediction error averaged over groups of 50 updates. A lower number means better predictions. The second shows mean steps alive in groups of 25 updates. Those are training scores. In the [separate test](research/swimming.md), the biter can hurt without feeding, and the swimmer has to turn its body before it can swim away.
+
+</details>
 
 ## What does a baby inherit?
 

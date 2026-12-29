@@ -32,6 +32,18 @@ This comparison changes one decision on Pip’s original path. Both calculations
 
 [Change the timing across the chase](https://26medias.github.io/artificial-life/brain.html). Now each decision affects the swimmer’s next view. A copy that can use the warning only while the biter aims gets bitten on move 27. Restore the warning when the biter charges instead, and this particular swimmer escapes. In [256 new ponds](research/timing.md), we hid the warning for one second at a time. Across seven other trained brains, 50.8% escaped on average when the interruption came during aiming and 34.2% when it came as the charge began. One of those brains never escaped under any of the six settings.
 
+## How did Pip learn to swim?
+
+[Try First swim, Halfway and Near the end](https://26medias.github.io/artificial-life/brain.html#training). First swim loads the eye after its own training but before the rest of the network has learned to move. Halfway uses the connections after 600 updates. Near the end uses the ones after 1,100. In each case the research code saved a complete working network.
+
+![Two stages of training produce a small shared network. Each new individual gets its own body and fresh private memories.](results/guide/swim.png)
+
+The falling line on the left means the eye got better at predicting touch. The rising line on the right means the swimmers survived longer in training. These plots show Pip’s run. We also tested [seven other brains](research/swimming.md). The number of encounters in which a bite memory saved the animal could fall even as training survival improved.
+
+The replay starts in a quiet pool. We hold a swimmer still, give it a view of a biter and the sensation of an injury, then let the biter come back. Two copies get to swim. Only one retains the record of the bite. A push of 1.00 away means the request points directly away at full strength. A push of zero can still send the body sideways. Notice the delay between requesting a turn and swimming along the new path.
+
+Use **Training updates** to visit every saved version. Choose **Brain** to change the whole training run. Change the pond number to give the biter a new appearance and approach. Link to this test opens the selected brain, stage and pond. This exercise isolates a single encounter. See [the opening pond](#watch-the-first-20-seconds) to let the first experience unfold while the swimmer is free to move.
+
 ## Things you can change
 
 | Try this | Watch for |

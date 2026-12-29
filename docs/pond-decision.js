@@ -59,7 +59,7 @@ const PondDecision = (() => {
       fruit: s.fruit.map(({ x, y, r }) => ({ x, y, r })),
     };
   }
-  function run(before, brain, mode, { details = false } = {}) {
+  function run(before, brain, mode, { details = false, snapshot = null } = {}) {
     if (!before || before.bodies.length !== 1 || before.policy !== brain.seed)
       throw Error("Choose an opening with one swimmer and the correct brain.");
     if (!Object.hasOwn(modes, mode) && mode !== "delete")
@@ -74,6 +74,7 @@ const PondDecision = (() => {
       first = null,
       calls = 0;
     const frames = [];
+    const samples = snapshot ? [snapshot(s, null)] : null;
     // Keep the very same step implementation. Only lookup of the entry
     // selected above can be interrupted. Stop at the first bite or miss.
     const probe = {
@@ -105,13 +106,16 @@ const PondDecision = (() => {
       else W.advance(s, probe);
       if (calls !== n) throw Error("Expected exactly one decision per step.");
       if (details) frames.at(-1).after = pose(s);
+      if (snapshot) samples.push(snapshot(s, samples.at(-1)));
       const event = s.events.find(
         (e) => e.item === id && (e.type === "bite" || e.type === "miss"),
       );
       if (event) {
-        if (event.tick !== start + n - 1 || event.body !== swimmer.id)
+        if (event.tick !== before.tick + n - 1 || event.body !== swimmer.id)
           throw Error("Encounter resolved for a different swimmer or step.");
-        return { outcome: event.type, step: n, first, frames };
+        const row = { outcome: event.type, step: n, first, frames };
+        if (snapshot) row.samples = samples;
+        return row;
       }
     }
     throw Error("The second encounter did not resolve.");

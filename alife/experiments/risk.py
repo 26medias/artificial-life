@@ -93,7 +93,13 @@ def train(
     device="cpu",
     graph=False,
     verbose=False,
+    checkpoint=None,
 ):
+    """Optionally observe the network before training and after each report.
+
+    The hook receives a batch count and the live module. Copy any values
+    needed later without changing the module or its random streams.
+    """
     model = create(seed, mode, root=root, cfg=cfg).to(device)
     layout = Layout(fit.worlds, 1, torch.device(device))
     if graph and layout.device.type != "cuda":
@@ -104,7 +110,12 @@ def train(
     trainer = Trainer(model, fit, course, graph=graph)
     start = monotonic()
 
+    if checkpoint is not None:
+        checkpoint(0, model)
+
     def report(point):
+        if checkpoint is not None:
+            checkpoint(point["batch"], model)
         if verbose:
             print(
                 seed,

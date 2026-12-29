@@ -13,12 +13,12 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107, 105, 106, 112, 113, 114),
+        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107, 105, 106, 112, 113, 114, 119),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
         "Learning to move",
-        (26, 27, 28, 29, 34, 35, 118),
+        (26, 27, 28, 29, 34, 35, 118, 119),
         "Follow an unfamiliar motor through a reversal, then ask whether a body can learn when to forget and which action to reinforce.",
     ),
     "flocking": (
@@ -79,6 +79,7 @@ TOPICS = {
         113,
         114,
         118,
+        119,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79, 89),
     "Movement and survival": (
@@ -269,6 +270,8 @@ def render(root=ROOT):
             links["Move the logs →"] = "detour.html"
         if n == 118:
             links["Give Hazel another try →"] = "again.html"
+        if n == 119:
+            links["Rewind training →"] = "brain.html#training"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():

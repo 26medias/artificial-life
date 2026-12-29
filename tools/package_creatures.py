@@ -67,6 +67,11 @@ FILES = (
     "docs/brain.html",
     "docs/brain.css",
     "docs/brain.js",
+    "docs/swimming.js",
+    "docs/swimming-view.js",
+    "docs/swimming-results.json",
+    "results/guide/swim.png",
+    "examples/swimming.cjs",
     "docs/timing.json",
     "docs/firefly-world.js",
     "docs/firefly-view.js",
@@ -108,8 +113,9 @@ FILES = (
     "examples/lineage.cjs",
     "examples/family-tree.cjs",
     *(
-        f"docs/brains/{n}.json"
+        f"docs/brains/{folder}{n}.json"
         for n in (197011, 197017, 197029, 197037, 197049, 197061, 197071, 197079)
+        for folder in ("", "swimming/")
     ),
 )
 

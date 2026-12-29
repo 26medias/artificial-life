@@ -139,7 +139,10 @@
   <div id="credit-assignment"><dt>Credit assignment</dt><dd>Deciding which earlier choices deserve credit or blame for an outcome that arrives later.</dd></div>
   <div id="plasticity-or-lifetime-learning"><dt>Plasticity or lifetime learning</dt><dd>One individual changes as it gains experience. Some experiments store new events. Others change the individual’s own neural weights.</dd></div>
   <div id="exploration"><dt>Exploration</dt><dd>Trying something uncertain, such as a route the creature rarely takes. It can reveal new food but cost a meal in the meantime.</dd></div>
+  <div id="training-update"><dt>Training update</dt><dd>One change to a network after collecting experience. One update in [Pip’s training](research/swimming.md) used 128 short simulated lives.</dd></div>
+  <div id="first-push"><dt>First push</dt><dd>The part of the first movement request pointing directly toward or away from a returning biter. A value of zero could mean a sideways dodge, or no movement at all.</dd></div>
   <div id="learning-rate"><dt>Learning rate</dt><dd>How strongly a new experience changes a weight. A high rate can help after a sudden change and make learning too sensitive to one lucky meal.</dd></div>
+  <div id="prediction-loss"><dt>Prediction loss</dt><dd>A cost for an inaccurate forecast. Predicting a 99% chance of touch when nothing hits the body costs more than being unsure. The numbers in [Pip’s training graph](README.md#how-did-pip-learn-to-swim) are averages of those costs.</dd></div>
   <div id="loss-and-gradient"><dt>Loss and gradient</dt><dd>A loss measures the error a model is trained to reduce. A gradient describes how changing each weight a little would change the loss. A training algorithm uses it to adjust the network.</dd></div>
   <div id="log-loss"><dt>Log loss</dt><dd>A penalty for a probability forecast. A confident wrong prediction costs much more than a hesitant wrong one. Lower is better.</dd></div>
   <div id="softmax"><dt>Softmax</dt><dd>A way to turn scores into probabilities that add up to one. The highest-scoring action need not happen every time.</dd></div>

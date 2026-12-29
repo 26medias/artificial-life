@@ -808,6 +808,7 @@
     }
     const data = await (await fetch("brains/197011.json")).json();
     brain = CreatureBrain.compile(data, wasm);
+    SwimmingView.start(data, wasm);
     const before = D.opening(brain);
     clips = new Map();
     reference = D.run(before, brain, "full", { details: true });

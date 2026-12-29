@@ -19,6 +19,8 @@
     <script defer src="pond-decision.js"></script>
     <script defer src="pond-art.js"></script>
     <script defer src="encounter.js"></script>
+    <script defer src="swimming.js"></script>
+    <script defer src="swimming-view.js"></script>
     <script defer src="brain.js"></script>
   </head>
   <body>
@@ -33,6 +35,7 @@
           <a href="#measurements">Inside the brain</a>
           <a href="index.html#experiments">Experiments</a>
           <a href="glossary.html">Glossary</a>
+          <a href="#training" class="sw-top">Rewind training</a>
         </nav>
       </div>
     </header>
@@ -98,7 +101,10 @@
             <strong>one decision</strong> with or without the warning.
           </p>
         </div>
-        <a href="#watch">Watch the chase ↑</a>
+        <div class="learn-links">
+          <a href="#watch">Watch the chase ↑</a>
+          <a href="#training">Rewind training ↓</a>
+        </div>
       </div>
       <noscript
         >Enable JavaScript to run Pip’s brain. You can also
@@ -205,6 +211,173 @@
           >
         </p>
       </details>
+      <section id="training" aria-labelledby="sw-title">
+        <div class="sw-intro">
+          <p class="kicker">Rewind the training</p>
+          <h2 id="sw-title">When did the bite <em>start to matter?</em></h2>
+          <p>
+            We saved this brain 13 times as it learned to swim. At each stage
+            two fresh swimmers feel the same bite. We erase the record from one.
+            <strong>Can both still escape?</strong>
+          </p>
+        </div>
+        <div
+          class="sw-presets"
+          role="group"
+          aria-label="Choose a point in training"
+        >
+          <button type="button" data-stage="0">First swim</button>
+          <button type="button" data-stage="600">Halfway</button>
+          <button type="button" data-stage="1100">Near the end</button>
+          <button type="button" data-stage="1200">Final brain</button>
+        </div>
+        <div class="sw-screen">
+          <article>
+            <div class="sw-head">
+              <h3>Remembers</h3>
+              <b id="sw-out0"></b>
+            </div>
+            <canvas
+              id="sw-water0"
+              aria-label="The swimmer that keeps the bite memory"
+              role="img"
+            ></canvas>
+            <div class="sw-stroke">
+              <span>First push</span><b id="sw-motion0"></b>
+            </div>
+          </article>
+          <article>
+            <div class="sw-head">
+              <h3>Forgets</h3>
+              <b id="sw-out1"></b>
+            </div>
+            <canvas
+              id="sw-water1"
+              aria-label="The swimmer with one memory removed"
+              role="img"
+            ></canvas>
+            <div class="sw-stroke">
+              <span>First push</span><b id="sw-motion1"></b>
+            </div>
+          </article>
+        </div>
+        <div class="sw-replay">
+          <button type="button" id="sw-play" disabled>Play</button>
+          <input
+            type="range"
+            min="0"
+            max="39"
+            value="0"
+            id="sw-time"
+            aria-label="Replay the return, one decision at a time"
+          />
+          <label for="sw-time" id="sw-move">At the start</label>
+        </div>
+        <section id="sw-finding" aria-live="polite" aria-atomic="true">
+          <div>
+            <h3 id="sw-result">Loading the training run…</h3>
+            <p id="sw-why"></p>
+          </div>
+          <button type="button" id="sw-next" disabled>Try halfway →</button>
+        </section>
+        <div class="sw-panel">
+          <div class="sw-slider">
+            <div>
+              <label for="sw-stage">Training updates</label
+              ><b id="sw-count"></b>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="1200"
+              step="100"
+              value="0"
+              id="sw-stage"
+            />
+            <div class="sw-limits">
+              <span>0</span><span>600</span><span>1,200</span>
+            </div>
+            <p id="sw-life"></p>
+          </div>
+          <div class="sw-fields">
+            <label
+              >Brain<select id="sw-policy">
+                <option value="197011">Pip</option>
+                <option value="197017">A · 197017</option>
+                <option value="197029">B · 197029</option>
+                <option value="197037">C · 197037</option>
+                <option value="197049">D · 197049</option>
+                <option value="197061">E · 197061</option>
+                <option value="197071">F · 197071</option>
+                <option value="197079">G · 197079</option>
+              </select></label
+            >
+            <label
+              >Pond number<input
+                type="number"
+                min="0"
+                max="4294967295"
+                value="87"
+                id="sw-seed"
+                step="1"
+                required
+            /></label>
+            <button type="button" id="sw-other">Another pond</button>
+            <a id="sw-share" href="#training">Link to this test</a>
+          </div>
+        </div>
+        <div class="sw-facts">
+          <div>
+            <h3>What changed?</h3>
+            <p>
+              We trained the eye first. Even at zero updates the animal can see.
+              Every update gave 128 new swimmers a chance to survive among
+              moving food. Some meals also injured them. The steering and the
+              control of four internal signals changed with training.
+            </p>
+            <p>
+              Here the predator hurts without feeding. We hold both swimmers
+              still for the first bite. On its return they’re free to move.
+              <strong>First push</strong> measures how strongly the first
+              request points toward or away from the biter. One is a full push.
+              Zero could mean a sideways dodge. The body takes time to turn.
+            </p>
+          </div>
+          <div>
+            <h3>What about other ponds?</h3>
+            <p id="sw-scope">We repeated every stage in 256 ponds.</p>
+            <dl id="sw-totals">
+              <div>
+                <dt>Only the one that remembers escapes</dt>
+                <dd id="sw-only"></dd>
+              </div>
+              <div>
+                <dt>Only the one that forgets escapes</dt>
+                <dd id="sw-erased"></dd>
+              </div>
+              <div>
+                <dt>Both escape</dt>
+                <dd id="sw-both"></dd>
+              </div>
+              <div>
+                <dt>Both get bitten</dt>
+                <dd id="sw-none"></dd>
+              </div>
+            </dl>
+            <p>
+              <a
+                href="https://github.com/26medias/artificial-life/blob/main/research/swimming.md"
+                >See all seven follow-up runs ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/26medias/artificial-life#how-did-pip-learn-to-swim"
+                >Training diagram ↗</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
       <div id="more">
         <h2>How much was learned?</h2>
         <p>

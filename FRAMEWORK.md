@@ -10,7 +10,7 @@ This page is a reference. If you’re new, run the first example below and follo
 
 | I want to… | Start with |
 |---|---|
-| Build an organism | [First run](#run-a-first-experiment) · [Use my own simulator](#run-a-brain-in-another-simulator) · [Component boundaries](#what-belongs-where) · [Energy](#reference-energy-accounting) · [Bodily needs](#sense-two-competing-needs) |
+| Build an organism | [First run](#run-a-first-experiment) · [Use my own simulator](#run-a-brain-in-another-simulator) · [Component boundaries](#what-belongs-where) · [Training to deployment](#how-a-trained-brain-reaches-a-simulation) · [Energy](#reference-energy-accounting) · [Bodily needs](#sense-two-competing-needs) |
 | Change what it can sense | [Encoders and attention](#local-encoders-and-attention) · [Active sensing](#let-each-body-learn-which-sensory-comparisons-to-trust) · [Optical history](#transfer-a-temporal-eye-from-one-body-to-a-population) · [Smell](#put-sight-and-smell-into-a-shared-habitat) |
 | Change how it learns | [Recurrent state](#a-recurrent-brain-for-a-variable-number-of-sites) · [Lifetime learning](#learn-a-policy-inside-one-life) · [Routes](#learn-routes-from-sensory-changes) · [Regulation](#let-neural-signals-regulate-private-learning) · [Credit assignment](#regulate-which-private-weights-change) |
 | Change what it can do | [Movement](#competing-populations-and-private-movement) · [Contact](#put-independently-controlled-bodies-in-physical-contact) · [Steering options](#learn-when-to-use-an-inherited-motor) · [Sensitivity](#adapt-a-private-feedback-scale) |
@@ -52,6 +52,20 @@ print(step.state.groups["population"].size)
 Run a set of worlds together by increasing `worlds`. Set `engine.to("cuda")` **before** calling `start` for GPU execution. The runtime does not need a graphical display, browser or game loop.
 
 The four numbers in `[8, 16, 8, 1]` mean eight separate worlds, sixteen possible bodies per world, eight directions around each body and one food reading in each direction. To follow one creature, read the record at `[0, 0]` for the first world and first body. If it dies, a newborn can later take over that slot. Check `record.uid` before joining observations from different steps.
+
+## How a trained brain reaches a simulation
+
+Consider Pip, the swimmer in the [pond](POND.md). Three programs cooperate. Python fits the network, an exporter keeps the parts needed for decisions, and a small JavaScript host runs the network inside each animal. Other experiments can stay in Python for the entire life.
+
+![The optical encoder learns from four images, then stays fixed during survival training. The final model is exported. The host allocates new internal state for each life.](results/guide/swim.png)
+
+1. [Predict contact](alife/experiments/looming.py). At every decision, four panoramas of 64 directions with six light readings per direction pass through a circular convolutional network. Its 16 values per direction and five contact scores per direction carry forward. The image reconstruction and touch signature outputs helped train the eye. We leave them out of the browser.
+2. [Learn to survive](alife/learning/risk.py). The [controller](alife/neural/risk.py) combines those 21 visual features and three recalled contact measurements for each direction. A neural regulator uses attention to pool information from the view. It receives three successive frames of pooled features, contact feedback and internal needs, together with the previous four concentrations. Its outputs drive [separate equations for accumulation and decay](alife/neural/regulation.py). Steering also gets direct access to the local features. The controller learns how to use these paths.
+3. [Export a network](tools/export_creatures.py). Keep the trained encoder, contact predictor, attention, regulator and steering connections. Leave out the critic, which estimates the return during training. The host loads [197011.json](docs/brains/197011.json). It records checksums of the two training files that supplied these weights. The [saved stages](tools/swim_checkpoints.py) keep the same eye and substitute the changing parameters every 100 updates.
+4. [Run a body](docs/pond-world.js). Each tick, the host gathers light, records the previous contact, asks for a movement distribution and retains the new state. The training body sampled one of nine choices. The pond body blends those choices into a push and has a turning limit. The host resolves contact after movement. A new swimmer calls `initial()` even if it shares the compiled brain with its parent.
+5. [Intervene](docs/swimming.js). The host may copy the world before the predator returns, delete one learned association and continue both histories. [Try an early brain](https://26medias.github.io/artificial-life/brain.html?updates=600#training) and [a later one](https://26medias.github.io/artificial-life/brain.html?updates=1100#training). Each switch to a different training stage starts two fresh animals.
+
+The curves average contact loss in groups of 50 updates and survival in groups of 25. See [the result and training records](research/swimming.md) for the exact measurements, validation and the limitations of this transfer.
 
 ## Run a brain in another simulator
 

@@ -111,7 +111,10 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Credit assignment | Deciding which earlier choices deserve credit or blame for an outcome that arrives later. |
 | Plasticity or lifetime learning | One individual changes as it gains experience. Some experiments store new events. Others change the individual’s own neural weights. |
 | Exploration | Trying something uncertain, such as a route the creature rarely takes. It can reveal new food but cost a meal in the meantime. |
+| Training update | One change to a network after collecting experience. One update in [Pip’s training](research/swimming.md) used 128 short simulated lives. |
+| First push | The part of the first movement request pointing directly toward or away from a returning biter. A value of zero could mean a sideways dodge, or no movement at all. |
 | Learning rate | How strongly a new experience changes a weight. A high rate can help after a sudden change and make learning too sensitive to one lucky meal. |
+| Prediction loss | A cost for an inaccurate forecast. Predicting a 99% chance of touch when nothing hits the body costs more than being unsure. The numbers in [Pip’s training graph](README.md#how-did-pip-learn-to-swim) are averages of those costs. |
 | Loss and gradient | A loss measures the error a model is trained to reduce. A gradient describes how changing each weight a little would change the loss. A training algorithm uses it to adjust the network. |
 | Log loss | A penalty for a probability forecast. A confident wrong prediction costs much more than a hesitant wrong one. Lower is better. |
 | Softmax | A way to turn scores into probabilities that add up to one. The highest-scoring action need not happen every time. |

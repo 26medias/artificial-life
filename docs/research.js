@@ -14,13 +14,15 @@
   const endocrine = "8 12 20 23 28 29 34 35 47 53 55 64 77 78 79 80 88 89 92";
   const navigation = "21 94 95 96 97 98 99 100 102 104 108 109 110 111";
   const avoidance =
-    "9 10 13 20 25 46 53 55 57 59 77 88 89 101 103 105 107 112 113 114";
+    "9 10 13 20 25 46 53 55 57 59 77 88 89 101 103 105 107 112 113 114 119";
   const terms = {
     flocking,
     flock: flocking,
     fear: avoidance,
     avoidance,
-    predator: "6 18 25 42 65 70 72 74 75 82",
+    predator: "6 18 25 42 65 70 72 74 75 82 113 119",
+    checkpoint: "119",
+    "training stages": "119",
     schooling: flocking,
     navigation: navigation + " 117 118",
     route: navigation + " 117 118",
