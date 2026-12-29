@@ -84,6 +84,14 @@ When injury and nourishment come from the same meal, the right action depends on
 
 In [a follow-up](research/need.md), refusing a familiar meal could mean starving. With a full reserve history the difference in the willingness to risk injury between hungry and frail bodies was 66 percentage points. Changing only the last reading gave 12 points. Five controllers usually ate when refusing was lethal. Two almost always refused. Their total survival was similar.
 
+### When is a risky meal worth taking?
+
+After one injury, a [moving learner](research/risk.md) touched the same material on **83.73%** of approaches when facing starvation and **9.36%** when facing fatal injury. A harmless experience with the same appearance also left hungry bodies more likely to make contact. Subtracting that difference left 50.38 percentage points. Stopping the motor system from reading the contact record reduced this extra gap to 3.32 points.
+
+[Watch the two choices](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11) · [Move the controller into another environment](FRAMEWORK.md#move-a-trained-controller-into-an-unfamiliar-field)
+
+[Restoring the reserves](research/after-hunger.md) left a difference of 14.93 points in the willingness to take a familiar risky meal. Three identical sensory frames later the difference was only 1.21 points. By then, exchanging just four internal concentrations made each copy repeat the other's movements.
+
 ### Avoiding a second collision
 
 An approaching surface hurts the body once. When the same material returns, [a body with a four-image eye avoids 85.9% of direct impacts](research/escape.md). With a single image at a time it avoids 24.0%. Both can remember the past and neither receives the surface's speed or distance. Suppressing two private forms of associative memory erases avoidance. Silencing the hormone system after the injury leaves avoidance intact.

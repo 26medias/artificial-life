@@ -461,7 +461,7 @@ The inspector accepts optional record-specific reading instructions in `guide`, 
 
 ### Move a trained controller into an unfamiliar field
 
-The [relative importance of hunger and injury](research/risk-design.md) can depend on how food approaches a body. The training habitat regularly launches new surfaces. The [scattered field](research/scatter-design.md) contains a finite supply, with no aiming or replacement. Both accept the same trained network.
+The [relative importance of hunger and injury](research/risk.md) can depend on how food approaches a body. The training habitat regularly launches new surfaces. The [scattered field](research/scatter-design.md) contains a finite supply, with no aiming or replacement. Both accept the same trained network.
 
 ```python
 from pathlib import Path

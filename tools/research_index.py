@@ -13,7 +13,7 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55, 101, 103),
+        (9, 51, 53, 77, 57, 55, 101, 103, 88),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
@@ -33,7 +33,7 @@ PATHS = {
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80, 81, 83, 84, 85, 86, 87),
+        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89),
         "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
     "routes": (
@@ -74,8 +74,25 @@ TOPICS = {
         97,
         98,
     ),
-    "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79),
-    "Movement and survival": (6, 9, 13, 18, 25, 42, 43, 46, 48, 53, 57, 59, 66, 80, 99),
+    "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79, 89),
+    "Movement and survival": (
+        6,
+        9,
+        13,
+        18,
+        25,
+        42,
+        43,
+        46,
+        48,
+        53,
+        57,
+        59,
+        66,
+        80,
+        88,
+        99,
+    ),
     "Social behavior": (
         14,
         16,
@@ -146,6 +163,7 @@ REPLAYS = {
     70: "mixed-travel",
     77: "recall",
     80: "roaming",
+    88: "risk",
 }
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 HEADING = re.compile(r"^## (\d+) · (.+)$", re.M)

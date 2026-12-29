@@ -549,11 +549,15 @@ Giving offspring resources depleted both of the parent's stores. In all sixteen 
 
 ## 88 · Can an injury teach a moving body when to risk another one?
 
-[Experiment design](risk-design.md) · [Development check](risk-design.md#development-check-after-longer-training) · [Replay](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11)
+After an injury, a hungry body touched the returning material in 83.73% of tests. A vulnerable copy did so in 9.36%. Accounting for the bodies’ different responses to a harmless meal left a gap of 50.38 percentage points. Blocking steering access to the contact record reduced it to 3.32 points.
+
+[Study](risk.md) · [Design](risk-design.md) · [Watch the split](https://26medias.github.io/artificial-life/inspect.html?record=risk.json&tick=11) · [Measurements and fitted weights](../results/risk/)
 
 ## 89 · Does the body keep acting hungry after its reserves recover?
 
-[Experiment design](after-hunger-design.md)
+After recovery, a previously hungry body took a familiar risky meal 14.93 percentage points more often than a previously vulnerable copy. Three steps later the gap was 1.21 points. At that delay, exchanging just four internal concentrations exchanged the choices.
+
+[Study](after-hunger.md) · [Design](after-hunger-design.md) · [Measurements](../results/after-hunger/)
 
 ## 90 · Can a body find food when nothing aims at it?
 
@@ -638,3 +642,7 @@ When the incoming material and a neighboring body never appeared at the same bea
 ## 105 · Can a newborn respond to a danger that only its ancestors encountered?
 
 [Experiment design](disposition-design.md)
+
+## 106 · Does an inherited response help a family compete on familiar ground?
+
+[Experiment design](home-ground-design.md)
