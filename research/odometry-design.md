@@ -44,3 +44,14 @@ Every intact individual and every individual with direction erased encountered b
 Keep all methods unchanged. Use the eleven remaining fits 227102–227112, paired with encoders 207102–207112. Keep the development fit in the archive and out of the estimates. No fitting on test worlds or on volumes. The primary comparison remains intact minus erased directions in the disturbed plane on movements 385–768. Report all individual differences. Give individuals equal weight within each fit except for the conditional visit analyses. Give follow-up fits equal weight, using 32,768 paired whole-fit resamples with seed 827201 for descriptive pointwise 95% intervals. Every other contrast is exploratory, including whether silencing the concentrations helps or hurts on the volume.
 
 [Training](../alife/experiments/odometry.py) · [Transfer](../alife/experiments/evaluate_odometry.py) · [Pilot weights](../results/odometry/policies/227101.json.gz) · [Pilot trajectories](../results/odometry/evaluation/227101.json.gz)
+
+## Exploratory analysis after the first four follow-ups
+
+The first four follow-up fits had lower reserves than the development fit on the disturbed plane. In two of them reversing the direction inputs raised the lower store substantially in the volume. Before examining the other fits in this way, add an observer calculation. No changes to fitting, execution, original measurements or inclusion.
+
+Over moves 385–768, identify the nutrient with the **lower reserve before the command**. Use steps with unequal stores, a previous receipt of that nutrient and nonzero distances to both reference points below. Compare the intended movement before external disturbance with two unit vectors.
+
+- Aim back at the endpoint of the last movement that delivered this nutrient, using the accumulated physical displacements with no wrapping or measurement error.
+- Aim at the closest periodic copy of the actual source center from the current position.
+
+A cosine of one points straight toward the reference. Record the fraction of decisions eligible, both cosines, how often the references make an obtuse angle and the same alignment measures when the references disagree in this way. Compute them separately for the intact, erased, reversed and uniform conditions on both bodies and movement laws. Use equal weight per eligible command within a fit and equal weight per fit, with pointwise intervals as above and seed 827202. Report a missing estimate if a fit has no qualifying choices. These steps can differ between interventions. An alignment is a property of the path. It cannot establish that the policy knows the center, or that it could follow a route in unbounded space.
