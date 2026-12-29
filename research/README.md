@@ -720,3 +720,7 @@ A creature has eaten two different foods in two places. When we changed which fo
 ## 111 · Will a change of need redirect an unprompted trip?
 
 [Experiment design](diversion-design.md)
+
+## 112 · Would a parent's warning help a newborn?
+
+[Experiment design](warnings-design.md)
