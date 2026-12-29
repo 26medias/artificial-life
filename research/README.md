@@ -752,3 +752,9 @@ Imagine you are a light in a pond. You can feed a swimmer or sting it. When you 
 A four-arm feeder with two ways to use each arm has almost the same initial chance of eating as a feeder with eight arms. On ground where meals take time to regrow, the eight-arm animal lives 6.19 steps longer. When it can walk to each meal, the advantage falls to 0.97 steps.
 
 [Study](arms.md) · [Design](arms-design.md) · [Build a creature](https://26medias.github.io/artificial-life/build.html?arms=11111111) · [Measurements](../results/arms/)
+
+## 116 · Can a useful body shape become a trap for its descendants?
+
+Two arms pointing in opposite directions let a creature walk straight back to its previous meal. Will that body shape become rarer over generations when the meal grows back slowly?
+
+[Experiment design](angles-design.md)
