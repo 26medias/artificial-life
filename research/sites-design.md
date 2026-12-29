@@ -1,0 +1,37 @@
+# Can current need redirect a return to one of two specific places?
+
+In a [repeating world](tiles.md), an animal can obtain the same nutrient from many positions. In a [fixed world](homing-design.md), one position keeps supplying it. Removing all but one source changes the density of food, travel costs and what a contact can teach the agent. Here **all policies face the same test with no available food**. We score their paths against two places where they ate earlier. Both places are equally far from release.
+
+This is a behavioral test of the [existing movement policies](odometry.md). We supplied a movement integrator and event records. The question is whether a policy uses them to go to the former site of the nutrient it currently lacks. We already know that policies from fixed training perform better on fixed ground. We will test new paths with no training on the test and no choice of fits.
+
+## One guided route, four possible lives
+
+Use both the plane with four commands and the volume with six. A new organism has a randomly oriented orthogonal motor with command labels permuted. No coordinates, compass readings, landmarks, positions of targets or motor vectors enter observations. Previous executed command, noisy displacement in fixed sensory axes, local chemistry, two intake pulses and two reserves are observable. Use background chemistry with zero signal and Gaussian sensor noise of .035 in each of twelve channels. Displacement measurement error has standard deviation .02 per axis. The true step is .75, with motor components rounded to units of 1/65,536.
+
+1. Guide a new body through each command once in random order for calibration, then one step into the first supply. The only intakes in the test occur at the two guided arrivals. Each supplies one nutrient. Each movement consumes 1/16 of both stores. Newborns start full. The host executes the guided commands and the brain processes the resulting observations in sequence.
+2. Move from the first site to the second along a random shortest sequence of motor steps. Continue along another random shortest sequence to the point of release. The guided movements have no execution disturbance. Positions are given here relative to release, in units of the hidden motor's step. For the primary test place the sites two steps on either side of the origin along one axis. Also try opposite diagonal sites at ±(2,1) and sites around a right angle at (2,0) and (0,2). In 3D these paths lie in a randomly oriented plane. Movement after release can leave that plane.
+3. Repeat the route with the nutrients exchanged. For each assignment fork the life at release. Set reserves to 8/16 and 14/16, or 14/16 and 8/16, just before the first free decision. There is no change of position, sensory history, stored contacts or motor calibration when the need changes. A test of current need should distinguish remembering an older site from always retracing the most recent route.
+4. Give each copy six free decisions. Allow independent execution disturbances of up to 1/16 per component as on the original training ground. Use identical motor perturbations, sensor errors and action draws **by time** across all conditions, assignments and needs in that world. No nutrient can be consumed. Passing through a former site leaves no trace in the sensors or reserves. The evaluator tracks the first entry into either ball of radius .5 over continuous movements.
+
+A private state can retain previous motion, touch and physiological changes. During guidance a brain that models its commands must receive the executed one. Do not feed it the identity, relative direction or distance of a site. During the free test, the host can evaluate all possible motor choices using the physical state. The controller may use only its own inputs.
+
+## How to score a return
+
+Give +1 if the site of the currently scarcer nutrient is reached first. Give −1 if the other site is first. Give 0 for no arrival or an exact tie. Average over the two assignments and two needs in each situation, then all situations for the fit. Express differences in percentage points. Also record how often both copies differing in need reach their respective correct sites first, how often both reach their incorrect sites first and how often neither site is reached. Report results by chronological order of the desired site. A controller which always returns to the newest site should score exactly zero across the two needs. Report unsigned contact rates to distinguish that pattern from never reaching either site.
+
+Compare with three designed agents. One chooses uniformly from the supplied independent action draws. A second integrates measured motion and heads toward the most recent meal. A third maintains both records, chooses the scarcer nutrient and takes the command expected to put it nearest to the remembered position. The latter has the intended strategy programmed. None are upper bounds.
+
+For each trained policy test the following interventions separately.
+
+- Run intact.
+- Hide the two current reserves during the free test by holding the readings at .5. Each pair differing only in need must produce identical commands. This is a zero-score control.
+- Erase both projections onto the integrated displacements on release and thereafter. Keep lengths and other motion features available.
+- Exchange only the two displacement records on release, including the final guided movement. Then let them update normally.
+
+## Estimation and limits
+
+Use fit 227101 in development. Report it and exclude it from the estimate. Use all eleven remaining paired starts 227102–227112. Generate 512 new situations per fit and arrangement for each body. Use the fit seed plus 700,000 for the plane and plus 710,000 for the volume. Add 0 for the primary arrangement, 1,000 for diagonals and 2,000 for right angles. Keep the test generator and its command interface usable without the training code.
+
+The **primary comparison** is the score of the fixed-trained policy minus the repeated-trained policy on the plane, intact, in the first arrangement. Estimate the mean of eleven paired differences and pointwise descriptive 95% intervals using 32,768 resamples of entire starts with seed 867201. The hypothesis is positive. All other comparisons are secondary. In particular a large positive difference could arise from **going away from the appropriate site** after repeated training. Show both scores and their components.
+
+These are imposed routes with a sudden change in need. A good score would show flexible return under these conditions. It would not establish spontaneous discovery of a spatial representation or use of the same strategy on unconstrained foraging paths. A failure might also reflect poor transfer to guided motion or an unfamiliar chemical field. The prior [measurements of unforced routes](tiles.md) address a different part of the question.
