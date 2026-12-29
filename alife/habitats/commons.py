@@ -278,6 +278,19 @@ class Community(Habitat):
         """Actual contact effects. Sensors receive only physical measurements."""
         return state.fields["positive"]
 
+    def catalog(self, layout, rng):
+        """Draw the materials once, independently of placements and motion."""
+        cfg, w = self.cfg, layout.worlds
+        return {
+            "spectra": normalize(
+                rng.fork("spectra").normal(
+                    w, cfg.materials, cfg.channels, dtype=layout.dtype
+                )
+            ),
+            "effects": rng.fork("effects").uniform(w, cfg.materials).argsort(-1)
+            < cfg.materials // 2,
+        }
+
     def start(self, layouts, rng):
         if self.founders.keys() != layouts.keys():
             raise ValueError("Declare initial counts for each population")
@@ -298,15 +311,7 @@ class Community(Habitat):
                     "balance": current.full(cfg.life.founder_energy),
                 },
             )
-        catalog = {
-            "spectra": normalize(
-                rng.fork("spectra").normal(
-                    w, cfg.materials, cfg.channels, dtype=layout.dtype
-                )
-            ),
-            "effects": rng.fork("effects").uniform(w, cfg.materials).argsort(-1)
-            < cfg.materials // 2,
-        }
+        catalog = self.catalog(layout, rng)
         new = sample(cfg, catalog, rng.fork("sample"))
         position = torch.cat([p.placement["position"] for p in groups.values()], 1)
         alive = torch.cat([p.active for p in groups.values()], 1)

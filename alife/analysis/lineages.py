@@ -52,6 +52,46 @@ def compete(original, variant, *, founders, slots, reverse=False):
     return FounderGenome(Genome(**traits), initial)
 
 
+def compete_pairs(original, variant, *, slots, reverse=False):
+    """Seed a contest with one matched pair per sampled donor.
+
+    Each trait is [world, donor, ...]. The two halves of the occupied
+    slots use the same donor order. Reversing the sides exchanges each
+    pair of bodies and their observer labels, never the donor order.
+    """
+    if not original or original.keys() != variant.keys() or LABEL in original:
+        raise ValueError("Use matching traits without a lineage label")
+    first = next(iter(original.values()))
+    if (
+        first.ndim < 2
+        or not all(first.shape[:2])
+        or not first.is_floating_point()
+        or type(slots) is not int
+        or 2 * first.shape[1] > slots
+        or type(reverse) is not bool
+    ):
+        raise ValueError("Reserve a pair of slots for each donor")
+    worlds, count = first.shape[:2]
+    idx = torch.arange(slots, device=first.device)
+    side = ((idx < count) ^ reverse).expand(worlds, slots)
+    traits = {LABEL: Trait(0, low=0, high=1)}
+    initial = {LABEL: side.to(first.dtype)}
+    for key, active in original.items():
+        other = variant[key]
+        if (
+            active.shape[:2] != (worlds, count)
+            or active.shape != other.shape
+            or any(
+                x.device != first.device or x.dtype != first.dtype
+                for x in (active, other)
+            )
+        ):
+            raise ValueError("Match the shapes and types of the two sets of donors")
+        initial[key] = select(side, active[:, idx % count], other[:, idx % count])
+        traits[key] = Trait(0, shape=tuple(active.shape[2:]))
+    return FounderGenome(Genome(**traits), initial)
+
+
 def members(pop):
     """Indicator for the original and the variant, in that order."""
     tag = pop.genes[LABEL]
