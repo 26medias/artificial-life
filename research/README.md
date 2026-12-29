@@ -622,3 +622,7 @@ Moving off the grid, all 1,056 individuals in the disturbed plane test reached b
 ## 102 · When a creature eats again, does it return to the same place?
 
 [Experiment design](tiles-design.md)
+
+## 103 · Can an observer connect events on different parts of its eye?
+
+[Experiment design](neighborhood-design.md)

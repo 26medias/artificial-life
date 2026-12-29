@@ -1,0 +1,30 @@
+# Can an observer connect events on different parts of its eye?
+
+The [first observer](witness-design.md) could associate a material with the body it later saw on the same bearing. In eleven follow-up fits with matched training, the difference in opening probability was 93.80 percentage points. Shifting the path by .18 units reduced the difference to 7.50. What if the material **never covers any part of the other body** in the observer's images? Can a small receptive field help?
+
+## Separate the images while keeping physical contact
+
+Keep the stationary circular eye, passive feeders, random coatings, new materials, unrelated surfaces and noisy six-band readings. Shift each incoming disc perpendicularly to its direction of travel by .22 units. Choose each sign independently. The disc still enters the feeder during the second movement. At the end of that movement the centers would be .234 units apart, within the summed radii of .245.
+
+At a radial position `r`, the gap between the two apparent centers is `atan(.22/r)`. Their angular half-widths are `asin(.14/1.15)` and `asin(.105/sqrt(r² + .22²))`. Even at `r = .87` the gap exceeds the sum. Check both observed positions before fitting. No single bearing can see the incoming material and then the damaged coating it preceded. Each feeder is visible before and after contact. The observer still has no direct measurements of other bodies or their integrity.
+
+## One change at the writer
+
+Train two networks with exactly the same trainable parameters, initialization, paired histories, motor draws and objective. A small neural network proposes a value and a write strength from an earlier optical code and a current one. A decaying private matrix is queried by the current appearance before the next write. It starts empty.
+
+- **Point.** Use the current code on that same bearing, as in the first study.
+- **Neighborhood.** Use the mean of current codes from that bearing and its four immediate neighbors on each side, wrapping around the ring of 64 rays. Keep the earlier key, reconstruction, memory readout and motor on individual bearings. The field spans about 45 degrees between its outermost bearings. No input specifies a direction in which to find the relevant change.
+
+The point writer processes every bearing separately and aggregates writes without reference to their order. The neighborhood supplies a notion of spatial proximity. It cannot select an object by identity. It can blur the very contrast the body needs. We want to measure the effect of this particular operation, including its effect on learning.
+
+Use 247101 for development. Train with the offset fixed at .22 and randomized signs. Each of 1,500 batches has 128 fresh scenes and their counterparts with reversed physical consequence, for 256 individuals. Use the [same optimizer and loss](../alife/learning/witness.py) on each chosen action and resulting personal outcome as before. The network can see only one life at a time. The pairing is supplied at training. A result here would leave open whether similar behavior develops under independent sampling.
+
+## Tests before replication
+
+On fresh scenes show the same offer to copies of each individual, varying which material hurt its recipient. The primary measure is the **difference between writers** in the gap between the two opening probabilities. Use the .22 separation and 64 rays. Keep 2,048 new pairs per fit in eight batches and show all outcomes, including any controller that always opens or always refuses. Provide tests that distinguish a learned dependence on local geometry from a response to the overall change in brightness.
+
+- Feed exactly the same image sequence to both memories with the order of the bearings changed. At receptor `i` present the reading of `13i mod 64` at every step. This permutation preserves the entire history at each original bearing, but distributes most neighboring readings around the circle. The point computation should be invariant apart from floating-point arithmetic.
+- Hide, invert or rotate the visible response. Change only the earlier materials. Erase or exchange the private matrix before the probe.
+- Vary the delay and the resolution of the eye. With a different number of rays, preserve the same approximate angular span. Separately test a .18 shift and the original aligned arrangement, with no further training.
+
+Document the development result and fix the remaining comparisons before starting eleven fresh pairs. The observer can exploit the way materials and coatings are arranged. This task tests a relation in space and time. It does not require understanding what another organism feels.
