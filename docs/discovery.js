@@ -17,13 +17,6 @@
       A.swimmer(c, id, theta, 0.5, 1.17 * id, 0.8, false, hurt);
       c.restore();
     }
-    function animal(x, y, theta) {
-      c.save();
-      c.translate(x, y);
-      c.scale(1.19, 1.19);
-      A.biter(c, theta, 0.43, 1);
-      c.restore();
-    }
     function line(x, y, u, v, col) {
       c.beginPath();
       c.setLineDash([4, 10]);
@@ -38,7 +31,7 @@
       line(89, 138, 307, 110, "#f8ffebb8");
       visitor(89, 136, 2, -0.18, 1.29);
       visitor(281, 101, 1, 0.28, 1.23, true);
-      animal(344, 89, 3.1);
+      Encounter.berry(c, 353, 91, 27, 0);
       c.beginPath();
       c.strokeStyle = "#ffac76";
       c.lineWidth = 5;
@@ -58,10 +51,13 @@
         c.stroke();
         c.fillStyle = "#052e2999";
         c.fill();
-        c.fillStyle = "#fffad9";
-        c.textAlign = "center";
-        c.font = "600 40px Georgia";
-        c.fillText(i === -1 ? "A" : "B", x, 113);
+        c.save();
+        c.translate(x, 104);
+        if (i === -1) {
+          c.scale(1.5, 1.5);
+          A.apple(c, 0.15);
+        } else Encounter.berry(c, 0, 0, 26, 1);
+        c.restore();
       }
       visitor(217, 91, 1, Math.PI - 0.31, 1.32);
     } else {

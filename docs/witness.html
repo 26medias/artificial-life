@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Before the first bite · Artificial Life</title>
+    <title>Can Moss learn by watching? · Artificial Life</title>
     <meta
       name="description"
       content="Replay two histories through a trained neural network. Change what an observer can see when another body gets hurt and test its first decision."
@@ -13,6 +13,10 @@
     <link rel="stylesheet" href="witness.css" />
     <script src="witness-brain.js" defer></script>
     <script src="witness.js" defer></script>
+    <link rel="stylesheet" href="encounter.css" />
+    <script defer src="pond-art.js"></script>
+    <script defer src="encounter.js"></script>
+    <script defer src="witness-scene.js"></script>
   </head>
   <body>
     <a href="#controls" class="skip">Skip to controls</a>
@@ -36,11 +40,23 @@
         </nav>
       </div>
     </header>
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Can Moss learn by <em>watching?</em></h1>
+          <p>
+            Two neighbors eat different berries. Watch the purple one. Will Moss
+            try it next?
+          </p>
+        </div>
+        <a href="#measurements">See through Moss’s eyes ↓</a>
+      </div>
+    </article>
     <main class="wrap">
       <div class="heading">
         <div>
           <div class="eyebrow">Study 101 · Learning by observation</div>
-          <h1>Before the <em>first bite</em></h1>
+          <h2 class="ec-measure-title">What reaches the eye?</h2>
         </div>
         <p>
           Two copies of the same observer watch different bodies get hurt. Then

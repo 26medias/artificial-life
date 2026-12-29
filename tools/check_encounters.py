@@ -1,0 +1,83 @@
+"""Check the illustrated choices and their links to the underlying measurements."""
+
+import shutil
+import sys
+
+from playwright.sync_api import expect, sync_playwright
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8738/"
+CASES = {
+    "witness": {
+        "visible": "Moss refused the berry.",
+        "other": "Moss ate it safely.",
+        "constant": "Moss ate it and got hurt.",
+        "erase": "Moss ate it and got hurt.",
+    },
+    "returns": {
+        "straight": "Both went left.",
+        "turn": "Both chose correctly.",
+        "blind": "One choice for both.",
+        "swap": "Both turned the wrong way.",
+    },
+}
+
+
+def test_scene(page, name, outcomes):
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(BASE + name + ".html", wait_until="networkidle")
+    at = page.locator
+    expect(at("h1")).to_have_count(1)
+    slider = at(".ec-play input")
+    toggle = at(".ec-toggle")
+    expect(slider).to_be_enabled()
+    expect(toggle).to_have_accessible_name("Play")
+    slider.press("End")
+    expect(at(".ec-current h2")).to_have_text(next(iter(outcomes.values())))
+    toggle.click()
+    expect(toggle).to_have_accessible_name("Pause")
+    toggle.click()
+    expect(toggle).to_have_accessible_name("Play")
+    slider.press("Home")
+    for w in (1240, 1024, 912, 820, 667, 390, 320):
+        page.set_viewport_size({"width": w, "height": 875})
+        for key, result in outcomes.items():
+            button = at(f'[data-setting="{key}"]')
+            button.click()
+            expect(button).to_have_attribute("aria-pressed", "true")
+            expect(at(".ec-current h2")).to_have_text(result)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
+                name,
+                w,
+                key,
+            )
+            assert at(".ec-view").evaluate("c=>c.clientWidth>250 && c.height>225")
+    at(".ec-restart").click()
+    expect(slider).to_have_value("0")
+    assert at("#watch").get_attribute("data-phase") == "0"
+    if name == "witness":
+        expect(at("#arm")).to_have_value("erase")
+        expect(at("#choices strong")).to_have_text(
+            ["A · Opened (+1)", "B · Opened (−1)"]
+        )
+    if name == "returns":
+        expect(at("#change")).to_have_value("exchange")
+        expect(at("#answer")).to_have_text("Both reached the other site first.")
+    at(".ec-links a").first.click()
+    expect(at("#measurements")).to_be_attached()
+    assert page.url.endswith("#measurements")
+    assert not errors, errors
+    print(name, len(outcomes), "decisions, playback, details and layouts passed")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=shutil.which("google-chrome"))
+        expect.set_options(timeout=15000)
+        for name, options in CASES.items():
+            p = browser.new_page(
+                viewport={"width": 1240, "height": 850}, reduced_motion="reduce"
+            )
+            test_scene(p, name, options)
+            p.close()
+        browser.close()

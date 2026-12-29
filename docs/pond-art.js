@@ -3,8 +3,7 @@
 // the swimming stroke, gills and wake from the body's actual motion.
 "use strict";
 const PondArt = (() => {
-  const W = PondWorld,
-    pi = Math.PI,
+  const pi = Math.PI,
     tau = pi * 2;
   const sin = Math.sin,
     cos = Math.cos;
@@ -415,7 +414,11 @@ const PondArt = (() => {
     }
   }
 
-  const scale = 125,
+  // Other experiments share the characters without loading the pond simulator.
+  const art = { paintIcon, swimmer, apple, biter, firefly, palette };
+  if (typeof PondWorld === "undefined") return art;
+  const W = PondWorld,
+    scale = 125,
     fw = W.width * scale,
     fh = W.height * scale;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -908,11 +911,6 @@ const PondArt = (() => {
     render,
     pick,
     place,
-    paintIcon,
-    swimmer,
-    apple,
-    biter,
-    firefly,
-    palette,
+    ...art,
   };
 })();

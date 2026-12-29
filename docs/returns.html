@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f7f7f1" />
-    <title>What brings a creature back? · Artificial Life</title>
+    <title>Can hunger change a turn? · Artificial Life</title>
     <meta
       name="description"
       content="Give two copies of a trained agent different needs and replay six decisions. See when the approach to a choice can hide a learned skill."
@@ -12,6 +12,10 @@
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="returns.css" />
     <script defer src="return-replay.js"></script>
+    <link rel="stylesheet" href="encounter.css" />
+    <script defer src="pond-art.js"></script>
+    <script defer src="encounter.js"></script>
+    <script defer src="returns-scene.js"></script>
     <script defer src="returns.js"></script>
   </head>
   <body>
@@ -31,11 +35,23 @@
         </nav>
       </div>
     </header>
+    <article id="watch" class="encounter" aria-labelledby="ec-name">
+      <div class="ec-hero">
+        <div>
+          <h1 id="ec-name">Can hunger change <em>a turn?</em></h1>
+          <p>
+            Fern ate in two places. Now the food is gone. Give two copies of
+            Fern different cravings and watch the paths they take.
+          </p>
+        </div>
+        <a href="#evidence">See all 11 brains ↓</a>
+      </div>
+    </article>
     <main class="wrap">
       <section class="intro">
         <div>
           <p class="kicker">Experiment 108 <span>/</span> Spatial memory</p>
-          <h1>What brings a creature <em>back?</em></h1>
+          <h2 class="ec-measure-title">What changes the route?</h2>
         </div>
         <p class="deck">
           A creature ate at two places. We remove the food, make two copies of
@@ -191,9 +207,9 @@
           <h2>One choice can hide a skill.</h2>
           <p>
             Five of the eleven brains trained on single sources always reached
-            the site straight ahead. Reversing the approach sent all five to
-            the other site. When they arrived at right angles, all five reached
-            the site they needed more often than the other one.
+            the site straight ahead. Reversing the approach sent all five to the
+            other site. When they arrived at right angles, all five reached the
+            site they needed more often than the other one.
           </p>
           <p>
             The score is the percentage reaching the needed site first minus the

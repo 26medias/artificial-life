@@ -62,7 +62,9 @@
     const canvas = $("view0");
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
-    if (w === 0 || h === 0) return;
+    // During a breakpoint change a grid cell can briefly be narrower than
+    // the margins. Its next ResizeObserver notification supplies the new size.
+    if (w <= 56 || h <= 54) return;
     let x = 2.3,
       low = -1.02,
       high = 1.02;
@@ -553,10 +555,20 @@
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stop();
     });
-    window.addEventListener("resize", () => {
+    new ResizeObserver(() => {
       if (twins) layout();
-    });
+    }).observe($("view0"));
     await refresh();
+    const getDemo=async()=>{
+      if (!indexBySeed.has(values.brain)) {
+        const raw=await fetchJSON("returns/"+values.brain+".json");
+        indexBySeed.set(values.brain, ReturnReplay.open(meta,raw));
+      }
+      return indexBySeed.get(values.brain);
+    };
+    ReturnScene.start(getDemo(), (route,change)=>{
+      Object.assign(state,values,{route,change});refresh();
+    },state.route,state.change);
   }
   start().catch(error);
 })();

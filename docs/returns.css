@@ -847,3 +847,5 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+#watch canvas.ec-view{aspect-ratio:1.43}
+@media (max-width: 900px){#watch canvas.ec-view{aspect-ratio:1.32}}
