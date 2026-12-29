@@ -614,3 +614,7 @@ Learning which memory to use raised the lower of two stores from 40.10% to 40.89
 ## 101 · Can a body learn what to avoid by seeing another body get hurt?
 
 [Experiment design](witness-design.md)
+
+## 102 · When a creature eats again, does it return to the same place?
+
+[Experiment design](tiles-design.md)
