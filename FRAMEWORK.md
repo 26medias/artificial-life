@@ -1539,3 +1539,22 @@ torch.testing.assert_close(info["probability"][0], torch.tensor([.45, .45, .10])
 ```
 
 Use `info["log_prob"]` for the chosen movement in a policy gradient. It includes both ways to select that command. If all commands tie, changing the rate cannot change the distribution. Keep the command actually issued in the private transition memory. Reuse the same draws across interventions to separate motor randomness from the effect of changing the rate.
+
+### Measure how often an individual gets back
+
+A first encounter can hide a long gap between meals. Use [paired_visits](alife/analysis/recurrence.py) with any two binary event channels. The entries below can represent a drink and a meal. Only the last axis distinguishes the event types.
+
+```python
+import torch
+from alife.analysis.recurrence import paired_visits
+
+events = torch.zeros(6, 1, 2, dtype=torch.bool)
+events[0, 0, 0] = True
+events[1, 0, 0] = True
+events[3, 0, 1] = True
+waits = paired_visits(events, horizon=3, windows=(1, 2, 3))
+assert waits["events"].item() == 2
+assert waits["other"].tolist() == [0., .5, 1.]
+```
+
+Each starting event needs a full future window. Only the first two events qualify here. The two waits for the other event are three and two moves. A simultaneous pair counts as two starts, and neither event counts as a later visit for the other. A body with no qualifying event cannot contribute a wait. Check `contributors` alongside the conditional estimates. Use a separate time axis for each life when slots can be recycled. See the [continuous transfer test](research/wayfinding.md#after-a-meal) for comparisons with different movement systems.

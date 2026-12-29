@@ -198,6 +198,8 @@ With both stores draining from birth, [learning from the lower store](research/s
 
 The body can also learn [when to ignore a familiar route](research/exploration.md). With distinct textures on a plane, letting the individual time its own random movements raised the lower store by 4.36 percentage points over reassigning those decisions between individuals. A fixed one-in-four probability still gave slightly higher reserves. [Try the movement selector](FRAMEWORK.md#choose-when-to-try-another-movement).
 
+When movement became continuous and subject to small disturbances, all 1,056 individuals on the plane reached both nutrients. Both stores remained above zero on only 7.80% of the later steps. After a meal, the chance of reaching the other nutrient within fifteen steps fell from 83.76% on the grid to 18.40% here. [Compare discovery and repeated feeding](research/wayfinding.md) · [Calculate time between visits](FRAMEWORK.md#measure-how-often-an-individual-gets-back).
+
 ### Which other experiences change a choice?
 
 A material can nourish one individual and hurt another. Its effects can change during a life. A modular controller combines attention, neural secretion, explicit decay, episodic recall and private online weight changes. The same trained weights encounter fresh sensory signatures in each world.

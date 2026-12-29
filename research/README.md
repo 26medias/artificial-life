@@ -607,7 +607,9 @@ Giving the body control over when to try a random movement raised the lower stor
 
 ## 99 · Can a body find its way back between grid points?
 
-[Experiment design](wayfinding-design.md)
+Moving off the grid, all 1,056 individuals in the disturbed plane test reached both nutrients. They had both stores above zero just 7.80% of the time late in life. Keeping the local sensory field stable raised the lower store from 2.43% to 2.76% of capacity.
+
+[Study](wayfinding.md) · [Design](wayfinding-design.md) · [Measurements](../results/wayfinding/)
 
 ## 100 · Can a body learn to use its own movement to find its way back?
 
