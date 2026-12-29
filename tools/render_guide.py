@@ -91,6 +91,7 @@ def main():
         page.evaluate("drawInheritance")
         page.evaluate("drawDetour")
         page.evaluate("drawHazel")
+        page.evaluate("drawEngine")
         for name in (
             "organism",
             "brain",
@@ -101,6 +102,7 @@ def main():
             "detour",
             "forest",
             "hazel",
+            "engine",
         ):
             page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
         page.locator("#poster").screenshot(path=args.out / "forest.jpg", quality=91)

@@ -24,6 +24,9 @@ Jump to [worlds and bodies](#worlds-and-bodies), [senses](#senses), [brains and 
 | Organism or agent | One simulated individual, such as Pip. An NPC is a character in a game controlled by the computer. |
 | Habitat or environment | The shared world and the physical rules for what happens there. The pond decides when two bodies touch. |
 | Body or morphology | The physical form and abilities of an organism. A rooted body can take in food without moving. A swimmer can turn, but only so fast. |
+| Engine | The code that lets each organism measure and choose, gathers all their requests and advances the whole world by one step. |
+| Action and intent | An action is what the brain asks for. An intent is what the body proposes after applying its limits. A beetle asks to turn, its legs propose a step and a log can still block that step. |
+| State and record | State contains what the next step needs. A record tells us what just happened. In the hopper example the new state contains a pad number, while the record contains the five food readings that led to the hop. |
 | Motor or actuator | The part that turns a command into a physical action. A body can keep moving forward for a moment even after its brain asks it to turn. |
 | Physiology | Rules for the changes inside a living body. For example, motion costs energy and injuries reduce health. |
 | Reserve, store or stock | An amount available to use. A swimmer can store energy. A food patch holds a stock that several swimmers can deplete. |

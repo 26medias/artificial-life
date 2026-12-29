@@ -2,7 +2,9 @@
 
 [Artificial Life](README.md) · [Architecture](README.md#how-a-creature-works) · [Glossary](GLOSSARY.md) · [Complete example](examples/hopper.py)
 
-To start with a picture, [assemble a creature in your browser](https://26medias.github.io/artificial-life/build.html) and [take the design into Python](BODY_PLAN.md). To start with the code, follow the hopper below.
+To follow the same step visually, [empty pad 10 under the hopper](https://26medias.github.io/artificial-life/anatomy.html?animal=hopper). Choose **Brain**, then **Body**, to see how an empty pad changes the hop. Choose **See the Python record** for the original values and the modified ones.
+
+To build a different body, [assemble a creature in your browser](https://26medias.github.io/artificial-life/build.html) and [take the design into Python](BODY_PLAN.md). To start with the code, follow the hopper below.
 
 Imagine a little animal on a chain of lily pads. It can sense how much food is on its own pad and the two pads on either side. It can hop to one of them in a single step. **Where does it go if the richest pad suddenly runs out?**
 

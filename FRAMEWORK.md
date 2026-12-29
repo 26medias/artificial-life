@@ -90,6 +90,14 @@ The [tests](tests/test_host.py) compare the host with the native engine using id
 
 ## What belongs where
 
+[![Each column shows one Python Engine step. Read down to see which sensor, controller, body and habitat turn a beetle, feed Nori or move a hopper. The step contains both a record of the decision and a new state.](results/guide/engine.png)](https://26medias.github.io/artificial-life/anatomy.html#build)
+
+[Choose a component and follow one step.](https://26medias.github.io/artificial-life/anatomy.html) The examples show how different classes implement the same four interfaces. An `Organism` supplies the first three plus an optional genome. All the organisms in one world share a habitat. The engine holds their requests until every group has finished choosing.
+
+Run `python -m examples.anatomy --out runs/steps.json`, or omit `--out` to print a short comparison. [The example](examples/anatomy.py) uses `inspect_life` to retrieve the same individual before the action and at its next observation. See `before.observations` for what the brain saw, `before.actions` for its request, `before.intents` for the body’s proposal and `before.events` for what happened. The `after` entry holds the next body state, memory and readings. A beetle with touch muted for a single step can feel again in that next reading.
+
+The [paired records](docs/anatomy.json) also include scene details and part names for the reader. These stay outside the controller. Use `python -m examples.anatomy --check` to compare a fresh run with the published values on the same software and hardware.
+
 | Component | Inputs | Outputs and responsibility |
 |---|---|---|
 | [Genome](alife/core/genetics.py) | A layout or a batch of parents' genes | Founder traits, bounded mutation and offspring genes. Override the two methods for a different representation. |

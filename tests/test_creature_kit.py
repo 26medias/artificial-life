@@ -41,6 +41,8 @@ class Download(TestCase):
                 "docs/build.html",
                 "docs/build.css",
                 "docs/lineage.html",
+                "docs/anatomy.html",
+                "docs/anatomy.css",
                 "docs/again.html",
                 "docs/again.css",
                 "docs/detour.html",

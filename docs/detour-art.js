@@ -532,5 +532,5 @@ const DetourArt = (() => {
     arrow(r.decision.turn, "#ffda64", false);
     walker(c, run.world, s, u, X, Y, color, 0, true);
   }
-  return { display, portrait, closeup, pose };
+  return { display, portrait, closeup, pose, log, walker };
 })();

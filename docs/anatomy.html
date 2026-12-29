@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How a creature works · Artificial Life</title>
+    <meta
+      name="description"
+      content="A beetle, a hopper and four feeding arms. Follow one step through the same artificial life engine. Change one part to see what it does."
+    />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="encounter.css" />
+    <link rel="stylesheet" href="build.css" />
+    <link rel="stylesheet" href="anatomy.css" />
+    <script defer src="detour-world.js"></script>
+    <script defer src="detour-art.js"></script>
+    <script defer src="feeder-art.js"></script>
+    <script defer src="anatomy-art.js"></script>
+    <script defer src="anatomy.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><img width="28" height="28" src="mark.svg" alt="" />Artificial
+          Life</a
+        >
+        <nav aria-label="Explore">
+          <a href="index.html#experiments">Experiments</a
+          ><a href="#build">The code</a
+          ><a
+            href="https://github.com/26medias/artificial-life#how-a-creature-works"
+            >Guide ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>How a <em>creature</em> works</h1>
+          <p>
+            Pick a body. Follow one decision. Change a part and see what changes
+            next.
+          </p>
+        </div>
+        <div class="animals" role="group" aria-label="Choose a creature">
+          <button data-animal="beetle" aria-pressed="true">
+            <canvas aria-hidden="true"></canvas>Beetle
+          </button>
+          <button data-animal="feeder" aria-pressed="false">
+            <canvas aria-hidden="true"></canvas>Feeder
+          </button>
+          <button data-animal="hopper" aria-pressed="false">
+            <canvas aria-hidden="true"></canvas>Hopper
+          </button>
+        </div>
+      </div>
+      <noscript
+        ><a
+          href="https://github.com/26medias/artificial-life#how-a-creature-works"
+          >Read the illustrated guide</a
+        >
+        or turn on JavaScript to compare recorded steps.</noscript
+      >
+      <p id="loading" role="status">Reading the three lives…</p>
+      <section id="atlas" hidden aria-label="One decision">
+        <div
+          id="chain"
+          role="group"
+          aria-label="Explore a stage in the diagram"
+        >
+          <button data-link="sensor"><i>1</i><b>Senses</b><span></span></button>
+          <button data-link="controller">
+            <i>2</i><b>Brain</b><span></span>
+          </button>
+          <button data-link="body"><i>3</i><b>Body</b><span></span></button>
+          <button data-link="habitat"><i>4</i><b>World</b><span></span></button>
+        </div>
+        <div id="focus">
+          <figure>
+            <canvas id="scene" role="img" aria-describedby="picture"></canvas>
+            <figcaption id="picture"></figcaption>
+          </figure>
+          <div class="notes">
+            <div aria-live="polite" aria-atomic="true">
+              <div class="eyebrow" id="where"></div>
+              <h2 id="label"></h2>
+              <p id="explain"></p>
+              <div id="values"></div>
+              <p id="result"></p>
+            </div>
+            <div class="actions">
+              <button id="change" aria-pressed="false"></button>
+              <button class="primary" id="next"></button>
+            </div>
+          </div>
+        </div>
+        <div id="under">
+          <a id="further"></a>
+          <div>
+            <button id="restore">Start over</button
+            ><button id="copy">Copy link</button>
+          </div>
+        </div>
+        <p id="notice" role="status" hidden></p>
+      </section>
+      <section id="build" class="section">
+        <div class="heading">
+          <div>
+            <h2>One engine, three bodies</h2>
+            <p class="lead">
+              Every creature has something to measure, a way to decide and a
+              body that can act. The world settles all the requests together.
+              Choose a part below to see it in the diagram.
+            </p>
+          </div>
+          <a
+            href="https://github.com/26medias/artificial-life/blob/main/examples/anatomy.py"
+            >Python example ↗</a
+          >
+        </div>
+        <div id="parts" class="panel"></div>
+        <details id="inside" class="panel">
+          <summary id="openRecord">See the actual engine record</summary>
+          <div class="read">
+            <div>
+              <h3 id="className"></h3>
+              <p id="codeNote"></p>
+              <a id="sourceLink">Read this part in Python ↗</a>
+              <p>
+                The two columns follow one individual through the same decision.
+                Numbers are rounded here.
+                <a href="anatomy.json" download>Download the original records</a
+                >.
+              </p>
+            </div>
+            <div id="numbers">
+              <div
+                role="group"
+                id="fields"
+                aria-label="Which part of the record?"
+              ></div>
+              <div class="compare">
+                <div>
+                  <b>Original</b>
+                  <pre tabindex="0" id="first"></pre>
+                </div>
+                <div>
+                  <b id="changedTitle"></b>
+                  <pre tabindex="0" id="second"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+        <h3>Where do the numbers come from?</h3>
+        <p class="lead">
+          We ran each step twice in the same Python simulator. The pictures
+          replay the results. Try <code>python -m examples.anatomy</code> in
+          <a href="https://github.com/26medias/artificial-life#reproduce"
+            >a full checkout</a
+          >
+          to reproduce them. The beetle and feeder use trained neural networks.
+          The hopper follows a rule we wrote.
+        </p>
+        <p class="lead">
+          Only the values that reach the animal’s senses can describe the world
+          to its brain. It can also use its own memory and inherited traits. We
+          draw helpful clues, like the direction of a turn, for you.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="brain.html#measurements">Inside a swimmer’s brain</a>
+      <a href="build.html">Build a body</a>
+      <a
+        href="https://github.com/26medias/artificial-life/blob/main/FRAMEWORK.md#what-belongs-where"
+        >Framework ↗</a
+      >
+    </footer>
+  </body>
+</html>

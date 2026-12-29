@@ -26,6 +26,7 @@
     <script src="detour-world.js"></script>
     <script src="detour-art.js"></script>
     <script src="trip-memory.js"></script>
+    <script src="anatomy-art.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -525,6 +526,34 @@
       #hazel .info div:nth-child(2) b {font-size:17.8px;}
       #hazel canvas {display:block;width:100%;height:207px;background:#163a2d url(moss.webp) center/cover;}
       #hazel .end {font-size:21px;font-weight:680;text-align:center;line-height:50px;}
+
+      #engine {
+        padding: 17px 23px 22px;
+        display: grid;
+        grid-template-columns: 187px repeat(3,minmax(0,1fr));
+        gap: 15px 14px;
+        background: #faf8f1;
+      }
+      #engine > div { min-width:0; position:relative; }
+      #engine .header {display:flex;align-items:center;gap:8px;height:72px;}
+      #engine .header h2{ font-size:25px; }
+      #engine .header p {font-size:17px;color:#39594d;line-height:1.2; margin-top:3px;}
+      #engine canvas {display:block;width:72px;height:60px;}
+      #engine .row {background:#fffdf7; border:1.5px solid #cadacf; border-radius:15px; height:84px;
+        display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 14px;}
+      #engine .row b { font:660 20.5px var(--pond-type);letter-spacing:-.024em; }
+      #engine .row span {font-size:18px;letter-spacing:-.023em;line-height:1.18;}
+      #engine .row.first {background:#13584a;color:#fffcea;border-color:#13584a;}
+      #engine .row.first b {font:540 24px/1.1 var(--pond-display);}
+      #engine .row.first span { color:#c9f0d7; }
+      #engine .row.flow:not(.first)::after {
+        content:"";width:12px;height:15px;background:#366458;position:absolute;bottom:-16.5px;left:calc(50% - 6px);
+        clip-path:polygon(38% 0,62% 0,62% 53%,100% 53%,50% 100%,0 53%,38% 53%);
+      }
+      #engine .row.brain:not(.first){ background:#f9edc8;border-color:#e7d59c; }
+      #engine .bottom {grid-column:1/-1;padding:13px 19px;background:#e5eddf;font-size:19px;
+        display:flex;justify-content:space-between;border-radius:15px;line-height:1.37;}
+      #engine .bottom b {font-weight:715;}
     </style>
   </head>
   <body>
@@ -1093,6 +1122,42 @@
             color:i?"blue":"gold",companion:copies[1-i].trip,small:true});
           el.querySelector(".end").textContent=trip.arrived?"Ate on step "+trip.arrived:"No meal in "+trip.rows.length+" steps";
         });
+      }
+    </script>
+    <main id="engine">
+      <div class="header"><div><h2>Engine.step</h2><p>Read down ↓</p></div></div>
+      <div class="header"><canvas></canvas><div><h2>Bean</h2><p>Step 9 · Beetle</p></div></div>
+      <div class="header"><canvas></canvas><div><h2>Nori</h2><p>Step 1 · Feeder</p></div></div>
+      <div class="header"><canvas></canvas><div><h2>Hopper</h2><p>Step 1 · Pads</p></div></div>
+    </main>
+    <script>
+      async function drawEngine(){
+        const data=await (await fetch("anatomy.json")).json();
+        const root=document.getElementById("engine");
+        const animals=["beetle","feeder","hopper"];
+        root.querySelectorAll("canvas").forEach((p,i)=>AnatomyArt.draw(p,animals[i]));
+        const a=data.beetle.original.before, b=data.feeder.original.before;
+        const h=data.hopper.original.before, k=data.hopper.original.after;
+        const touch=a.observations.readings.slice(3,5).reduce((x,y)=>x+y);
+        const turn=a.actions.turn*data.beetle.turn*180/Math.PI;
+        const answers=[
+          ["Measure",touch+" feelers touch wood",b.observations.sites.length+" tips feel the surface",h.observations["local.samples"].length+" food readings"],
+          ["Choose", turn<0?"Ask for a left turn":"Ask for a right turn","Open arm "+b.actions.intake,"Favor link "+(h.intents.port+1)+" of 5"],
+          ["Propose",Math.abs(turn).toFixed(1)+"° left, then step","Reach without moving","Hop "+Math.abs(k.body.node-h.body.node)+" pad left"],
+          ["Settle requests",a.events.blocked?"Step blocked":"Step allowed","Eat "+b.events.received+" food units","Land on pad "+k.body.node],
+        ];
+        for (const [i,key] of ["sensor","controller","body","habitat"].entries()){
+          const names=[key[0].toUpperCase()+key.slice(1), ...animals.map(id=>data[id].parts[key].class)];
+          names.forEach((name,j)=>{
+            const box=document.createElement("div");
+            box.className="row"+(j?"":" first")+(i<3?" flow":"")+(i===1?" brain":"");
+            box.innerHTML="<b>"+name+"</b><span>"+answers[i][j]+"</span>";
+            root.append(box);
+          });
+        }
+        const note=document.createElement("div");note.className="bottom";
+        note.innerHTML="<div><b>step.records</b> · What happened this time</div><div><b>step.state</b> · What the next decision starts with</div>";
+        root.append(note);
       }
     </script>
     <script>

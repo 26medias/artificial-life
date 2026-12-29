@@ -1301,6 +1301,11 @@ body {
     padding-top: 12px;
   }
 }
+@media (max-width: 472px) {
+  .pd-header .pd-how {
+    display: none;
+  }
+}
 @media (max-width: 367px) {
   .pd-character {
     gap: 9px;

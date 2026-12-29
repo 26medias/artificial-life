@@ -31,6 +31,8 @@ node examples/lineage.cjs     # trace a mutation through 24 generations
 
 For a browser, serve `docs` over HTTP. Open `vivarium.html` to [follow one swimmer](POND.md), `vivarium.html?firefly=Pip` to [play the visitor](POND.md#would-pip-follow-you), `brain.html` to [step through one decision](POND.md#inside-a-decision), `nursery.html` to [compare populations](VIVARIUM.md#run-locally) or `bloom.html` to [change the body](BLOOM.md). All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
 
+Open `anatomy.html` to [compare three bodies](https://26medias.github.io/artificial-life/anatomy.html) and inspect the readings, brain, movement and outcome side by side. The kit includes the records of both versions of each decision. The Python source links lead to the complete project.
+
 Open `build.html` to [assemble a creature](BODY_PLAN.md) and choose **Save body**. Put the file beside this README and run `node examples/body-plan.cjs body.json` to test it against Nori. The file selects the arms, their reach, how the body moves and whether the brain can look up past meals.
 
 Open `lineage.html` to test two arms on a fresh shore. Scroll to **Which shape gets passed on?** Choose **Find a mutation** to watch baby 55 in group 1. In [the Node example](examples/lineage.cjs), `AngleWorld.ancestry` follows parents back to the founders and `descendants` walks the other way through every branch. `replay` applies the original actions to a recorded shore. `live` runs the network on new ground. The kit holds all 16 groups from one trained network.

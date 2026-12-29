@@ -23,6 +23,11 @@ FILES = (
     "results/guide/hazel.png",
     "docs/again.html",
     "docs/again.css",
+    "docs/anatomy.html",
+    "docs/anatomy.css",
+    "docs/anatomy.js",
+    "docs/anatomy-art.js",
+    "docs/anatomy.json",
     "docs/again.js",
     "docs/trip-memory.js",
     "docs/return-trips.json",
@@ -135,6 +140,7 @@ def entry(root, path):
         "docs/lineage.html",
         "docs/detour.html",
         "docs/again.html",
+        "docs/anatomy.html",
         "docs/encounter.js",
     ):
         data = data.replace(b'href="index.html', f'href="{SITE}'.encode())

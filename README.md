@@ -34,15 +34,26 @@ That ability to **change one cause and replay the consequences** makes this usef
 
 ## How a creature works
 
-A creature is a set of parts that can be changed independently. A rooted organism may only open or close to feed. A swimmer can turn and accelerate. Both can run through the same cycle.
+[**Explore the diagram →**](https://26medias.github.io/artificial-life/anatomy.html) Pick a beetle, a feeder or a hopper. A beetle can steer. A rooted feeder can open one of its mouths. The hopper chooses between five places. All three run through the same cycle.
 
 [A complete turn](#how-does-a-beetle-choose-a-direction) · [Two kinds of memory](#can-one-miss-change-the-next-trip) · [The body](#one-brain-two-bodies) · [The brain](#inside-pips-brain) · [Birth](#what-does-a-baby-inherit) · [Evolution](#can-a-body-shape-disappear) · [The code](#build-a-different-creature)
 
-![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)
+[![Architecture of a creature. The world supplies local measurements to senses. The brain reads and updates private state and requests an action. The body applies inherited limits. The shared world resolves the consequences for every creature before the next observation.](results/guide/organism.png)](https://26medias.github.io/artificial-life/anatomy.html)
 
 The world knows where everything is. Each creature has to sense its surroundings. Something nearby can block its view of something farther away. An unfamiliar object can look distinctive without giving away whether it helps or hurts.
 
 The [Python framework](alife/core/) runs many worlds together using PyTorch, a library for training neural networks. An experiment can run on a CPU or a GPU without drawing anything. The pond is a small JavaScript world that runs a trained brain in your browser. Other experiments use [smell](research/rewiring.md), [different bodies](research/mosaic.md) or [a network of connected places](research/README.md#01--can-the-same-lifecycle-support-unlike-bodies-and-worlds).
+
+<details>
+<summary>See how three organisms fit together in Python</summary>
+
+Read down a column for one animal’s decision. Read across a row for different ways to build the same part. Each bold name is a class in the repository.
+
+[![Each column shows one Python Engine step. Read down to see which sensor, controller, body and habitat turn a beetle, feed Nori or move a hopper. The step contains both a record of the decision and a new state.](results/guide/engine.png)](https://26medias.github.io/artificial-life/anatomy.html#build)
+
+[**Compare the actual inputs and outputs →**](https://26medias.github.io/artificial-life/anatomy.html?animal=feeder&part=body#inside) Both copies of Nori open arm 4. Look at `velocity` to see which body moves. The [same engine](alife/core/runtime.py) records both steps. Run `python -m examples.anatomy` to [reproduce all three comparisons](examples/anatomy.py).
+
+</details>
 
 ## How does a beetle choose a direction?
 
@@ -225,6 +236,7 @@ python -m examples.community
 Open `runs/community.json` in the [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html). The viewer reads the file locally. The same simulation works without a renderer.
 
 ```bash
+python -m examples.anatomy                    # compare three bodies step by step
 python -m examples.detour                     # replay the first touch with and without its signal
 python -m examples.return_trips                # change the signal from a missed meal
 python -m examples.hopper                      # follow a single choice, then change one patch

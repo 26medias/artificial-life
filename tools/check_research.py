@@ -19,6 +19,8 @@ with sync_playwright() as driver:
     page.set_default_timeout(18000)
     expect.set_options(timeout=18000)
     page.goto(url, wait_until="networkidle")
+    expect(page.locator(".pd-how")).to_have_attribute("href", "anatomy.html")
+    expect(page.locator(".purpose a[href='anatomy.html']")).to_be_visible()
     expect(page.locator("#tick")).to_have_text("Tick 144")
     expect(page.locator(".try canvas")).to_have_count(9)
     expect(page.locator(".lineage-feature canvas")).to_be_visible()
