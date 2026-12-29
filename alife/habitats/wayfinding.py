@@ -182,6 +182,10 @@ class Sources(Habitat):
             )
         return Initial(fields, {GROUP: Founders(layout.founders(), body)})
 
+    def supply(self, state, origin, move, position, entered):
+        """Resolve which geometric entries deliver intake and update the field."""
+        return state.fields, entered
+
     def forward(self, state, intents, rng):
         pop = state.groups[GROUP]
         body = pop.body
@@ -197,7 +201,8 @@ class Sources(Habitat):
             self.box, separation, move.unsqueeze(-2).double(), self.radius
         )
         entered = times.isfinite() & (times > 0)
-        intake = entered.to(origin.dtype)
+        fields, supplied = self.supply(state, origin, move, position, entered)
+        intake = supplied.to(origin.dtype)
         stores = (
             (body["stores"] - self.terrain.maintenance).clamp_min(0) + intake
         ).clamp_max(1)
@@ -210,9 +215,7 @@ class Sources(Habitat):
             "displacement": move,
             "disturbance": gust,
         }
-        return Resolution(
-            state.fields, {GROUP: Outcome(next_body, pop.alive, events=events)}
-        )
+        return Resolution(fields, {GROUP: Outcome(next_body, pop.alive, events=events)})
 
 
 def build(
@@ -233,9 +236,13 @@ def build(
         translated=translated,
         track_motion=motion_noise is not None,
     )
+    return assemble(field, brain, slots, motion_noise, debug)
+
+
+def assemble(field, brain, slots, motion_noise, debug=False):
     body = Organism(
         slots,
-        LocalMixture(terrain, motion_noise=motion_noise),
+        LocalMixture(field.terrain, motion_noise=motion_noise),
         brain,
         CalibratedMotion(),
     )
