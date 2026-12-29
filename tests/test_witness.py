@@ -275,3 +275,29 @@ class Comparisons(unittest.TestCase):
             self.assertEqual(exp.study(**args, reproduce=True), ref)
             with self.assertRaisesRegex(ValueError, "comparison"):
                 exp.study(**{**args, "design": a.Design(1, 6)}, resume=True)
+
+    def test_sampling_comparison_uses_identical_test_draws(self):
+        from alife.experiments.archive import save
+        from tools.compare_witness import compare
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            design = a.Design(1, 8)
+            for paired, where in ((False, root), (True, root / "paired")):
+                fit = replace(TINY, paired=paired)
+                policies = where / "policies"
+                e.study(out=policies, seeds=[SEED], fit=fit)
+                check.experiment(policies, fit).study(
+                    out=where / "evaluation", seeds=[SEED], design=design
+                )
+            metrics = compare(root, SEED, fit=TINY, design=design)
+            self.assertEqual(
+                metrics["difference.visible.gap"],
+                metrics["paired.visible.gap"] - metrics["independent.visible.gap"],
+            )
+            path = root / "paired" / "evaluation" / f"{SEED}.json.gz"
+            sample = load(path)
+            sample["records"]["draw"] = ""
+            save(path, sample)
+            with self.assertRaisesRegex(ValueError, "Unmatched test draws"):
+                compare(root, SEED, fit=TINY, design=design)
