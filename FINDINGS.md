@@ -180,6 +180,8 @@ An animal treated a visitor that fed it differently from a visitor that hurt it.
 
 [Meet the two visitors](research/visitors.md) · [Bring your own player](HOSTING.md)
 
+**What if you come back alone?** [Return as a firefly](https://26medias.github.io/artificial-life/vivarium.html?firefly=Pip) to two animals. You fed one and stung the other. At low energy, the one you stung came back in [939 of 1,792 tests](research/firefly.md). In all 939, it arrived later than the one you fed. We spotted this delay after counting contacts.
+
 <details>
 <summary>Appearances, hidden identities and personal history</summary>
 

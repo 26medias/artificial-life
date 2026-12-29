@@ -24,6 +24,8 @@
     <script defer src="pond-world.js"></script>
     <script defer src="pond-lab.js"></script>
     <script defer src="pond-art.js"></script>
+    <script defer src="firefly-world.js"></script>
+    <script defer src="firefly-view.js"></script>
     <script defer src="pond.js"></script>
     <!-- /pond assets -->
   </head>
@@ -213,6 +215,15 @@
                 ><span>Add a friend</span>
               </button>
             </div>
+            <div id="pd-lightTools" hidden>
+              <div role="group" aria-label="What does your next touch do?">
+                <button id="pd-give" aria-pressed="true">Give food</button>
+                <button id="pd-sting" aria-pressed="false">Sting once</button>
+              </div>
+              <button id="pd-compareLight">
+                <svg><use href="#pd-split" /></svg>Try both
+              </button>
+            </div>
             <p class="pd-subline">
               <svg><use href="#pd-hand" /></svg>
               <span id="pd-hint"
@@ -367,6 +378,100 @@
         <div class="pd-bottom">
           <span>Tap either pond to move the biter.</span>
           <button class="pd-close pd-primary">Resume</button>
+        </div>
+      </dialog>
+      <dialog id="pd-lights" aria-labelledby="pd-lightTitle">
+        <div class="pd-dlg-head">
+          <div>
+            <div class="pd-kicker">Your firefly · Two histories</div>
+            <h2 id="pd-lightTitle">Would Pip come back to you?</h2>
+          </div>
+          <button class="pd-close" aria-label="Close firefly experiment">
+            <svg><use href="#pd-x" /></svg>
+          </button>
+        </div>
+        <p>
+          Two copies of one swimmer. You fed one and stung the other. Their
+          health and energy now match. Tap either pond to place your light in
+          both.
+        </p>
+        <div class="pd-pair">
+          <figure>
+            <figcaption>
+              You gave food <output id="pd-fedResult"></output>
+            </figcaption>
+            <canvas
+              id="pd-fed"
+              tabindex="0"
+              aria-label="Swimmer after a meal. Tap to place your light or use the arrow keys."
+            ></canvas>
+          </figure>
+          <figure>
+            <figcaption>
+              You stung it <output id="pd-stungResult"></output>
+            </figcaption>
+            <canvas
+              id="pd-stung"
+              tabindex="0"
+              aria-label="Swimmer after a sting. Tap to place your light or use the arrow keys."
+            ></canvas>
+          </figure>
+        </div>
+        <div class="pd-playbar">
+          <button id="pd-lightPlay">Play</button>
+          <input
+            id="pd-lightTime"
+            type="range"
+            min="0"
+            max="48"
+            value="0"
+            aria-label="Step through four seconds"
+          />
+          <button id="pd-lightReset">Start over</button>
+        </div>
+        <div id="pd-lightChoices">
+          <label
+            >Energy
+            <select id="pd-lightEnergy">
+              <option value="65">65%</option>
+              <option value="22">22%</option>
+              <option value="35">35%</option>
+              <option value="50">50%</option>
+              <option value="85">85%</option>
+            </select>
+          </label>
+          <label
+            >Your return
+            <select id="pd-lightAppearance">
+              <option value="same">Same light</option>
+              <option value="new">New color</option>
+              <option value="hidden">Hide memories</option>
+            </select>
+          </label>
+          <label
+            >Brain
+            <select id="pd-lightBrain">
+              <option value="Pip">Pip</option>
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+              <option>E</option>
+              <option>F</option>
+              <option>G</option>
+            </select>
+          </label>
+        </div>
+        <p id="pd-lightOutcome" role="status"></p>
+        <div class="pd-bottom">
+          <span
+            >This test runs separately from your pond.
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/firefly.md"
+              >See what other brains did ↗</a
+            ></span
+          >
+          <button class="pd-close pd-primary">Back to pond</button>
         </div>
       </dialog>
       <dialog id="pd-guide" aria-labelledby="pd-guideTitle">

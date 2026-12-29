@@ -1404,3 +1404,222 @@ body {
     font-size: 0.8125rem;
   }
 }
+
+/* A firefly is the same visible surface whether its next touch feeds or hurts. */
+#pd-lightTools,
+#pd-lightTools [role="group"],
+#pd-lightChoices,
+#pd-lightChoices label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#pd-lightTools {
+  margin-top: 12px;
+  justify-content: space-between;
+}
+#pd-lightTools button {
+  padding: 0 14px;
+  min-height: 40px;
+  font-size: 0.94rem;
+}
+#pd-give[aria-pressed="true"] {
+  background: #e0efd6;
+  border-color: #88b17f;
+}
+#pd-sting[aria-pressed="true"] {
+  background: #ffdfd2;
+  border-color: #c07556;
+  color: #7f2a18;
+}
+#pd-compareLight {
+  background: #135b49;
+  color: #fff;
+  border-color: #135b49;
+}
+#pd-compareLight:hover:enabled {
+  background: #104c3c;
+}
+#pd-lights {
+  max-width: min(94vw, 1080px);
+}
+#pd-lights .pd-pair {
+  margin: 16px 0;
+}
+#pd-lights .pd-pair output.apart {
+  color: #804127;
+}
+#pd-lightPlay {
+  min-width: 108px;
+}
+#pd-lightChoices {
+  margin-top: 16px;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+#pd-lightChoices label {
+  font-weight: 660;
+}
+#pd-lightChoices select {
+  font-weight: 570;
+  border-radius: 13px;
+  padding: 8px 12px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+#pd-lights #pd-lightOutcome {
+  font-size: 1.05rem;
+  color: var(--night);
+  font-weight: 650;
+  margin: 14px 0 0;
+  background: var(--leaf);
+  padding: 11px 16px;
+  border-radius: 14px;
+}
+#pd-lights .pd-bottom a {
+  color: var(--pine);
+  font-weight: 650;
+}
+#pd-lights .pd-bottom button {
+  flex: none;
+}
+#pd-lights .pd-bottom {
+  font-size: 0.96rem;
+  gap: 12px;
+}
+@media (min-width: 636px) and (max-height: 850px) {
+  #pd-lights {
+    padding: 20px 26px;
+  }
+  #pd-lights p {
+    margin-top: 7px;
+    line-height: 1.36;
+  }
+  #pd-lights .pd-pair {
+    max-width: min(100%, 122svh);
+    margin: 12px auto;
+  }
+  #pd-lightChoices {
+    margin-top: 10px;
+  }
+  #pd-lights #pd-lightOutcome {
+    font-size: 0.96rem;
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+}
+@media (max-width: 760px) {
+  #pd-lightTools button {
+    padding: 0 11px;
+    font-size: 0.88rem;
+  }
+  #pd-lightChoices {
+    gap: 15px;
+  }
+  #pd-lightChoices label {
+    flex: 1;
+    display: grid;
+    font-size: 0.85rem;
+    gap: 4px;
+  }
+  #pd-lightChoices select {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 7px;
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 635px) {
+  #pd-lightTools,
+  #pd-lightTools [role="group"] {
+    gap: 4px;
+  }
+  #pd-lightTools button {
+    padding-inline: 10px;
+    font-size: 0.845rem;
+  }
+  #pd-lights .pd-pair {
+    margin: 10px auto;
+    max-width: min(100%, 35svh);
+  }
+  #pd-lights .pd-kicker {
+    display: none;
+  }
+  #pd-lights h2 {
+    font-size: 1.42rem;
+    line-height: 1.07;
+  }
+  #pd-lights p {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    line-height: 1.32;
+  }
+  #pd-lights #pd-lightOutcome {
+    font-size: 0.88rem;
+    line-height: 1.32;
+    padding: 9px 11px;
+    margin-top: 8px;
+  }
+  #pd-lightChoices {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  #pd-lightChoices select {
+    font-size: 0.82rem;
+    min-height: 36px;
+  }
+  #pd-lightChoices label {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #pd-lights .pd-bottom {
+    align-items: center;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  #pd-lightPlay,
+  #pd-lightReset,
+  #pd-lights .pd-bottom button {
+    font-size: 0.81rem;
+    min-height: 38px;
+    padding: 0 10px;
+  }
+  #pd-lightPlay {
+    min-width: 74px;
+  }
+}
+@media (max-width: 370px) {
+  #pd-lightTools button {
+    padding-inline: 8px;
+    font-size: 0.78rem;
+  }
+  #pd-compareLight svg {
+    display: none;
+  }
+  #pd-lights .pd-bottom {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 760px) {
+  #pd-lightChoices {
+    display: grid;
+    grid-template-columns: 0.86fr 1.73fr 0.86fr;
+    gap: 8px;
+  }
+  #pd-lightChoices label {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 375px) {
+  #pd-lightChoices {
+    grid-template-columns: 0.89fr 1.75fr 0.82fr;
+    gap: 4px;
+  }
+  #pd-lightChoices select {
+    padding-inline: 3px;
+    font-size: 0.785rem;
+  }
+}

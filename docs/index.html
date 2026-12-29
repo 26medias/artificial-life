@@ -15,6 +15,8 @@
     <script defer src="pond-world.js"></script>
     <script defer src="pond-lab.js"></script>
     <script defer src="pond-art.js"></script>
+    <script defer src="firefly-world.js"></script>
+    <script defer src="firefly-view.js"></script>
     <script defer src="pond.js"></script>
     <!-- /pond assets -->
     <link rel="stylesheet" href="discovery.css">
@@ -214,6 +216,15 @@
                 ><span>Add a friend</span>
               </button>
             </div>
+            <div id="pd-lightTools" hidden>
+              <div role="group" aria-label="What does your next touch do?">
+                <button id="pd-give" aria-pressed="true">Give food</button>
+                <button id="pd-sting" aria-pressed="false">Sting once</button>
+              </div>
+              <button id="pd-compareLight">
+                <svg><use href="#pd-split" /></svg>Try both
+              </button>
+            </div>
             <p class="pd-subline">
               <svg><use href="#pd-hand" /></svg>
               <span id="pd-hint"
@@ -368,6 +379,100 @@
         <div class="pd-bottom">
           <span>Tap either pond to move the biter.</span>
           <button class="pd-close pd-primary">Resume</button>
+        </div>
+      </dialog>
+      <dialog id="pd-lights" aria-labelledby="pd-lightTitle">
+        <div class="pd-dlg-head">
+          <div>
+            <div class="pd-kicker">Your firefly · Two histories</div>
+            <h2 id="pd-lightTitle">Would Pip come back to you?</h2>
+          </div>
+          <button class="pd-close" aria-label="Close firefly experiment">
+            <svg><use href="#pd-x" /></svg>
+          </button>
+        </div>
+        <p>
+          Two copies of one swimmer. You fed one and stung the other. Their
+          health and energy now match. Tap either pond to place your light in
+          both.
+        </p>
+        <div class="pd-pair">
+          <figure>
+            <figcaption>
+              You gave food <output id="pd-fedResult"></output>
+            </figcaption>
+            <canvas
+              id="pd-fed"
+              tabindex="0"
+              aria-label="Swimmer after a meal. Tap to place your light or use the arrow keys."
+            ></canvas>
+          </figure>
+          <figure>
+            <figcaption>
+              You stung it <output id="pd-stungResult"></output>
+            </figcaption>
+            <canvas
+              id="pd-stung"
+              tabindex="0"
+              aria-label="Swimmer after a sting. Tap to place your light or use the arrow keys."
+            ></canvas>
+          </figure>
+        </div>
+        <div class="pd-playbar">
+          <button id="pd-lightPlay">Play</button>
+          <input
+            id="pd-lightTime"
+            type="range"
+            min="0"
+            max="48"
+            value="0"
+            aria-label="Step through four seconds"
+          />
+          <button id="pd-lightReset">Start over</button>
+        </div>
+        <div id="pd-lightChoices">
+          <label
+            >Energy
+            <select id="pd-lightEnergy">
+              <option value="65">65%</option>
+              <option value="22">22%</option>
+              <option value="35">35%</option>
+              <option value="50">50%</option>
+              <option value="85">85%</option>
+            </select>
+          </label>
+          <label
+            >Your return
+            <select id="pd-lightAppearance">
+              <option value="same">Same light</option>
+              <option value="new">New color</option>
+              <option value="hidden">Hide memories</option>
+            </select>
+          </label>
+          <label
+            >Brain
+            <select id="pd-lightBrain">
+              <option value="Pip">Pip</option>
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+              <option>D</option>
+              <option>E</option>
+              <option>F</option>
+              <option>G</option>
+            </select>
+          </label>
+        </div>
+        <p id="pd-lightOutcome" role="status"></p>
+        <div class="pd-bottom">
+          <span
+            >This test runs separately from your pond.
+            <a
+              href="https://github.com/26medias/artificial-life/blob/main/research/firefly.md"
+              >See what other brains did ↗</a
+            ></span
+          >
+          <button class="pd-close pd-primary">Back to pond</button>
         </div>
       </dialog>
       <dialog id="pd-guide" aria-labelledby="pd-guideTitle">
@@ -550,7 +655,7 @@
           <div>
             <h3>Learning from danger</h3>
             <a href="conditioning.html">Watch one bite change a choice <span>→</span></a>
-            <a href="brain.html?step=13#measurements">Hide a memory for one stroke <span>→</span></a>
+            <a href="vivarium.html?firefly=Pip">Do they remember you? <span>→</span></a>
             <a href="vivarium.html?pond=10014">Watch a warning fail <span>→</span></a>
           </div>
           <div>
@@ -572,7 +677,7 @@
           </div>
           <div class="actions">
             <button type="button" id="replay-pair" class="primary" disabled>Watch from the start</button>
-            <a href="#studies">Explore <!-- count -->113<!-- /count --> studies ↓</a>
+            <a href="#studies">Explore <!-- count -->114<!-- /count --> studies ↓</a>
           </div>
         </div>
         <figure id="comparison" aria-label="Compare recorded trials">
@@ -622,22 +727,36 @@
         <div id="paths" role="group" aria-label="Reading paths" hidden>
           <span>Reading paths</span>
           <!-- paths -->
-          <button type="button" data-path="injury" data-studies="9 51 53 77 57 55 101 103 88 107 105 106 112 113" data-note="Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails." aria-pressed="false">Learning from harm</button>
+          <button type="button" data-path="injury" data-studies="9 51 53 77 57 55 101 103 88 107 105 106 112 113 114" data-note="Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails." aria-pressed="false">Learning from harm</button>
           <button type="button" data-path="movement" data-studies="26 27 28 29 34 35" data-note="Follow an unfamiliar motor through a reversal, then ask whether a body can learn when to forget and which action to reinforce." aria-pressed="false">Learning to move</button>
           <button type="button" data-path="flocking" data-studies="6 18 42 65 70 72 75 74 82" data-note="Distinguish alignment from staying together. Compare a search over whole groups with generations of births and deaths in competing families." aria-pressed="false">Flocking</button>
           <button type="button" data-path="inheritance" data-studies="11 24 37 38 39 84 85 87 91 92 105 106 112" data-note="Follow changes in memory capacity, appearance and the signals that reinforce a parent’s actions. Test descendants on fresh ground." aria-pressed="false">Inheritance</button>
-          <button type="button" data-path="hunger" data-studies="78 79 80 81 83 84 85 86 87 88 89 90 93 107" data-note="Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life." aria-pressed="false">Hunger and injury</button>
+          <button type="button" data-path="hunger" data-studies="78 79 80 81 83 84 85 86 87 88 89 90 93 107 114" data-note="Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life." aria-pressed="false">Hunger and injury</button>
           <button type="button" data-path="routes" data-studies="94 95 96 97 98 99 100 102 104 108 109 110 111" data-note="Empty one store and see which experiences help a body find food. Then drain both, let it explore and take its learned policy off the grid." aria-pressed="false">Route memory</button>
           <button type="button" data-path="senses" data-studies="58 59 60 61 63 64 101 103" data-note="Follow a sensory association from training to private experience. Test it in darkness and find out when it hurts a lineage." aria-pressed="false">Sight and smell</button>
           <!-- /paths -->
         </div>
         <p id="path-note" hidden></p>
         <div class="instructions">
-          <span id="count" role="status"><!-- count -->113<!-- /count --> studies</span>
+          <span id="count" role="status"><!-- count -->114<!-- /count --> studies</span>
           <button type="button" id="clear" hidden>Clear filters</button>
           <span>Open a question to see the evidence.</span>
         </div>
         <!-- studies -->
+        <details class="study" id="study-114">
+          <summary>
+            <span class="number">114</span>
+            <span class="question">Will a hungry creature approach a visitor that hurt it?</span>
+            <span class="topic">Learning and memory</span>
+          </summary>
+          <p>Imagine you are a light in a pond. You can feed a swimmer or sting it. When you came back to the one you stung, it never reached you at 65% energy. At 22% it reached you in 939 of 1,792 returns. How much did it remember? In every one of those 939 cases its twin, which you had fed, reached you sooner. We noticed the arrival times after the main test.</p>
+          <div class="sources">
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/firefly.md">Read study ↗</a>
+            <a href="https://github.com/26medias/artificial-life/blob/main/research/firefly-design.md">Design ↗</a>
+            <a href="https://github.com/26medias/artificial-life/tree/main/results/firefly">Data ↗</a>
+            <a href="vivarium.html?firefly=Pip">Be the visitor →</a>
+          </div>
+        </details>
         <details class="study" id="study-113">
           <summary>
             <span class="number">113</span>

@@ -18,8 +18,14 @@ const PondLab = (() => {
       y >= -W.height &&
       x <= W.width * 2 &&
       y <= W.height * 2
-    )
+    ) {
+      if (type === "light" && action.sting !== undefined) {
+        if (typeof action.sting !== "boolean")
+          throw Error("Choose food or a sting.");
+        if (action.sting) return { type, x, y, sting: true };
+      }
       return { type, x, y };
+    }
     if (["recall", "weather"].includes(type) && typeof on === "boolean")
       return { type, on };
     if (type === "dark") return { type };

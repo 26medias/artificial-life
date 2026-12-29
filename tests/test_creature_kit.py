@@ -50,6 +50,7 @@ class Download(TestCase):
                 ("visitor", "Injury same miss"),
                 ("decision", "66.12%"),
                 ("pond", "forget: 'bite'"),
+                ("firefly", '"policy":197011'),
                 ("bloom", "Rooted, hide at 5"),
             ):
                 out = subprocess.check_output(

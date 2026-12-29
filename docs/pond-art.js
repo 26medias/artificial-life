@@ -361,7 +361,7 @@ const PondArt = (() => {
     c.restore();
     c.restore();
   }
-  function firefly(c, phi, t) {
+  function firefly(c, phi, t, blue = false) {
     c.save();
     c.rotate(phi);
     for (const j of [-1, 1]) {
@@ -383,8 +383,22 @@ const PondArt = (() => {
     oval(c, 4, 0, 12, 8, "#593452", "#ffca80", 1.7);
     dot(c, 7, -3, 1.7, "#fff");
     dot(c, 7, 3, 1.7, "#fff");
-    halo(c, -9, 0, 26, "#ffc712ff");
-    dot(c, -9, 0, 10, round(c, -10, 0, 10, "#fff", "#fff692", "#ffcf22"));
+    halo(c, -9, 0, 26, blue ? "#58c3ff" : "#ffc712ff");
+    dot(
+      c,
+      -9,
+      0,
+      10,
+      round(
+        c,
+        -10,
+        0,
+        10,
+        "#fff",
+        blue ? "#b4f6ff" : "#fff692",
+        blue ? "#4698ff" : "#ffcf22",
+      ),
+    );
     c.restore();
   }
   function paintIcon(canvas, kind, id = 1) {
@@ -507,7 +521,11 @@ const PondArt = (() => {
         left: h.left,
         target: h.target,
       },
-      light: sprite(s.light),
+      light: s.light && {
+        ...sprite(s.light),
+        sting: s.light.sting,
+        recolored: s.light.recolored,
+      },
       events: s.events
         .filter((e) => s.tick - e.tick < 3 * W.hz)
         .map((e) => ({ ...e })),
@@ -668,7 +686,7 @@ const PondArt = (() => {
     if (age < 0 || age >= 2.1) return;
     const p = spot(event),
       own = event.body === focus;
-    const hit = event.type === "bite",
+    const hit = event.type === "bite" || event.type === "sting",
       meal = ["eat", "gift"].includes(event.type),
       birth = event.type === "hatch",
       death = event.type === "death";
@@ -690,7 +708,9 @@ const PondArt = (() => {
       if (age < 1.88 && (own || birth || death)) {
         c.globalAlpha = clamp((1.88 - age) * 2.05);
         const text = hit
-          ? "Ouch!"
+          ? event.type === "sting"
+            ? "Stung!"
+            : "Ouch!"
           : meal
             ? "Energy +" + Math.round(event.energy * 100) + "%"
             : birth
@@ -791,11 +811,37 @@ const PondArt = (() => {
       c.save();
       c.translate(p.x, p.y);
       c.scale(zoom, zoom);
-      halo(c, 0, 0, 67, "#fad84595");
-      firefly(c, l.phi, t);
+      halo(
+        c,
+        0,
+        0,
+        67,
+        l.sting ? "#ff544bc2" : l.recolored ? "#4cb6ff9e" : "#fad84595",
+      );
+      if (l.sting) {
+        // Observer warning. The retinal material stays unchanged.
+        c.save();
+        c.rotate(0.2 * t);
+        for (let k = 0; k < 9; k++) {
+          c.rotate(tau / 9);
+          shape(c, "M22 -4 L35 0 L22 4Z", "#ff6e59", "#ffdcac", 1.15);
+        }
+        c.restore();
+      }
+      firefly(c, l.phi, t, l.recolored);
       c.restore();
       if (!chosen || W.distance(chosen, l) > 1.1 * zoom)
-        tag(v, p, "You", "#ffe48a", "#362a1d", false, 31, true, true);
+        tag(
+          v,
+          p,
+          l.sting ? "You · sting" : "You",
+          l.sting ? "#ffab94" : l.recolored ? "#90deff" : "#ffe48a",
+          "#362a1d",
+          false,
+          l.sting ? 42 : 31,
+          true,
+          true,
+        );
     }
     if (h) {
       const p = spot(h),
@@ -873,7 +919,7 @@ const PondArt = (() => {
           e.body === b.id &&
           e.tick > 0 &&
           time - e.tick / W.hz < 1.9 &&
-          ["bite", "eat", "gift", "hatch"].includes(e.type),
+          ["bite", "eat", "gift", "sting", "hatch"].includes(e.type),
       );
       if ((labels || bodies.length > 1) && b.id === focus && !feedback) {
         const near = h && W.distance(b, h) < 1.15 * zoom;

@@ -22,6 +22,8 @@ Imagine a player who feeds an animal, then chases it. On the next visit the anim
 
 In a simulation we can separate those explanations. Give the player a different appearance. Heal the animal. Exchange two animals’ memories. Repeat the encounter after each change. In our [visitor experiment](research/visitors.md), swapping two visitors’ appearances largely reversed which one made contact first. The creatures learned a visible cue. They could be fooled.
 
+[**Be the visitor →**](https://26medias.github.io/artificial-life/vivarium.html?firefly=Pip) You’re a firefly. You fed one swimmer and stung the other. When you return, only the one you fed comes close. Change **Energy** to **22%**. Now both come back. Watch who gets there first, then [try a brain that keeps its distance](https://26medias.github.io/artificial-life/vivarium.html?firefly=B&energy=22).
+
 That ability to **change one cause and replay the consequences** makes this useful in three ways.
 
 | If you want to… | You can start here |

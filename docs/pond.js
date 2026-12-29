@@ -73,6 +73,7 @@
     priorFocus = null,
     contactKey = "",
     gone = null;
+  let sting = false;
   let chosenCase = null,
     trial = null,
     computing = 0,
@@ -84,8 +85,7 @@
     fruit: "Tap the water to drop fruit. Tap a swimmer to follow it.",
     hunter:
       "Tap to send a biter. It aims once, then lunges in a straight line.",
-    light:
-      "Drag your firefly to a swimmer to feed it. Come back and see who follows.",
+    light: "Touch a swimmer to feed it. Try both compares a meal with a sting.",
     hatch: "Tap the pond to hatch a swimmer with no memories.",
   };
   function toast(text) {
@@ -112,6 +112,7 @@
     if (!volume || !sound || sound.state !== "running" || speed > 2) return;
     const events = {
       bite: [156, 58, 0.31, 0.107],
+      sting: [156, 58, 0.31, 0.107],
       eat: [480, 865, 0.15, 0.053],
       gift: [590, 1095, 0.2, 0.059],
       hatch: [395, 945, 0.32, 0.048],
@@ -216,6 +217,47 @@
         0,
       );
     }
+    const visitor = recent(
+      (e) => e.type === "gift" || e.type === "sting",
+      4.75,
+    );
+    if (tool === "light" && s.light) {
+      if (s.light.sting)
+        return stage(
+          "Sting once",
+          "Your next touch hurts.",
+          "The red spikes warn you. A swimmer sees the same glow as before. Change back to Give food to cancel.",
+          0,
+        );
+      const harmful = W.known(b, s.light)?.[1];
+      return stage(
+        "Your firefly",
+        "You’re the light.",
+        !s.recall
+          ? "Memory is off. Turn it on to let swimmers recall past visits."
+          : harmful
+            ? n +
+              " remembers being stung. Will it keep its distance when you return?"
+            : b.help
+              ? "Move your light farther away. Will " + n + " follow the glow?"
+              : "Drag the glow to give a swimmer food. Try both lets you test two histories.",
+        0,
+      );
+    }
+    if (visitor && (tool === "light" || visitor.body === focus)) {
+      const v = names(visitor.body),
+        bad = visitor.type === "sting";
+      return stage(
+        "Your firefly",
+        bad ? "You stung " + v + "." : "You fed " + v + ".",
+        bad
+          ? "Your next touch gives food again. Come back and watch how the swimmer responds."
+          : s.recall
+            ? "Place your light again. Will " + v + " swim toward it?"
+            : "The light is gone. Turn memory back on for the next visit.",
+        0,
+      );
+    }
     const bite = recent(ours("bite"), 4.2),
       miss = recent(ours("miss"), 5.25);
     if (bite && (!miss || miss.tick < bite.tick)) {
@@ -266,29 +308,6 @@
         "Meet " + names(birth.body) + ".",
         n +
           " spent energy to have a baby. The little one inherits swimming traits and starts with empty memories.",
-        0,
-      );
-    const gift = recent(ours("gift"), 5);
-    if (gift)
-      return stage(
-        "Your firefly",
-        "You fed " + n + ".",
-        s.recall
-          ? "Try moving the light nearby again. See if " +
-              n +
-              " follows the glow."
-          : "The light is gone. Turn memory back on to let swimmers recognize it.",
-        0,
-      );
-    if (s.light)
-      return stage(
-        "Your firefly",
-        "A moving meal.",
-        b.help
-          ? "You’ve fed " + n + " before. Try leading it across the pond."
-          : "Touch " +
-              n +
-              " with your firefly to give it a meal. Then bring your light back.",
         0,
       );
     const ate = recent(ours("eat"), 3.15);
@@ -407,7 +426,9 @@
       ? "This swimmer reached old age."
       : e.cause === "hunger"
         ? "There was no energy left."
-        : "The bite took the last of its health.";
+        : e.cause === "sting"
+          ? "Your sting took the last of its health."
+          : "The bite took the last of its health.";
   }
   function contacts(b) {
     const kinds = [
@@ -502,6 +523,34 @@
     focus = id;
     refresh();
   }
+  function chooseTouch(on) {
+    sting = on;
+    $("give").setAttribute("aria-pressed", String(!on));
+    $("sting").setAttribute("aria-pressed", String(on));
+    if (tool === "light")
+      set(
+        "hint",
+        on
+          ? "Your next touch hurts. Swimmers see the same light."
+          : hints.light,
+      );
+  }
+  function setTouch(on) {
+    if (!world || tool !== "light") return;
+    chooseTouch(on);
+    if (world.light) {
+      const { x, y } = world.light.to;
+      intervene({ type: "light", x, y, sting });
+    }
+    refresh();
+  }
+  $("give").onclick = () => setTouch(false);
+  $("sting").onclick = () => setTouch(true);
+  $("compareLight").onclick = () => {
+    if (!world || restoring) return;
+    show("lights");
+    FireflyView.open(brain, world.seed, reduced);
+  };
   function choose(k) {
     if (!world) return;
     if (tool === "light" && k !== "light" && world.light) {
@@ -510,8 +559,10 @@
     }
     nextLight = null;
     tool = k;
+    $("lightTools").hidden = k !== "light";
     canvas.style.touchAction = k === "light" ? "none" : "manipulation";
     set("hint", hints[k]);
+    chooseTouch(k === "light" && !!world.light?.sting);
     for (const e of all("[data-do]"))
       e.setAttribute("aria-pressed", String(e.dataset.do === k));
     hover = null;
@@ -558,7 +609,12 @@
       follow(q.id);
       return;
     }
-    intervene({ type: tool, x: p.x, y: p.y });
+    intervene({
+      type: tool,
+      x: p.x,
+      y: p.y,
+      ...(tool === "light" ? { sting } : {}),
+    });
   }
   function pointer(e) {
     return A.pick(e.currentTarget, e.clientX, e.clientY);
@@ -638,12 +694,18 @@
     if (nextLight && tool === "light") {
       const { x, y } = nextLight;
       nextLight = null;
-      intervene({ type: "light", x, y });
+      intervene({ type: "light", x, y, sting });
     }
     const i = world.seq;
     life.step();
     for (const e of world.events)
       if (e.id >= i) {
+        if (e.type === "sting" || e.type === "gift") {
+          // Holding the pointer cannot trigger a second contact.
+          nextLight = null;
+          pressed = false;
+          chooseTouch(false);
+        }
         if (e.type === "death" && e.body === focus) {
           gone = e;
           focus =
@@ -783,6 +845,8 @@
         return n + " ate " + (e.source === "hand" ? "your" : "a") + " fruit.";
       case "gift":
         return "Your firefly fed " + n + ".";
+      case "sting":
+        return "Your firefly stung " + n + ".";
       case "bite":
         return "A biter hurt " + n + ".";
       case "miss":
@@ -1114,6 +1178,11 @@
       ),
       automatic,
     );
+    if (params.has("firefly")) {
+      choose("light");
+      show("lights");
+      FireflyView.open(brain, world.seed, reduced, params);
+    }
     requestAnimationFrame(loop);
   }
   load().catch((error) => {

@@ -742,6 +742,6 @@ We hid a bite warning for one second. Across seven other trained brains, 50.8% e
 
 ## 114 · Will a hungry creature approach a visitor that hurt it?
 
-A lone light returns to an animal it stung. We can change how hungry the animal is before it sees the light again. Would the same hunger also draw it toward an unfamiliar visitor?
+Imagine you are a light in a pond. You can feed a swimmer or sting it. When you came back to the one you stung, it never reached you at 65% energy. At 22% it reached you in 939 of 1,792 returns. How much did it remember? In every one of those 939 cases its twin, which you had fed, reached you sooner. We noticed the arrival times after the main test.
 
-[Experiment design](firefly-design.md)
+[Study](firefly.md) · [Design](firefly-design.md) · [Be the visitor](https://26medias.github.io/artificial-life/vivarium.html?firefly=Pip) · [Measurements](../results/firefly/)

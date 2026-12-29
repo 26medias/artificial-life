@@ -32,6 +32,8 @@ FILES = (
     "docs/brain.css",
     "docs/brain.js",
     "docs/timing.json",
+    "docs/firefly-world.js",
+    "docs/firefly-view.js",
     "docs/pond-decision.js",
     "docs/surface-eye.js",
     "docs/vision.wasm",
@@ -64,6 +66,7 @@ FILES = (
     "examples/vivarium.cjs",
     "examples/pond.cjs",
     "examples/timing.cjs",
+    "examples/firefly.cjs",
     "examples/bloom.cjs",
     "examples/family-tree.cjs",
     *(

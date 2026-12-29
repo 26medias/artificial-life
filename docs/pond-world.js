@@ -194,7 +194,8 @@ const PondWorld = (() => {
     return target;
   }
   function raid(s, where = null) {
-    if ((s.hunter && s.hunter.state !== "leaving") || !s.bodies.length) return false;
+    if ((s.hunter && s.hunter.state !== "leaving") || !s.bodies.length)
+      return false;
     // The pursuer is an authored experimental stimulus. It takes a bearing,
     // telegraphs its strike, lunges, then leaves. It gets no second aim.
     const mark = where
@@ -264,6 +265,9 @@ const PondWorld = (() => {
           };
           note(s, "shine", null, p);
         }
+        // This changes only what contact will do. The eye still receives
+        // exactly the same material, shape and motion from the firefly.
+        s.light.sting = action.sting === true;
         s.light.to = p;
         return true;
       }
@@ -412,7 +416,7 @@ const PondWorld = (() => {
     return recipient;
   }
   function touch(s, b, surface, kind) {
-    const hurt = kind === "bite";
+    const hurt = kind === "bite" || kind === "sting";
     const energy = b.energy,
       health = b.health;
     const familiar = !!known(b, surface);
@@ -423,6 +427,7 @@ const PondWorld = (() => {
     if (hurt) {
       b.health = clamp(b.health - 0.36);
       b.wounds++;
+      b.lastInjury = kind;
       b.hurt = hz;
       b.rest = 0;
     } else {
@@ -450,7 +455,12 @@ const PondWorld = (() => {
       if (!b.hurt) b.health = clamp(b.health + dt * 0.00095);
       if (b.parent) b.r = 0.135 + 0.065 * clamp(b.age / (hz * 22));
       if (b.health <= 0 || b.energy <= 0 || b.age >= hz * 300) {
-        const cause = b.health <= 0 ? "bite" : b.energy <= 0 ? "hunger" : "age";
+        const cause =
+          b.health <= 0
+            ? (b.lastInjury ?? "bite")
+            : b.energy <= 0
+              ? "hunger"
+              : "age";
         s.deaths++;
         note(s, "death", b, null, { cause, age: b.age });
       } else survivors.push(b);
@@ -539,7 +549,9 @@ const PondWorld = (() => {
       lightMove(v);
       const b = encounter(s, v);
       if (b) {
-        touch(s, b, v, "gift");
+        // An isolated return test ends at first contact, before an outcome.
+        if (v.probe) note(s, "met", b, v, { item: v.id });
+        else touch(s, b, v, v.sting ? "sting" : "gift");
         s.light = null;
       } else {
         v.x += v.vx;

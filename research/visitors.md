@@ -8,6 +8,8 @@
 
 [Design and development result](visitors-design.md) · [All commands and contact times by step](../results/visitors/) · [Use these brains in a game](../HOSTING.md) · [Visit a population](https://26medias.github.io/artificial-life/nursery.html)
 
+When you’re the **only** visitor, will the animal approach you after a sting? [Change how hungry it is](https://26medias.github.io/artificial-life/vivarium.html?firefly=Pip) or [see the results across seven brains](firefly.md).
+
 ![Six controllers favored the previously feeding surface. One did the reverse. The effect disappears with two identical appearances and reverses after a swap of either appearances or memories.](../results/visitors/visitors.png)
 
 ## How we tested a player's influence

@@ -38,13 +38,26 @@ This comparison changes one decision on Pip’s original path. Both calculations
 | --- | --- |
 | Choose **Drop food**, then tap open water. | Which swimmer turns toward the fruit? A nearby swimmer can eat it first. |
 | Choose **Send a biter**, then tap the water. | The predator aims for one second, then charges straight. A swimmer can move out of its path or get trapped near a bank. |
-| Choose **Be a firefly**. Drag the light until it touches a swimmer. Then place the light again. | The touch feeds that swimmer. Watch its memory, then try leading it across the pond. It may have other priorities. |
+| Choose **Be a firefly**. Drag your light to touch a swimmer. Then place it again. | **Give food** feeds the swimmer. **Sting once** takes 36 points off its health. The red warning is for you. The swimmer sees the same light each time. |
+| Choose **Try both** under the firefly. | In two quiet ponds, you fed one swimmer and stung the other. See who comes back. Your own pond stays paused. |
 | Choose **Add a friend**, then tap the water. | The new swimmer has never experienced food, fireflies or bites. Compare it with the first swimmer. |
 | Tap a swimmer or choose **Life story**. | The portrait, energy, health and memories belong to that individual. Parents pay energy to have a baby. Children can swim and turn a little differently. |
 
 The sliders button opens **Pond settings**. Stop automatic arrivals to set up an encounter yourself. Turn off memory to block access to all contact records while still allowing new ones to form. The comparison above is more specific. It removes only one record.
 
 You can focus the pond with Tab, use the arrow keys to move a pointer, and press Enter to place something. Arrow keys over a comparison pond move the starting biter. **Save** downloads the pond number and your actions. **Load** repeats them and pauses. The file stays on your device. Use the [population lab](VIVARIUM.md) for saves from the earlier vivarium.
+
+## Would Pip follow you?
+
+[Start with two copies of Pip](https://26medias.github.io/artificial-life/vivarium.html?firefly=Pip). You’re the light. Both swimmers have 65% energy, 65% health and the same view. They remember your last visit differently.
+
+1. Watch who turns away. Lower **Energy** to **22%**. This time both reach you, but the swimmer you stung takes seven extra strokes.
+2. Choose **New color**. Could either swimmer recognize you in disguise? Try **Hide memories** to keep your appearance and block both swimmers’ access to their contact records.
+3. Switch back to **Same light**. Compare [brain A](https://26medias.github.io/artificial-life/vivarium.html?firefly=A&energy=22) and [brain B](https://26medias.github.io/artificial-life/vivarium.html?firefly=B&energy=22). They trained separately on the same problem. Move the light in either pond to change the approach for both swimmers.
+
+The two copies in this test had a controlled first encounter. We held each still, gave it the sensation of a meal or an injury and let seven decisions pass without the light. Their internal signals can differ. The light returns for four seconds and the comparison stops at first contact or time runs out. These are fresh simulations, separate from the swimmer in your pond.
+
+In [1,792 paired returns with seven other brains](research/firefly.md), the previously stung swimmer reached the familiar light 939 times at 22% energy and never at 65%. Even the ones that returned took longer than their fed counterparts. Reaching a player can mean several things. A hungry animal also approached a completely unfamiliar light.
 
 ## What did we put in the animal?
 

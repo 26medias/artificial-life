@@ -13,7 +13,7 @@ BASE = "https://github.com/26medias/artificial-life"
 PATHS = {
     "injury": (
         "Learning from harm",
-        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107, 105, 106, 112, 113),
+        (9, 51, 53, 77, 57, 55, 101, 103, 88, 107, 105, 106, 112, 113, 114),
         "Start with a single injury. Separate what the eye predicts, what memory stores and what happens when a learned dodge fails.",
     ),
     "movement": (
@@ -33,7 +33,7 @@ PATHS = {
     ),
     "hunger": (
         "Hunger and injury",
-        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93, 107),
+        (78, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 93, 107, 114),
         "Follow a memory of a harmless meal from the next bite to the next generation. Test when learning helps a parent provide for more offspring despite a shorter life.",
     ),
     "routes": (
@@ -77,6 +77,7 @@ TOPICS = {
         108,
         112,
         113,
+        114,
     ),
     "Internal signals": (8, 12, 20, 28, 34, 35, 47, 55, 64, 76, 78, 79, 89),
     "Movement and survival": (
@@ -256,6 +257,8 @@ def render(root=ROOT):
             links["Visit a population →"] = "nursery.html"
         if n == 108:
             links["Change the approach →"] = "returns.html"
+        if n == 114:
+            links["Be the visitor →"] = "vivarium.html?firefly=Pip"
         if n in REPLAYS:
             record = REPLAYS[n] + ".json"
             if not (root / "docs" / "records" / record).is_file():
