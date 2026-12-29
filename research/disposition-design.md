@@ -84,3 +84,31 @@ For the **first approach** begin with no sensory history. For the **return** tes
 For each body compute the contact rate with originally harmless materials minus the contact rate with originally injurious materials, called the gap. A positive gap indicates greater contact with the originally harmless materials. In random worlds there was no stable relationship to learn, so the grouping is arbitrary. Average over donors within each occupied world. Define the **primary contrast** as the gap using the expressed genes minus the gap using their paired silent copy, in stable worlds for a vulnerable newborn's first approach. Count extinct worlds as zero for this difference. This specifies an effect per founding population. Show survival and estimates among occupied worlds separately. Leave conditional estimates undefined for a policy with no donors.
 
 Report the analogous contrast in random worlds, its difference from stable worlds, the zero-matrix control, sensitivity to current need and both outcomes of prior contact as secondary analyses. For each comparison first average within a policy, then give each of the seven follow-up policies equal weight. Use descriptive pointwise 95% intervals from 32,768 paired draws of whole policies with seed 257201. Exclude development throughout. The assay can reveal a response to an ancestral material under a new arrangement. A selective response alone does not establish that descendants would prevail in a new contest.
+
+## Development with policy 197011
+
+Both calibrations reproduced on the RTX 3080. We now have a complete pair of [family histories](../results/disposition/populations/) and [first encounters](../results/disposition/evaluation/) for the development policy. The population recorder checked each settlement against its costs, contacts, adult weights and newborn state. On CPU we rebuilt each descendant's genotype from the founders, parent links and changed coordinates. The newborn contact audit uses the commanded movements and starting geometry. No test outcome is used for further learning in the population.
+
+| Assignment during evolution | Total births | Occupied at 2,048 | Living donors | Founding families left | Mean generation among donors |
+|---|---:|---:|---:|---:|---:|
+| Stable | 125,015 | 76 of 96 | 1,103 | 76 | 99.29 |
+| Random | 132,335 | 88 of 96 | 1,331 | 88 | 104.40 |
+
+The first-approach gap for vulnerable newborns with their active connections was 5.91 points per founding population in the stable worlds. Switching to the silent copy gave 1.35, a difference of **4.56 points**. In the random worlds the corresponding difference was 2.70 points. This gives 1.86 points for stable minus random in development. Those worlds had no reliable relationship between the test groupings and earlier injuries.
+
+Here are the contact rates **among occupied worlds only** in the stable condition. Each donor contributed four fresh lives per material and test. For the first encounter we split contacts according to ancestral assignment. For the return we compare two earlier outcomes on every material.
+
+| Need and connections | First, originally safe | First, originally harmful | Return after meal | Return after injury |
+|---|---:|---:|---:|---:|
+| Vulnerable, active | 49.44% | 41.97% | 83.85% | 17.61% |
+| Vulnerable, silent copy | 41.07% | 39.36% | 75.83% | 16.14% |
+| Vulnerable, zero | 26.49% | 26.38% | 94.62% | 8.39% |
+| Hungry, active | 99.76% | 98.70% | 99.88% | 85.16% |
+| Hungry, silent copy | 98.93% | 98.80% | 99.92% | 77.49% |
+| Hungry, zero | 100% | 100% | 100% | 94.41% |
+
+The active connections increased contacts with **both** groups of materials compared with the zero matrix. We need to separate a general tendency to approach from discrimination. With the active connections the gap among vulnerable copies was 71.30 points when the earlier outcome agreed with the original assignment. It was −61.18 points when it contradicted that assignment.
+
+Leave the protocol unchanged. Exclude this development policy from estimates. Use all seven remaining fits, including any with no survivors. We record the choice on each movement through first contact, with a separate flag for the contact itself. The final approach uses the test grouping for its actual effect in both conditions. Nothing about that effect can change a decision before contact.
+
+[Population run](../alife/experiments/disposition.py) · [Newborn test](../alife/experiments/evaluate_disposition.py) · [Rebuild family histories](../FRAMEWORK.md#rebuild-every-parent-link-and-mutation)
