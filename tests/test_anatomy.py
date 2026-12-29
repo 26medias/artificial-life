@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 from examples import anatomy
@@ -41,6 +42,27 @@ class Blueprint(unittest.TestCase):
                 start, end = (case[kind][k] for k in ("before", "after"))
                 self.assertEqual(end["tick"], start["tick"] + 1)
                 self.assertEqual(end["uid"], start["uid"])
+
+    def test_explanation_reports_what_the_engine_did(self):
+        text = anatomy.explain(self.cases)
+        for phrase in (
+            "from pad 11 to pad 10",
+            "stays on pad 11",
+            "27.5° left",
+            "2.4° right",
+            "Rooted Nori opens arm 4",
+            "moves 1.2 units",
+            "Antennae → Turning → Legs → Clearing",
+        ):
+            self.assertIn(phrase, text)
+        # The summary must use the actual outcome, even when a body cannot
+        # carry out the turn the controller asked for.
+        cases = deepcopy(self.cases)
+        changed = cases["beetle"]["changed"]
+        changed["after"]["body"]["phi"] = changed["before"]["body"]["phi"]
+        message = anatomy.explain(cases)
+        self.assertIn("keeps the same heading", message)
+        self.assertNotIn("2.4° right", message)
 
     def test_the_environment_can_change_the_hop_without_memory(self):
         pair = self.cases["hopper"]

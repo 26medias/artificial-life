@@ -1,13 +1,14 @@
-"""Record the very same engine step, with one change, in three unlike organisms.
+"""Follow one decision in three creatures, change one thing and try again.
 
-Run python -m examples.anatomy for a short comparison or add --out my-steps.json
-to include the data used to draw the diagrams. These are observations of the
-engine. No recorded picture, label or counterfactual is passed to a controller.
+Run python -m examples.anatomy for a short comparison. Add --raw to print the
+actions and movement requests or --out my-steps.json to save the measurements
+behind the diagrams. Only the reader sees the names and explanations.
 """
 
 import argparse
 import inspect
 import json
+import math
 from pathlib import Path
 
 import torch
@@ -121,20 +122,82 @@ def capture():
     return {"hopper": pads(), "beetle": wood(), "feeder": shore()}
 
 
+def explain(cases):
+    """Describe the measured movements from the two copies of each world."""
+
+    def heading(name, title):
+        parts = cases[name]["parts"].values()
+        return f"\n{title}\n  " + " → ".join(p["class"] for p in parts)
+
+    lines = [
+        "Each decision runs twice. Follow the sensor → brain → body → world.",
+        heading("hopper", "Hopper · Empty the pad it chose"),
+    ]
+    trial = cases["hopper"]
+    target = trial["original"]["after"]["body"]["node"]
+    site = trial["sites"].index(target)
+    for key in ("original", "changed"):
+        first = trial[key]["before"]
+        food = first["observations"]["local.samples"][site][0]
+        start = first["body"]["node"]
+        end = trial[key]["after"]["body"]["node"]
+        move = (
+            f"stays on pad {start}"
+            if start == end
+            else f"hops from pad {start} to pad {end}"
+        )
+        lines.append(f"  Pad {target} holds {food:.4f} food units. The hopper {move}.")
+
+    lines.append(heading("beetle", "Bean the beetle · Hide touch for one decision"))
+    for key, label in (("original", "With touch"), ("changed", "Without touch")):
+        pair = cases["beetle"][key]
+        angle = pair["after"]["body"]["phi"] - pair["before"]["body"]["phi"]
+        turn = math.degrees(math.remainder(angle, math.tau))
+        side = "left" if turn < 0 else "right"
+        movement = (
+            f"turns {abs(turn):.1f}° {side}" if turn else "keeps the same heading"
+        )
+        lines.append(f"  {label}, Bean {movement}.")
+
+    lines.append(heading("feeder", "Nori the feeder · Give the body a way to move"))
+    for key, label in (("original", "Rooted"), ("changed", "Walking")):
+        pair = cases["feeder"][key]
+        before, after = pair["before"], pair["after"]["body"]
+        arm = before["actions"]["intake"]
+        distance = math.dist(before["body"]["position"], after["position"])
+        move = f"moves {distance:.1f} units" if distance else "stays put"
+        lines.append(
+            f"  {label} Nori opens arm {arm}, takes {after['intake']:g} food units and {move}."
+        )
+    return "\n".join(lines)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path)
     p.add_argument(
-        "--check", action="store_true", help="Compare with the published diagrams"
+        "--out", type=Path, help="Save both copies of every decision as JSON"
+    )
+    p.add_argument(
+        "--raw",
+        action="store_true",
+        help="Print the action and intent fields for each copy",
+    )
+    p.add_argument(
+        "--check",
+        action="store_true",
+        help="Compare with docs/anatomy.json in a full checkout",
     )
     a = p.parse_args()
     torch.set_num_threads(1)
     cases = capture()
-    for name, trial in cases.items():
-        print(name, "→", " → ".join(v["class"] for v in trial["parts"].values()))
-        for branch in ("original", "changed"):
-            row = trial[branch]["before"]
-            print(" ", branch, "actions", row["actions"], "intents", row["intents"])
+    if a.raw:
+        for name, trial in cases.items():
+            print(name, "→", " → ".join(v["class"] for v in trial["parts"].values()))
+            for branch in ("original", "changed"):
+                row = trial[branch]["before"]
+                print(" ", branch, "actions", row["actions"], "intents", row["intents"])
+    else:
+        print(explain(cases))
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(

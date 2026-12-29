@@ -378,20 +378,24 @@ git sparse-checkout set alife examples results/navigation/policies results/adapt
   results/detours/controllers results/return-trips/controllers
 ```
 
-On Linux with Python 3.12, install the CPU build and run the paired population example.
+On Linux with Python 3.12, install the CPU build and run the three decisions in the [architecture walkthrough](https://26medias.github.io/artificial-life/anatomy.html).
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e . --no-deps
-python -m examples.community
+python -m examples.anatomy
 ```
 
-Open `runs/community.json` in the [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html). The viewer reads the file locally. The same simulation works without a renderer.
+Each animal makes one decision twice. With both feelers touching wood, Bean turns **27.5° left**. Hide that touch for one step and Bean turns **2.4° right**. Add `--raw` to see what each brain requested and what its body proposed.
+
+To watch a population grow, run `python -m examples.community`. Choose **Open JSON** near the bottom of the [trajectory inspector](https://26medias.github.io/artificial-life/inspect.html) and select `runs/community.json`. The viewer reads your file locally. You can also [open the recorded run](https://26medias.github.io/artificial-life/inspect.html?record=community-503.json&tick=0).
+
+Choose **Founders** to see the same nine animals in each world. The red diamonds look alike to us. The animals sense differences in their surfaces. In the first world, those differences predict which ones help or hurt. In the second, the effects are random. Choose **Final census**, then select an animal to trace its family.
 
 ```bash
-python -m examples.anatomy                    # compare three bodies step by step
+python -m examples.anatomy --out runs/steps.json  # save the six decisions behind the diagrams
 python -m examples.detour                     # replay the first touch with and without its signal
 python -m examples.return_trips                # change the signal from a missed meal
 python -m examples.hopper                      # follow a single choice, then change one patch
