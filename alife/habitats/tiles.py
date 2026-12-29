@@ -77,6 +77,26 @@ class Tiles(h.Sources):
         return fields, meal.unsqueeze(1)
 
 
-def build(terrain, mixture, brain, *, motion_noise, debug=False):
-    field = Tiles(terrain, mixture, disturbed=True, translated=False, track_motion=True)
+class FixedSources(Tiles):
+    """Keep the copy of each supply nearest the newborn, for its whole life."""
+
+    def start(self, layouts, rng):
+        initial = super().start(layouts, rng)
+        fields = initial.fields
+        start = initial.groups[GROUP].placement["position"]
+        return replace(
+            initial,
+            fields={
+                **fields,
+                "limited": torch.ones_like(fields["limited"]),
+                "keep": closest(start, fields),
+            },
+        )
+
+
+def build(terrain, mixture, brain, *, motion_noise, debug=False, fixed_at_birth=False):
+    habitat = FixedSources if fixed_at_birth else Tiles
+    field = habitat(
+        terrain, mixture, disturbed=True, translated=False, track_motion=True
+    )
     return h.assemble(field, brain, 1, motion_noise, debug)

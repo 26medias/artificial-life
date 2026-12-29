@@ -109,13 +109,25 @@ def crossed(offset, movement, radius):
 
 def recover(data, key, layout, terrain, design):
     """Retain the requested copies at the fork, integrate all motion without wrapping."""
-    bounds, start, centers, vectors, noise = layout
     t, wcount, at = design.end, design.worlds, design.before
     raw = data[key]
     prefix = decode(data["prefix"], torch.Size([wcount, at]))
     suffix = decode(raw["motor"], torch.Size([wcount, t - at]))
     motor = torch.cat((prefix, suffix), 1).T
-    if (motor >= terrain.actions).any():
+    return reconstruct(motor, raw, key, layout, terrain, at=at)
+
+
+def reconstruct(motor, raw, key, layout, terrain, *, at=0):
+    """Check one unwrapped trajectory, optionally restricting supplies from birth."""
+    bounds, start, centers, vectors, noise = layout
+    t, wcount = noise.shape[:2]
+    if type(at) is not int or not 0 <= at < t or motor.shape != (t, wcount):
+        raise ValueError("Supply a full movement sequence and valid fork")
+    if (
+        motor.dtype != torch.long
+        or (motor < 0).any()
+        or (motor >= terrain.actions).any()
+    ):
         raise ValueError("Unknown movement")
     motion = vectors[torch.arange(wcount), motor] + noise
     after = start + motion.cumsum(0)

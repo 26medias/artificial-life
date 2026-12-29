@@ -35,7 +35,16 @@ def objective(lives, fit):
 
 
 def train(
-    model, mixture, network, seed, *, fit=FIT, device="cpu", graph=False, callback=None
+    model,
+    mixture,
+    network,
+    seed,
+    *,
+    fit=FIT,
+    device="cpu",
+    graph=False,
+    callback=None,
+    habitat=build,
 ):
     if graph and torch.device(device).type != "cuda":
         raise ValueError("Captured training needs a CUDA host")
@@ -43,7 +52,7 @@ def train(
     controller = MotionController(
         model.requires_grad_(False), network, space.actions, len(space.shape)
     )
-    simulation = build(space, mixture, controller, motion_noise=NOISE).to(device)
+    simulation = habitat(space, mixture, controller, motion_noise=NOISE).to(device)
     scenarios = Windows(simulation, fit.worlds, fit.steps, seed)
     trainer = PopulationTrainer(
         simulation,
