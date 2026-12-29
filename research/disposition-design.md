@@ -19,3 +19,26 @@ Use 48 periodic squares with seed 257001, 12 founders, room for 16 and 2,048 ste
 Each step costs one energy and repairs one unit of integrity. A meal adds 14 energy. A damaging meal also takes 18 integrity. Apply all changes before limiting energy to 24 and integrity to 28. A zero in either store ends life. The maximum lifespan is 128 decisions. Founders start with 16 energy and full integrity. From age eight a body with at least 22 energy after a decision can offer to reproduce. Pay 12 energy only on acceptance. If space is scarce, allocate free slots by lottery among requests. A child starts .30 units from the parent in a uniformly random direction with those 12 energy and fresh tissue at full integrity. Soft bodies may overlap. A birth can put the child in contact with a surface on the next step.
 
 Try 48, 64, 80, 96, 112 and 144 surface slots. Choose the smallest number at which at least 75% of the initial worlds are occupied at 2,048 and the median total number of births across all worlds reaches 120. Report the complete calibration. If none qualifies, record the failure before making another choice. Use separate seeds for the inheritance test and write down the comparisons before running it.
+
+## The first habitat check failed
+
+**No supply met the rule.** These are the complete [census records](../results/disposition/calibration/). The median includes worlds that lost every family. The final three columns are deaths across the 48 worlds through step 2,048.
+
+| Surface slots | Worlds occupied after 256 | After 1,024 | After 2,048 | Median births | Starvation | Injury | Age |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 48 | 1 | 0 | 0 | 25.5 | 1,432 | 370 | 2 |
+| 64 | 23 | 0 | 0 | 59.5 | 2,498 | 1,094 | 6 |
+| 80 | 41 | 3 | 0 | 153 | 5,266 | 3,454 | 32 |
+| 96 | 48 | 22 | 7 | 307.5 | 11,580 | 10,150 | 59 |
+| 112 | 48 | 31 | 24 | 877.5 | 15,176 | 17,511 | 74 |
+| 144 | 47 | 38 | 31 | 1,071 | 16,737 | 27,495 | 68 |
+
+The highest supply had 31 occupied worlds. We required at least 36. Extra supply also exposes the bodies to more injuries. Death totals depend on how many bodies were alive and how long the population lasted. They cannot by themselves tell us what happened to a particular body's risk.
+
+Check the [census and energy accounting](../alife/analysis/nursery.py) on CPU or generate new histories on CUDA.
+
+```bash
+python -m unittest tests.test_nursery
+python -m alife.experiments.nursery --out results/disposition/calibration --audit
+python -m alife.experiments.nursery --device cuda --capture 4
+```
