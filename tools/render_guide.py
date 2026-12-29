@@ -25,6 +25,13 @@ class Serve(SimpleHTTPRequestHandler):
         pass
 
 
+def panel(page, selector):
+    """Start each capture at a whole pixel, independent of earlier figures."""
+    view = page.locator(selector)
+    view.evaluate("node => { document.body.prepend(node); window.scrollTo(0, 0); }")
+    return view
+
+
 def animation(page, target, element, frame, count):
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
@@ -33,7 +40,7 @@ def animation(page, target, element, frame, count):
         ffmpeg = get_ffmpeg_exe()
     with tempfile.TemporaryDirectory() as d:
         directory = Path(d)
-        screen = page.locator(element)
+        screen = panel(page, element)
         for n in range(count):
             page.evaluate(frame, n)
             screen.screenshot(path=directory / f"{n:03d}.png")
@@ -69,9 +76,13 @@ def main():
     parser.add_argument("--forest", action="store_true")
     parser.add_argument("--warning", action="store_true")
     parser.add_argument("--flock", action="store_true")
-    parser.add_argument("--out", type=Path, default=ROOT / "results/guide")
+    parser.add_argument(
+        "--out", type=Path, help="Collect all figures and the cover in one folder"
+    )
     args = parser.parse_args()
-    args.out.mkdir(exist_ok=True, parents=True)
+    out = args.out or ROOT / "results/guide"
+    cover = args.out or ROOT / "docs"
+    out.mkdir(exist_ok=True, parents=True)
     serve = functools.partial(Serve, directory=str(ROOT))
     with (
         ThreadingHTTPServer(("127.0.0.1", 0), serve) as server,
@@ -105,7 +116,6 @@ def main():
             "bodies",
             "inheritance",
             "detour",
-            "forest",
             "hazel",
             "engine",
             "code-map",
@@ -113,8 +123,8 @@ def main():
             "endocrine",
             "sight",
         ):
-            page.locator("#" + name).screenshot(path=args.out / f"{name}.png")
-        page.locator("#poster").screenshot(path=args.out / "forest.jpg", quality=91)
+            panel(page, "#" + name).screenshot(path=out / f"{name}.png")
+        panel(page, "#poster").screenshot(path=cover / "forest.jpg", quality=91)
         editor = browser.new_page(
             viewport={"width": 1250, "height": 1500},
             device_scale_factor=2,
@@ -126,7 +136,7 @@ def main():
         )
         editor.wait_for_function('document.getElementById("step").value === "4"')
         for name, selector in (("build", ".work"), ("draw", "#chance")):
-            editor.locator(selector).screenshot(path=args.out / f"{name}.png")
+            editor.locator(selector).screenshot(path=out / f"{name}.png")
         editor.close()
         if args.movie or args.flock or args.forest or args.warning:
             movie = browser.new_page(viewport={"width": 960, "height": 490})
@@ -134,13 +144,11 @@ def main():
             movie.wait_for_function("!!window.showGroup")
             if args.forest:
                 movie.evaluate("drawDetour")
-                animation(
-                    movie, args.out / "forest.gif", "#forest", "n=>showForest(n)", 121
-                )
+                animation(movie, out / "forest.gif", "#forest", "n=>showForest(n)", 121)
             if args.movie:
                 animation(
                     movie,
-                    args.out / "one-bite.gif",
+                    out / "one-bite.gif",
                     "#movie",
                     "n=>showFrame(n*0.4)",
                     99,
@@ -149,14 +157,14 @@ def main():
                 movie.evaluate("prepareWarning")
                 animation(
                     movie,
-                    args.out / "warning.gif",
+                    out / "warning.gif",
                     "#warning",
                     "n=>showWarning(n)",
                     222,
                 )
             if args.flock:
                 animation(
-                    movie, args.out / "flock.gif", "#flock", "n=>showGroup(n*0.8)", 121
+                    movie, out / "flock.gif", "#flock", "n=>showGroup(n*0.8)", 121
                 )
         browser.close()
         server.shutdown()

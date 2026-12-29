@@ -1,6 +1,6 @@
 # Artificial Life
 
-**Can a virtual creature learn to avoid something that hurt it, even if nobody taught it what danger looks like?**
+**Can a virtual creature learn what danger looks like from a single bite?**
 
 Artificial Life is a **research framework for building simulated organisms**. We give them senses, bodies and brains, then ask what they can learn in one life and what their descendants inherit. To find out why a creature acted as it did, we can rewind its life, change one memory and watch it choose again.
 
