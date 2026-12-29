@@ -27,7 +27,83 @@
       c.stroke();
       c.setLineDash([]);
     }
-    if (canvas.dataset.still === "observe") {
+    const { dot, trail, halo } = Encounter;
+    if (canvas.dataset.still === "brain") {
+      // A decorative receptor fan and the two possible directions of travel.
+      const cx = 164,
+        cy = 97;
+      for (let k = 0; k < 40; k++) {
+        const a = (k * Math.PI) / 20,
+          color = Math.abs(Math.sin(a)) < 0.22 && Math.cos(a) > 0;
+        const p = (r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+        trail(
+          c,
+          [p(66), p(color ? 91 : 75)],
+          color ? "#ff9671" : "#c1ffdaab",
+          color ? 6 : 3,
+          [],
+        );
+        if (color) trail(c, [p(97), p(178)], "#ffbc8e9c", 2.1, []);
+      }
+      halo(c, cx, cy, 85, "184,250,217");
+      visitor(cx, cy, 1, 0.19, 1.49);
+      c.save();
+      c.translate(366, 95);
+      c.scale(1.35, 1.35);
+      A.biter(c, Math.PI, 1, 0.6);
+      c.restore();
+    } else if (canvas.dataset.still === "warning") {
+      line(128, 97, 352, 118, "#fffcdcc2");
+      visitor(103, 87, 1, 0.29, 1.48);
+      halo(c, 214, 126, 58, "251,248,175");
+      visitor(214, 126, 1, -0.27, 0.93);
+      for (const [x, y, coral] of [
+        [323, 56, true],
+        [386, 147, false],
+      ]) {
+        if (coral) dot(c, x, y, 47, "#ff795849", "#ffb58dca", 2.5);
+        VisitorView.visitor(
+          c,
+          x,
+          y,
+          coral ? 2.76 : 3.32,
+          29,
+          coral,
+          0.15,
+          coral,
+        );
+      }
+    } else if (canvas.dataset.still === "kin") {
+      const family = [
+        [77, 100, 1.1],
+        [214, 50, 0.84],
+        [214, 150, 0.84],
+        [368, 41, 0.66],
+        [368, 103, 0.66],
+        [368, 165, 0.66],
+      ];
+      for (const [p, q] of [
+        [0, 1],
+        [0, 2],
+        [1, 3],
+        [1, 4],
+        [2, 5],
+      ]) {
+        const [x, y] = family[p],
+          [u, v] = family[q];
+        c.beginPath();
+        c.moveTo(x, y);
+        c.bezierCurveTo((x + u) / 2, y, (x + u) / 2, v, u, v);
+        c.strokeStyle = "#d0efbce0";
+        c.lineWidth = 4;
+        c.stroke();
+      }
+      for (const [x, y, size] of family) {
+        halo(c, x, y, size * 70, "242,244,179");
+        dot(c, x, y, 47 * size, "#10443d", "#edffcb", 2);
+        visitor(x + size * 8, y, 1, (y - 85) / 290, size);
+      }
+    } else if (canvas.dataset.still === "observe") {
       line(89, 138, 307, 110, "#f8ffebb8");
       visitor(89, 136, 2, -0.18, 1.29);
       visitor(281, 101, 1, 0.28, 1.23, true);

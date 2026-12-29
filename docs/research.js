@@ -12,8 +12,9 @@
   const url = new URL(location.href);
   const flocking = "6 18 42 43 44 62 65 70 72 74 75 82";
   const endocrine = "8 12 20 23 28 29 34 35 47 53 55 64 77 78 79 80 88 89 92";
-  const navigation = "21 94 95 96 97 98 99 100 102 104 108";
-  const avoidance = "9 10 13 20 25 46 53 55 57 59 77 88 89 101 103 105 107";
+  const navigation = "21 94 95 96 97 98 99 100 102 104 108 110 111";
+  const avoidance =
+    "9 10 13 20 25 46 53 55 57 59 77 88 89 101 103 105 107 112 113";
   const terms = {
     flocking,
     flock: flocking,
@@ -25,7 +26,10 @@
     route: navigation,
     routes: navigation,
     homing: navigation,
-    odometry: "100 102 104 108",
+    odometry: "100 102 104 108 110 111",
+    hunger: "78 79 80 81 83 84 85 86 87 88 89 90 93 107 108 110 111",
+    pebble: "112",
+    newborn: "11 24 37 38 39 85 87 91 92 105 106 112",
     imitation: "40 41 101 103",
     recognition: "23 24 36 58 77 105 107",
     observation: "40 41 101 103",
@@ -33,7 +37,7 @@
     tools: "66 67 68 69 73 76",
     npc: "9 36 77 88 107",
     player: "107",
-    pip: "88 89 90 93 105 106 107",
+    pip: "88 89 90 93 105 106 107 113",
     forgetting: "7 8 26 27 28 29 47 48 49 50",
     genes: "5 11 15 16 24 27 29 32 37 38 71 74 84 85 87 91 92 105 106",
     encoder: "2 51 52 53 58 88",
@@ -154,37 +158,102 @@
       panes: ["Moving in step", "Staying close"],
       file: "free-3001.json",
       study: 6,
-      label: "Alignment",
+      label: "Same heading",
       metric: 0,
       frame: 144,
       fps: 15,
       note: $("note").textContent,
+      extra: ([, gap], _, bodies) =>
+        "Neighbor gap " + (gap / (2 * bodies[0][3])).toFixed(1) + " widths",
+      moment(tick) {
+        if (tick < 8)
+          return [
+            "Two matching starts",
+            "Each side has 14 swimmers. Watch how far each one travels before turning.",
+          ];
+        if (tick < 32)
+          return [
+            "The groups split",
+            "The orange swimmers start circling one another. Look at the long trails on the left.",
+          ];
+        return [
+          "Following a direction or a neighbor?",
+          "A score of 1 means everyone faces the same way. Compare it with the average distance to the closest neighbor, in body widths.",
+        ];
+      },
     },
     contact: {
-      title: "Does a bite change the next move?",
+      title: "Does an injury change the next move?",
       question:
-        "One creature received food. Another was hurt. Press play to see what happens when the same object returns. The diamond is the object. Watch which creature moves away.",
+        "Both copies meet a gold diamond. It feeds the swimmer on the left and hurts the one on the right. What happens when it comes back?",
       panes: ["After a meal", "After an injury"],
       file: "encounter-contact-503.json",
       study: 9,
       label: "Balance",
       metric: 0,
-      frame: 16,
+      frame: 14,
       fps: 3,
-      note: "The first contact helps one body and hurts the other. The same material returns at tick 14. The diamond marks its position.",
+      note: "Round creatures are resting. Dots trace the diamond’s path. A meal adds one point to the balance, injury costs one and movement costs a little.",
+      extra: ([balance], tick) =>
+        tick < 6
+          ? "No contact yet"
+          : balance > 1.1
+            ? "A second meal"
+            : balance > 0
+              ? "One meal"
+              : "One injury",
+      moment(tick) {
+        if (tick < 6)
+          return [
+            "One object, two possible effects",
+            "Both copies stay still through the first contact. It’s their only clue to what this material does.",
+          ];
+        if (tick < 14)
+          return [
+            "Fed or hurt",
+            "Both have to wait here until step 14. Then they can move wherever they choose.",
+          ];
+        if (tick < 18)
+          return [
+            "The diamond is back",
+            "Look for the gap between each swimmer and the returning object. One closes in while the other pulls away.",
+          ];
+        return [
+          "One ate, one escaped",
+          "The gold diamond disappeared on the left when the swimmer caught it. On the right the swimmer avoided a second injury.",
+        ];
+      },
     },
     memory: {
-      title: "What can a baby inherit?",
+      title: "How much can a baby remember?",
       question:
-        "Each dot is a living creature. The two groups start with the same families. Press play and watch the average number of memories each body can hold as parents have young.",
+        "Each baby inherits room for a certain number of memories. Those slots start empty. Watch the average capacity change as new generations arrive.",
       panes: ["Predictable meals", "Unpredictable meals"],
       file: "community-503.json",
       study: 11,
-      label: "Capacity",
+      label: "Slots each",
       metric: 1,
       frame: 300,
       fps: 18,
-      note: "Two populations start with the same nine founders. Only the left population can predict a material’s effect from its marking. Capacity is the mean number of memory slots.",
+      note: "Gold diamonds can help or hurt. Only on the left can a swimmer predict the effect from the marking it sees. One small population can change by chance.",
+      extra: ([alive, , used]) =>
+        alive + " alive · " + used.toFixed(1) + " slots used",
+      moment(tick) {
+        if (tick < 25)
+          return [
+            "Nine adults in each world",
+            "Both groups start with room for four memories on average. Look for gold rings when babies appear.",
+          ];
+        if (tick < 250)
+          return [
+            "Watch for gold rings",
+            "Each ring marks a newborn for nine steps. A child can have more or fewer memory slots than its parent.",
+          ];
+        return [
+          "A change of generations",
+          "All nine founders have reached their age limit or died earlier. Compare how much their descendants can remember with the starting average of four slots.",
+        ];
+      },
     },
   };
   const buttons = document.querySelectorAll("[data-trial]"),
@@ -200,26 +269,48 @@
     first = 0,
     animation = 0,
     request = 0;
-  function draw() {
+  function draw(progress = 0) {
     if (!current) return;
     const tick = current.panels[0].frames[index][0];
     for (const [side, pane] of panes.entries()) {
       const canvas = pane.querySelector("canvas"),
         panel = current.panels[side];
       const { ctx, w, h } = Scene.context(canvas);
-      if (w && h)
+      const contact = trial === cases.contact;
+      if (w && h) {
+        if (contact) {
+          ctx.translate(w / 2, h / 2);
+          ctx.scale(1.52, 1.52);
+          ctx.translate(-w / 2, -h / 2);
+        }
         Scene.draw(ctx, Recording.viewport(w, h, current.extent), {
           data: current,
           panel,
           frame: index,
+          illustrated: true,
+          births: trial === cases.memory,
+          visitorColor: "#ffce70",
+          singleVisitor: contact,
+          progress,
           color: side === 0 ? "#78e3c7" : "#ffb37b",
         });
+      }
       const value = panel.frames[index][1][trial.metric].toFixed(2);
+      pane.querySelector(".extra").textContent = trial.extra(
+        panel.frames[index][1],
+        tick,
+        panel.frames[index][2],
+      );
       pane.querySelector("strong").textContent = value;
       canvas.setAttribute(
         "aria-label",
         panel.title + ", tick " + tick + ". " + trial.label + " " + value,
       );
+    }
+    const [heading, body] = trial.moment(tick);
+    if ($("moment-title").textContent !== heading) {
+      $("moment-title").textContent = heading;
+      $("moment-detail").textContent = body;
     }
     frame.value = index;
     frame.setAttribute("aria-valuetext", "Tick " + tick);
@@ -239,19 +330,24 @@
         value ? "M3 1h4v14H3zm6 0h4v14H9z" : "M3 1l11 7-11 7z",
       );
     cancelAnimationFrame(animation);
-    if (!value) return;
+    if (!value) {
+      draw();
+      return;
+    }
     if (index === Number(frame.max)) index = 0;
     startTime = performance.now();
     first = index;
     draw();
     const step = (now) => {
-      const target = Math.min(
-        Number(frame.max),
-        first + Math.floor((Math.max(0, now - startTime) * trial.fps) / 1000),
-      );
-      if (index !== target) {
+      const time = first + (Math.max(0, now - startTime) * trial.fps) / 1000;
+      const target = Math.min(Number(frame.max), Math.floor(time));
+      if (index !== target || trial !== cases.memory) {
         index = target;
-        draw();
+        draw(
+          trial === cases.memory || target === Number(frame.max)
+            ? 0
+            : time - target,
+        );
       }
       if (index < Number(frame.max)) animation = requestAnimationFrame(step);
       else play(false);
@@ -259,21 +355,26 @@
     animation = requestAnimationFrame(step);
   }
   run.onclick = () => play(!playing);
+  $("replay-pair").onclick = () => {
+    index = 0;
+    play(true);
+    if ($("comparison").getBoundingClientRect().bottom > innerHeight)
+      $("comparison").scrollIntoView({ block: "center" });
+  };
   frame.oninput = () => {
-    play(false);
     index = Number(frame.value);
-    draw();
+    play(false);
   };
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) play(false);
   });
   window.addEventListener("pagehide", () => play(false));
-  new ResizeObserver(draw).observe($("comparison"));
+  new ResizeObserver(() => draw()).observe($("comparison"));
   async function load(key) {
     play(false);
     const token = ++request,
       entry = cases[key];
-    run.disabled = frame.disabled = true;
+    run.disabled = frame.disabled = $("replay-pair").disabled = true;
     notice.textContent = "Loading recording…";
     notice.hidden = false;
     try {
@@ -317,7 +418,7 @@
           : "The recording could not load. Select a recording to retry or read the study below.";
       notice.hidden = false;
     }
-    run.disabled = frame.disabled = !current;
+    run.disabled = frame.disabled = $("replay-pair").disabled = !current;
   }
   for (const button of buttons)
     button.onclick = () => load(button.dataset.trial);

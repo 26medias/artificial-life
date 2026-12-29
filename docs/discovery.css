@@ -198,3 +198,116 @@
     display: none;
   }
 }
+
+/* The observation changes with the two recordings. Give it a stable height
+   so that rewinding never moves the playback controls under the pointer. */
+.moment {
+  margin-top: 24px;
+  padding: 1px 0 0 17px;
+  border-left: 3px solid #8aad89;
+  min-height: 9rem;
+}
+.moment strong {
+  font-size: 1.04rem;
+  text-wrap: balance;
+}
+.intro .moment p {
+  margin: 5px 0 0;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: #44594d;
+}
+.pane .measurement {
+  padding-bottom: 4px;
+}
+.pane .extra {
+  color: #c8dcd0;
+  font-size: 0.82rem;
+  padding: 0 14px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.intro .actions {
+  margin-top: 16px;
+}
+.intro .actions a {
+  color: var(--teal);
+  font-weight: 650;
+}
+.pair {
+  border-radius: 16px 16px 0 0;
+}
+.playback {
+  border-radius: 0 0 16px 16px;
+}
+@media (max-width: 840px) {
+  .lead {
+    gap: 20px;
+  }
+  .intro .moment {
+    grid-area: feedback;
+    min-height: 7rem;
+    margin-top: 0;
+  }
+  .intro {
+    display: contents;
+  }
+  .lead {
+    display: grid;
+    grid-template-areas: "kicker" "heading" "prompt" "compare" "feedback" "actions";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  .intro p {
+    max-width: none;
+  }
+  .intro .eyebrow {
+    grid-area: kicker;
+  }
+  .intro h2 {
+    grid-area: heading;
+    margin: 0;
+  }
+  #group-question {
+    grid-area: prompt;
+    margin-top: 0;
+  }
+  .intro .actions {
+    grid-area: actions;
+    margin-top: 0;
+  }
+  #comparison {
+    grid-area: compare;
+  }
+}
+@media (max-width: 540px) {
+  .pane .extra {
+    padding: 0 9px 10px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+  .pair .measurement {
+    padding-bottom: 4px;
+  }
+  .moment {
+    padding-left: 13px;
+  }
+  .intro .moment {
+    min-height: 10rem;
+  }
+  .intro .moment p {
+    font-size: 0.93rem;
+  }
+}
+@media (max-width: 385px) {
+  .pair .measurement,
+  .pair .extra {
+    font-size: 0.7rem;
+    padding-inline: 7px;
+  }
+  .pair .measurement strong {
+    font-size: 0.71rem;
+  }
+  .intro .actions {
+    gap: 10px;
+  }
+}

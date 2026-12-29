@@ -20,11 +20,26 @@ with sync_playwright() as driver:
     expect.set_options(timeout=18000)
     page.goto(url, wait_until="networkidle")
     expect(page.locator("#tick")).to_have_text("Tick 144")
+    expect(page.locator(".try canvas")).to_have_count(6)
+    assert page.locator(".try canvas").evaluate_all(
+        """xs=>xs.every(c=>c.getContext("2d").getImageData(0,0,c.width,c.height)
+                  .data.some(x=>x>0))"""
+    )
+    expect(page.locator("#moment-title")).to_contain_text("direction")
+    expect(page.locator(".extra").first).to_contain_text("widths")
+    page.locator("#replay-pair").click()
+    page.wait_for_function("document.querySelector('#frame').valueAsNumber<50")
+    page.locator("#run").click()
+    page.locator("#frame").evaluate(
+        "(e)=>{e.value=144;e.dispatchEvent(new Event('input'))}"
+    )
+    expect(page.locator("#tick")).to_have_text("Tick 144")
     expect(page.locator("#count")).to_have_text(f"{studies} studies")
     expect(page.locator(".library-helper a")).to_have_attribute("href", "glossary.html")
     page.locator("#search").fill("navigation")
     expect(page.locator("#study-94")).to_be_visible()
     expect(page.locator("#study-108")).to_be_visible()
+    expect(page.locator("#study-111")).to_be_visible()
     page.locator("#clear").click()
     page.screenshot(path=out / "desktop.png")
     page.locator("#run").click()

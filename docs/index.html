@@ -19,6 +19,7 @@
     <!-- /pond assets -->
     <link rel="stylesheet" href="discovery.css">
     <script src="encounter.js" defer></script>
+    <script src="visitor-view.js" defer></script>
     <script src="discovery.js" defer></script>
     <script src="recording.js" defer></script>
     <script src="scene.js" defer></script>
@@ -491,6 +492,21 @@
         </div>
         <h2>Try another experiment</h2>
         <div class="try">
+          <a href="brain.html#measurements">
+            <canvas data-still="brain" aria-hidden="true"></canvas>
+            <h3>Step inside a brain <span>→</span></h3>
+            <p>Freeze Pip mid-chase. Hide a single memory and watch the steering change.</p>
+          </a>
+          <a href="colony.html">
+            <canvas data-still="warning" aria-hidden="true"></canvas>
+            <h3>Pass on a warning <span>→</span></h3>
+            <p>A baby inherits a parent’s memory. What if a different visitor bites?</p>
+          </a>
+          <a href="nursery.html">
+            <canvas data-still="kin" aria-hidden="true"></canvas>
+            <h3>Keep a family alive <span>→</span></h3>
+            <p>Watch Mica’s family tree grow. Will changing the food supply save a generation?</p>
+          </a>
           <a href="witness.html">
             <canvas data-still="observe" aria-hidden="true"></canvas>
             <h3>Learn by watching <span>→</span></h3>
@@ -510,7 +526,6 @@
         <div class="other">
           <div>
             <h3>Through a creature’s eyes</h3>
-            <a href="brain.html#measurements">Trace Pip’s brain one step at a time <span>→</span></a>
             <a href="vision.html">Will an object hit or miss? <span>→</span></a>
             <a href="aperture.html">Move an eye to tell near from far <span>→</span></a>
             <a href="routes.html">Look inside a remembered path <span>→</span></a>
@@ -519,12 +534,11 @@
             <h3>Learning from danger</h3>
             <a href="conditioning.html">Watch one bite change a choice <span>→</span></a>
             <a href="reversal.html">Switch which visitor bites <span>→</span></a>
-            <a href="colony.html">Give a baby a parent’s warning <span>→</span></a>
+            <a href="vivarium.html?pond=10014">Watch a warning fail <span>→</span></a>
           </div>
           <div>
             <h3>For a closer look</h3>
-            <a href="nursery.html">Keep Mica’s family alive <span>→</span></a>
-            <a href="inspect.html">Scrub through recorded lives <span>→</span></a>
+            <a href="inspect.html">Explore recorded lives <span>→</span></a>
             <a href="#groups">Compare two recordings <span>↓</span></a>
             <a href="https://github.com/26medias/artificial-life/blob/main/HOSTING.md">Use a brain in your own world <span>↗</span></a>
           </div>
@@ -532,12 +546,16 @@
       </section>
       <section class="lead" id="groups" aria-labelledby="title">
         <div class="intro">
-          <div class="eyebrow">A recorded comparison</div>
-          <h2 id="title">Do they stick together?</h2>
-          <p id="group-question">Each arrow is a creature. The point shows where it’s heading. Press play and watch the distance between neighbors. Which group moves like a flock, and which forms a tight cluster?</p>
+          <div class="eyebrow">Side by side</div>
+          <h2 id="title">Which group is a flock?</h2>
+          <p id="group-question">The swimmers start in the same places. One group spreads out and travels together. The other bunches up in little knots. Watch the trails to see who’s going the same way.</p>
+          <div class="moment">
+            <strong id="moment-title"></strong>
+            <p id="moment-detail"></p>
+          </div>
           <div class="actions">
-            <a class="primary" href="#studies">Explore <!-- count -->112<!-- /count --> studies ↓</a>
-            <a href="https://github.com/26medias/artificial-life/blob/main/MISSION.md">Research mission ↗</a>
+            <button type="button" id="replay-pair" class="primary" disabled>Watch from the start</button>
+            <a href="#studies">Explore <!-- count -->112<!-- /count --> studies ↓</a>
           </div>
         </div>
         <figure id="comparison" aria-label="Compare recorded trials">
@@ -547,8 +565,8 @@
             <button type="button" data-trial="memory" aria-pressed="false">Inheritance</button>
           </div>
           <div class="pair">
-            <div class="pane"><h3>Direct strikes</h3><canvas aria-label="First recorded world"></canvas><div class="measurement"></div></div>
-            <div class="pane"><h3>Target interference</h3><canvas aria-label="Second recorded world"></canvas><div class="measurement"></div></div>
+            <div class="pane"><h3>Moving in step</h3><canvas aria-label="First recorded world"></canvas><div class="measurement"></div><div class="extra"></div></div>
+            <div class="pane"><h3>Staying close</h3><canvas aria-label="Second recorded world"></canvas><div class="measurement"></div><div class="extra"></div></div>
           </div>
           <div class="playback">
             <button type="button" id="run" aria-label="Play recording" disabled>
@@ -561,7 +579,7 @@
           <p id="notice" role="status" hidden></p>
           <figcaption>
             <a id="source" href="https://github.com/26medias/artificial-life/blob/main/research/coordination.md">Study 06 ↗</a>
-            <span id="note">These creatures faced two kinds of predator in earlier generations. On the left the predator could strike an individual. On the right a crowd could disrupt a strike. Here there is no predator. A score of 1 means everyone heads the same way.</span>
+            <span id="note">Their ancestors faced different hunters. A crowd could disrupt a strike only in the group on the right. There’s no hunter here. Opposite edges connect. This is one recorded example.</span>
           </figcaption>
           <noscript>Open the study for measurements. Playback requires JavaScript.</noscript>
         </figure>
@@ -2094,7 +2112,8 @@
       <div class="wrap">
         <p>Artificial Life · A modular PyTorch framework</p>
         <nav aria-label="Resources">
-          <a href="https://github.com/26medias/artificial-life/blob/main/FRAMEWORK.md">Build an organism ↗</a>
+          <a href="https://github.com/26medias/artificial-life/blob/main/MISSION.md">Research mission ↗</a>
+          <a href="https://github.com/26medias/artificial-life/blob/main/BUILD_A_CREATURE.md">Build an organism ↗</a>
           <a href="glossary.html">Glossary</a>
           <a href="colony.html">Original colony</a>
           <a href="https://github.com/26medias/artificial-life">Source code ↗</a>
