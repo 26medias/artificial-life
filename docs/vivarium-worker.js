@@ -1,5 +1,10 @@
 "use strict";
-importScripts("creature-brain.js", "surface-eye.js", "living-world.js");
+importScripts(
+  "creature-brain.js",
+  "surface-eye.js",
+  "living-world.js",
+  "decision-probe.js",
+);
 const engine = LivingWorld;
 const acceleration = (async () => {
   try {
@@ -24,7 +29,7 @@ async function load(seed) {
 }
 
 // The view receives measurements and render positions. Only a download
-// request transfers full private memory, including all previous images.
+// or a requested decision replay transfers private sensory history.
 function project(s, detail) {
   return {
     seed: s.seed,
@@ -102,6 +107,22 @@ async function request(data) {
       case "finish":
         engine.finish(pair, data.choice);
         break;
+      case "probe": {
+        const s = pair.current;
+        const record = DecisionProbe.capture(
+          brain,
+          engine.observe(s, brain, data.id),
+        );
+        self.postMessage({
+          op: "probe",
+          sequence: data.sequence,
+          tick: s.tick,
+          id: data.id,
+          result: DecisionProbe.replay(brain, record),
+          record,
+        });
+        return;
+      }
       case "save":
         self.postMessage({
           op: "save",

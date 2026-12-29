@@ -832,6 +832,115 @@ dialog .close {
   width: 100%;
   padding: 10px;
 }
+#probe {
+  width: 100%;
+  color: var(--sea);
+  margin-top: 13px;
+}
+#probeDialog {
+  width: min(94vw, 552px);
+  padding: clamp(14px, 4vw, 26px);
+}
+#probeDialog p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+#probeDialog label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+#probeDialog select {
+  margin-top: 5px;
+  padding: 8px;
+}
+#probeDialog #probeStatus {
+  margin: 4px 0;
+  font: 0.84rem/1.4 var(--mono);
+}
+.compasses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 4vw, 25px);
+  text-align: center;
+  margin: 14px 0;
+}
+.compasses figure {
+  --rgb: 0 104 86;
+  color: rgb(var(--rgb));
+}
+.compasses figure + figure {
+  --rgb: 111 72 157;
+}
+.compasses figcaption {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.compasses strong {
+  font: 1.24rem/1.2 var(--serif);
+}
+.compass {
+  margin: 8px auto 10px;
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.compass > div {
+  position: relative;
+  isolation: isolate;
+  background: rgb(var(--rgb) / 0.045);
+  padding: 4px 0;
+  border-radius: 7px;
+  font: 0.87rem/1.1 var(--mono);
+  color: var(--ink);
+}
+.compass > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--rgb) / var(--mass));
+  z-index: -1;
+}
+.compass b {
+  display: block;
+  font:
+    1.32rem/1.2 Arial,
+    sans-serif;
+}
+.compass .chosen {
+  outline: 2px solid rgb(var(--rgb));
+}
+#probeDialog #moveEffect {
+  padding: 10px 13px;
+  color: var(--ink);
+  background: var(--tint);
+  border-radius: 7px;
+  font-weight: 550;
+}
+.probeButtons {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+#probeSaved:not(:empty) {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 430px) {
+  .probeButtons button {
+    font-size: 0.87rem;
+    padding-inline: 7px;
+    flex: 1;
+  }
+  .probeButtons svg {
+    display: none;
+  }
+  .compasses strong {
+    font-size: 1.035rem;
+  }
+}
 .branched .workspace {
   grid-template-columns: minmax(235px, 23%) minmax(0, 1fr);
 }

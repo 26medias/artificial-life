@@ -3,6 +3,7 @@
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -38,6 +39,43 @@ def steps(page, start, end):
         expect(page.locator("#tick")).to_have_text(f"Step {i}")
 
 
+def decision(page, name, *, visiting=False):
+    at = page.locator
+    at("#probe").click()
+    expect(at("#probeBody")).to_be_visible()
+    expect(at("#realMoves .chosen")).to_have_count(1)
+    expect(at("#alteredMoves .chosen")).to_have_count(1)
+    if visiting:
+        expect(at("#change")).to_have_value("scene")
+        expect(at("#moveEffect")).to_contain_text("out of sight")
+        at("#change").select_option("repaint")
+        expect(at("#moveEffect")).to_contain_text("out of sight")
+        expect(at("#change option[value=recall]")).to_have_text("Restore recall")
+    else:
+        expect(at("#change")).to_have_value("still")
+        expect(at("#moveEffect")).to_contain_text("66.1%")
+        expect(at("#realMove")).to_contain_text("Down left")
+        at("#change").select_option("inherited")
+        expect(at("#moveEffect")).to_contain_text("unchanged")
+        at("#change").select_option("signals")
+        expect(at("#alteredMove")).to_contain_text("Left")
+        at("#change").select_option("recall")
+        expect(at("#moveEffect")).to_contain_text("25.7%")
+    with page.expect_download() as info:
+        at("#exportDecision").click()
+    path = OUT / (name + "-decision.json")
+    info.value.save_as(path)
+    replay = subprocess.check_output(["node", "examples/decision.cjs", path], text=True)
+    assert ("scene" in replay) == visiting
+    if not visiting:
+        assert "66.12%" in replay and "25.67%" in replay
+    assert at("#probeDialog").evaluate("el=>el.scrollWidth<=el.clientWidth")
+    at("#probeDialog").screenshot(path=OUT / (name + "-probe.png"))
+    at("#probeDialog .close").click()
+    expect(at("#pause")).to_have_text("Play")
+    return json.loads(path.read_bytes())
+
+
 def check(page):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -55,6 +93,16 @@ def check(page):
     steps(page, 0, 6)
     first = checkpoint(page, "six")
     assert first["current"]["tick"] == 6 and first["control"] is None
+    forecast = decision(page, "six")
+    assert checkpoint(page, "same-six") == first
+    at("#probe").click()
+    at("#takeStep").click()
+    expect(at("#tick")).to_have_text("Step 7")
+    live = checkpoint(page, "seven")["current"]["bodies"]
+    body = next(b for b in live if b and b["id"] == 1)
+    assert body["lastAction"] == forecast["prediction"]["action"]
+    at("#file").set_input_files(OUT / "six.json")
+    expect(at("#tick")).to_have_text("Step 6")
     frame(page, "initial")
     for k in ("family", "signals", "memory"):
         at(f'[data-tab="{k}"]').click()
@@ -90,6 +138,9 @@ def check(page):
     assert a["visitor"]["mode"] == "injury" and a["visitor"]["appearance"] == 1
     assert a["visitor"]["x"] != 2.6 and not b["visitor"]["active"]
     assert a["visitor"]["to"] is not None
+    probe = decision(page, "visit", visiting=True)
+    assert probe["alternate"] is not None
+    assert checkpoint(page, "same-edited") == edited
     frame(page, "visit")
     at("[data-finish=retry]").click()
     expect(at("#tick")).to_have_text("Step 6")
@@ -146,6 +197,13 @@ def check(page):
         page.set_viewport_size({"width": w, "height": h})
         frame(page, "responsive-" + str(w))
         assert at("#habitat").bounding_box()["width"] > 260
+        if w <= 390:
+            at("#probe").click()
+            expect(at("#probeBody")).to_be_visible()
+            assert at("#probeDialog").evaluate("el=>el.scrollWidth<=el.clientWidth")
+            at("#change").select_option("still")
+            at("#probeDialog").screenshot(path=OUT / f"probe-{w}.png")
+            at("#probeDialog").press("Escape")
     at("#fork").click()
     expect(at("#reference")).to_be_visible()
     frame(page, "small-branch")

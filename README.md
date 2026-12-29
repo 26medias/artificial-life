@@ -10,7 +10,9 @@ A headless PyTorch framework for studying artificial life. Assemble bodies, rece
 
 [**Enter the vivarium**](https://26medias.github.io/artificial-life/vivarium.html) · [Explore recorded lives](https://26medias.github.io/artificial-life/) · [Mission](MISSION.md) · [Framework guide](FRAMEWORK.md) · [Findings by question](FINDINGS.md) · [All studies and data](research/README.md)
 
-In the [live world](VIVARIUM.md), steer a visitor, change the food supply or follow a family. Fork the population before an intervention and watch both histories unfold. The [same visual brains](HOSTING.md) run in other JavaScript simulations without a GPU.
+In the [live world](VIVARIUM.md), steer a visitor, change the food supply or follow a family. Fork the population before an intervention and watch both histories unfold. [Test the next move](VIVARIUM.md#test-the-next-move) with the visitor hidden or wearing a different color.
+
+[**Download the creature kit**](https://26medias.github.io/artificial-life/creature-kit.zip) to [use these brains in another simulation](HOSTING.md). It includes the local world, eight trained controllers and headless Node examples. No GPU or service required.
 
 [![Three experiments show escape after a memory exchange, learning after a motor reversal and inherited memory capacity under stable and random outcomes.](results/overview.png)](FINDINGS.md)
 

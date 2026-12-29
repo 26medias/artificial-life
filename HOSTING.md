@@ -4,9 +4,21 @@ A host supplies light, contact and bodily state. The creature supplies movement.
 
 [Run a visitor encounter](examples/visitor.cjs) · [Browser and Node runtime](docs/creature-brain.js) · [Optics and contact](docs/surface-eye.js) · [Python host interface](FRAMEWORK.md#run-a-brain-in-another-simulator)
 
+[**Download the creature kit**](https://26medias.github.io/artificial-life/creature-kit.zip) · [Open the living population](https://26medias.github.io/artificial-life/vivarium.html) · [Save and inspect one decision](#inspect-a-decision)
+
+The kit contains eight trained controllers, their inference code, three headless examples and a local copy of the vivarium. Unzip it and run these commands from the extracted folder. The examples use Node 24 with no package installation. No GPU, Python or model service is needed for inference.
+
+```bash
+node examples/visitor.cjs
+node examples/decision.cjs
+node examples/vivarium.cjs
+```
+
+For a browser, serve `docs` over HTTP and open `vivarium.html`. [Local instructions](VIVARIUM.md#run-locally) include a Python server option. All simulation inputs and weights are in the kit. Links to the project, research and code verification tools lead online.
+
 ## Try a return
 
-Run `node examples/visitor.cjs` from the repository. The example uses the development [steering network](research/risk.md) and a small external world. One visitor makes a single contact. The host then lets the same visitor return and repeats with a different appearance. With the supplied draws a vulnerable creature touches the familiar visitor after food and misses it after injury. Changing the appearance causes both to miss. This is a wiring example. A single replay cannot estimate how often it happens.
+Run `node examples/visitor.cjs`. The example uses the development [steering network](research/risk.md) and a small external world. One visitor makes a single contact. The host then lets the same visitor return and repeats with a different appearance. With the supplied draws a vulnerable creature touches the familiar visitor after food and misses it after injury. Changing the appearance causes both to miss. This is a wiring example. A single replay cannot estimate how often it happens.
 
 The four required files are the example, [one checkpoint](docs/brains/197011.json) and the two JavaScript files linked above. There is no package install or inference service. For a browser, load the two scripts and serve the JSON from your own application.
 
@@ -57,6 +69,25 @@ Decide from a single scene snapshot. Apply all movements together. Add `vx` and 
 
 The research body moves up to .065 per choice, sees to 2.2 and has radius .085. A resource has radius .115 and drifts by .105–.155. During one step, charge one energy unit and repair one unit of integrity. A meal supplies 14 and injury costs 18. Clip to capacities of 24 and 28 after applying all changes. Reaching zero in either store ends life. These scales affect which encounters are possible. In a game, choose a fixed decision rate independent of rendering, then scale space and motion together.
 
+## Inspect a decision
+
+In the [vivarium](https://26medias.github.io/artificial-life/vivarium.html), choose **Test next move → Save decision**. Use `node examples/decision.cjs path/to/decision.json` to replay it. This file records what a single brain received before acting. It includes the recent sensory history, personal contact book, pending consequences, current regulatory state, inherited weights and motor draw. It omits the world, body IDs, positions and future events. A decision file cannot resume a population.
+
+An external host can create the same file with [DecisionProbe](docs/decision-probe.js). Supply the input to `brain.step` before updating memory. The optional `alternate` and `repaint` panoramas let the host remove a surface or change its coating. Render them with the same noise and viewpoint. The real decision never gets these alternate views.
+
+```js
+const probe = require("./docs/decision-probe.js")
+const record = probe.capture(brain, {
+  state: memory, obs: input, options: {draw: 0.3}
+})
+const {factual, tests} = probe.replay(brain, JSON.parse(JSON.stringify(record)))
+console.log(factual.action, tests.recall.action, tests.recall.changed)
+```
+
+The probe first checks the recorded action and all nine probabilities against a fresh forward pass. Each comparison starts again from the recorded inputs. `changed` measures the fraction of shared uniform draws that give different commands. For each command, find the interval of draws that would select it. Add the lengths of the overlaps between corresponding intervals and subtract the sum from one. This quantity depends on command order. `variation` is half the sum of the absolute differences between the probability vectors, independent of that order. Both range from zero to one.
+
+With no file, the [example](examples/decision.cjs) grows the default world to step six and tests creature 1. Holding its recent images still changes the command on **66.12%** of shared draws. Total variation is **28.77%**. On the particular draw that this world uses, both copies move down and left. Resetting the four regulatory concentrations instead makes it move left. These brief interventions can create unfamiliar inputs. They measure sensitivity at this moment. They cannot establish why the creature learned the response or how it will behave later.
+
 ## What would count as a convincing reaction?
 
 Fork before an encounter. Give a meal in one history and injury in the other. Match the bodies' later needs and the visitor path. Repeat with a changed appearance, changed host ID, blocked recall and many fresh scenes. This separates an optical association from an immediate response to depleted health.
@@ -67,10 +98,13 @@ This controller was trained on short encounters in an open plane. It has no conc
 
 ## Check the implementation
 
+Use the full [research repository](https://github.com/26medias/artificial-life) for these checks.
+
 ```bash
 python -m tools.export_creatures --audit
 python -m tools.compare_creatures
-node --test tests/creature.test.cjs
+python -m tools.package_creatures --check
+node --test tests/creature.test.cjs tests/decision.test.cjs
 ```
 
 These checks use Node 24 and the project's CPU dependencies. The [comparison](tools/compare_creatures.py) feeds 96 sequential frames to each of eight fitted networks with blank images, repeated contacts, private weights and blocked recall. The scalar and SIMD outputs agreed exactly on those histories. PyTorch chose the same 768 commands. The largest absolute difference in an action probability was below 0.000001. Independent floating-point implementations may diverge near a sampling or memory threshold. This test supplies matching inputs to the brains. Each host still owns its physics and randomness.

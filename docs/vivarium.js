@@ -371,7 +371,7 @@
     updated = performance.now();
   }
 
-  function save(data) {
+  function download(data) {
     const url = URL.createObjectURL(
       new Blob([data.file], { type: "application/json" }),
     );
@@ -380,8 +380,171 @@
     link.download = data.name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-    toast(control ? "Saved both worlds and the fork." : "World saved.");
   }
+
+  let snapshot = null,
+    sequence = 0;
+  const headings = [
+    "Stay",
+    "Right",
+    "Down right",
+    "Down",
+    "Down left",
+    "Left",
+    "Up left",
+    "Up",
+    "Up right",
+  ];
+  const arrows = ["•", "→", "↘", "↓", "↙", "←", "↖", "↑", "↗"];
+  const percent = (p, digits = 1) => {
+    const x = 100 * p,
+      n = 10 ** -digits;
+    if (x === 0 || x === 100) return x + "%";
+    if (x < n) return "<" + n + "%";
+    if (x > 100 - n) return ">" + (100 - n) + "%";
+    return x.toFixed(digits) + "%";
+  };
+  function compass(id, result) {
+    const { probabilities, action } = result;
+    const items = [6, 7, 8, 5, 0, 1, 4, 3, 2].map((i) => {
+      const cell = el("div", undefined, i === action ? "chosen" : "");
+      const p = probabilities[i];
+      cell.style.setProperty("--mass", String(0.55 * Math.sqrt(p)));
+      const label =
+        headings[i] + ", " + percent(p, 3) + (action === i ? ", chosen" : "");
+      cell.title = label;
+      cell.setAttribute("aria-label", label);
+      cell.setAttribute("role", "img");
+      cell.append(el("b", arrows[i]), el("span", percent(p, 0)));
+      return cell;
+    });
+    $(id + "Moves").replaceChildren(...items);
+    set(id + "Move", arrows[action] + " " + headings[action]);
+  }
+  const changes = {
+    scene: [
+      "Hide the visitor",
+      "Remove the visitor from this image and reveal any surfaces behind it. Earlier views and contacts stay the same.",
+    ],
+    repaint: [
+      "Switch the visitor’s color",
+      "Show the other coating from the exact same position. Keep the creature’s history and the visitor’s last effect.",
+    ],
+    recall: [
+      "Block recall",
+      "Keep all the memories. Stop reading their effects for this choice, including any new contact.",
+    ],
+    inherited: [
+      "Silence inherited weights",
+      "Set all 18 inherited optical weights to zero. Keep the creature’s own experiences.",
+    ],
+    full: [
+      "Refill both reserves",
+      "Make energy and integrity read full this step. Earlier injuries and meals still count in memory.",
+    ],
+    signals: [
+      "Reset internal signals",
+      "Set the four regulatory concentrations to newborn levels before the brain updates them. Keep its recent history.",
+    ],
+    still: [
+      "Hold the scene still",
+      "Replace the three previous images with the current view. Everything else in memory stays the same.",
+    ],
+  };
+  function displayMove() {
+    const key = $("change").value;
+    const { record, result } = snapshot;
+    const changed = result.tests[key];
+    set(
+      "changeHelp",
+      key === "recall" && record.options.blockRecall
+        ? "Let the creature read its stored associations for this decision. The world still has recall switched off."
+        : changes[key][1],
+    );
+    compass("altered", changed);
+    const same = result.factual.action === changed.action;
+    const message =
+      changed.variation === 0
+        ? "All nine probabilities are unchanged."
+        : (same ? "Same move this time. " : "Different move this time. ") +
+          "The choices differ on " +
+          percent(changed.changed) +
+          " of shared draws.";
+    const evidence =
+      changed.rays === undefined
+        ? ""
+        : changed.rays === 0
+          ? "The visitor is out of sight. "
+          : changed.rays + " of 64 rays changed. ";
+    set("moveEffect", evidence + message);
+  }
+  function showMove(data) {
+    if (!$("probeDialog").open || sequence !== data.sequence) return;
+    snapshot = data;
+    const { record, result } = data;
+    set(
+      "probeStatus",
+      "Creature #" +
+        data.id +
+        " · Step " +
+        data.tick +
+        " → " +
+        (data.tick + 1) +
+        (control ? " · Your branch" : ""),
+    );
+    const active = Object.keys(changes).filter((k) => result.tests[k]);
+    $("change").replaceChildren(
+      ...active.map(
+        (k) =>
+          new Option(
+            k === "recall" && record.options.blockRecall
+              ? "Restore recall"
+              : changes[k][0],
+            k,
+          ),
+      ),
+    );
+    // Lead with the visitor when present. Otherwise choose the widest
+    // distribution change at this moment and leave every control available.
+    $("change").value = result.tests.scene
+      ? "scene"
+      : active.reduce((a, b) =>
+          result.tests[b].variation > result.tests[a].variation ? b : a,
+        );
+    compass("real", result.factual);
+    displayMove();
+    $("probeBody").hidden = false;
+  }
+  $("probe").onclick = () => {
+    if (!selected()) return;
+    play(false);
+    wasPlaying = false;
+    snapshot = null;
+    $("probeBody").hidden = true;
+    set("probeStatus", "Reading the creature’s senses…");
+    set("probeSaved", "");
+    $("probeDialog").showModal();
+    send("probe", { id: focus, sequence: ++sequence });
+  };
+  $("change").onchange = displayMove;
+  $("exportDecision").onclick = () => {
+    download({
+      file: JSON.stringify(snapshot.record),
+      name:
+        "decision-" + snapshot.record.policy + "-" + snapshot.tick + ".json",
+    });
+    const kit = el("a", "creature kit");
+    kit.href = "https://26medias.github.io/artificial-life/creature-kit.zip";
+    $("probeSaved").replaceChildren(
+      "Decision saved. Use the ",
+      kit,
+      " to replay it offline.",
+    );
+  };
+  $("takeStep").onclick = () => {
+    $("probeDialog").close("confirmed");
+    step();
+  };
   function error(message) {
     busy(false);
     play(false);
@@ -403,10 +566,19 @@
   worker.onmessage = ({ data }) => {
     const { op } = data;
     if (op === "save") {
-      save(data);
+      download(data);
+      toast(control ? "Saved both worlds and the fork." : "World saved.");
+      return;
+    }
+    if (op === "probe") {
+      showMove(data);
       return;
     }
     if (op === "error") {
+      if (data.request === "probe") {
+        set("probeStatus", data.message);
+        return;
+      }
       if (data.request === "edit") {
         toast(data.message);
         return;

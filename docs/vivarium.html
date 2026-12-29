@@ -382,6 +382,9 @@
                   roles depend on the trained network.
                 </p>
               </div>
+              <button id="probe" aria-haspopup="dialog">
+                <svg><use href="#i-fork" /></svg>Test next move
+              </button>
             </div>
           </section>
         </aside>
@@ -446,6 +449,51 @@
       <button data-finish="control">Keep unchanged</button>
       <button class="primary" data-finish="keep">Keep yours</button>
     </dialog>
+    <dialog id="probeDialog" aria-labelledby="probeTitle">
+      <div class="flex">
+        <h2 id="probeTitle">Next move</h2>
+        <button class="close" aria-label="Close">
+          <svg><use href="#i-exit" /></svg>
+        </button>
+      </div>
+      <p id="probeStatus" role="status">Reading the creature’s senses…</p>
+      <div id="probeBody" hidden>
+        <label for="change"
+          >Change one input
+          <select id="change"></select>
+        </label>
+        <p id="changeHelp"></p>
+        <div id="comparison" aria-live="polite">
+          <div class="compasses">
+            <figure>
+              <figcaption>Current</figcaption>
+              <div class="compass" id="realMoves"></div>
+              <strong id="realMove"></strong>
+            </figure>
+            <figure>
+              <figcaption>With change</figcaption>
+              <div class="compass" id="alteredMoves"></div>
+              <strong id="alteredMove"></strong>
+            </figure>
+          </div>
+          <p id="moveEffect"></p>
+        </div>
+        <p id="probeHelp">
+          Each square shows the chance of one move. Center means stay. The
+          outlines mark the moves picked with the same draw. The test leaves
+          this world paused and untouched.
+        </p>
+        <div class="probeButtons">
+          <button id="exportDecision">
+            <svg><use href="#i-save" /></svg>Save decision
+          </button>
+          <button id="takeStep" class="primary">
+            <svg><use href="#i-step" /></svg>Step world
+          </button>
+        </div>
+        <small id="probeSaved" role="status"></small>
+      </div>
+    </dialog>
     <dialog id="guideDialog">
       <div class="flex">
         <h2>Explore a living world</h2>
@@ -457,6 +505,11 @@
         <strong>Inspect.</strong> Select a creature in the habitat. Open Genes
         to see what it inherited or Memory to see what it learned. If it dies,
         selection follows a surviving child, a relative or the next resident.
+      </p>
+      <p>
+        <strong>Test next move.</strong> Compare nine movement probabilities
+        before and after changing one input. During a visit, try hiding the
+        diamond from the current view. Step world uses the original inputs.
       </p>
       <p>
         <strong>Visit.</strong> Steer the diamond with a click, a drag, or the

@@ -1,9 +1,12 @@
 """Make a small reproducible Python-only kit, without generated measurements."""
 
 import argparse
-from io import BytesIO
 from pathlib import Path
-from zipfile import ZIP_STORED, ZipFile, ZipInfo
+
+if __package__:
+    from .downloads import archive
+else:
+    from downloads import archive
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "return-test.zip"
@@ -19,16 +22,9 @@ FILES = (
 
 
 def pack(root=ROOT):
-    out = BytesIO()
-    with ZipFile(out, "w", compression=ZIP_STORED) as archive:
-        for k in FILES:
-            data = (root / k).read_bytes()
-            target = "README.md" if k == "PROBES.md" else k
-            info = ZipInfo(target)
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info, data)
-    return out.getvalue()
+    return archive(
+        ("README.md" if k == "PROBES.md" else k, (root / k).read_bytes()) for k in FILES
+    )
 
 
 if __name__ == "__main__":

@@ -362,6 +362,44 @@ const LivingWorld = (() => {
     p.x = wrap(p.x + p.vx);
     p.y = wrap(p.y + p.vy);
   }
+  function readings(s, brain, i, optical, depths = null) {
+    const b = s.bodies[i];
+    return {
+      state: b.memory,
+      obs: {
+        spectrum: eye.sense(b, optical, brain.axes, { side, depths }),
+        lastTouch: b.lastTouch,
+        feedback: b.feedback,
+        internal: [b.energy / 24, b.integrity / 28],
+      },
+      options: {
+        draw: stream(s, 3, i)(),
+        connections: b.connections,
+        blockRecall: !s.recall,
+      },
+    };
+  }
+  // Use the same scene and motor quantile as the next decision. A visitor's
+  // intent can change its velocity, but never its position before sensing.
+  function observe(s, brain, id) {
+    if (s.policy !== brain.seed)
+      throw new Error("Use this world's own network");
+    const i = s.bodies.findIndex((b) => b && b.id === id);
+    if (i < 0) throw new Error("Choose a living creature.");
+    const rest = s.bodies.filter(Boolean).concat(s.field);
+    const inputs = readings(s, brain, i, rest.concat(s.visitor));
+    if (s.visitor.active) {
+      inputs.alternate = eye.sense(s.bodies[i], rest, brain.axes, { side });
+      const coating = s.guestColors[1 - s.visitor.appearance];
+      inputs.repaint = eye.sense(
+        s.bodies[i],
+        rest.concat({ ...s.visitor, material: coating }),
+        brain.axes,
+        { side },
+      );
+    }
+    return structuredClone(inputs);
+  }
   function advance(s, brain) {
     if (s.policy !== brain.seed)
       throw new Error("Use this world's own network");
@@ -374,23 +412,8 @@ const LivingWorld = (() => {
       if (!b) continue;
       // Only the chosen velocity, attention and private state change here.
       // Optics depend on positions and materials, all still unchanged.
-      const reply = brain.step(
-        b.memory,
-        {
-          spectrum: eye.sense(b, optical, brain.axes, {
-            side,
-            depths: b.depths,
-          }),
-          lastTouch: b.lastTouch,
-          feedback: b.feedback,
-          internal: [b.energy / 24, b.integrity / 28],
-        },
-        {
-          draw: stream(s, 3, i)(),
-          connections: b.connections,
-          blockRecall: !s.recall,
-        },
-      );
+      const input = readings(s, brain, i, optical, b.depths);
+      const reply = brain.step(input.state, input.obs, input.options);
       b.memory = reply.state;
       b.attention = reply.attention;
       b.lastAction = reply.action;
@@ -720,6 +743,7 @@ const LivingWorld = (() => {
     policies,
     rates,
     create,
+    observe,
     census,
     apply,
     advance,

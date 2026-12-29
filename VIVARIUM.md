@@ -18,6 +18,16 @@ Visit again with the same appearance, then change it. Movement depends on other 
 
 **Change one thing.** Choose **Fork world**. The left copy continues with the existing settings. The right copy receives your edits. Reverse which materials cause injury, or move the supply slider to **Off**. Press Play. A visitor already present at the fork continues toward its last target in the left copy. **Retry** restores both copies to the exact fork and removes subsequent edits. **Keep a world** ends the comparison. Save first to retain both.
 
+## Test the next move
+
+Select a living creature and choose **Test next move**. This pauses the simulation. The left grid shows the chances of moving in each direction or staying still in the center. The right grid changes one input to the same decision. The outlined cells indicate the choices for this world's actual random draw. **Step world** takes the original step. Closing the comparison leaves the world paused.
+
+During a visit, **Hide the visitor** lets light through to any surfaces behind the visitor. **Switch the visitor’s color** keeps the position fixed. Both report how many of the 64 rays changed. Zero means the visitor was out of view or obscured. No previous view, memory or pending contact is removed.
+
+You can also switch recall, remove inherited optical weights, refill both reserves, reset regulatory levels or replace the last three images with the current view. When the visitor is absent, the panel opens on the largest change in the nine movement probabilities by total variation. You can inspect every test using the menu. The displayed percentage measures the share of random draws for which the two choices would differ. It does not predict the share of future steps that would change.
+
+**Save decision** downloads the inputs for this one choice and all the comparisons. Use the regular **Save** control to keep playing later. The [creature kit](https://26medias.github.io/artificial-life/creature-kit.zip) includes [a command-line replay](HOSTING.md#inspect-a-decision).
+
 ## One reproducible example
 
 Run `node examples/vivarium.cjs` from the repository with Node 24. The program checks identical continuations before an edit. Then, from the same step 32 fork, it stops replenishment on one side. Each entry gives the number alive, remaining founding families and births since the fork.
@@ -62,7 +72,7 @@ Serve `docs` over HTTP so the worker can load the neural parameters. Open [the l
 python -m http.server 8713 --bind 127.0.0.1 --directory docs
 ```
 
-From another shell, the first two commands use only Node. The browser check also uses Python Playwright and Chrome or Chromium.
+From another shell, run `node examples/vivarium.cjs` in the kit or repository. The last two checks below require the full repository. The browser check also uses Python Playwright and Chrome or Chromium.
 
 ```bash
 node examples/vivarium.cjs

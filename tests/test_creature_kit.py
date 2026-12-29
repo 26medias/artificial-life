@@ -1,0 +1,47 @@
+"""Check the standalone runtime without relying on the tree outside its archive."""
+
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase, skipUnless
+from urllib.parse import urlsplit
+from zipfile import ZipFile
+
+from tools.package_creatures import OUT, pack
+
+
+class Download(TestCase):
+    def test_fresh_files_and_working_references(self):
+        self.assertEqual(OUT.read_bytes(), pack())
+        with ZipFile(OUT) as kit:
+            names = kit.namelist()
+            self.assertEqual(len(names), len(set(names)))
+            self.assertEqual(sum(x.startswith("docs/brains/") for x in names), 8)
+            for name in ("README.md", "VIVARIUM.md"):
+                for ref in re.findall(r"\]\(([^)]+)\)", kit.read(name).decode()):
+                    url = urlsplit(ref)
+                    if not url.scheme and url.path:
+                        self.assertIn(url.path, names)
+            page = kit.read("docs/vivarium.html").decode()
+            for ref in re.findall(r'(?:src|href)="([^"]+)"', page):
+                url = urlsplit(ref)
+                if not url.scheme and url.path:
+                    self.assertIn("docs/" + url.path, names)
+
+    @skipUnless(shutil.which("node"), "Use Node for the external host")
+    def test_headless_examples_in_clean_directory(self):
+        with TemporaryDirectory() as temp, ZipFile(OUT) as kit:
+            kit.extractall(temp)
+            for name, phrase in (
+                ("visitor", "Injury same miss"),
+                ("decision", "66.12%"),
+            ):
+                out = subprocess.check_output(
+                    ["node", Path("examples") / (name + ".cjs")],
+                    cwd=temp,
+                    text=True,
+                    timeout=35,
+                )
+                self.assertIn(phrase, out)

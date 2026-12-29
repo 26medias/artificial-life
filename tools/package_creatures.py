@@ -1,0 +1,77 @@
+"""Distribute the standalone JavaScript runtime, visual policies and examples."""
+
+import argparse
+import re
+from pathlib import Path
+
+if __package__:
+    from .downloads import archive
+else:
+    from downloads import archive
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs" / "creature-kit.zip"
+GITHUB = "https://github.com/26medias/artificial-life/blob/main/"
+SITE = "https://26medias.github.io/artificial-life/"
+FILES = (
+    "HOSTING.md",
+    "VIVARIUM.md",
+    "docs/creature-brain.js",
+    "docs/surface-eye.js",
+    "docs/vision.wasm",
+    "docs/living-world.js",
+    "docs/decision-probe.js",
+    "docs/vivarium.html",
+    "docs/vivarium.js",
+    "docs/vivarium-worker.js",
+    "docs/vivarium-art.js",
+    "docs/vivarium.css",
+    "docs/mark.svg",
+    "examples/decision.cjs",
+    "examples/visitor.cjs",
+    "examples/vivarium.cjs",
+    *(
+        f"docs/brains/{n}.json"
+        for n in (197011, 197017, 197029, 197037, 197049, 197061, 197071, 197079)
+    ),
+)
+
+
+def entry(root, path):
+    data = (root / path).read_bytes()
+    target = path
+    if path.endswith(".md"):
+        # Preserve working local links within the small kit. Research papers,
+        # sources and verification tools stay in the complete repository.
+        def reference(m):
+            ref = m[1]
+            if ref.startswith(("https://", "http://", "#")):
+                return m[0]
+            if ref.split("#")[0] in FILES:
+                return "](" + ref.replace("HOSTING.md", "README.md", 1) + ")"
+            return f"]({GITHUB}{ref})"
+
+        data = re.sub(r"\]\(([^)]+)\)", reference, data.decode()).encode()
+        if path == "HOSTING.md":
+            target = "README.md"
+    if path == "docs/vivarium.html":
+        data = data.replace(b'href="index.html', f'href="{SITE}'.encode())
+    return target, data
+
+
+def pack(root=ROOT):
+    return archive(entry(root, k) for k in FILES)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--out", type=Path, default=OUT)
+    args = parser.parse_args()
+    raw = pack()
+    if args.check:
+        if raw != args.out.read_bytes():
+            parser.error("Regenerate the kit from the current runtime and weights")
+    else:
+        args.out.write_bytes(raw)
+    print(len(raw), "bytes")
