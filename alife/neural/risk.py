@@ -130,7 +130,15 @@ class AppraisedMotion(Controller):
         return torch.cat((self.rest(levels), motion), -1), attention
 
     def step(
-        self, obs, memory, *, draw=None, forced=None, intervention="intact", levels=None
+        self,
+        obs,
+        memory,
+        *,
+        draw=None,
+        forced=None,
+        intervention="intact",
+        levels=None,
+        association_offset=None,
     ):
         if intervention not in INTERVENTIONS:
             raise ValueError("Unknown intervention")
@@ -139,10 +147,19 @@ class AppraisedMotion(Controller):
         )
         if intervention == "no_recall":
             recall = torch.zeros_like(recall)
-        local = self.features(torch.cat((vision, recall), -1))
+        # An optional local input can act alongside an individual's own
+        # experience. It never becomes part of the stored contact record.
+        bias = association_offset
+        if bias is not None and bias.shape != recall.shape:
+            raise ValueError("Supply an offset at every association input")
+        if intervention == "no_vision":
+            bias = None
+        combined = recall if bias is None else recall + bias
+        local = self.features(torch.cat((vision, combined), -1))
         gland, motor = local, local
         if intervention in ("no_gland_recall", "no_motor_recall"):
-            blind = self.features(torch.cat((vision, torch.zeros_like(recall)), -1))
+            base = torch.zeros_like(recall) if bias is None else bias
+            blind = self.features(torch.cat((vision, base), -1))
             if intervention == "no_gland_recall":
                 gland = blind
             else:

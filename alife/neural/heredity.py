@@ -61,6 +61,24 @@ def affine(signals, synapses):
     return (synapses @ x.unsqueeze(-1)).squeeze(-1)
 
 
+def project_sites(readings, synapses):
+    """Apply one inherited linear map to all receptor sites on each body.
+
+    Readings have shape [world, slot, site, input]. Weights have shape
+    [world, slot, output, input]. There is no intercept, so a silent
+    receptor makes no contribution. Never broadcast another body's map.
+    """
+    if (
+        readings.ndim != 4
+        or synapses.ndim != 4
+        or readings.shape[:2] != synapses.shape[:2]
+        or readings.shape[-1] != synapses.shape[-1]
+        or not all((*readings.shape, synapses.shape[-2]))
+    ):
+        raise ValueError("Supply one local map for every array of readings")
+    return readings @ synapses.transpose(-1, -2)
+
+
 class InheritedCell(nn.Module):
     """Leaky recurrent units, with no shared synapses or transmitted activity."""
 
