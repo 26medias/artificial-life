@@ -678,3 +678,7 @@ Changing which nutrient was low redirected returns in six of eleven brains train
 ## 110 · Can incoming motion hide a learned ability to respond to need?
 
 [Experiment design](heading-design.md)
+
+## 111 · Will a change of need redirect an unprompted trip?
+
+[Experiment design](diversion-design.md)
